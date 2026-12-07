@@ -62,6 +62,7 @@ describe("atlas", () => {
     expect(html).toContain("Full List validation fails");
     expect(html).not.toContain("<script");
     for (const name of [
+      "mapping.svg",
       "cad-trust-source.json",
       "cdop-fragment.json",
       "mapping-report.json",
