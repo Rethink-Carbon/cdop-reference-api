@@ -28,6 +28,8 @@ RUN pnpm --filter @cdop/docs build
 # nested each inside itself (public/public); the tests fail the build if deploy stops copying them.
 RUN pnpm --filter @cdop/api deploy --prod --legacy /out/api \
  && test -f /out/api/public/analytics.js && test -f /out/api/openapi/openapi.json \
+ && test -f /out/api/public/atlas/cad-trust/comparison.html \
+ && test -f /out/api/public/atlas/cad-trust/mapping-report.json \
  && cp -r supabase /out/api/supabase \
  && mkdir -p /out/api/public/docs \
  && (cd apps/docs/dist/docs && find . -type f ! -name '*.map' ! -path './server/*' -exec cp --parents {} /out/api/public/docs/ \;)

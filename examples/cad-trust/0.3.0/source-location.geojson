@@ -1,0 +1,15 @@
+{
+  "type": "Feature",
+  "properties": {
+    "sourceField": "location.geoCoordinates",
+    "meaning": "Source location point; not a project boundary",
+    "sourceCapturedOn": "2026-11-24"
+  },
+  "geometry": {
+    "type": "Point",
+    "coordinates": [
+      78.0583013249285,
+      15.109078214272714
+    ]
+  }
+}

@@ -1,0 +1,631 @@
+{
+  "mappingVersion": "0.3.0",
+  "sourceCapturedOn": "2026-11-24",
+  "reviewedOn": "2026-12-07",
+  "sourcePath": "examples/cad-trust/0.1.0/evidence/dashboard-project.json",
+  "sourceSha256": "4c4c3618d40a255a05a2ec753dd0f5dfa372b973acd32effd78ea8099c37b27a",
+  "cdopRelease": "v3.0.0",
+  "cdopCommit": "380aa0eac27876405efde5eac9d52b1408c62182",
+  "scope": "One real saved CAD Trust project, with our proposed partial CDOP translation. Not two independently published records.",
+  "rows": [
+    {
+      "sourceField": "name",
+      "sourceValue": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+      "target": "project.project_name",
+      "targetValue": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Exact source title, even though it begins “Methodology”."
+    },
+    {
+      "sourceField": "id",
+      "sourceValue": "1",
+      "target": "project_registry_history.registrations.0.registry_project_id",
+      "targetValue": "1",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Registry-local ID only; never use it as the global project ID."
+    },
+    {
+      "sourceField": "warehouseProjectId",
+      "sourceValue": "466051c2-f798-43be-b764-daae030fb32c",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "CAD Trust warehouse identity. No evidence establishes this as the globally unique CDOP project ID."
+    },
+    {
+      "sourceField": "status",
+      "sourceValue": "Registered",
+      "target": "project.status.0.project_status",
+      "targetValue": "Registered",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Same-name mapping to Registered; agreement on lifecycle semantics is still needed."
+    },
+    {
+      "sourceField": "statusDate",
+      "sourceValue": "2024-10-07T15:29:44.000Z",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Source status timestamp. CDOP project status has no equivalent timestamp field. It is not a registration date or source last-modified time."
+    },
+    {
+      "sourceField": "developer",
+      "sourceValue": "Sustainability Economics PTE LTD",
+      "target": "project_stakeholder.project_developer_name",
+      "targetValue": "Sustainability Economics PTE LTD",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Name only. No contact details, organisation ID or address are established."
+    },
+    {
+      "sourceField": "location.country",
+      "sourceValue": "India",
+      "target": "project.location.0.country_name",
+      "targetValue": "India",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Exact source country name."
+    },
+    {
+      "sourceField": "location.country",
+      "sourceValue": "India",
+      "target": "project.location.0.country_code",
+      "targetValue": "IND",
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "India → ISO alpha-3 IND. Explicit country lookup; not a source-provided code."
+    },
+    {
+      "sourceField": "location.region",
+      "sourceValue": "Andhra Pradesh",
+      "target": "project.location.0.country_subdivision_name",
+      "targetValue": "Andhra Pradesh",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "State name; do not confuse it with CDOP’s M49 geographical region."
+    },
+    {
+      "sourceField": "link",
+      "sourceValue": "https://registry.asiacarboninstitute.org/projects/1",
+      "target": "project_registry_history.registrations.0.registry_project_link",
+      "targetValue": "https://registry.asiacarboninstitute.org/projects/1",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Exact project-page URL. Not a registry homepage."
+    },
+    {
+      "sourceField": "link",
+      "sourceValue": "https://registry.asiacarboninstitute.org/projects/1",
+      "target": "project.current_registry_project_link",
+      "targetValue": "https://registry.asiacarboninstitute.org/projects/1",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Same source project-page URL."
+    },
+    {
+      "sourceField": "standard",
+      "sourceValue": "Asia Carbon Institute",
+      "target": "crediting_program.crediting_program.0.crediting_program_name",
+      "targetValue": "Asia Carbon Institute",
+      "decision": "Proposed equivalence",
+      "emitted": false,
+      "fieldValid": true,
+      "note": "Asia Carbon Institute is in this enum. Treating the dashboard standard as the issuing program needs confirmation; the program ID is absent."
+    },
+    {
+      "sourceField": "standard",
+      "sourceValue": "Asia Carbon Institute",
+      "target": "registry.registry_name",
+      "targetValue": "Asia Carbon Institute",
+      "decision": "Blocked by vocabulary",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "Asia Carbon Institute is absent from the registry-name enum. Do not substitute another registry."
+    },
+    {
+      "sourceField": "methodology",
+      "sourceValue": "Other",
+      "target": "methodology.details.methodology_name",
+      "targetValue": "Other",
+      "decision": "Missing detail",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "“Other” does not identify a methodology or version and is not an accepted methodology name."
+    },
+    {
+      "sourceField": "sector",
+      "sourceValue": "Electricity; gas, steam and air conditioning supply",
+      "target": "project.mitigation.0.project_sector",
+      "targetValue": "D35 - Electricity, gas, steam and air conditioning supply",
+      "decision": "Proposed equivalence",
+      "emitted": false,
+      "fieldValid": true,
+      "note": "Candidate D35 category matches the wording. Confirm the classification; activity and mitigation type remain unknown."
+    },
+    {
+      "sourceField": "description",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Missing source value",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "JSON null: no project description supplied. Do not manufacture one from the title."
+    },
+    {
+      "sourceField": "type",
+      "sourceValue": "NULL",
+      "target": null,
+      "targetValue": null,
+      "decision": "Missing source value",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Literal string NULL is a missing-value marker, not a project type."
+    },
+    {
+      "sourceField": "tags",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Missing source value",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "JSON null; no tags to translate."
+    },
+    {
+      "sourceField": "coveredByNdc",
+      "sourceValue": "Unknown",
+      "target": null,
+      "targetValue": null,
+      "decision": "Unresolved meaning",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Unknown is not false, and does not establish Article 6 authorisation or a corresponding adjustment."
+    },
+    {
+      "sourceField": "location.geoCoordinates",
+      "sourceValue": "{\"latitude\":15.109078214272714,\"longitude\":78.0583013249285}",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Parse into a supporting GeoJSON point. CDOP GIS geometry_type allows Polygon/MultiPolygon; a point cannot establish the project boundary or area."
+    },
+    {
+      "sourceField": "coBenefits",
+      "sourceValue": [],
+      "target": null,
+      "targetValue": null,
+      "decision": "No records supplied",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Empty array means no co-benefit records in this snapshot, not proof the project has no benefits."
+    },
+    {
+      "sourceField": "validation.body",
+      "sourceValue": "NULL",
+      "target": null,
+      "targetValue": null,
+      "decision": "Missing source value",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Literal NULL: no validation organisation established."
+    },
+    {
+      "sourceField": "validation.date",
+      "sourceValue": "2024-10-07T15:29:44.920Z",
+      "target": null,
+      "targetValue": null,
+      "decision": "Unresolved meaning",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "A timestamp appears without a validation body, event ID, report or outcome. Do not claim a completed validation from this alone."
+    },
+    {
+      "sourceField": "validation.verifications",
+      "sourceValue": [],
+      "target": null,
+      "targetValue": null,
+      "decision": "No records supplied",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "No verification events supplied. Do not invent an audit or credential."
+    },
+    {
+      "sourceField": "units.estimated",
+      "sourceValue": 0,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+    },
+    {
+      "sourceField": "units.issued",
+      "sourceValue": 0,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+    },
+    {
+      "sourceField": "units.retired",
+      "sourceValue": 0,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+    },
+    {
+      "sourceField": "units.available",
+      "sourceValue": 0,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+    },
+    {
+      "sourceField": "units.unitMetric",
+      "sourceValue": "tCO2e",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "tCO2e is the dashboard unit label. No unit/verification record exists to attach it to."
+    },
+    {
+      "sourceField": "issuances",
+      "sourceValue": [],
+      "target": null,
+      "targetValue": null,
+      "decision": "No records supplied",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "No records supplied in this snapshot; absence is not proof none exist elsewhere."
+    },
+    {
+      "sourceField": "documents",
+      "sourceValue": [],
+      "target": null,
+      "targetValue": null,
+      "decision": "No records supplied",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "No records supplied in this snapshot; absence is not proof none exist elsewhere."
+    },
+    {
+      "sourceField": "watchlists",
+      "sourceValue": [],
+      "target": null,
+      "targetValue": null,
+      "decision": "No records supplied",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "No watchlist records supplied; retain source-only context."
+    }
+  ],
+  "derivedFields": [
+    {
+      "target": "project.status.0.is_current",
+      "value": true,
+      "reason": "Represents the current status at source capture, not a claim about today."
+    }
+  ],
+  "missingInformation": [
+    [
+      "Global project identity",
+      "Agree/obtain project.project_id and propagate it to entity joins. Neither source identifier is automatically a global CDOP ID."
+    ],
+    [
+      "Registry and program",
+      "Obtain controlled registry_id and crediting_program_id; confirm the program interpretation and add/agree ACI in the registry-name vocabulary."
+    ],
+    [
+      "Dates and history",
+      "Obtain actual registration date, registration history and confirmed status semantics. The snapshot date and status timestamp cannot substitute."
+    ],
+    [
+      "Project and methodology",
+      "Obtain description, activity/mitigation type, approved methodology ID/name/version and methodology-use history."
+    ],
+    [
+      "Location evidence",
+      "Obtain a project boundary GIS file, its provenance and validity dates. The supplied point is insufficient."
+    ],
+    [
+      "Assessment and audit evidence",
+      "Obtain additionality assessment, validation/verification records, VVB details and reports where applicable."
+    ],
+    [
+      "Credits and finance",
+      "Obtain estimates, issuances, unit blocks, vintages, co-benefit and agreement information where applicable. Do not turn empty arrays or zero counters into fabricated records."
+    ],
+    [
+      "Source contract",
+      "This is a captured dashboard /api/v1 response, not a confirmed CAD Trust v2 API response. Confirm that contract before calling this a complete standards mapping."
+    ]
+  ],
+  "validation": {
+    "valid": false,
+    "scope": "Full List, without weakening the published required-field rules",
+    "errors": [
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "additionality"
+        },
+        "message": "must have required property 'additionality'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "agreement"
+        },
+        "message": "must have required property 'agreement'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "cobenefits"
+        },
+        "message": "must have required property 'cobenefits'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "crediting_program"
+        },
+        "message": "must have required property 'crediting_program'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "estimations"
+        },
+        "message": "must have required property 'estimations'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "geolocation_file"
+        },
+        "message": "must have required property 'geolocation_file'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "methodology"
+        },
+        "message": "must have required property 'methodology'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "methodology_version"
+        },
+        "message": "must have required property 'methodology_version'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "project_methodology_history"
+        },
+        "message": "must have required property 'project_methodology_history'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "registry"
+        },
+        "message": "must have required property 'registry'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "unit"
+        },
+        "message": "must have required property 'unit'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "vintage"
+        },
+        "message": "must have required property 'vintage'"
+      },
+      {
+        "instancePath": "",
+        "schemaPath": "#/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "vvb"
+        },
+        "message": "must have required property 'vvb'"
+      },
+      {
+        "instancePath": "/project",
+        "schemaPath": "#/properties/project/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "carbon_credit_ownership_attestation"
+        },
+        "message": "must have required property 'carbon_credit_ownership_attestation'"
+      },
+      {
+        "instancePath": "/project",
+        "schemaPath": "#/properties/project/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "carbon_credit_ownership_documentation"
+        },
+        "message": "must have required property 'carbon_credit_ownership_documentation'"
+      },
+      {
+        "instancePath": "/project",
+        "schemaPath": "#/properties/project/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "declaring_entity_name"
+        },
+        "message": "must have required property 'declaring_entity_name'"
+      },
+      {
+        "instancePath": "/project",
+        "schemaPath": "#/properties/project/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "legal_compliance_attestation"
+        },
+        "message": "must have required property 'legal_compliance_attestation'"
+      },
+      {
+        "instancePath": "/project",
+        "schemaPath": "#/properties/project/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "legal_compliance_documentation"
+        },
+        "message": "must have required property 'legal_compliance_documentation'"
+      },
+      {
+        "instancePath": "/project",
+        "schemaPath": "#/properties/project/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "project_description"
+        },
+        "message": "must have required property 'project_description'"
+      },
+      {
+        "instancePath": "/project",
+        "schemaPath": "#/properties/project/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "project_governance_structure"
+        },
+        "message": "must have required property 'project_governance_structure'"
+      },
+      {
+        "instancePath": "/project/location/0",
+        "schemaPath": "#/properties/project/properties/location/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "country_subdivision_code"
+        },
+        "message": "must have required property 'country_subdivision_code'"
+      },
+      {
+        "instancePath": "/project/location/0",
+        "schemaPath": "#/properties/project/properties/location/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "geographical_region_code"
+        },
+        "message": "must have required property 'geographical_region_code'"
+      },
+      {
+        "instancePath": "/project/location/0",
+        "schemaPath": "#/properties/project/properties/location/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "geographical_region_name"
+        },
+        "message": "must have required property 'geographical_region_name'"
+      },
+      {
+        "instancePath": "/project_registry_history/registrations/0",
+        "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "crediting_program_id"
+        },
+        "message": "must have required property 'crediting_program_id'"
+      },
+      {
+        "instancePath": "/project_registry_history/registrations/0",
+        "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "is_current"
+        },
+        "message": "must have required property 'is_current'"
+      },
+      {
+        "instancePath": "/project_registry_history/registrations/0",
+        "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "registration_date"
+        },
+        "message": "must have required property 'registration_date'"
+      },
+      {
+        "instancePath": "/project_registry_history/registrations/0",
+        "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "registry_id"
+        },
+        "message": "must have required property 'registry_id'"
+      },
+      {
+        "instancePath": "/project_registry_history/registrations/0",
+        "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+        "keyword": "required",
+        "params": {
+          "missingProperty": "registry_name"
+        },
+        "message": "must have required property 'registry_name'"
+      }
+    ]
+  }
+}

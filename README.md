@@ -226,6 +226,8 @@ docker-compose.dokploy.yml  API only, for the hosted demo behind Traefik
 
 ## Documentation
 
+- [CAD Trust ↔ CDOP v3 side-by-side comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html): all 29 fields from the same saved project, with mapped values, proposed equivalences and missing information. Served in Atlas with downloadable source and mapped JSON; [machine-readable report](examples/cad-trust/0.3.0/mapping-report.json). Reproduce with `pnpm cad-trust:compare:check`.
+
 - [CAD Trust worked example](docs/cad-trust/briefing.md): a real dashboard record mapped to a CDOP identity/status fragment, with an [offline technical appendix](docs/cad-trust/technical-appendix.md) and [three-page briefing](output/pdf/cdop-cad-trust-briefing.pdf). Proposed for review; source data is isolated from the synthetic API dataset.
 
 - [SCHEMA-FEEDBACK.md](SCHEMA-FEEDBACK.md): the numbered register of schema defects, ambiguities and API gaps found while implementing.

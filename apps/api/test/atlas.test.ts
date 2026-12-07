@@ -49,6 +49,32 @@ const directive = (csp: string, name: string) =>
     .find((d) => d.startsWith(`${name} `)) ?? "";
 
 describe("atlas", () => {
+  it("serves the real CAD Trust comparison and matching downloads without database access", async () => {
+    const app = appWith();
+    const root = await app.request("/atlas/");
+    expect(await root.text()).toContain("/atlas/cad-trust/comparison.html");
+    const page = await app.request("/atlas/cad-trust/comparison.html");
+    expect(page.status).toBe(200);
+    expect(page.headers.get("content-type")).toContain("text/html");
+    expect(page.headers.get("content-security-policy")).toBe(atlasCsp(false));
+    const html = await page.text();
+    expect(html).toContain("not a separately published registry record");
+    expect(html).toContain("Full List validation fails");
+    expect(html).not.toContain("<script");
+    for (const name of [
+      "cad-trust-source.json",
+      "cdop-fragment.json",
+      "mapping-report.json",
+      "source-location.geojson",
+    ]) {
+      expect(html).toContain(`href="${name}"`);
+      const response = await app.request(`/atlas/cad-trust/${name}`);
+      expect(response.status).toBe(200);
+      expect(await response.text()).toBe(
+        readFileSync(new URL(`../../../examples/cad-trust/0.3.0/${name}`, import.meta.url), "utf8"),
+      );
+    }
+  });
   it("without a Mapbox token, is served from this origin only, like /docs", async () => {
     const app = appWith();
     expect((await app.request("/atlas")).headers.get("location")).toBe("/atlas/");
