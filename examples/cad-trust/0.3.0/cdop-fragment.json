@@ -1,0 +1,30 @@
+{
+  "project": {
+    "project_name": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+    "status": [
+      {
+        "project_status": "Registered",
+        "is_current": true
+      }
+    ],
+    "location": [
+      {
+        "country_name": "India",
+        "country_code": "IND",
+        "country_subdivision_name": "Andhra Pradesh"
+      }
+    ],
+    "current_registry_project_link": "https://registry.asiacarboninstitute.org/projects/1"
+  },
+  "project_registry_history": {
+    "registrations": [
+      {
+        "registry_project_id": "1",
+        "registry_project_link": "https://registry.asiacarboninstitute.org/projects/1"
+      }
+    ]
+  },
+  "project_stakeholder": {
+    "project_developer_name": "Sustainability Economics PTE LTD"
+  }
+}

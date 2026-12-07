@@ -57,6 +57,8 @@ jobs:
         run: pnpm proposals:check
       - name: CAD Trust worked example and evidence match their pins
         run: pnpm cad-trust:check
+      - name: CAD Trust side-by-side comparison is reproducible
+        run: pnpm cad-trust:compare:check
       - name: CDOP v3 compatibility review and mapping match their pins
         run: pnpm cdop:v3:check
       - name: OpenAPI artefact is up to date
