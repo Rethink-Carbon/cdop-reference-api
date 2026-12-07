@@ -1,12 +1,11 @@
 /**
- * ProjectAggregate → CDOP v2 documents. One builder produces the Full List shape; pod
+ * ProjectAggregate → CDOP v3 documents. One builder produces the Full List shape; pod
  * documents are the Full List pruned to the keys that pod's schema declares, so every pod is
  * guaranteed to follow its own structure without a second mapping.
  *
- * The published v2.1.0 shapes are kept separate from experimental proposal documents.
+ * The published v3.0.0 shapes are kept separate from experimental proposal documents.
  */
 import {
-  POD_ROUND,
   SCHEMA_FILES,
   buildFieldRegistry,
   loadSchema,
@@ -18,7 +17,7 @@ import {
 import type { ProjectAggregate, UnitBlock } from "../../seed/aggregate.js";
 import { SDG_NAMES } from "../../seed/vocab.js";
 import { documentUrl, geoFileUrl, type ProjectionContext } from "./context.js";
-import { buildRound2Document } from "./round2.js";
+import { buildMetadata, selectVerification } from "./metadata.js";
 import { buildAdditionality } from "./additionality.js";
 
 export interface ProjectionOptions {
@@ -174,8 +173,7 @@ export function buildFullList(
   const project: Record<string, unknown> = compact({
     location: locationRows(agg.locations, "project"),
     project_name: agg.name,
-    project_id_type: "current registry project id",
-    project_id: agg.native_project_id,
+    project_id: agg.project_identifier,
     project_description: requireText(
       "project.project_description",
       agg.description,
@@ -521,7 +519,13 @@ export function buildFullList(
       ? agg.blocks.find((b) => b.id === block.source_block_id)
       : undefined;
     unit = compact({
-      descriptor: [{ metric: block.metric, type: block.unit_type }],
+      descriptor: [
+        {
+          metric: block.metric,
+          type:
+            block.unit_type === "VER, CER" && agg.standard_id === "gs4gg" ? "VER" : block.unit_type,
+        },
+      ],
       owner_account_id: block.owner_account_id,
       retirement: retirement
         ? [
@@ -744,7 +748,107 @@ export function buildFullList(
     ...(cobenefits ? { cobenefits } : {}),
     ...(agreement ? { agreement } : {}),
   };
-  return { pod: "full-list", document, missing, placeholders };
+  const metadata = buildMetadata(agg, ctx, opts);
+  const additionality = buildAdditionality(agg);
+  Object.assign(document, metadata.sections, additionality.document);
+  missing.push(...additionality.missing);
+  project.validation = metadata.validation;
+  project.verification = metadata.verification;
+  missing.push(...metadata.missing);
+  placeholders.push(...metadata.placeholders);
+  const projectLabels = project.project_level as Record<string, unknown>[] | undefined;
+  project.accreditation = projectLabels?.filter((row) => row.project_level_accreditation);
+  project.compliance = projectLabels?.filter((row) => row.project_level_compliance_eligibility);
+  if (unit) {
+    const labels = unit.unit_level as Record<string, unknown>[] | undefined;
+    unit.accreditation = labels?.filter((row) => row.unit_level_accreditation);
+    unit.compliance = labels?.filter((row) => row.unit_level_compliance_eligibility);
+    unit.registry_project_id = agg.native_project_id;
+    if (Array.isArray(unit.accreditation) && unit.accreditation.length)
+      missing.push("unit.accreditation.unit_level_accreditation_expiry_date");
+    if (Array.isArray(unit.compliance) && unit.compliance.length)
+      missing.push("unit.compliance.unit_level_compliance_potential_eligibility");
+  }
+  document.standard = compact({
+    project_id: agg.project_identifier,
+    standard: crediting_program.standard,
+    version: [
+      compact({
+        initial_standard_version: crediting_program.initial_standard_version,
+        current_standard_version: crediting_program.current_standard_version,
+      }),
+    ],
+    carbon_standard_level_accreditation: crediting_program.carbon_standard_level_accreditation,
+  });
+  crediting_program.crediting_program = program
+    ? [
+        {
+          crediting_program_id: program.id,
+          crediting_program_name: program.cdop_name,
+          is_current: true,
+        },
+      ]
+    : [];
+  crediting_program.previous = [
+    { previous_project_crediting_program: agg.previous_program ?? false },
+  ];
+  issuance.issuance = agg.issuances.map((i) =>
+    compact({
+      batch_identifier: i.batch_identifier,
+      verification_id: i.verification_event_id,
+      issuance_url: i.url ?? `${ctx.baseUrl}/v2/issuances/${i.id}`,
+      date_of_issuance: iso(i.issued_on),
+      batch_issued_volume: i.volume,
+      cumulative_issued_volume: i.cumulative_volume,
+    }),
+  );
+  if (estimations && currentEstimation) {
+    estimations.estimation_id = currentEstimation.id;
+    estimations.estimation_project_id = agg.project_identifier;
+    estimations.estimation_event_date = iso(currentEstimation.event_on);
+    estimations.validation_id = currentEstimation.validated_by_validation_event_id;
+    estimations.estimated_issuance_date = currentEstimation.vintages
+      .map((v) => iso(v.estimated_issuance_on))
+      .filter(Boolean);
+    estimations.estimation_event = [{ estimated_total_years: project.estimated_total_years }];
+    estimations.mitigation = [
+      compact({
+        estimated_annual_emissions_mitigation: currentEstimation.annual_mitigation,
+        estimated_total_emissions_mitigation: currentEstimation.total_mitigation,
+      }),
+    ];
+    // One estimation object describes one identified estimate, not unrelated estimates' statuses.
+    estimations.status = [
+      compact({
+        estimation_status: currentEstimation.status,
+        estimated_status_reason: currentEstimation.status_reason,
+        is_current: currentEstimation.is_current,
+      }),
+    ];
+  }
+  const fullSchema = loadSchema("full-list");
+  for (const [key, value] of Object.entries(document)) {
+    if (
+      key !== "project" &&
+      fullSchema.properties?.[key]?.properties?.project_id &&
+      value &&
+      typeof value === "object" &&
+      !Array.isArray(value)
+    )
+      (value as Record<string, unknown>).project_id = agg.project_identifier;
+  }
+  // Removed v2 fields must never survive merely because upstream permits extra properties.
+  const published = pruneToSchema(document, fullSchema) as Record<string, unknown>;
+  const remapPath = (path: string) =>
+    path === "project.estimated_total_years"
+      ? "estimations.estimation_event.estimated_total_years"
+      : path;
+  return {
+    pod: "full-list",
+    document: published,
+    missing: [...new Set(missing.map(remapPath))],
+    placeholders: [...new Set(placeholders.map(remapPath))],
+  };
 }
 
 const ATTESTATION_ENUM: Record<string, string> = {
@@ -843,8 +947,7 @@ function setPath(doc: Record<string, unknown>, keys: string[], value: unknown): 
 }
 
 /**
- * Build the document for any pod. Round 1 pods: Full List first, then prune to the pod's own
- * structure. Round 2 draft pods are not subsets of Full List and have their own builders.
+ * Build each published v3 pod from Full List, selecting a single verification when requested.
  */
 export function buildPodDocument(
   agg: ProjectAggregate,
@@ -852,22 +955,36 @@ export function buildPodDocument(
   pod: PodName,
   opts: ProjectionOptions = {},
 ): ProjectionResult {
-  if (pod === "additionality") return buildAdditionality(agg);
-  if (POD_ROUND[pod] === 2) return buildRound2Document(agg, ctx, pod, opts);
   const full = buildFullList(agg, ctx, opts);
   if (pod === "full-list") return full;
   const schema = loadSchema(pod);
   const pruned = pruneToSchema(full.document, schema) as Record<string, unknown>;
+  if (pod === "verification-metadata") {
+    const selected = selectVerification(agg, opts.verificationId);
+    const project = pruned.project as Record<string, unknown> | undefined;
+    if (project && Array.isArray(project.verification))
+      project.verification = project.verification.filter(
+        (v: Record<string, unknown>) => v.verification_id === selected?.id,
+      );
+  }
   for (const { from, to } of relocations(pod)) {
     const value = getPath(full.document, from);
     if (value !== undefined) setPath(pruned, to, value);
   }
-  const declared = new Set(Object.keys(schema.properties ?? {}));
+  const declared = (path: string): boolean => {
+    let node: JsonSchema | undefined = schema;
+    for (const key of path.split(".")) {
+      if (node?.type === "array") node = node.items;
+      node = node?.properties?.[key];
+      if (!node) return false;
+    }
+    return true;
+  };
   return {
     pod,
     document: pruned,
-    missing: full.missing.filter((m) => declared.has(m.split(".")[0] as string)),
-    placeholders: full.placeholders.filter((p) => declared.has(p.split(".")[0] as string)),
+    missing: full.missing.filter((m) => declared(m)),
+    placeholders: full.placeholders.filter((p) => declared(p)),
   };
 }
 

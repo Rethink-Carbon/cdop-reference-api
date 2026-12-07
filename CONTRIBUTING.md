@@ -89,7 +89,7 @@ pnpm cdop:lint
 pnpm -r build && pnpm test
 ```
 
-`cdop:sync` rewrites `packages/cdop-schemas/schemas/v2/`, `examples/v2/` and `UPSTREAM.json` (commit, date, per-file SHA-256). The `X-CDOP-Schema-Version` header is derived from `UPSTREAM.json`, so it updates on its own. In the PR, review the diff of the schema files, re-run the conformance tests, and update any `CDOP-FB-nnn` entry whose status changed (for example, mark it `fixed upstream`). The weekly `schema-drift` workflow opens or updates an issue labelled `schema-drift` when upstream `main` moves; the issue body contains the drift report.
+`cdop:sync` rewrites `packages/cdop-schemas/schemas/v3/`, `examples/v3/` and `UPSTREAM.json` (commit, date, per-file SHA-256). The `X-CDOP-Schema-Version` header is derived from `UPSTREAM.json`, so it updates on its own. In the PR, review the diff of the schema files, re-run the conformance tests, and update any `CDOP-FB-nnn` entry whose status changed (for example, mark it `fixed upstream`). The weekly `schema-drift` workflow opens or updates an issue labelled `schema-drift` when upstream `main` moves; the issue body contains the drift report.
 
 ## Code style
 

@@ -1,5 +1,5 @@
 import type { Linker, Link } from "../hal.js";
-import { POD_NAMES, POD_ROUND, POD_TITLES, SCHEMA_FILES } from "@cdop/schemas";
+import { POD_NAMES, POD_TITLES, SCHEMA_FILES } from "@cdop/schemas";
 
 export const iso = (d: Date | string | null | undefined): string | undefined => {
   if (d === null || d === undefined) return undefined;
@@ -22,9 +22,9 @@ export function schemaLink(linker: Linker, pod: keyof typeof SCHEMA_FILES): Link
   return { href: linker.url(`/v2/schemas/${SCHEMA_FILES[pod]}`), type: "application/schema+json" };
 }
 
-/** Link title for a pod; Round 2 drafts say so, since they are not part of CDOP v2.0. */
+/** All served pods belong to the published v3 release. */
 export function podTitle(pod: keyof typeof SCHEMA_FILES): string {
-  return POD_ROUND[pod] === 2 ? `${POD_TITLES[pod]} (Round 2 draft)` : POD_TITLES[pod];
+  return POD_TITLES[pod];
 }
 
 /** The `cdop:document` named-link array for a project or unit. */

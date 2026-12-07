@@ -47,6 +47,8 @@ function walk(
       if (child["x-cdop-data-source"]) record.dataSource = child["x-cdop-data-source"];
       if (child["x-cdop-pre-issuance-inclusion"])
         record.preIssuanceInclusion = child["x-cdop-pre-issuance-inclusion"];
+      if (typeof child["x-cdop-references"] === "string")
+        record.references = child["x-cdop-references"];
       if (child.description) record.description = child.description;
       out.set(path, record);
     }

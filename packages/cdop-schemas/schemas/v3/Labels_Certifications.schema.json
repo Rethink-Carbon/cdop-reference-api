@@ -1,0 +1,528 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/v3.0.0/json_schema/Labels_Certifications.schema.json",
+  "title": "Labels_Certifications",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "standard": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "carbon_standard_level_accreditation": {
+          "type": "string",
+          "description": "Project's crediting standard accreditation",
+          "enum": [
+            "ICVCM",
+            "CORSIA First Phase approved (2024-2026)",
+            "CORSIA Second Phase approved (2027-2029)",
+            "CORSIA Second Phase approved (2030-2032)",
+            "CORSIA Second Phase approved (2033-2035)"
+          ],
+          "x-cdop-field-id": 224,
+          "x-cdop-pre-issuance-inclusion": "yes",
+          "x-cdop-cardinality": "0..1",
+          "x-cdop-data-source": "demand-side integrity standards",
+          "x-cdop-mutability": "mutable",
+          "x-cdop-public-private": "public",
+          "x-cdop-schema": "CDOP",
+          "x-cdop-field-path": "standard.carbon_standard_level_accreditation"
+        }
+      },
+      "required": []
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "compliance_market_id": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "The project's ID within the compliance scheme, if applicable.",
+            "x-cdop-field-id": 225,
+            "x-cdop-pre-issuance-inclusion": "yes",
+            "x-cdop-cardinality": "0..*",
+            "x-cdop-data-source": "market regulators",
+            "x-cdop-mutability": "mutable",
+            "x-cdop-public-private": "public",
+            "x-cdop-schema": "CDOP",
+            "x-cdop-field-path": "project.compliance_market_id"
+          },
+          "minItems": 0
+        },
+        "accreditation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "other_accreditation": {
+                "type": "string",
+                "description": "Any other expected accreditations.",
+                "x-cdop-field-id": 226,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.accreditation[].other_accreditation"
+              },
+              "other_accreditation_supporting_document": {
+                "type": "string",
+                "description": "Any other expected accreditations' documentation.",
+                "x-cdop-field-id": 227,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.accreditation[].other_accreditation_supporting_document"
+              },
+              "project_level_accreditation": {
+                "type": "string",
+                "description": "Project-level accreditation label(s)",
+                "enum": [
+                  "CCB",
+                  "SD VISta",
+                  "W+ Standard",
+                  "Social Carbon",
+                  "ABACUS"
+                ],
+                "x-cdop-field-id": 228,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.accreditation[].project_level_accreditation"
+              },
+              "project_level_accreditation_start_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date that the project-level accreditation was given",
+                "x-cdop-field-id": 229,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.accreditation[].project_level_accreditation_start_date"
+              },
+              "project_level_accreditation_expiry_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date that the project-level accreditation expires/expired",
+                "x-cdop-field-id": 230,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.accreditation[].project_level_accreditation_expiry_date"
+              },
+              "project_level_accreditation_website": {
+                "type": "string",
+                "description": "Link to the webpage of the project's accreditation",
+                "x-cdop-field-id": 231,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.accreditation[].project_level_accreditation_website"
+              }
+            },
+            "required": [
+              "project_level_accreditation_expiry_date",
+              "project_level_accreditation_start_date",
+              "project_level_accreditation_website"
+            ]
+          }
+        },
+        "compliance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "project_level_compliance_eligibility": {
+                "type": "string",
+                "description": "Whether the project is eligible to supply credits under the listed compliance scheme",
+                "enum": [
+                  "Alberta TIER",
+                  "Argentina carbon tax",
+                  "Argentina ETS",
+                  "Australia Safeguard Mechanism",
+                  "British Columbia OBPS",
+                  "Canada ETS",
+                  "Canada federal OBPS",
+                  "Canada federal fuel charge",
+                  "California CaT",
+                  "Chile carbon tax",
+                  "Chile ETS",
+                  "China National ETS",
+                  "Chinese pilots ETSs",
+                  "Colombia carbon tax",
+                  "Colombia ETS",
+                  "GCOM",
+                  "GX-ETS",
+                  "Tokyo Cap and Trade Program",
+                  "Indonesian Economic Value of Carbon (Nilai Ekonomi Karbon) Trading Scheme",
+                  "Indonesia Carbon Tax",
+                  "K-ETS",
+                  "Kazakhstan ETS",
+                  "Mexico carbon tax",
+                  "Mexico ETS",
+                  "Quebec ETS",
+                  "Queretaro carbon tax",
+                  "RGGI",
+                  "Saitama ETS",
+                  "Brazil SBCE",
+                  "Singapore carbon tax",
+                  "South Africa carbon tax",
+                  "Washington CCA",
+                  "Taiwan carbon fee",
+                  "Taiwan ETS",
+                  "Türkiye ETS",
+                  "GX League",
+                  "Vietnam ETS",
+                  "Colorado Methane Recovery",
+                  "Japan Joint Crediting Mechanism (JCM)",
+                  "J-credit",
+                  "CORSIA First Phase scope (2024-2026)",
+                  "CORSIA Second Phase scope (2027-2029)",
+                  "CORSIA Second Phase scope (2030-2032)",
+                  "CORSIA Second Phase scope (2033-2035)"
+                ],
+                "x-cdop-field-id": 232,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "market regulators",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.compliance[].project_level_compliance_eligibility"
+              },
+              "project_level_compliance_approval_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date that the project-level compliance approval was given, therefore making the project eligible",
+                "x-cdop-field-id": 233,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.compliance[].project_level_compliance_approval_date"
+              },
+              "project_level_compliance_potential_eligibility": {
+                "type": "string",
+                "description": "Whether the project is potentially eligible to supply credits under the listed compliance scheme, pending realization of required characteristics/qualities",
+                "enum": [
+                  "Alberta TIER",
+                  "Argentina carbon tax",
+                  "Argentina ETS",
+                  "Australia Safeguard Mechanism",
+                  "British Columbia OBPS",
+                  "Canada ETS",
+                  "Canada federal OBPS",
+                  "Canada federal fuel charge",
+                  "California CaT",
+                  "Chile carbon tax",
+                  "Chile ETS",
+                  "China National ETS",
+                  "Chinese pilots ETSs",
+                  "Colombia carbon tax",
+                  "Colombia ETS",
+                  "GCOM",
+                  "GX-ETS",
+                  "Tokyo Cap and Trade Program",
+                  "Indonesian Economic Value of Carbon (Nilai Ekonomi Karbon) Trading Scheme",
+                  "Indonesia Carbon Tax",
+                  "K-ETS",
+                  "Kazakhstan ETS",
+                  "Mexico carbon tax",
+                  "Mexico ETS",
+                  "Quebec ETS",
+                  "Queretaro carbon tax",
+                  "RGGI",
+                  "Saitama ETS",
+                  "Brazil SBCE",
+                  "Singapore carbon tax",
+                  "South Africa carbon tax",
+                  "Washington CCA",
+                  "Taiwan carbon fee",
+                  "Taiwan ETS",
+                  "Türkiye ETS",
+                  "GX League",
+                  "Vietnam ETS",
+                  "Colorado Methane Recovery",
+                  "Japan Joint Crediting Mechanism (JCM)",
+                  "J-credit",
+                  "CORSIA First Phase scope (2024-2026)",
+                  "CORSIA Second Phase scope (2027-2029)",
+                  "CORSIA Second Phase scope (2030-2032)",
+                  "CORSIA Second Phase scope (2033-2035)"
+                ],
+                "x-cdop-field-id": 234,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "project.compliance[].project_level_compliance_potential_eligibility"
+              }
+            },
+            "required": [
+              "project_level_compliance_approval_date"
+            ]
+          }
+        }
+      },
+      "required": []
+    },
+    "unit": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "accreditation": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "unit_level_accreditation": {
+                "type": "string",
+                "description": "Unit-level label accreditation, if applicable. This may be different to project-level accreditation depending on the unit's other qualities, like vintage.",
+                "enum": [
+                  "CCP"
+                ],
+                "x-cdop-field-id": 235,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.accreditation[].unit_level_accreditation"
+              },
+              "unit_level_accreditation_start_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date the unit-level accreditation was assigned",
+                "x-cdop-field-id": 236,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.accreditation[].unit_level_accreditation_start_date"
+              },
+              "unit_level_accreditation_expiry_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date the unit-level accreditation expires/expired",
+                "x-cdop-field-id": 237,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.accreditation[].unit_level_accreditation_expiry_date"
+              },
+              "unit_level_accreditation_id": {
+                "type": "string",
+                "description": "Unit-level accrediation associated ID",
+                "x-cdop-field-id": 238,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.accreditation[].unit_level_accreditation_id"
+              },
+              "unit_level_accreditation_website": {
+                "type": "string",
+                "description": "Link to the webpage of the unit-level accreditation",
+                "x-cdop-field-id": 239,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.accreditation[].unit_level_accreditation_website"
+              }
+            },
+            "required": [
+              "unit_level_accreditation_expiry_date",
+              "unit_level_accreditation_id",
+              "unit_level_accreditation_start_date",
+              "unit_level_accreditation_website"
+            ]
+          }
+        },
+        "compliance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "unit_level_compliance_eligibility": {
+                "type": "string",
+                "description": "Whether the unit is eligible for use under the listed compliance scheme",
+                "enum": [
+                  "Alberta TIER",
+                  "Argentina carbon tax",
+                  "Argentina ETS",
+                  "Australia Safeguard Mechanism",
+                  "British Columbia OBPS",
+                  "Canada ETS",
+                  "Canada federal OBPS",
+                  "Canada federal fuel charge",
+                  "California CaT",
+                  "Chile carbon tax",
+                  "Chile ETS",
+                  "China National ETS",
+                  "Chinese pilots ETSs",
+                  "Colombia carbon tax",
+                  "Colombia ETS",
+                  "GCOM",
+                  "GX-ETS",
+                  "Tokyo Cap and Trade Program",
+                  "Indonesian Economic Value of Carbon (Nilai Ekonomi Karbon) Trading Scheme",
+                  "Indonesia Carbon Tax",
+                  "K-ETS",
+                  "Kazakhstan ETS",
+                  "Mexico carbon tax",
+                  "Mexico ETS",
+                  "Quebec ETS",
+                  "Queretaro carbon tax",
+                  "RGGI",
+                  "Saitama ETS",
+                  "Brazil SBCE",
+                  "Singapore carbon tax",
+                  "South Africa carbon tax",
+                  "Washington CCA",
+                  "Taiwan carbon fee",
+                  "Taiwan ETS",
+                  "Türkiye ETS",
+                  "GX League",
+                  "Vietnam ETS",
+                  "Colorado Methane Recovery",
+                  "Japan Joint Crediting Mechanism (JCM)",
+                  "J-credit",
+                  "CORSIA First Phase scope (2024-2026)",
+                  "CORSIA Second Phase scope (2027-2029)",
+                  "CORSIA Second Phase scope (2030-2032)",
+                  "CORSIA Second Phase scope (2033-2035)"
+                ],
+                "x-cdop-field-id": 240,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.compliance[].unit_level_compliance_eligibility"
+              },
+              "unit_level_compliance_approval_date": {
+                "type": "string",
+                "format": "date",
+                "description": "Date the unit-level compliance approval was assigned, therefore making the unit eligible",
+                "x-cdop-field-id": 241,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.compliance[].unit_level_compliance_approval_date"
+              },
+              "unit_level_compliance_potential_eligibility": {
+                "type": "string",
+                "description": "Whether the unit is potentially eligible for use under the listed compliance scheme, pending realization of required characteristics/qualities (e.g., Article 6 authorization)",
+                "enum": [
+                  "Alberta TIER",
+                  "Argentina carbon tax",
+                  "Argentina ETS",
+                  "Australia Safeguard Mechanism",
+                  "British Columbia OBPS",
+                  "Canada ETS",
+                  "Canada federal OBPS",
+                  "Canada federal fuel charge",
+                  "California CaT",
+                  "Chile carbon tax",
+                  "Chile ETS",
+                  "China National ETS",
+                  "Chinese pilots ETSs",
+                  "Colombia carbon tax",
+                  "Colombia ETS",
+                  "GCOM",
+                  "GX-ETS",
+                  "Tokyo Cap and Trade Program",
+                  "Indonesian Economic Value of Carbon (Nilai Ekonomi Karbon) Trading Scheme",
+                  "Indonesia Carbon Tax",
+                  "K-ETS",
+                  "Kazakhstan ETS",
+                  "Mexico carbon tax",
+                  "Mexico ETS",
+                  "Quebec ETS",
+                  "Queretaro carbon tax",
+                  "RGGI",
+                  "Saitama ETS",
+                  "Brazil SBCE",
+                  "Singapore carbon tax",
+                  "South Africa carbon tax",
+                  "Washington CCA",
+                  "Taiwan carbon fee",
+                  "Taiwan ETS",
+                  "Türkiye ETS",
+                  "GX League",
+                  "Vietnam ETS",
+                  "Colorado Methane Recovery",
+                  "Japan Joint Crediting Mechanism (JCM)",
+                  "J-credit",
+                  "CORSIA First Phase scope (2024-2026)",
+                  "CORSIA Second Phase scope (2027-2029)",
+                  "CORSIA Second Phase scope (2030-2032)",
+                  "CORSIA Second Phase scope (2033-2035)"
+                ],
+                "x-cdop-field-id": 242,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "1..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "unit.compliance[].unit_level_compliance_potential_eligibility"
+              }
+            },
+            "required": [
+              "unit_level_compliance_approval_date",
+              "unit_level_compliance_eligibility",
+              "unit_level_compliance_potential_eligibility"
+            ]
+          }
+        }
+      },
+      "required": []
+    }
+  },
+  "required": [
+    "project",
+    "unit"
+  ]
+}

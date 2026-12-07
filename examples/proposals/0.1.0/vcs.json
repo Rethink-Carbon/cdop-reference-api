@@ -8,7 +8,7 @@
   ],
   "description": "Synthetic vcs project with verification and unit history.",
   "published": {
-    "schema_version": "2.1.0+363b194",
+    "schema_version": "3.0.0+380aa0e",
     "document": {
       "project": {
         "location": [
@@ -23,19 +23,15 @@
           }
         ],
         "project_name": "Assam Watershed Restoration Project",
-        "project_id_type": "current registry project id",
-        "project_id": "2014",
+        "project_id": "cdop:verra:2014",
         "project_description": "Afforestation, reforestation and revegetation across 11749.39 ha in Tamil Nadu, developed by Gambut Landscapes Koperasi under the Verified Carbon Standard (VCS).",
         "project_design_document_link": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_016RR0CK68JFYVR8BB61YAF74B/content",
         "program_type": "Standalone project",
-        "activity_type": "Afforestation, reforestation and revegetation",
         "mitigation": [
           {
             "mitigation_type": "Removal - nature",
             "project_sector": "A02 - Forestry and logging",
-            "project_type": "Afforestation/Reforestation",
-            "estimated_annual_emissions_mitigation": 124295,
-            "estimated_total_emissions_mitigation": 3728846
+            "project_type": "Afforestation/Reforestation"
           }
         ],
         "current_registry_project_link": "https://registry.verra.org/app/projectDetail/VCS/2014",
@@ -210,58 +206,6 @@
             "other_project_documentation_link": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01J44E67Q0D7KJQX0HJDWXS2Y0/content"
           }
         ],
-        "project_identifier": "cdop:verra:2014",
-        "audits": [
-          {
-            "auditor_name": "Argent Assurance Inc",
-            "auditor_site_visit_start_date": "2014-04-13",
-            "auditor_site_visit_end_date": "2014-04-19",
-            "verification_report_url": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_019ANKH5F0FWGXNBE1JXTJDZDN/content",
-            "verification_report_date": "2015-05-04"
-          },
-          {
-            "auditor_name": "Argent Assurance Inc",
-            "auditor_site_visit_start_date": "2017-03-09",
-            "auditor_site_visit_end_date": "2017-03-12",
-            "verification_report_url": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01BS8PJWXR5AJM0XVDTK9QGRQS/content",
-            "verification_report_date": "2017-11-27"
-          },
-          {
-            "auditor_name": "Argent Assurance Inc",
-            "auditor_site_visit_start_date": "2020-02-07",
-            "auditor_site_visit_end_date": "2020-02-15",
-            "verification_report_url": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01EXEW8S802Q21K4W6A71V4PBR/content",
-            "verification_report_date": "2021-04-07"
-          },
-          {
-            "auditor_name": "Argent Assurance Inc",
-            "auditor_site_visit_start_date": "2021-03-28",
-            "auditor_site_visit_end_date": "2021-04-02",
-            "verification_report_url": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01FAQR2AX00JV7QX4S5H6E9E48/content",
-            "verification_report_date": "2021-10-19"
-          },
-          {
-            "auditor_name": "Argent Assurance Inc",
-            "auditor_site_visit_start_date": "2022-03-19",
-            "auditor_site_visit_end_date": "2022-03-21",
-            "verification_report_url": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01GA9AJ5FRAERVB4EW2ZY9XKZN/content",
-            "verification_report_date": "2022-10-21"
-          },
-          {
-            "auditor_name": "Argent Assurance Inc",
-            "auditor_site_visit_start_date": "2023-03-27",
-            "auditor_site_visit_end_date": "2023-04-01",
-            "verification_report_url": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01HDKCYJMRXD2F72CCFYR49K3P/content",
-            "verification_report_date": "2023-12-08"
-          },
-          {
-            "auditor_name": "Argent Assurance Inc",
-            "auditor_site_visit_start_date": "2024-04-16",
-            "auditor_site_visit_end_date": "2024-04-24",
-            "verification_report_url": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01J41MZG50663SP9SBN3EXACXQ/content",
-            "verification_report_date": "2024-09-23"
-          }
-        ],
         "attestations": [
           "child labor attestation",
           "labor worker attestation"
@@ -274,11 +218,9 @@
         "land_right_attestation": true,
         "legal_compliance_attestation": true,
         "legal_compliance_documentation": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_016RR0CK68JFYVR8BB61YAF74B/content",
-        "previous_project_crediting_program": false,
         "project_governance_structure": "Gambut Landscapes Koperasi is the project proponent; community and landholder participation is governed by benefit-sharing agreements.",
         "public_comment": true,
         "public_comment_summary": "Two comments were received on benefit sharing; both were addressed in the revised project description.",
-        "current_registry_project_id": "2014",
         "crediting_period": [
           {
             "project_crediting_period_type": "Renewable",
@@ -286,7 +228,6 @@
             "maximum_number_of_crediting_periods": 4
           }
         ],
-        "estimated_total_years": 30,
         "buffer_pool": [
           {
             "buffer_pool_deposits": 305004,
@@ -313,13 +254,235 @@
             "project_total_funding_secured": 35924211
           }
         ],
-        "project_level": [
+        "accreditation": [
           {
             "project_level_accreditation": "CCB",
             "project_level_accreditation_start_date": "2013-11-08",
             "project_level_accreditation_expiry_date": "2100-01-01",
-            "project_level_accreditation_website": "https://cdop.example/v2/reference/labels",
-            "project_level_compliance_approval_date": "2013-11-08"
+            "project_level_accreditation_website": "https://cdop.example/v2/reference/labels"
+          }
+        ],
+        "compliance": [],
+        "validation": [
+          {
+            "current_crediting_period_end_date": "2042-01-08",
+            "current_crediting_period_number": 1,
+            "current_crediting_period_start_date": "2012-01-09",
+            "date_validation_planned": "2012-08-07",
+            "date_validation_requested": "2012-06-20",
+            "validation_id": "val_01704ZDRFR8PM5M3TPXGCX15YX",
+            "validation_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "validation_date": "2013-10-31",
+            "validation_type": "Project validation",
+            "validation_is_planned": false,
+            "validation_period_end_date": "2013-10-31",
+            "validation_period_start_date": "2012-06-20",
+            "validation_report_link": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_0187ZA00B8ACQZ4A7NZK120RSF/content",
+            "validation_stages": [
+              "Desk review",
+              "On-site audits and interviews",
+              "Final validation report issued"
+            ],
+            "status": [
+              {
+                "validation_status": "Completed",
+                "validation_status_reason": "completed",
+                "is_current": true
+              }
+            ]
+          }
+        ],
+        "verification": [
+          {
+            "verification_id": "vrf_019B24M28GPEY716YRPS3SD2DP",
+            "verification_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "verification_claim_type": "Carbon removal",
+            "verification_description": "Verification 1 of Assam Watershed Restoration Project, covering 2012-01-09 to 2014-01-08.",
+            "verification_reporting_period_start": "2012-01-09",
+            "verification_reporting_period_end": "2014-01-08",
+            "verification_date": "2015-05-04",
+            "verified_quantity": 115428,
+            "verification_quantity_uom": "tCO2e (Metric tonnes of CO2 equivalent)",
+            "verification_applied_standard": "Verified Carbon Standard (VCS) v4.0",
+            "verification_applied_methodology_protocol": "VCS - VM0047 v1.0",
+            "verification_report_url": [
+              "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_019ANKH5F0FWGXNBE1JXTJDZDN/content"
+            ],
+            "verification_leakage_deduction_quantity": 2771,
+            "verification_uncertainty_deduction_margin": 0,
+            "verification_buffer_pool_deduction_quantity": 20370,
+            "status": [
+              {
+                "verification_audit_checkpoint_status": "Pass (Fully compliant with zero reserves)",
+                "is_current": true
+              }
+            ]
+          },
+          {
+            "verification_id": "vrf_01BSBAC4QGPDT9R476JAD742CV",
+            "verification_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "verification_claim_type": "Carbon removal",
+            "verification_description": "Verification 2 of Assam Watershed Restoration Project, covering 2014-01-09 to 2017-01-08.",
+            "verification_reporting_period_start": "2014-01-09",
+            "verification_reporting_period_end": "2017-01-08",
+            "verification_date": "2017-11-27",
+            "verified_quantity": 329718,
+            "verification_quantity_uom": "tCO2e (Metric tonnes of CO2 equivalent)",
+            "verification_applied_standard": "Verified Carbon Standard (VCS) v4.0",
+            "verification_applied_methodology_protocol": "VCS - VM0047 v1.0",
+            "verification_report_url": [
+              "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01BS8PJWXR5AJM0XVDTK9QGRQS/content"
+            ],
+            "verification_leakage_deduction_quantity": 7916,
+            "verification_uncertainty_deduction_margin": 0,
+            "verification_buffer_pool_deduction_quantity": 58186,
+            "status": [
+              {
+                "verification_audit_checkpoint_status": "Pass (Fully compliant with zero reserves)",
+                "is_current": true
+              }
+            ]
+          },
+          {
+            "verification_id": "vrf_01EXPFMF9RRXZ08E8XVXMK97HA",
+            "verification_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "verification_claim_type": "Carbon removal",
+            "verification_description": "Verification 3 of Assam Watershed Restoration Project, covering 2017-01-09 to 2020-01-08.",
+            "verification_reporting_period_start": "2017-01-09",
+            "verification_reporting_period_end": "2020-01-08",
+            "verification_date": "2021-04-07",
+            "verified_quantity": 450272,
+            "verification_quantity_uom": "tCO2e (Metric tonnes of CO2 equivalent)",
+            "verification_applied_standard": "Verified Carbon Standard (VCS) v4.0",
+            "verification_applied_methodology_protocol": "VCS - VM0047 v1.0",
+            "verification_report_url": [
+              "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01EXEW8S802Q21K4W6A71V4PBR/content"
+            ],
+            "verification_leakage_deduction_quantity": 10811,
+            "verification_uncertainty_deduction_margin": 0,
+            "verification_buffer_pool_deduction_quantity": 79460,
+            "status": [
+              {
+                "verification_audit_checkpoint_status": "Pass (Fully compliant with zero reserves)",
+                "is_current": true
+              }
+            ]
+          },
+          {
+            "verification_id": "vrf_01FB20NZW886R1K38WGVE8DH6G",
+            "verification_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "verification_claim_type": "Carbon removal",
+            "verification_description": "Verification 4 of Assam Watershed Restoration Project, covering 2020-01-09 to 2021-01-08.",
+            "verification_reporting_period_start": "2020-01-09",
+            "verification_reporting_period_end": "2021-01-08",
+            "verification_date": "2021-10-19",
+            "verified_quantity": 179936,
+            "verification_quantity_uom": "tCO2e (Metric tonnes of CO2 equivalent)",
+            "verification_applied_standard": "Verified Carbon Standard (VCS) v4.0",
+            "verification_applied_methodology_protocol": "VCS - VM0047 v1.0",
+            "verification_report_url": [
+              "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01FAQR2AX00JV7QX4S5H6E9E48/content"
+            ],
+            "verification_leakage_deduction_quantity": 4320,
+            "verification_uncertainty_deduction_margin": 0,
+            "verification_buffer_pool_deduction_quantity": 31754,
+            "status": [
+              {
+                "verification_audit_checkpoint_status": "Pass (Fully compliant with zero reserves)",
+                "is_current": true
+              }
+            ]
+          },
+          {
+            "verification_id": "vrf_01GAGTAVVGGXAV5667G42DZ65V",
+            "verification_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "verification_claim_type": "Carbon removal",
+            "verification_description": "Verification 5 of Assam Watershed Restoration Project, covering 2021-01-09 to 2022-01-08.",
+            "verification_reporting_period_start": "2021-01-09",
+            "verification_reporting_period_end": "2022-01-08",
+            "verification_date": "2022-10-21",
+            "verified_quantity": 216684,
+            "verification_quantity_uom": "tCO2e (Metric tonnes of CO2 equivalent)",
+            "verification_applied_standard": "Verified Carbon Standard (VCS) v4.0",
+            "verification_applied_methodology_protocol": "VCS - VM0047 v1.0",
+            "verification_report_url": [
+              "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01GA9AJ5FRAERVB4EW2ZY9XKZN/content"
+            ],
+            "verification_leakage_deduction_quantity": 5202,
+            "verification_uncertainty_deduction_margin": 0,
+            "verification_buffer_pool_deduction_quantity": 38238,
+            "status": [
+              {
+                "verification_audit_checkpoint_status": "Pass (Fully compliant with zero reserves)",
+                "is_current": true
+              }
+            ]
+          },
+          {
+            "verification_id": "vrf_01HE04HQG82JCSVRAM48NPQQVA",
+            "verification_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "verification_claim_type": "Carbon removal",
+            "verification_description": "Verification 6 of Assam Watershed Restoration Project, covering 2022-01-09 to 2023-01-08.",
+            "verification_reporting_period_start": "2022-01-09",
+            "verification_reporting_period_end": "2023-01-08",
+            "verification_date": "2023-12-08",
+            "verified_quantity": 222425,
+            "verification_quantity_uom": "tCO2e (Metric tonnes of CO2 equivalent)",
+            "verification_applied_standard": "Verified Carbon Standard (VCS) v4.0",
+            "verification_applied_methodology_protocol": "VCS - VM0047 v1.0",
+            "verification_report_url": [
+              "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01HDKCYJMRXD2F72CCFYR49K3P/content"
+            ],
+            "verification_leakage_deduction_quantity": 5340,
+            "verification_uncertainty_deduction_margin": 0,
+            "verification_buffer_pool_deduction_quantity": 39252,
+            "status": [
+              {
+                "verification_audit_checkpoint_status": "Pass (Fully compliant with zero reserves)",
+                "is_current": true
+              }
+            ]
+          },
+          {
+            "verification_id": "vrf_01J49EJJ305QMWEXX6HY1BCXN6",
+            "verification_vvb_id": [
+              "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M"
+            ],
+            "verification_claim_type": "Carbon removal",
+            "verification_description": "Verification 7 of Assam Watershed Restoration Project, covering 2023-01-09 to 2024-01-08.",
+            "verification_reporting_period_start": "2023-01-09",
+            "verification_reporting_period_end": "2024-01-08",
+            "verification_date": "2024-09-23",
+            "verified_quantity": 213880,
+            "verification_quantity_uom": "tCO2e (Metric tonnes of CO2 equivalent)",
+            "verification_applied_standard": "Verified Carbon Standard (VCS) v4.0",
+            "verification_applied_methodology_protocol": "VCS - VM0047 v1.0",
+            "verification_report_url": [
+              "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_01J41MZG50663SP9SBN3EXACXQ/content"
+            ],
+            "verification_leakage_deduction_quantity": 5135,
+            "verification_uncertainty_deduction_margin": 0,
+            "verification_buffer_pool_deduction_quantity": 37744,
+            "status": [
+              {
+                "verification_audit_checkpoint_status": "Pass (Fully compliant with zero reserves)",
+                "is_current": true
+              }
+            ]
           }
         ]
       },
@@ -333,6 +496,7 @@
           }
         ],
         "project_developer_name": "Gambut Landscapes Koperasi",
+        "project_id": "cdop:verra:2014",
         "list_of_landowners": [
           "Andhra Community Association",
           "Karnataka Farmers' Co-operative"
@@ -362,219 +526,160 @@
             "area_type": "Planting Area",
             "geometry_type": "Polygon"
           }
-        ]
+        ],
+        "project_id": "cdop:verra:2014"
       },
       "crediting_program": {
+        "project_id": "cdop:verra:2014",
         "crediting_program": [
           {
             "crediting_program_name": "Verra",
+            "crediting_program_id": "verra",
             "is_current": true
           }
         ],
+        "previous": [
+          {
+            "previous_project_crediting_program": false
+          }
+        ]
+      },
+      "standard": {
+        "project_id": "cdop:verra:2014",
         "standard": [
           {
             "standard_name": "Verified Carbon Standard (VCS)",
             "is_current": true
           }
         ],
-        "initial_standard_version": "4.0",
-        "current_standard_version": "4.0",
-        "carbon_standard_level_accreditation": "ICVCM"
-      },
-      "methodology": {
-        "versions": [
+        "version": [
           {
-            "methodology": "VCS - VM0047",
-            "version": "1.0",
-            "is_current": true,
-            "document": "https://verra.org/methodologies/vm0047-afforestation-reforestation-and-revegetation-v1-0/"
-          }
-        ]
-      },
-      "registry": {
-        "origin_registry": "Verra",
-        "current_registry": "Verra",
-        "previous": [],
-        "current_project_issuance_registry": "Verra"
-      },
-      "validation": {
-        "validation_body_name": "Argent Assurance Inc",
-        "validation_date": "2013-10-31",
-        "validation_report": "https://cdop.example/v2/projects/prj_016KKF14M869P1FMKQDK8JQ0NH/documents/doc_0187ZA00B8ACQZ4A7NZK120RSF/content",
-        "validation": [
-          {
-            "validation_id": 1,
-            "current_crediting_period_start_date": "2012-01-09",
-            "current_crediting_period_end_date": "2042-01-08",
-            "current_crediting_period_number": 1
+            "initial_standard_version": "4.0",
+            "current_standard_version": "4.0"
           }
         ],
-        "event": [
-          {
-            "validation_id": 1,
-            "validation_type": "Validation of Project Design Document"
-          }
-        ]
+        "carbon_standard_level_accreditation": "ICVCM"
       },
       "issuance": {
+        "project_id": "cdop:verra:2014",
         "issuance": [
           {
             "batch_identifier": "2014-VCU-2012-2014-1",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2015-05-14",
-            "date_of_verification": "2015-05-04",
-            "verification_period_start": "2012-01-09",
-            "verification_period_end": "2014-01-08",
             "batch_issued_volume": 115428,
             "cumulative_issued_volume": 115428,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_019B24M28GPEY716YRPS3SD2DP"
           },
           {
             "batch_identifier": "2014-VCU-2012-2014-2",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2015-05-14",
-            "date_of_verification": "2015-05-04",
-            "verification_period_start": "2012-01-09",
-            "verification_period_end": "2014-01-08",
             "batch_issued_volume": 20370,
             "cumulative_issued_volume": 135798,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_019B24M28GPEY716YRPS3SD2DP"
           },
           {
             "batch_identifier": "2014-VCU-2014-2017-3",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2017-12-11",
-            "date_of_verification": "2017-11-27",
-            "verification_period_start": "2014-01-09",
-            "verification_period_end": "2017-01-08",
             "batch_issued_volume": 329718,
             "cumulative_issued_volume": 465516,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01BSBAC4QGPDT9R476JAD742CV"
           },
           {
             "batch_identifier": "2014-VCU-2014-2017-4",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2017-12-11",
-            "date_of_verification": "2017-11-27",
-            "verification_period_start": "2014-01-09",
-            "verification_period_end": "2017-01-08",
             "batch_issued_volume": 58186,
             "cumulative_issued_volume": 523702,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01BSBAC4QGPDT9R476JAD742CV"
           },
           {
             "batch_identifier": "2014-VCU-2017-2020-5",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2021-05-07",
-            "date_of_verification": "2021-04-07",
-            "verification_period_start": "2017-01-09",
-            "verification_period_end": "2020-01-08",
             "batch_issued_volume": 450272,
             "cumulative_issued_volume": 973974,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01EXPFMF9RRXZ08E8XVXMK97HA"
           },
           {
             "batch_identifier": "2014-VCU-2017-2020-6",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2021-05-07",
-            "date_of_verification": "2021-04-07",
-            "verification_period_start": "2017-01-09",
-            "verification_period_end": "2020-01-08",
             "batch_issued_volume": 79460,
             "cumulative_issued_volume": 1053434,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01EXPFMF9RRXZ08E8XVXMK97HA"
           },
           {
             "batch_identifier": "2014-VCU-2020-2021-7",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2021-11-12",
-            "date_of_verification": "2021-10-19",
-            "verification_period_start": "2020-01-09",
-            "verification_period_end": "2021-01-08",
             "batch_issued_volume": 179936,
             "cumulative_issued_volume": 1233370,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01FB20NZW886R1K38WGVE8DH6G"
           },
           {
             "batch_identifier": "2014-VCU-2020-2021-8",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2021-11-12",
-            "date_of_verification": "2021-10-19",
-            "verification_period_start": "2020-01-09",
-            "verification_period_end": "2021-01-08",
             "batch_issued_volume": 31754,
             "cumulative_issued_volume": 1265124,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01FB20NZW886R1K38WGVE8DH6G"
           },
           {
             "batch_identifier": "2014-VCU-2021-2022-9",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2022-12-09",
-            "date_of_verification": "2022-10-21",
-            "verification_period_start": "2021-01-09",
-            "verification_period_end": "2022-01-08",
             "batch_issued_volume": 216684,
             "cumulative_issued_volume": 1481808,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01GAGTAVVGGXAV5667G42DZ65V"
           },
           {
             "batch_identifier": "2014-VCU-2021-2022-10",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2022-12-09",
-            "date_of_verification": "2022-10-21",
-            "verification_period_start": "2021-01-09",
-            "verification_period_end": "2022-01-08",
             "batch_issued_volume": 38238,
             "cumulative_issued_volume": 1520046,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01GAGTAVVGGXAV5667G42DZ65V"
           },
           {
             "batch_identifier": "2014-VCU-2022-2023-11",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2024-01-29",
-            "date_of_verification": "2023-12-08",
-            "verification_period_start": "2022-01-09",
-            "verification_period_end": "2023-01-08",
             "batch_issued_volume": 222425,
             "cumulative_issued_volume": 1742471,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01HE04HQG82JCSVRAM48NPQQVA"
           },
           {
             "batch_identifier": "2014-VCU-2022-2023-12",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2024-01-29",
-            "date_of_verification": "2023-12-08",
-            "verification_period_start": "2022-01-09",
-            "verification_period_end": "2023-01-08",
             "batch_issued_volume": 39252,
             "cumulative_issued_volume": 1781723,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01HE04HQG82JCSVRAM48NPQQVA"
           },
           {
             "batch_identifier": "2014-VCU-2023-2024-13",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2024-10-08",
-            "date_of_verification": "2024-09-23",
-            "verification_period_start": "2023-01-09",
-            "verification_period_end": "2024-01-08",
             "batch_issued_volume": 213880,
             "cumulative_issued_volume": 1995603,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01J49EJJ305QMWEXX6HY1BCXN6"
           },
           {
             "batch_identifier": "2014-VCU-2023-2024-14",
             "issuance_url": "https://registry.verra.org/app/projectDetail/VCS/2014",
             "date_of_issuance": "2024-10-08",
-            "date_of_verification": "2024-09-23",
-            "verification_period_start": "2023-01-09",
-            "verification_period_end": "2024-01-08",
             "batch_issued_volume": 37744,
             "cumulative_issued_volume": 2033347,
-            "issuance_status": "Complete"
+            "verification_id": "vrf_01J49EJJ305QMWEXX6HY1BCXN6"
           }
         ]
       },
       "unit": {
+        "project_id": "cdop:verra:2014",
+        "registry_project_id": "2014",
         "descriptor": [
           {
             "metric": "tCO2e",
@@ -604,8 +709,8 @@
         "credit_block": [
           {
             "quantity": 137447,
-            "block_start": 1781724,
-            "block_end": 1919170
+            "block_end": 1919170,
+            "block_start": 1781724
           }
         ],
         "expected_carbon_credit_price": 21.97
@@ -614,89 +719,24 @@
         "vintage": "2023-01-09"
       },
       "estimations": {
-        "estimation_event": [
-          {
-            "estimation_id": 1,
-            "estimation_event_date": "2012-01-16",
-            "estimated_issuance_date": [
-              "2013-07-07",
-              "2014-07-07",
-              "2015-07-07",
-              "2016-07-06",
-              "2017-07-07",
-              "2018-07-07",
-              "2019-07-07",
-              "2020-07-06",
-              "2021-07-07",
-              "2022-07-07",
-              "2023-07-07",
-              "2024-07-06",
-              "2025-07-07",
-              "2026-07-07",
-              "2027-07-07",
-              "2028-07-06",
-              "2029-07-07",
-              "2030-07-07",
-              "2031-07-07",
-              "2032-07-06",
-              "2033-07-07",
-              "2034-07-07",
-              "2035-07-07",
-              "2036-07-06",
-              "2037-07-07",
-              "2038-07-07",
-              "2039-07-07",
-              "2040-07-06",
-              "2041-07-07",
-              "2042-07-07"
-            ]
-          },
-          {
-            "estimation_id": 2,
-            "estimation_event_date": "2013-11-08",
-            "estimated_issuance_date": [
-              "2013-07-07",
-              "2014-07-07",
-              "2015-07-07",
-              "2016-07-06",
-              "2017-07-07",
-              "2018-07-07",
-              "2019-07-07",
-              "2020-07-06",
-              "2021-07-07",
-              "2022-07-07",
-              "2023-07-07",
-              "2024-07-06",
-              "2025-07-07",
-              "2026-07-07",
-              "2027-07-07",
-              "2028-07-06",
-              "2029-07-07",
-              "2030-07-07",
-              "2031-07-07",
-              "2032-07-06",
-              "2033-07-07",
-              "2034-07-07",
-              "2035-07-07",
-              "2036-07-06",
-              "2037-07-07",
-              "2038-07-07",
-              "2039-07-07",
-              "2040-07-06",
-              "2041-07-07",
-              "2042-07-07"
-            ]
-          }
-        ],
+        "estimation_id": "est_0188W89QG82KEPG9K50YYZS4N7",
+        "estimation_project_id": "cdop:verra:2014",
+        "estimation_event_date": "2013-11-08",
         "status": [
-          {
-            "estimation_status": "Superseded",
-            "estimated_status_reason": "Superseded by the validated estimate.",
-            "is_current": false
-          },
           {
             "estimation_status": "Validated",
             "is_current": true
+          }
+        ],
+        "mitigation": [
+          {
+            "estimated_annual_emissions_mitigation": 124294.87,
+            "estimated_total_emissions_mitigation": 3728846
+          }
+        ],
+        "estimation_event": [
+          {
+            "estimated_total_years": 30
           }
         ],
         "vintage_mitigation": [
@@ -942,7 +982,40 @@
             "estimated_monitoring_period_start_date": "2041-01-09",
             "estimated_monitoring_period_end_date": "2042-01-08"
           }
-        ]
+        ],
+        "estimated_issuance_date": [
+          "2013-07-07",
+          "2014-07-07",
+          "2015-07-07",
+          "2016-07-06",
+          "2017-07-07",
+          "2018-07-07",
+          "2019-07-07",
+          "2020-07-06",
+          "2021-07-07",
+          "2022-07-07",
+          "2023-07-07",
+          "2024-07-06",
+          "2025-07-07",
+          "2026-07-07",
+          "2027-07-07",
+          "2028-07-06",
+          "2029-07-07",
+          "2030-07-07",
+          "2031-07-07",
+          "2032-07-06",
+          "2033-07-07",
+          "2034-07-07",
+          "2035-07-07",
+          "2036-07-06",
+          "2037-07-07",
+          "2038-07-07",
+          "2039-07-07",
+          "2040-07-06",
+          "2041-07-07",
+          "2042-07-07"
+        ],
+        "validation_id": "val_01704ZDRFR8PM5M3TPXGCX15YX"
       },
       "cobenefits": {
         "sdgs_the_project_plans_to_contribute_to": [
@@ -1078,7 +1151,66 @@
             "achieved_value": "1053",
             "change_type": "Absolute"
           }
+        ],
+        "project_id": "cdop:verra:2014"
+      },
+      "project_registry_history": {
+        "project_id": "cdop:verra:2014",
+        "registrations": [
+          {
+            "registry_id": "verra",
+            "registry_name": "Verra",
+            "registry_project_id": "2014",
+            "registry_project_link": "https://registry.verra.org/app/projectDetail/VCS/2014",
+            "registration_date": "2013-11-08",
+            "is_current": true,
+            "crediting_program_id": "verra",
+            "registry_account_id": "acc_7VM9YHYB6VE7M4P2HQ4GZJDW2C",
+            "registry_account_name": "Gambut Landscapes Koperasi"
+          }
         ]
+      },
+      "registry": {
+        "registry_id": "verra",
+        "registry_name": "Verra",
+        "registry_website": "https://registry.verra.org/",
+        "project_id": "cdop:verra:2014"
+      },
+      "vvb": {
+        "vvb_id": "org_42QR2WXX6QGCXRNE2ZEXBVSJ7M",
+        "vvb_type": [
+          "Validation body",
+          "Verification body"
+        ],
+        "name": "Argent Assurance Inc"
+      },
+      "additionality": {
+        "project_id": "cdop:verra:2014",
+        "lockin_risk_project_scale": "11749.41 hectares; 30 years"
+      },
+      "methodology": {
+        "project_id": "cdop:verra:2014",
+        "details": {
+          "methodology_name": "VCS - VM0047",
+          "crediting_program": "Verra",
+          "methodology_code": "vcs-vm0047"
+        },
+        "methodology_id": "vcs-vm0047"
+      },
+      "methodology_version": {
+        "project_id": "cdop:verra:2014",
+        "methodology_version_id": "vcs-vm0047@1.0",
+        "methodology_id": "vcs-vm0047",
+        "details": {
+          "version_label": "1.0",
+          "version_document_url": "https://verra.org/methodologies/vm0047-afforestation-reforestation-and-revegetation-v1-0/"
+        }
+      },
+      "project_methodology_history": {
+        "project_id": "cdop:verra:2014",
+        "project_methodology_history_id": "cdop:verra:2014:methodology:vcs-vm0047@1.0",
+        "methodology_id": "vcs-vm0047",
+        "methodology_version_id": "vcs-vm0047@1.0"
       }
     },
     "validation": {
@@ -1092,6 +1224,105 @@
           "message": "must have required property 'agreement'",
           "params": {
             "missingProperty": "agreement"
+          }
+        },
+        {
+          "instancePath": "/project/validation/0",
+          "schemaPath": "#/properties/project/properties/validation/items/required",
+          "keyword": "required",
+          "message": "must have required property 'date_validation_expiration'",
+          "params": {
+            "missingProperty": "date_validation_expiration"
+          }
+        },
+        {
+          "instancePath": "/project/verification/0",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "message": "must have required property 'verification_credential_issuer_id'",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          }
+        },
+        {
+          "instancePath": "/project/verification/1",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "message": "must have required property 'verification_credential_issuer_id'",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          }
+        },
+        {
+          "instancePath": "/project/verification/2",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "message": "must have required property 'verification_credential_issuer_id'",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          }
+        },
+        {
+          "instancePath": "/project/verification/3",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "message": "must have required property 'verification_credential_issuer_id'",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          }
+        },
+        {
+          "instancePath": "/project/verification/4",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "message": "must have required property 'verification_credential_issuer_id'",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          }
+        },
+        {
+          "instancePath": "/project/verification/5",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "message": "must have required property 'verification_credential_issuer_id'",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          }
+        },
+        {
+          "instancePath": "/project/verification/6",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "message": "must have required property 'verification_credential_issuer_id'",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          }
+        },
+        {
+          "instancePath": "/additionality",
+          "schemaPath": "#/properties/additionality/required",
+          "keyword": "required",
+          "message": "must have required property 'general_additionality_approaches_used'",
+          "params": {
+            "missingProperty": "general_additionality_approaches_used"
+          }
+        },
+        {
+          "instancePath": "/additionality",
+          "schemaPath": "#/properties/additionality/required",
+          "keyword": "required",
+          "message": "must have required property 'general_additionality_approaches_used_explanation'",
+          "params": {
+            "missingProperty": "general_additionality_approaches_used_explanation"
+          }
+        },
+        {
+          "instancePath": "/additionality",
+          "schemaPath": "#/properties/additionality/required",
+          "keyword": "required",
+          "message": "must have required property 'general_additionality_conclusion'",
+          "params": {
+            "missingProperty": "general_additionality_conclusion"
           }
         }
       ]

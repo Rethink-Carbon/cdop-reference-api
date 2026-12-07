@@ -56,11 +56,37 @@ export function registerReferenceRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps)
     app,
     createRoute({
       method: "get",
+      path: "/v2/examples/{pod}",
+      tags: ["CDOP documents"],
+      summary: "Published upstream example for a CDOP v3 pod",
+      request: { params: z.object({ pod: z.string() }) },
+      responses: {
+        200: {
+          description: "Hypothetical upstream example",
+          content: { "application/json": { schema: z.record(z.string(), z.unknown()) } },
+        },
+        ...problemResponses,
+      },
+    }),
+    (c, input) => {
+      if (!isPodName(input.params.pod)) throw notFound("Unknown CDOP pod");
+      const pod = input.params.pod;
+      return json(c, loadExample(pod), 200, {
+        "x-cdop-schema-version": schemaVersionLabel(pod),
+        link: `<${linker.url(`/v2/schemas/${SCHEMA_FILES[pod]}`)}>; rel="describedby"`,
+      });
+    },
+  );
+
+  mount(
+    app,
+    createRoute({
+      method: "get",
       path: "/v2/drafts/additionality/example",
       tags: ["CDOP documents"],
-      summary: "Upstream hypothetical Additionality example (draft)",
+      summary: "Published Additionality example (legacy URL)",
       description:
-        "The complete synthetic worked example supplied with the standard-track draft. It is not evidence about a real project or an additionality assessment. Includes hypothetical private financial fields for schema review only.",
+        "The complete synthetic worked example supplied with published v3.0.0. Prefer /v2/examples/additionality; this URL is retained for existing clients. It is not evidence about a real project or an additionality assessment. Includes hypothetical private financial fields for schema review only.",
       responses: {
         200: {
           description: "Hypothetical upstream example, schema-valid but not assessed",
@@ -184,8 +210,6 @@ export function registerReferenceRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps)
     }),
     (c, _input) => {
       const up = loadUpstream();
-      const r2 = loadUpstream(2);
-      const additionality = loadUpstream("additionality");
       const items = POD_NAMES.map((pod) => ({
         pod,
         title: POD_TITLES[pod],
@@ -195,6 +219,7 @@ export function registerReferenceRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps)
         status: POD_ROUND[pod] === 2 ? "draft" : "published",
         schema_version: schemaVersionLabel(pod),
         href: linker.url(`/v2/schemas/${SCHEMA_FILES[pod]}`),
+        example: linker.url(`/v2/examples/${pod}`),
         sha256: loadUpstream(schemaSource(pod)).files[vendoredSchemaPath(pod)],
       }));
       return halJson(
@@ -207,22 +232,6 @@ export function registerReferenceRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps)
               commit: up.commit,
               commit_date: up.commit_date,
               url: `https://github.com/${up.repo}/tree/${up.commit}/json_schema`,
-            },
-            round2_upstream: {
-              repo: r2.repo,
-              ref: r2.ref,
-              commit: r2.commit,
-              commit_date: r2.commit_date,
-              status: r2.status,
-              url: `https://github.com/${r2.repo}/tree/${r2.commit}/json_schema`,
-            },
-            additionality_upstream: {
-              repo: additionality.repo,
-              ref: additionality.ref,
-              commit: additionality.commit,
-              commit_date: additionality.commit_date,
-              status: additionality.status,
-              url: `https://github.com/${additionality.repo}/tree/${additionality.commit}/json_schema`,
             },
             fields: buildFieldRegistry().length,
           },

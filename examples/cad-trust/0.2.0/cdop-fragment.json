@@ -1,0 +1,17 @@
+{
+  "project": {
+    "status": [
+      {
+        "project_status": "Registered",
+        "is_current": true
+      }
+    ]
+  },
+  "project_registry_history": {
+    "registrations": [
+      {
+        "registry_project_id": "1"
+      }
+    ]
+  }
+}

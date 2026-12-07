@@ -1,0 +1,693 @@
+{
+  "reviewed_on": "2026-12-07",
+  "release": "v3.0.0",
+  "commit": "380aa0eac27876405efde5eac9d52b1408c62182",
+  "served_release": "3.0.0",
+  "examples": [
+    {
+      "schema": "Additionality",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Co_Benefits",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Crediting_Period",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Disclosures",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Durability_Permanence",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Estimations",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Full_List",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Issuances",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Labels_Certifications",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Location_Details",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Methodology_Metadata",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Project_Approach_Details",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Project_Finance",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Registry_Metadata",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Unit_Description",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "VVB",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Validation_Metadata",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Verification_Metadata",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    }
+  ],
+  "previous_examples": [
+    {
+      "schema": "Co_Benefits",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Crediting_Period",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": [
+        "/validation"
+      ]
+    },
+    {
+      "schema": "Disclosures",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": [
+        "/project/previous_project_crediting_program",
+        "/registry"
+      ]
+    },
+    {
+      "schema": "Durability_Permanence",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Estimations",
+      "valid": false,
+      "errors": [
+        {
+          "instancePath": "/estimations",
+          "schemaPath": "#/properties/estimations/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "estimation_event_date"
+          },
+          "message": "must have required property 'estimation_event_date'"
+        },
+        {
+          "instancePath": "/estimations",
+          "schemaPath": "#/properties/estimations/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "estimation_id"
+          },
+          "message": "must have required property 'estimation_id'"
+        },
+        {
+          "instancePath": "/estimations/estimation_event/0",
+          "schemaPath": "#/properties/estimations/properties/estimation_event/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "estimated_total_years"
+          },
+          "message": "must have required property 'estimated_total_years'"
+        }
+      ],
+      "undeclared_paths": [
+        "/estimations/estimation_event/0/estimation_id",
+        "/estimations/estimation_event/0/estimation_event_date",
+        "/estimations/estimation_event/0/estimated_issuance_date",
+        "/project",
+        "/validation"
+      ]
+    },
+    {
+      "schema": "Full_List",
+      "valid": false,
+      "errors": [
+        {
+          "instancePath": "",
+          "schemaPath": "#/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "additionality"
+          },
+          "message": "must have required property 'additionality'"
+        },
+        {
+          "instancePath": "",
+          "schemaPath": "#/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "methodology_version"
+          },
+          "message": "must have required property 'methodology_version'"
+        },
+        {
+          "instancePath": "",
+          "schemaPath": "#/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "project_methodology_history"
+          },
+          "message": "must have required property 'project_methodology_history'"
+        },
+        {
+          "instancePath": "",
+          "schemaPath": "#/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "project_registry_history"
+          },
+          "message": "must have required property 'project_registry_history'"
+        },
+        {
+          "instancePath": "",
+          "schemaPath": "#/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "vvb"
+          },
+          "message": "must have required property 'vvb'"
+        },
+        {
+          "instancePath": "/crediting_program/crediting_program/0",
+          "schemaPath": "#/properties/crediting_program/properties/crediting_program/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "crediting_program_id"
+          },
+          "message": "must have required property 'crediting_program_id'"
+        },
+        {
+          "instancePath": "/unit",
+          "schemaPath": "#/properties/unit/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "registry_project_id"
+          },
+          "message": "must have required property 'registry_project_id'"
+        },
+        {
+          "instancePath": "/estimations",
+          "schemaPath": "#/properties/estimations/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "estimation_event_date"
+          },
+          "message": "must have required property 'estimation_event_date'"
+        },
+        {
+          "instancePath": "/estimations",
+          "schemaPath": "#/properties/estimations/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "estimation_id"
+          },
+          "message": "must have required property 'estimation_id'"
+        },
+        {
+          "instancePath": "/estimations/estimation_event/0",
+          "schemaPath": "#/properties/estimations/properties/estimation_event/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "estimated_total_years"
+          },
+          "message": "must have required property 'estimated_total_years'"
+        },
+        {
+          "instancePath": "/registry",
+          "schemaPath": "#/properties/registry/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "registry_id"
+          },
+          "message": "must have required property 'registry_id'"
+        },
+        {
+          "instancePath": "/registry",
+          "schemaPath": "#/properties/registry/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "registry_name"
+          },
+          "message": "must have required property 'registry_name'"
+        }
+      ],
+      "undeclared_paths": [
+        "/project/project_id_type",
+        "/project/mitigation/0/estimated_annual_emissions_mitigation",
+        "/project/mitigation/0/estimated_total_emissions_mitigation",
+        "/project/current_registry_project_id",
+        "/project/project_identifier",
+        "/project/audits",
+        "/project/previous_project_crediting_program",
+        "/project/estimated_total_years",
+        "/project/project_level",
+        "/crediting_program/standard",
+        "/crediting_program/initial_standard_version",
+        "/crediting_program/current_standard_version",
+        "/crediting_program/carbon_standard_level_accreditation",
+        "/methodology/versions",
+        "/registry/current_registry",
+        "/registry/previous",
+        "/registry/current_project_issuance_registry",
+        "/validation",
+        "/issuance/issuance/0/date_of_verification",
+        "/issuance/issuance/0/verification_period_start",
+        "/issuance/issuance/0/verification_period_end",
+        "/issuance/issuance/0/issuance_status",
+        "/unit/unit_level",
+        "/estimations/estimation_event/0/estimation_id",
+        "/estimations/estimation_event/0/estimation_event_date",
+        "/estimations/estimation_event/0/estimated_issuance_date"
+      ]
+    },
+    {
+      "schema": "Issuances",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": [
+        "/project",
+        "/issuance/issuance/0/date_of_verification",
+        "/issuance/issuance/0/verification_period_start",
+        "/issuance/issuance/0/verification_period_end",
+        "/issuance/issuance/0/issuance_status",
+        "/issuance/issuance/1/date_of_verification",
+        "/issuance/issuance/1/verification_period_start",
+        "/issuance/issuance/1/verification_period_end",
+        "/issuance/issuance/1/issuance_status"
+      ]
+    },
+    {
+      "schema": "Labels_Certifications",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": [
+        "/crediting_program",
+        "/project/project_level",
+        "/unit/unit_level"
+      ]
+    },
+    {
+      "schema": "Location_Details",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Project_Approach_Details",
+      "valid": false,
+      "errors": [
+        {
+          "instancePath": "/crediting_program/crediting_program/0",
+          "schemaPath": "#/properties/crediting_program/properties/crediting_program/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "crediting_program_id"
+          },
+          "message": "must have required property 'crediting_program_id'"
+        }
+      ],
+      "undeclared_paths": [
+        "/crediting_program/standard",
+        "/crediting_program/initial_standard_version",
+        "/crediting_program/current_standard_version",
+        "/methodology",
+        "/project/project_id_type",
+        "/registry",
+        "/validation"
+      ]
+    },
+    {
+      "schema": "Project_Finance",
+      "valid": true,
+      "errors": [],
+      "undeclared_paths": []
+    },
+    {
+      "schema": "Unit_Description",
+      "valid": false,
+      "errors": [
+        {
+          "instancePath": "/unit",
+          "schemaPath": "#/properties/unit/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "registry_project_id"
+          },
+          "message": "must have required property 'registry_project_id'"
+        }
+      ],
+      "undeclared_paths": [
+        "/project"
+      ]
+    }
+  ],
+  "probes": {
+    "registry_empty_registrations": {
+      "valid": true,
+      "errors": []
+    },
+    "registry_two_current": {
+      "valid": true,
+      "errors": []
+    },
+    "registry_reversed_dates": {
+      "valid": true,
+      "errors": []
+    },
+    "registry_aci_name": {
+      "valid": false,
+      "errors": [
+        {
+          "instancePath": "/project_registry_history/registrations/0/registry_name",
+          "schemaPath": "#/properties/project_registry_history/properties/registrations/items/properties/registry_name/enum",
+          "keyword": "enum",
+          "params": {
+            "allowedValues": [
+              "American Carbon Registry (ACR)",
+              "ART Registry",
+              "Biocarbon Registry (BCR)",
+              "Carbon Assets Trading System (CATS)",
+              "CDM Registry",
+              "Chile National Registry",
+              "Climate Action Reserve (CAR)",
+              "Costa Rica National Registry",
+              "Covalent Registry",
+              "Cultivo",
+              "EcoRegistry",
+              "Equitable Earth",
+              "Global Carbon Council (GCC)",
+              "Global Carbon Market Utility (GCMU)",
+              "Gold Standard",
+              "Isometric",
+              "Joint Crediting Mechanism",
+              "Mexico National Registry",
+              "MoorFutures",
+              "Natural Forest Standard (NFS) Registry",
+              "Open Carbon Protocol",
+              "Open Earth Foundation",
+              "PACM Registry",
+              "Pakistan National Registry",
+              "Plan Vivo",
+              "Puro Standard and Registry",
+              "Registry of China Certified Emission Reduction Trading System",
+              "Riverse",
+              "Royal Kingdom of Bhutan",
+              "Singapore National Registry",
+              "Sweden National Registry",
+              "Switzerland National Registry",
+              "UK Land Carbon Registry",
+              "UNFCCC International Registry",
+              "Verra"
+            ]
+          },
+          "message": "must be equal to one of the allowed values"
+        },
+        {
+          "instancePath": "/registry/registry_name",
+          "schemaPath": "#/properties/registry/properties/registry_name/enum",
+          "keyword": "enum",
+          "params": {
+            "allowedValues": [
+              "American Carbon Registry (ACR)",
+              "ART Registry",
+              "Biocarbon Registry (BCR)",
+              "Carbon Assets Trading System (CATS)",
+              "CDM Registry",
+              "Chile National Registry",
+              "Climate Action Reserve (CAR)",
+              "Costa Rica National Registry",
+              "Covalent Registry",
+              "Cultivo",
+              "EcoRegistry",
+              "Equitable Earth",
+              "Global Carbon Council (GCC)",
+              "Global Carbon Market Utility (GCMU)",
+              "Gold Standard",
+              "Isometric",
+              "Joint Crediting Mechanism",
+              "Mexico National Registry",
+              "MoorFutures",
+              "Natural Forest Standard (NFS) Registry",
+              "Open Carbon Protocol",
+              "Open Earth Foundation",
+              "PACM Registry",
+              "Pakistan National Registry",
+              "Plan Vivo",
+              "Puro Standard and Registry",
+              "Registry of China Certified Emission Reduction Trading System",
+              "Riverse",
+              "Royal Kingdom of Bhutan",
+              "Singapore National Registry",
+              "Sweden National Registry",
+              "Switzerland National Registry",
+              "UK Land Carbon Registry",
+              "UNFCCC International Registry",
+              "Verra"
+            ]
+          },
+          "message": "must be equal to one of the allowed values"
+        }
+      ]
+    },
+    "verification_pending_without_outcomes": {
+      "valid": false,
+      "errors": [
+        {
+          "instancePath": "/project/verification/0",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "verification_date"
+          },
+          "message": "must have required property 'verification_date'"
+        },
+        {
+          "instancePath": "/project/verification/0",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "verification_report_url"
+          },
+          "message": "must have required property 'verification_report_url'"
+        },
+        {
+          "instancePath": "/project/verification/0",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "verified_quantity"
+          },
+          "message": "must have required property 'verified_quantity'"
+        }
+      ]
+    },
+    "verification_negative_quantity": {
+      "valid": true,
+      "errors": []
+    },
+    "verification_invalid_url": {
+      "valid": true,
+      "errors": []
+    },
+    "verification_duplicate_id": {
+      "valid": true,
+      "errors": []
+    },
+    "verification_without_credentials": {
+      "valid": false,
+      "errors": [
+        {
+          "instancePath": "/project/verification/0",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          },
+          "message": "must have required property 'verification_credential_issuer_id'"
+        },
+        {
+          "instancePath": "/project/verification/1",
+          "schemaPath": "#/properties/project/properties/verification/items/required",
+          "keyword": "required",
+          "params": {
+            "missingProperty": "verification_credential_issuer_id"
+          },
+          "message": "must have required property 'verification_credential_issuer_id'"
+        }
+      ]
+    }
+  },
+  "contract": {
+    "project_id_definition": "The globally unique identifier for the project.",
+    "project_id_type_removed": true,
+    "verification_path": "project.verification[]",
+    "verification_required": [
+      "verification_applied_standard",
+      "verification_claim_type",
+      "verification_credential_issuer_id",
+      "verification_date",
+      "verification_description",
+      "verification_id",
+      "verification_quantity_uom",
+      "verification_report_url",
+      "verification_reporting_period_end",
+      "verification_reporting_period_start",
+      "verified_quantity"
+    ],
+    "registration_required": [
+      "crediting_program_id",
+      "is_current",
+      "registration_date",
+      "registry_id",
+      "registry_name",
+      "registry_project_id",
+      "registry_project_link"
+    ],
+    "project_status_fields": [
+      "project_status",
+      "project_status_reason",
+      "is_current"
+    ],
+    "registry_status_fields": [
+      "registration_status",
+      "status_reason",
+      "is_current"
+    ],
+    "verification_status_fields": [
+      "verification_audit_checkpoint_status",
+      "verification_audit_checkpoint_status_reason",
+      "is_current"
+    ],
+    "unit_types": [
+      "ERT",
+      "TREES Credit",
+      "VCC",
+      "CRT",
+      "CER",
+      "CFC",
+      "ACC",
+      "Isometric credit",
+      "JCM",
+      "PVC",
+      "CORC",
+      "VCU",
+      "PIU",
+      "VER",
+      "A6.4 ER",
+      "MCU",
+      "WCU",
+      "PCU"
+    ],
+    "crediting_programs": [
+      "American Carbon Registry (ACR)",
+      "ACORN",
+      "Architecture for REDD+ Transactions (ART)",
+      "Asia Carbon Institute",
+      "Biocarbon Registry (BCR)",
+      "Carbon Assets Trading System (CATS)",
+      "Carbon Standards International",
+      "CDM",
+      "Cercarbono",
+      "Chile National Registry",
+      "China Certified Emission Reduction Trading System (CCER)",
+      "City Forest Credits",
+      "Climate Action Reserve (CAR)",
+      "Costa Rica National Registry",
+      "Covalent",
+      "Credible Carbon",
+      "Cultivo",
+      "ECO Natural Forest Standard",
+      "EcoRegistry",
+      "Ecosystem Restoration Standard",
+      "Global Carbon Council",
+      "Gold Standard",
+      "Inclusive Carbon Standard",
+      "International Carbon Registry",
+      "Isometric",
+      "IUCN UK Peatland Programme",
+      "Joint Crediting Mechanism",
+      "Mexico National Registry",
+      "MoorFutures",
+      "Open Earth Foundation",
+      "PACM",
+      "Pakistan National Registry",
+      "Plan Vivo",
+      "Puro.earth",
+      "Riverse",
+      "Royal Kingdom of Bhutan",
+      "RUN Carbon Crediting Program",
+      "Singapore National Registry",
+      "SOCIAL CARBON Registry",
+      "Sweden National Registry",
+      "Switzerland National Registry",
+      "Trusted Carbon",
+      "Verra",
+      "Woodland Carbon Code"
+    ]
+  }
+}

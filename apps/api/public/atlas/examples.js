@@ -192,13 +192,13 @@ const LABELS = {
 };
 async function additionality() {
   const [example, schema] = await Promise.all([
-    get("/v2/drafts/additionality/example"),
+    get("/v2/examples/additionality"),
     get("/v2/schemas/Additionality.schema.json"),
   ]);
   const values = example.data.additionality;
   const properties = schema.data.properties.additionality.properties;
   const privateCount = Object.keys(values).filter(
-    (key) => properties[key]?.["x-cdop-public-private"] === "Private",
+    (key) => properties[key]?.["x-cdop-public-private"]?.toLowerCase() === "private",
   ).length;
   const sections = GROUPS.map(([prefix, title, explanation], index) => {
     const rows = Object.entries(values).filter(([key]) => key.startsWith(prefix));
@@ -215,7 +215,7 @@ async function additionality() {
             "h3",
             {},
             LABELS[key] ?? titleCase(key.slice(prefix.length)),
-            properties[key]?.["x-cdop-public-private"] === "Private"
+            properties[key]?.["x-cdop-public-private"]?.toLowerCase() === "private"
               ? el("span", { class: "badge" }, "Private field · synthetic value")
               : undefined,
           ),
@@ -251,7 +251,7 @@ async function additionality() {
     toggle.textContent = open ? "Collapse all sections" : "Expand all sections";
   });
   return [
-    el("span", { class: "badge" }, "CDOP Additionality draft · hypothetical example"),
+    el("span", { class: "badge" }, "CDOP v3 Additionality · hypothetical example"),
     el("h1", {}, "Would this happen without carbon finance?"),
     paragraph(
       "Explore the information supplied in the upstream worked example, organised by the question each test is trying to answer. The values below are taken directly from that example.",
@@ -273,7 +273,7 @@ async function additionality() {
         { class: "card" },
         el("h2", {}, "The example"),
         facts([
-          ["Project reference", values.additionality_project_id],
+          ["Project reference", values.project_id],
           ["Fields supplied", Object.keys(values).length],
           ["Fields marked private", `${privateCount} (hypothetical values shown here)`],
         ]),
@@ -281,11 +281,11 @@ async function additionality() {
       el(
         "section",
         { class: "card" },
-        el("h2", {}, "How it fits the draft"),
+        el("h2", {}, "How it fits v3"),
         paragraph(
-          "The example uses the unchanged CDOP draft. Only the project reference is mandatory; the other tests are optional. Our demo project exports include known facts only and omit private financial fields.",
+          "The example uses published CDOP v3. Project ID, approaches, an explanation and a conclusion are required. Demo project exports include known facts only and report missing assessment evidence.",
         ),
-        paragraph(`Draft version: ${example.version}`, "description"),
+        paragraph(`Schema version: ${example.version}`, "description"),
       ),
     ),
     el(
@@ -293,7 +293,7 @@ async function additionality() {
       { class: "question" },
       el("h2", {}, "Still to resolve"),
       paragraph(
-        "Field IDs overlap with other CDOP schemas. A document can also pass validation without evidence for its claims. The group still needs to agree evidence requirements and how assessments are recorded.",
+        "The schema requires an explanation and conclusion, but cannot verify their supporting evidence. The group still needs to agree how assessment evidence is checked and recorded.",
       ),
     ),
     jump,

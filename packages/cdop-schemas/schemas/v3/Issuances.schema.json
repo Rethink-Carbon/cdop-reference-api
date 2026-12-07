@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/v3.0.0/json_schema/Issuances.schema.json",
+  "title": "Issuances",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "issuance": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "project_id": {
+          "type": "string",
+          "description": "The globally unique identifier for the project. Join key to the Project entity",
+          "x-cdop-field-id": 82,
+          "x-cdop-pre-issuance-inclusion": "yes",
+          "x-cdop-cardinality": "0..1",
+          "x-cdop-data-source": "project developer",
+          "x-cdop-mutability": "immutable",
+          "x-cdop-public-private": "public",
+          "x-cdop-schema": "CDOP",
+          "x-cdop-field-path": "issuance.project_id",
+          "x-cdop-references": "project.project_id"
+        },
+        "issuance": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "batch_identifier": {
+                "type": "string",
+                "description": "Global unique identifier for the batch of credits issued",
+                "x-cdop-field-id": 83,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "immutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "issuance.issuance[].batch_identifier"
+              },
+              "issuance_url": {
+                "type": "string",
+                "description": "link to the issuance page on registry",
+                "x-cdop-field-id": 84,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "immutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "issuance.issuance[].issuance_url"
+              },
+              "date_of_issuance": {
+                "type": "string",
+                "format": "date",
+                "description": "The date that credits were issued",
+                "x-cdop-field-id": 85,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "immutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "issuance.issuance[].date_of_issuance"
+              },
+              "batch_issued_volume": {
+                "type": "number",
+                "description": "the total volume of credits issued in batch",
+                "x-cdop-field-id": 86,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "immutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "issuance.issuance[].batch_issued_volume"
+              },
+              "cumulative_issued_volume": {
+                "type": "number",
+                "description": "the total volume of credits issued to date",
+                "x-cdop-field-id": 87,
+                "x-cdop-pre-issuance-inclusion": "no",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "mutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "issuance.issuance[].cumulative_issued_volume"
+              },
+              "verification_id": {
+                "type": "string",
+                "description": "A globally unique identifier for the specific verification event or claim.",
+                "x-cdop-field-id": 88,
+                "x-cdop-pre-issuance-inclusion": "yes",
+                "x-cdop-cardinality": "0..1",
+                "x-cdop-data-source": "project developer",
+                "x-cdop-mutability": "immutable",
+                "x-cdop-public-private": "public",
+                "x-cdop-schema": "CDOP",
+                "x-cdop-field-path": "issuance.issuance[].verification_id",
+                "x-cdop-references": "project.verification[].verification_id"
+              }
+            },
+            "required": []
+          }
+        }
+      },
+      "required": []
+    }
+  }
+}
