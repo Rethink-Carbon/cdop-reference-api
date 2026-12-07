@@ -32,7 +32,11 @@
     "keys:new": "pnpm --filter @cdop/api keys:new",
     "release": "commit-and-tag-version",
     "proposals:export": "pnpm --filter @cdop/api exec tsx scripts/export-proposals.ts",
-    "proposals:check": "pnpm --filter @cdop/api exec tsx scripts/export-proposals.ts --check"
+    "proposals:check": "pnpm --filter @cdop/api exec tsx scripts/export-proposals.ts --check",
+    "cdop:v3:review": "node apps/api/scripts/review-v3.mjs",
+    "cdop:v3:check": "node apps/api/scripts/review-v3.mjs --check",
+    "cad-trust:export": "pnpm --filter @cdop/api exec tsx scripts/export-cad-trust.ts",
+    "cad-trust:check": "pnpm --filter @cdop/api exec tsx scripts/export-cad-trust.ts --check"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.2.3",

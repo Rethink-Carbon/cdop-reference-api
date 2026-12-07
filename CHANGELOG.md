@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Breaking changes
+
+- Adopt published CDOP v3.0.0 across all 18 pods, discovery, validation, OpenAPI and Atlas. The `/v2` API prefix stays unchanged; document fields and joins follow v3.
+- Preserve global project identity separately from native registry IDs; nest audit records and migrate methodology, standard, estimation and label paths.
+- Report missing assessment and audit evidence explicitly. Preserve historical fixtures and add the reproducible CAD Trust v3 mapping review.
+
+
 All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org). Releases are cut with `pnpm release` (`commit-and-tag-version`), which appends to this file from the conventional commit history.
 
 The API major version (`/v2`) and the vendored CDOP schema version (`X-CDOP-Schema-Version`) are tracked separately; see the README.

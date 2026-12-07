@@ -1,16 +1,21 @@
-import { POD_NAMES, ROUND2_PODS, type PodName } from "@cdop/schemas";
+import { POD_NAMES, loadSchema, type PodName, type JsonSchema } from "@cdop/schemas";
 import { describe, expect, it } from "vitest";
 import { buildPodDocument, validateDocument } from "../src/domain/projection/cdop.js";
 import { contextFromDataset } from "../src/domain/projection/context.js";
 import { explainConformance } from "../src/http/conformance.js";
 import { generateDataset, type Counts } from "../src/seed/generate.js";
-
-const COUNTS: Counts = { wcc: 40, pc: 30, vcs: 30, gs4gg: 8, acr: 8, "plan-vivo": 6, puro: 4 };
-const ds = generateDataset({ seed: "2026", counts: COUNTS });
+const counts: Counts = { wcc: 40, pc: 30, vcs: 30, gs4gg: 8, acr: 8, "plan-vivo": 6, puro: 4 };
+const ds = generateDataset({ seed: "2026", counts });
 const ctx = contextFromDataset(ds, "https://cdop.example");
-
-/** Pods no published-schema defect touches: every document must validate, for every project. */
-const CLEAN_PODS: PodName[] = [
+const KNOWN = [
+  "CDOP-FB-005",
+  "CDOP-FB-028",
+  "CDOP-FB-029",
+  "CDOP-FB-035",
+  "CDOP-FB-039",
+  "CDOP-FB-042",
+];
+const CLEAN: PodName[] = [
   "location-details",
   "disclosures",
   "issuances",
@@ -19,241 +24,196 @@ const CLEAN_PODS: PodName[] = [
   "co-benefits",
   "durability-permanence",
   "project-finance",
-  "additionality",
+  "project-approach-details",
+  "unit-description",
 ];
-/** Register entries allowed to explain a failure. Anything else is a bug in this API. */
-const KNOWN = [
-  "CDOP-FB-005",
-  "CDOP-FB-028",
-  "CDOP-FB-029",
-  // Round 2 drafts: unpublished required values, the CDM sectoral scopes, the required DID.
-  "CDOP-FB-035",
-  "CDOP-FB-038",
-  "CDOP-FB-039",
-];
-
-function sweep(strict: boolean): Array<{
-  project: string;
-  standard: string;
-  pod: PodName;
-  valid: boolean;
-  refs: string[];
-  unexplained: string[];
-}> {
-  const rows = [];
-  for (const p of ds.projects) {
-    for (const pod of POD_NAMES) {
-      if (pod === "unit-description" && p.blocks.length === 0 && !strict) continue;
-      // Verification Metadata describes a verification event; without one there is no document.
-      if (pod === "verification-metadata" && p.verifications.length === 0) continue;
-      const result = buildPodDocument(p, ctx, pod, { strict });
-      const c = explainConformance(validateDocument(pod, result.document), result.missing);
-      rows.push({
-        project: p.id,
-        standard: p.standard_id,
-        pod,
-        valid: c.valid,
-        refs: c.refs,
-        unexplained: c.unexplained.map((e) => `${e.instancePath} ${e.message}`),
-      });
-    }
-  }
-  return rows;
+function unknownFields(value: unknown, schema: JsonSchema, path = ""): string[] {
+  if (Array.isArray(value))
+    return value.flatMap((v, i) => unknownFields(v, schema.items ?? {}, `${path}/${i}`));
+  if (!value || typeof value !== "object") return [];
+  return Object.entries(value).flatMap(([key, v]) =>
+    schema.properties?.[key]
+      ? unknownFields(v, schema.properties[key], `${path}/${key}`)
+      : [`${path}/${key}`],
+  );
 }
-
-describe.each([
-  ["strict", true],
-  ["default", false],
-])("CDOP conformance of every seeded project x every pod (%s mode)", (_mode, strict) => {
-  const rows = sweep(strict);
-
-  it("covers every standard and every pod", () => {
-    expect(new Set(rows.map((r) => r.standard)).size).toBe(7);
-    expect(new Set(rows.map((r) => r.pod)).size).toBe(POD_NAMES.length);
+describe.each([false, true])("v3 conformance across seven standards, strict=%s", (strict) => {
+  const results = ds.projects.flatMap((p) =>
+    POD_NAMES.filter((pod) => !(pod === "verification-metadata" && !p.verifications.length)).map(
+      (pod) => {
+        const result = buildPodDocument(p, ctx, pod, { strict });
+        const validation = validateDocument(pod, result.document);
+        return {
+          p,
+          pod,
+          result,
+          validation,
+          conformance: explainConformance(validation, result.missing),
+        };
+      },
+    ),
+  );
+  it("covers all 18 pods and all standards with no undeclared output fields", () => {
+    expect(new Set(results.map((r) => r.p.standard_id)).size).toBe(7);
+    expect(new Set(results.map((r) => r.pod)).size).toBe(18);
+    for (const r of results)
+      expect(unknownFields(r.result.document, loadSchema(r.pod)), `${r.p.id} ${r.pod}`).toEqual([]);
   });
-
-  it("never fails for a reason the feedback register does not record", () => {
+  it("explains every failure with a recorded schema limitation", () => {
     expect(
-      rows
-        .filter((r) => r.unexplained.length > 0)
-        .map((r) => `${r.project} ${r.pod}: ${r.unexplained.join("; ")}`),
+      results.flatMap((r) =>
+        r.conformance.unexplained.map((e) => `${r.p.id} ${r.pod}: ${e.instancePath} ${e.message}`),
+      ),
     ).toEqual([]);
-    for (const r of rows) for (const ref of r.refs) expect(KNOWN).toContain(ref);
+    for (const r of results) for (const ref of r.conformance.refs) expect(KNOWN).toContain(ref);
   });
-
-  if (strict) {
-    it("validates every pod the published defects do not touch", () => {
+  if (strict)
+    it("validates clean pods, including UK project and unit descriptions", () => {
       expect(
-        rows
-          .filter((r) => CLEAN_PODS.includes(r.pod) && !r.valid)
-          .map((r) => `${r.project} ${r.pod}`),
+        results
+          .filter((r) => CLEAN.includes(r.pod) && !r.validation.valid)
+          .map((r) => `${r.p.id} ${r.pod}`),
       ).toEqual([]);
     });
-
-    it("validates Project Approach & Details for every standard CDOP's enums know (CDOP-FB-028 is UK only)", () => {
-      const pad = rows.filter((r) => r.pod === "project-approach-details");
-      expect(pad.filter((r) => !["wcc", "pc"].includes(r.standard) && !r.valid)).toEqual([]);
-      for (const r of pad.filter((x) => ["wcc", "pc"].includes(x.standard)))
-        expect(r.refs).toEqual(["CDOP-FB-028"]);
-    });
-
-    it("does not require a compliance scheme for voluntary projects (CDOP-FB-020)", () => {
-      const full = rows.filter((r) => r.pod === "full-list");
-      expect(full.some((r) => r.valid)).toBe(true);
-      expect(full.every((r) => !r.refs.includes("CDOP-FB-020"))).toBe(true);
-    });
-
-    it("validates Verification Metadata for every verified project once the DID is a placeholder", () => {
-      const ver = rows.filter((r) => r.pod === "verification-metadata");
-      expect(ver.length).toBeGreaterThan(0);
-      expect(ver.filter((r) => !r.valid).map((r) => r.project)).toEqual([]);
-    });
-
-    it("validates Validation Metadata for every UK project, whose registry publishes the validation deadline", () => {
-      const uk = rows.filter((r) => r.pod === "validation-metadata" && r.standard === "wcc");
-      expect(uk.filter((r) => !r.valid).map((r) => `${r.project} ${r.refs.join(",")}`)).toEqual([]);
-    });
-  }
-
-  it("validates Registry Metadata for every project", () => {
-    const reg = rows.filter((r) => r.pod === "registry-metadata");
-    expect(reg.filter((r) => !r.valid).map((r) => r.project)).toEqual([]);
-  });
-
-  it("fails the Round 2 drafts only on the Round 2 register entries", () => {
-    for (const r of rows.filter((x) => ROUND2_PODS.includes(x.pod)))
-      for (const ref of r.refs)
-        expect(["CDOP-FB-035", "CDOP-FB-038", "CDOP-FB-039"]).toContain(ref);
-  });
-});
-
-describe("Round 2 draft pods", () => {
-  it("leaves the sectoral scope out only where the CDM list has none (CDOP-FB-038)", () => {
-    for (const p of ds.projects) {
-      const result = buildPodDocument(p, ctx, "validation-metadata");
-      const doc = result.document as {
-        validation_body?: { details?: Array<{ validation_body_sectoral_scopes?: string[] }> };
-      };
-      for (const body of doc.validation_body?.details ?? []) {
-        const scoped = body.validation_body_sectoral_scopes !== undefined;
-        expect(
-          scoped ||
-            result.missing.includes("validation_body.details.validation_body_sectoral_scopes"),
-        ).toBe(true);
-        if (["pc", "puro", "acr"].includes(p.standard_id)) expect(scoped, p.id).toBe(false);
-      }
-    }
-  });
-
-  it("keeps validation dates, reports and events index-aligned (CDOP-FB-034)", () => {
-    for (const p of ds.projects) {
-      const doc = buildPodDocument(p, ctx, "validation-metadata").document as {
-        validation: { date?: unknown[]; validation_event?: unknown[]; report?: unknown[] };
-      };
-      const n = p.validations.length;
-      expect(doc.validation.validation_event?.length ?? 0).toBe(n);
-      expect(doc.validation.date?.length ?? 0).toBe(n);
-      expect(doc.validation.report?.length ?? 0).toBe(n);
-    }
-  });
-
-  it("describes the chosen verification event and states the deductions it nets off", () => {
-    const p = ds.projects.find(
-      (x) => x.verifications.filter((v) => v.status === "completed").length > 1,
-    );
-    expect(p).toBeDefined();
-    if (!p) return;
-    const first = p.verifications.find((v) => v.status === "completed");
-    const doc = buildPodDocument(p, ctx, "verification-metadata", { verificationId: first?.id })
-      .document as {
-      verification: {
-        verification_id: string;
-        quantity: Array<{ verified_quantity: number }>;
-        deductions: Array<Record<string, number>>;
-      };
-    };
-    expect(doc.verification.verification_id).toBe(first?.id);
-    const d = doc.verification.deductions[0] ?? {};
-    expect(doc.verification.quantity[0]?.verified_quantity).toBeCloseTo(
-      (first?.gross_verified_quantity ?? 0) -
-        (d.verification_leakage_deduction_quantity ?? 0) -
-        (d.verification_buffer_pool_deduction_quantity ?? 0) -
-        (first?.uncertainty_deduction ?? 0),
-      2,
-    );
-  });
-});
-
-describe("standard-level accreditation, field 242 (CDOP-FB-021)", () => {
-  it("carries the Full List value into Labels & Certifications at that pod's own path", () => {
-    let accredited = 0;
-    for (const p of ds.projects) {
-      const full = buildPodDocument(p, ctx, "full-list").document as {
-        crediting_program?: { carbon_standard_level_accreditation?: string };
-      };
-      const labels = buildPodDocument(p, ctx, "labels-certifications").document as {
-        crediting_program?: { carbon_standard_level_accreditation?: string };
-      };
-      const value = full.crediting_program?.carbon_standard_level_accreditation;
-      expect(labels.crediting_program?.carbon_standard_level_accreditation).toBe(value);
-      if (value) accredited += 1;
-    }
-    expect(accredited).toBeGreaterThan(0);
-  });
-});
-
-describe("unit-level labels (CDOP-FB-029)", () => {
-  it("never claims an accreditation a unit does not hold", () => {
-    const big = generateDataset({ seed: "2026", counts: { vcs: 120 } });
-    const bigCtx = contextFromDataset(big, "https://cdop.example");
-    let corsiaOnly = 0;
-    for (const p of big.projects) {
-      for (const block of p.blocks.filter((b) => b.labels.length > 0)) {
-        const doc = buildPodDocument(p, bigCtx, "labels-certifications", {
-          unitId: block.id,
-          strict: true,
-        }).document as { unit?: { unit_level?: Array<Record<string, string>> } };
-        const entries = doc.unit?.unit_level ?? [];
-        expect(entries).toHaveLength(block.labels.length);
-        const accredited = entries.filter((e) => e.unit_level_accreditation).length;
-        expect(accredited).toBe(block.labels.filter((l) => l === "ccp").length);
-        for (const e of entries.filter((x) => x.unit_level_compliance_eligibility))
-          expect(e.unit_level_compliance_eligibility).toMatch(/^CORSIA .* scope /);
-        if (!block.labels.includes("ccp")) corsiaOnly += 1;
-      }
-    }
-    expect(corsiaOnly).toBeGreaterThan(0);
-  });
-});
-
-describe("Additionality exports", () => {
-  it("exports only known project facts for every standard, without inferring an assessment", () => {
-    for (const project of ds.projects) {
-      const result = buildPodDocument(project, ctx, "additionality");
-      const draft = result.document.additionality as Record<string, unknown>;
-      expect(draft.additionality_project_id).toBe(project.project_identifier);
-      expect(
-        Object.keys(draft).filter(
-          (k) => !["additionality_project_id", "lockin_risk_project_scale"].includes(k),
-        ),
-      ).toEqual([]);
-      expect(validateDocument("additionality", result.document).valid, project.id).toBe(true);
-      expect(result.placeholders).toEqual([]);
-      expect(buildPodDocument(project, ctx, "additionality", { strict: true })).toEqual(result);
-      expect(buildPodDocument(project, ctx, "full-list").document).not.toHaveProperty(
-        "additionality",
+  it("reports missing additionality evidence instead of fabricating an assessment", () => {
+    for (const r of results.filter((r) => r.pod === "additionality")) {
+      expect(r.validation.valid).toBe(false);
+      expect(r.conformance.refs).toEqual(["CDOP-FB-042"]);
+      expect(r.result.placeholders).toEqual([]);
+      expect(r.result.document.additionality).toMatchObject({ project_id: r.p.project_identifier });
+      expect(r.result.document.additionality).not.toHaveProperty(
+        "general_additionality_conclusion",
       );
     }
   });
-
-  it("omits unavailable scale and does not interpret generic documents as assessment evidence", () => {
-    const first = ds.projects[0];
-    if (!first) throw new Error("Expected a seeded project");
-    const project = structuredClone(first);
-    delete project.area_ha;
-    delete project.duration_years;
-    expect(buildPodDocument(project, ctx, "additionality").document).toEqual({
-      additionality: { additionality_project_id: project.project_identifier },
-    });
+});
+describe("v3 semantic projections", () => {
+  it("preserves global identity when the native registry identifier changes", () => {
+    const p = structuredClone(ds.projects[0]);
+    if (!p) throw new Error("fixture missing");
+    const before = buildPodDocument(p, ctx, "full-list").document;
+    p.native_project_id = "00042";
+    const after = buildPodDocument(p, ctx, "full-list").document;
+    expect(after.project).toHaveProperty("project_id", p.project_identifier);
+    expect(after.project).not.toHaveProperty("project_id_type");
+    expect(after.project_registry_history).toHaveProperty(
+      "registrations.0.registry_project_id",
+      "00042",
+    );
+    for (const key of [
+      "project",
+      "registry",
+      "issuance",
+      "crediting_program",
+      "methodology",
+      "methodology_version",
+      "project_methodology_history",
+      "additionality",
+    ]) {
+      expect(after[key]).toHaveProperty("project_id", p.project_identifier);
+      expect(before[key]).toHaveProperty("project_id", p.project_identifier);
+    }
+  });
+  it("keeps every audit event intact and issuance joins resolve to verification IDs", () => {
+    for (const p of ds.projects) {
+      const full = buildPodDocument(p, ctx, "full-list").document as {
+        project: { validation: Record<string, unknown>[]; verification: Record<string, unknown>[] };
+        issuance: { issuance: Record<string, unknown>[] };
+      };
+      expect(full.project.validation.map((v) => v.validation_id)).toEqual(
+        [...p.validations].sort((a, b) => a.sequence - b.sequence).map((v) => v.id),
+      );
+      expect(full.project.verification.map((v) => v.verification_id)).toEqual(
+        [...p.verifications].sort((a, b) => a.sequence - b.sequence).map((v) => v.id),
+      );
+      for (const issuance of full.issuance.issuance)
+        if (issuance.verification_id)
+          expect(
+            full.project.verification.some((v) => v.verification_id === issuance.verification_id),
+          ).toBe(true);
+      for (const v of p.verifications) {
+        const selected = buildPodDocument(p, ctx, "verification-metadata", { verificationId: v.id })
+          .document as { project: { verification: Record<string, unknown>[] } };
+        expect(selected.project.verification).toHaveLength(1);
+        expect(selected.project.verification[0]?.verification_id).toBe(v.id);
+        if (v.status === "completed")
+          expect(selected.project.verification[0]?.verified_quantity).toBeCloseTo(
+            (v.gross_verified_quantity ?? 0) -
+              v.leakage_deduction -
+              v.buffer_deduction -
+              v.uncertainty_deduction,
+            2,
+          );
+        else {
+          expect(selected.project.verification[0]).not.toHaveProperty("verified_quantity");
+          expect(selected.project.verification[0]).not.toHaveProperty("verification_date");
+        }
+      }
+    }
+  });
+  it("does not substitute a listing date for an unknown registration date", () => {
+    const p = structuredClone(ds.projects[0]);
+    if (!p) throw new Error("fixture missing");
+    delete p.registered_on;
+    const r = buildPodDocument(p, ctx, "registry-metadata", { strict: true });
+    expect(r.document.project_registry_history).not.toHaveProperty(
+      "registrations.0.registration_date",
+    );
+    expect(
+      explainConformance(validateDocument("registry-metadata", r.document), r.missing).refs,
+    ).toContain("CDOP-FB-035");
+    expect(r.document.project_registry_history).not.toHaveProperty("last_updated_at");
+  });
+  it("uses the selected estimate's string ID and matching status and validation join", () => {
+    for (const p of ds.projects) {
+      const e = p.estimations.find((e) => e.is_current) ?? p.estimations.at(-1);
+      if (!e) continue;
+      const r = buildPodDocument(p, ctx, "estimations").document as {
+        estimations: Record<string, unknown>;
+      };
+      expect(r.estimations.estimation_id).toBe(e.id);
+      expect(r.estimations.estimation_project_id).toBe(p.project_identifier);
+      expect(r.estimations.validation_id).toBe(e.validated_by_validation_event_id);
+      expect(r.estimations.status).toHaveLength(1);
+      expect(r.estimations).not.toHaveProperty("estimation_event.0.estimation_id");
+    }
+  });
+  it("separates unit accreditation from compliance without inventing labels", () => {
+    const big = generateDataset({ seed: "2026", counts: { vcs: 120 } }),
+      context = contextFromDataset(big, "https://cdop.example");
+    let labelled = 0;
+    for (const p of big.projects)
+      for (const b of p.blocks.filter((b) => b.labels.length)) {
+        const r = buildPodDocument(p, context, "labels-certifications", {
+          unitId: b.id,
+          strict: true,
+        }).document as {
+          unit: { accreditation: Record<string, unknown>[]; compliance: Record<string, unknown>[] };
+        };
+        expect(r.unit.accreditation.length).toBe(b.labels.filter((l) => l === "ccp").length);
+        expect(r.unit.accreditation.length + r.unit.compliance.length).toBe(b.labels.length);
+        for (const row of r.unit.compliance) {
+          expect(row).not.toHaveProperty("unit_level_accreditation");
+          expect(row.unit_level_compliance_eligibility).toMatch(/^CORSIA .* scope /);
+        }
+        labelled++;
+      }
+    expect(labelled).toBeGreaterThan(0);
+  });
+  it("carries standard accreditation at the v3 path in both Full List and Labels", () => {
+    let n = 0;
+    for (const p of ds.projects) {
+      const full = buildPodDocument(p, ctx, "full-list").document as {
+        standard: Record<string, unknown>;
+      };
+      const labels = buildPodDocument(p, ctx, "labels-certifications").document as {
+        standard: Record<string, unknown>;
+      };
+      expect(labels.standard.carbon_standard_level_accreditation).toBe(
+        full.standard.carbon_standard_level_accreditation,
+      );
+      if (full.standard.carbon_standard_level_accreditation) n++;
+    }
+    expect(n).toBeGreaterThan(0);
   });
 });

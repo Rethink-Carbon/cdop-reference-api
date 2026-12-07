@@ -135,7 +135,7 @@ Now try an upstream example. All twelve v2.1.0 examples validate (FB-004 is fixe
 
 ```bash
 curl -s -X POST "$BASE/v2/validate?schema=unit-description" -H 'content-type: application/json' \
-  --data @packages/cdop-schemas/examples/v2/unit_description.json | jq '{valid, first: .errors[0]}'
+  --data @packages/cdop-schemas/examples/v3/unit_description.json | jq '{valid, first: .errors[0]}'
 ```
 
 ## 7. Resolving a CDOP URN

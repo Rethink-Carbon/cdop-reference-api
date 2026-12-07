@@ -13,7 +13,6 @@ import { z } from "zod";
 import {
   POD_NAMES,
   POD_ROUND,
-  ROUND2_PODS,
   SCHEMA_FILES,
   schemaVersionLabel,
   buildFieldRegistry,
@@ -200,9 +199,7 @@ export function buildMcpServer(
       description:
         "Schema-pure CDOP document for a project (or a unit block) plus the Ajv conformance result. Pods: " +
         POD_NAMES.join(", ") +
-        ". " +
-        ROUND2_PODS.join(", ") +
-        " are Round 2 draft pods from separately pinned upstream test branches, not part of published CDOP. Additionality contains known project facts only; schema validity is not an assessment; verification-metadata describes one verification event (verification_id, default the latest completed).",
+        ". All pods use published CDOP v3.0.0. Additionality contains known facts only and reports missing assessment evidence. Verification Metadata describes one selected event (default: latest completed); Full List includes all events.",
       inputSchema: z.object({
         project_id: z.string().optional(),
         unit_id: z.string().optional(),

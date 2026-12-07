@@ -1,0 +1,12 @@
+{
+  "project": {
+    "project_id": "1",
+    "project_id_type": "current registry project id",
+    "status": [
+      {
+        "project_status": "Registered",
+        "is_current": true
+      }
+    ]
+  }
+}

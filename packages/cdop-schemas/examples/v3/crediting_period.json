@@ -1,0 +1,12 @@
+{
+  "project": {
+    "crediting_period": [
+      {
+        "project_crediting_period_type": "Renewable",
+        "maximum_cumulative_crediting_duration": 60,
+        "maximum_number_of_crediting_periods": 2,
+        "current_crediting_period_duration": 30
+      }
+    ]
+  }
+}

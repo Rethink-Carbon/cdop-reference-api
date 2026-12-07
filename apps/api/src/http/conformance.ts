@@ -19,10 +19,16 @@ function missingPath(e: ValidationError): string | undefined {
 }
 
 /**
- * Round 2 drafts: a required value the projection reported as unpublished, by the entry that
+ * Metadata: a required value the projection reported as unpublished, by the entry that
  * records why. Paths are dotted with array indices removed, as `missingPath` returns them.
  */
-const ROUND2_UNPUBLISHED: Readonly<Record<string, string>> = {
+const UNPUBLISHED_METADATA: Readonly<Record<string, string>> = {
+  "project_registry_history.registrations.registration_date": "CDOP-FB-035",
+  "project.verification.verification_date": "CDOP-FB-035",
+  "project.verification.verified_quantity": "CDOP-FB-035",
+  "project.verification.verification_report_url": "CDOP-FB-035",
+  "project.verification.verification_credential_issuer_id": "CDOP-FB-039",
+
   "validation.date.date_validation_expiration": "CDOP-FB-035",
   "validation.date.date_validation_planned": "CDOP-FB-035",
   "validation.date.date_validation_requested": "CDOP-FB-035",
@@ -39,8 +45,35 @@ const ROUND2_UNPUBLISHED: Readonly<Record<string, string>> = {
 };
 
 const RULES: readonly Rule[] = [
-  // A label is an accreditation or a compliance eligibility; the schema requires both halves.
-  { ref: "CDOP-FB-029", explains: (e) => e.instancePath.startsWith("/unit/unit_level") },
+  {
+    ref: "CDOP-FB-042",
+    explains: (e, missing) => {
+      const path = missingPath(e);
+      return path !== undefined && path.startsWith("additionality.") && missing.has(path);
+    },
+  },
+  {
+    ref: "CDOP-FB-035",
+    explains: (e, missing) => {
+      const path = missingPath(e);
+      return path !== undefined && path.startsWith("project.validation.") && missing.has(path);
+    },
+  },
+  // v3 separates labels, but still requires values the source aggregate does not hold.
+  {
+    ref: "CDOP-FB-029",
+    explains: (e, missing) => {
+      const path = missingPath(e);
+      return (
+        path !== undefined &&
+        missing.has(path) &&
+        [
+          "unit.accreditation.unit_level_accreditation_expiry_date",
+          "unit.compliance.unit_level_compliance_potential_eligibility",
+        ].includes(path)
+      );
+    },
+  },
   // The UK codes are missing from the crediting program and methodology enums.
   {
     ref: "CDOP-FB-028",
@@ -49,14 +82,14 @@ const RULES: readonly Rule[] = [
       (/^\/crediting_program\/crediting_program\/\d+\/crediting_program_name$/.test(
         e.instancePath,
       ) ||
-        /^\/methodology\/versions\/\d+\/methodology$/.test(e.instancePath)),
+        /^\/methodology\/details\/methodology_name$/.test(e.instancePath)),
   },
-  // Round 2 drafts require values registries do not publish (one rule per register entry).
+  // Published metadata requires values registries do not publish (one rule per register entry).
   ...["CDOP-FB-035", "CDOP-FB-038", "CDOP-FB-039"].map((ref): Rule => ({
     ref,
     explains: (e, missing) => {
       const path = missingPath(e);
-      return path !== undefined && missing.has(path) && ROUND2_UNPUBLISHED[path] === ref;
+      return path !== undefined && missing.has(path) && UNPUBLISHED_METADATA[path] === ref;
     },
   })),
   // Mechanically derived `required`: only for what the projection itself reported as unpublished.

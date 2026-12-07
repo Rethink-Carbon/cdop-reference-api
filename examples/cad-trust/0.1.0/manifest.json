@@ -1,0 +1,19 @@
+{
+  "capturedOn": "2026-11-24",
+  "cdopVersion": "2.1.0",
+  "cdopCommit": "363b1944f949eb45b5dd5a22aed576621a27678b",
+  "cadTrustDictionaryVersion": "2.0.2",
+  "cadTrustImplementationReference": "69e4e4611cc46dda508c878bdd8b84196a0ddf07",
+  "sourceInterface": "CAD Trust public dashboard /api/v1; underlying model version not asserted",
+  "sourceUrl": "https://data.climateactiondata.org/api/v1/projects/466051c2-f798-43be-b764-daae030fb32c",
+  "displayUrl": "https://data.climateactiondata.org/project?id=466051c2-f798-43be-b764-daae030fb32c",
+  "registryUrl": "https://registry.asiacarboninstitute.org/projects/1",
+  "registryCheck": "HTTP 200 application shell; project details/status not independently corroborated. Record title describes a methodology; retained verbatim.",
+  "selection": "First qualifying Registered record in the first public dashboard page sorted by standard ascending; selected Asia Carbon Institute ID 1. Not a claim of exhaustive global project-ID sorting.",
+  "workbookUrl": "https://docs.google.com/spreadsheets/d/1_u0im1M4kcfd85HME5uSuQQdw7MoCWuSy5g6l3cgGRA/edit#gid=833528013",
+  "files": {
+    "evidence/cad-trust-dictionary-2.0.2.xlsx": "d4e001252bcf68afac338a0780f3bc8082a77a5fbf65dd43ff1c1d53fa557feb",
+    "evidence/dashboard-project.json": "4c4c3618d40a255a05a2ec753dd0f5dfa372b973acd32effd78ea8099c37b27a",
+    "evidence/dictionary-extract.json": "dd6c2a7b19aa14f9973e6ad912cdf92b2760dc2f8e3687e6d6a8cfc32ab7359e"
+  }
+}

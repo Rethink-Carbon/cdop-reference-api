@@ -4,7 +4,23 @@ This file is the numbered record of every point where the CDOP schema could not 
 
 The register is served by the API at `/rels/feedback` and to MCP clients as the `cdop://feedback` resource.
 
-## Current position: 16 November 2026
+## Current position: 7 December 2026
+
+Published **v3.0.0** is now the reference API branch’s served contract. The hosted demo has not yet been redeployed. The [December review](docs/reviews/v3-2026-12-07.md) and [reproducible results](docs/reviews/v3-2026-12-07.json) cover all 18 new examples and targeted Registry/Verification probes. WCC and WCU/PCU support are fixed upstream. Verification credential issuer is required again, superseding the November draft improvement. The counts and per-entry labels below describe the earlier served baseline, not a full v3 closure audit.
+
+### Migration recheck, 7 December
+
+This dated recheck takes precedence over historical implementation notes below:
+
+- **005 / 035:** required sections and audit outcome fields still exceed available source facts. Missing fields remain explicit; pending audits do not receive fabricated completion dates, quantities or reports.
+- **010 / 031 / 032:** published `project_id` is the global reference. The API preserves its stored immutable project identifier and puts the native registry ID in registration/unit fields. Registry, program and event joins are strings. Assignment of cross-registry global IDs remains an API-profile question.
+- **025 / 028:** published v3 includes separate WCU/PCU values and Woodland Carbon Code support; these fixes are adopted. Legacy synthetic GS `VER, CER` values project to `VER`, the credit type this seed represents.
+- **029:** accreditation and compliance are now independent arrays, adopted here. Required accreditation expiry and potential compliance eligibility remain missing from the aggregate and are reported rather than invented.
+- **034:** nested validation and verification event arrays are adopted, retaining event IDs and issuance joins.
+- **039:** the credential issuer is required in published v3 again. Default responses omit unknown issuers; strict mode explicitly flags `Not published` as a placeholder, never a real credential.
+- **042:** v3 now requires approaches, an explanation and a conclusion. The demo does not hold an assessment, so its Additionality export remains explicitly incomplete. Passing JSON Schema is still not evidence verification.
+
+## Historical position: 16 November 2026
 
 **6 entries are fixed in published CDOP and reflected in the demo. 36 are not yet fully resolved in the published/served contract.** The latter include local proposals, partial improvements and fixes available only in newer drafts.
 
@@ -950,6 +966,8 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 
 ## CDOP-FB-025 · OPEN: `unit.descriptor[].type` lacks WCU and PCU; `"VER, CER"` is two values
 
+**Recheck (7 December 2026).** Fixed upstream in v3.0.0: WCU and PCU are present, and VER/CER plus A6.4 ER/MCU are separate values. The served v2.1.0 contract is unchanged. See [v3 results](docs/reviews/v3-2026-12-07.json).
+
 |                   |                                |
 | ----------------- | ------------------------------ |
 | File / field path | `unit.descriptor[].type` (149) |
@@ -1027,6 +1045,8 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 <a id="cdop-fb-028-the-uk-codes-are-missing-from-the-program-and-methodology-enums"></a>
 
 ## CDOP-FB-028 · OPEN: The UK codes are missing from the program and methodology enums
+
+**Recheck (7 December 2026).** Partially fixed upstream in v3.0.0: Woodland Carbon Code is now an allowed crediting-program name. This does not establish that every UK methodology is supported. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
 |                   |                                                                                                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1180,6 +1200,8 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 ## CDOP-FB-033 · PARTIAL: Registry history arrays and dates are underspecified
 
+**Recheck (7 December 2026).** Reproduced against published v3.0.0: empty registrations, two current registrations and exit dates preceding registration dates all validate. Registry status still lacks timestamp, actor and sequence. See [v3 results](docs/reviews/v3-2026-12-07.json).
+
 |                   |                                                                                                                      |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `registry.identification[]`, `registry.original[]`, `registry.program[]`, `creation_date` (269), `update_date` (270) |
@@ -1231,6 +1253,8 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 <a id="cdop-fb-035-required-values-that-registries-do-not-publish-or-that-do-not-exist-yet"></a>
 
 ## CDOP-FB-035 · OPEN: Required values that registries do not publish, or that do not exist yet
+
+**Recheck (7 December 2026).** Pending verification still fails without verification_date, verified_quantity and verification_report_url in published v3.0.0. Outcomes remain unconditionally required. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
 |                   |                                                                                                                                                                                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1339,6 +1363,8 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 ## CDOP-FB-039 · DRAFT FIX: A decentralised identifier is required on every verification
 
+**Recheck (7 December 2026).** Published v3.0.0 requires verification_credential_issuer_id again. Removing the credential fields from the official example fails on that issuer field. The November draft fix is not present in the release. See [v3 results](docs/reviews/v3-2026-12-07.json).
+
 |                   |                                                                                                                                                       |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `verification.verification_credential_issuer_id` (320), `verification_cryptographic_proof_type` (321), `verification_digital_signature_payload` (322) |
@@ -1370,6 +1396,8 @@ It is described as "The decentralized identifier (DID) of the entity issuing the
 <a id="cdop-fb-040-verified-quantity-unit-uncertainty-basis-and-period-are-ambiguous"></a>
 
 ## CDOP-FB-040 · PARTIAL: Verified quantity: unit, uncertainty basis and period are ambiguous
+
+**Recheck (7 December 2026).** Published v3.0.0 accepts negative verified quantities, non-URL report strings and duplicate verification IDs. These are reproducible probes in the December review. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
 |                   |                                                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- |

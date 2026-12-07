@@ -1,0 +1,84 @@
+{
+  "mappingVersion": "0.2.0",
+  "reviewStatus": "proposed for review",
+  "cdopRelease": "v3.0.0",
+  "cdopCommit": "380aa0eac27876405efde5eac9d52b1408c62182",
+  "sourcePath": "examples/cad-trust/0.1.0/evidence/dashboard-project.json",
+  "sourceSha256": "4c4c3618d40a255a05a2ec753dd0f5dfa372b973acd32effd78ea8099c37b27a",
+  "sourceCapturedOn": "2026-11-24",
+  "reviewedOn": "2026-12-07",
+  "source": {
+    "warehouseProjectId": "466051c2-f798-43be-b764-daae030fb32c",
+    "id": "1",
+    "name": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+    "description": null,
+    "standard": "Asia Carbon Institute",
+    "methodology": "Other",
+    "developer": "Sustainability Economics PTE LTD",
+    "sector": "Electricity; gas, steam and air conditioning supply",
+    "type": "NULL",
+    "status": "Registered",
+    "statusDate": "2024-10-07T15:29:44.000Z",
+    "location": {
+      "country": "India",
+      "region": "Andhra Pradesh",
+      "geoCoordinates": "{\"latitude\":15.109078214272714,\"longitude\":78.0583013249285}"
+    },
+    "link": "https://registry.asiacarboninstitute.org/projects/1",
+    "tags": null,
+    "coveredByNdc": "Unknown",
+    "coBenefits": [],
+    "validation": {
+      "body": "NULL",
+      "date": "2024-10-07T15:29:44.920Z",
+      "verifications": []
+    },
+    "units": {
+      "estimated": 0,
+      "issued": 0,
+      "retired": 0,
+      "available": 0,
+      "unitMetric": "tCO2e"
+    },
+    "issuances": [],
+    "documents": [],
+    "watchlists": []
+  },
+  "fragment": {
+    "project": {
+      "status": [
+        {
+          "project_status": "Registered",
+          "is_current": true
+        }
+      ]
+    },
+    "project_registry_history": {
+      "registrations": [
+        {
+          "registry_project_id": "1"
+        }
+      ]
+    }
+  },
+  "fieldChecks": [
+    {
+      "path": "project.status",
+      "valid": true,
+      "errors": []
+    },
+    {
+      "path": "project_registry_history.registrations[].registry_project_id",
+      "valid": true,
+      "errors": []
+    }
+  ],
+  "validationScope": "Emitted fields only; incomplete registration and project, not a conformant full document.",
+  "unresolved": [
+    "No globally unique CDOP project ID is established by this source. Neither registry ID 1 nor the CAD Trust warehouse ID is substituted.",
+    "Asia Carbon Institute is absent from the v3 registry-name enum; registry_id and crediting_program_id are not established. The registration fragment is incomplete.",
+    "Project status still has no status timestamp. Preserve statusDate in the source; do not substitute registration_date or last_updated_at.",
+    "Verified and Certified remain unmapped. The seven same-name status correspondences from 0.1.0 remain proposals, not agreed equivalences.",
+    "This remains a dashboard v1 observation, not a confirmed CAD Trust v2 response."
+  ]
+}

@@ -5,7 +5,13 @@
  */
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { isPodName, schemaVersionLabel } from "@cdop/schemas";
+import {
+  isPodName,
+  schemaVersionLabel,
+  loadUpstream,
+  vendoredSchemaPath,
+  POD_NAMES,
+} from "@cdop/schemas";
 import { sql } from "kysely";
 import pino from "pino";
 import type { Pool } from "pg";
@@ -60,8 +66,11 @@ async function connect(): Promise<App | undefined> {
 
 beforeAll(async () => {
   app = await connect();
-  if (!app)
+  if (!app) {
+    if (process.env.REQUIRE_DATABASE_TESTS === "1")
+      throw new Error("Seeded test database is required");
     console.warn("api.test.ts: no seeded database reachable via DATABASE_URL; skipping HTTP tests");
+  }
 });
 afterAll(async () => {
   await pool?.end();
@@ -378,7 +387,7 @@ describe("HTTP API", () => {
     expect((await get(href.replace("0.1.0", "9.0.0"))).status).toBe(404);
   });
 
-  it("serves the Round 2 draft pods as drafts, pinned apart from published CDOP", async (ctx) => {
+  it("serves all metadata pods from published v3", async (ctx) => {
     if (!app) return ctx.skip();
     const project = await hal(
       (await hal("/v2/projects?limit=1&lifecycle_stage=verified"))._embedded.projects?.[0]?._links
@@ -387,31 +396,32 @@ describe("HTTP API", () => {
     const links = project._links["cdop:document"] ?? [];
     for (const name of ["registry-metadata", "validation-metadata", "verification-metadata"]) {
       const link = links.find((d) => d.name === name);
-      expect(link?.title, name).toMatch(/\(Round 2 draft\)$/);
+      expect(link?.title, name).not.toMatch(/draft/);
       const res = await get(link?.href ?? "");
       expect(res.status, name).toBe(200);
-      expect(res.headers.get("x-cdop-schema-version")).toMatch(/^round2-draft\+[0-9a-f]{7}$/);
+      expect(res.headers.get("x-cdop-schema-version")).toMatch(/^3\.0\.0\+380aa0e$/);
     }
     const registry = await get(links.find((d) => d.name === "registry-metadata")?.href ?? "");
     expect(registry.headers.get("x-cdop-conformance")).toBe("valid");
 
     const index = await hal("/v2/schemas");
-    const drafts = index._embedded.schemas?.filter((s) => s.round === 2) ?? [];
-    expect(drafts.map((s) => s.status)).toEqual(["draft", "draft", "draft", "draft"]);
-    expect((index.round2_upstream as { ref: string }).ref).toBe("R2P-FT-Testing");
+    expect(index._embedded.schemas).toHaveLength(18);
+    expect(index._embedded.schemas?.every((s) => s.status === "published")).toBe(true);
+    expect(index).not.toHaveProperty("round2_upstream");
   });
 
-  it("serves the independently pinned Additionality schema and hypothetical example", async (ctx) => {
+  it("serves the published Additionality schema and hypothetical example", async (ctx) => {
     if (!app) return ctx.skip();
     const index = await hal("/v2/schemas");
-    expect((index.additionality_upstream as { ref: string }).ref).toBe("R2P-ST-Testing");
+    expect(index).not.toHaveProperty("additionality_upstream");
     const entry = index._embedded.schemas?.find((s) => s.pod === "additionality");
-    expect(entry?.source).toBe("additionality");
+    expect(entry?.source).toBe(1);
     expect(entry?.schema_version).toBe(schemaVersionLabel("additionality"));
-    expect(entry?.sha256).toBe("0856ceb51d2e2a77ebe7a9c27f868717accb3f76a6465829c8b52990139ebd84");
+    expect(entry?.sha256).toBe(loadUpstream().files[vendoredSchemaPath("additionality")]);
     for (const url of [
       "/v2/schemas/Additionality.schema.json",
       "/v2/drafts/additionality/example",
+      "/v2/examples/additionality",
     ]) {
       const response = await get(url);
       expect(response.status).toBe(200);
@@ -427,6 +437,32 @@ describe("HTTP API", () => {
     });
     expect(validated.status).toBe(200);
     expect(((await validated.json()) as { valid: boolean }).valid).toBe(true);
+  });
+
+  it("validates all 18 v3 examples through HTTP and exposes v3 OpenAPI components", async (ctx) => {
+    if (!app) return ctx.skip();
+    for (const pod of POD_NAMES) {
+      const response = await get(`/v2/examples/${pod}`);
+      expect(response.status, pod).toBe(200);
+      expect(response.headers.get("x-cdop-schema-version")).toBe("3.0.0+380aa0e");
+      const validation = await app.request(`/v2/validate?schema=${pod}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: await response.text(),
+      });
+      expect((await validation.json()) as unknown).toMatchObject({ valid: true });
+    }
+    const openapi = (await (await get("/v2/openapi.json")).json()) as {
+      components: { schemas: Record<string, unknown> };
+    };
+    expect(
+      Object.keys(openapi.components.schemas).filter((k) => k.startsWith("cdop.v3.")),
+    ).toHaveLength(18);
+    expect(
+      Object.keys(openapi.components.schemas).some(
+        (k) => k.startsWith("cdop.v2.") || k.startsWith("cdop.round2."),
+      ),
+    ).toBe(false);
   });
 
   it("repeats a CDOP document's schema and conformance headers on 304", async (ctx) => {

@@ -35,6 +35,8 @@ export const SCHEMA_FILES: Record<PodName, string> = {
   "validation-metadata": "Validation_Metadata.schema.json",
   "verification-metadata": "Verification_Metadata.schema.json",
   additionality: "Additionality.schema.json",
+  "methodology-metadata": "Methodology_Metadata.schema.json",
+  vvb: "VVB.schema.json",
 };
 
 export const EXAMPLE_FILES: Partial<Record<PodName, string>> = {
@@ -54,9 +56,11 @@ export const EXAMPLE_FILES: Partial<Record<PodName, string>> = {
   "validation-metadata": "validation_metadata.json",
   "verification-metadata": "verification_metadata.json",
   additionality: "additionality.json",
+  "methodology-metadata": "methodology_metadata.json",
+  vvb: "vvb.json",
 };
 
-/** Which round each pod belongs to. Round 2 pods are drafts from an upstream test branch. */
+/** Which round each pod belongs to. All served pods are published together in v3. */
 export const POD_ROUND: Record<PodName, SchemaRound> = {
   "full-list": 1,
   "location-details": 1,
@@ -70,10 +74,12 @@ export const POD_ROUND: Record<PodName, SchemaRound> = {
   "durability-permanence": 1,
   "project-finance": 1,
   "labels-certifications": 1,
-  "registry-metadata": 2,
-  "validation-metadata": 2,
-  "verification-metadata": 2,
-  additionality: 2,
+  "registry-metadata": 1,
+  "validation-metadata": 1,
+  "verification-metadata": 1,
+  additionality: 1,
+  "methodology-metadata": 1,
+  vvb: 1,
 };
 
 export const POD_NAMES = Object.keys(SCHEMA_FILES) as PodName[];
@@ -98,6 +104,8 @@ export const POD_TITLES: Record<PodName, string> = {
   "validation-metadata": "Validation Metadata",
   "verification-metadata": "Verification Metadata",
   additionality: "Additionality",
+  "methodology-metadata": "Methodology Metadata",
+  vvb: "VVB",
 };
 
 export function isPodName(value: string): value is PodName {
@@ -105,8 +113,8 @@ export function isPodName(value: string): value is PodName {
 }
 
 export const packageRoot = new URL("../", import.meta.url);
-export const schemasDir = new URL("schemas/v2/", packageRoot);
-export const examplesDir = new URL("examples/v2/", packageRoot);
+export const schemasDir = new URL("schemas/v3/", packageRoot);
+export const examplesDir = new URL("examples/v3/", packageRoot);
 export const round2SchemasDir = new URL("schemas/round2/", packageRoot);
 export const round2ExamplesDir = new URL("examples/round2/", packageRoot);
 
@@ -118,8 +126,7 @@ const UPSTREAM_FILES: Record<SchemaSource, string> = {
 
 /** Package-relative path of a pod's vendored schema, as keyed in its UPSTREAM file. */
 export function vendoredSchemaPath(pod: PodName): string {
-  if (pod === "additionality") return `schemas/additionality/${SCHEMA_FILES[pod]}`;
-  return `${POD_ROUND[pod] === 2 ? "schemas/round2" : "schemas/v2"}/${SCHEMA_FILES[pod]}`;
+  return `schemas/v3/${SCHEMA_FILES[pod]}`;
 }
 
 function schemaUrl(pod: PodName): URL {
@@ -143,12 +150,7 @@ export function loadSchemaText(pod: PodName): string {
 export function loadExample(pod: PodName): unknown {
   const file = EXAMPLE_FILES[pod];
   if (!file) throw new Error(`no upstream example for ${pod}`);
-  const dir =
-    pod === "additionality"
-      ? new URL("examples/additionality/", packageRoot)
-      : POD_ROUND[pod] === 2
-        ? round2ExamplesDir
-        : examplesDir;
+  const dir = examplesDir;
   return JSON.parse(readFileSync(new URL(file, dir), "utf8")) as unknown;
 }
 
@@ -174,5 +176,6 @@ export function schemaVersionLabel(pod?: PodName): string {
 
 /** Numeric field IDs are only meaningful within the pinned schema source and field path. */
 export function schemaSource(pod: PodName): SchemaSource {
-  return pod === "additionality" ? "additionality" : POD_ROUND[pod];
+  void pod;
+  return 1;
 }

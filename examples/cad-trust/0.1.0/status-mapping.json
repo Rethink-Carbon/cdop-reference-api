@@ -1,0 +1,47 @@
+[
+  {
+    "source": "Listed",
+    "target": "Listed",
+    "reason": "Registry listing is preserved; no validation or registration is inferred."
+  },
+  {
+    "source": "Registered",
+    "target": "Registered",
+    "reason": "Preserves the source assertion of registration; does not infer issuance."
+  },
+  {
+    "source": "Validated",
+    "target": "Validated",
+    "reason": "Validation is preserved; registration is not inferred."
+  },
+  {
+    "source": "Verified",
+    "target": null,
+    "reason": "CDOP has Verified and issuing; verification alone does not establish issuance. CAD Trust's definitions sheet omits Verified."
+  },
+  {
+    "source": "Certified",
+    "target": null,
+    "reason": "No same-named CDOP value; CAD Trust's definitions sheet omits Certified. Clarification required."
+  },
+  {
+    "source": "Completed",
+    "target": "Completed",
+    "reason": "Preserves end of project lifetime; does not infer unit retirement."
+  },
+  {
+    "source": "Withdrawn",
+    "target": "Withdrawn",
+    "reason": "Preserves withdrawal; does not substitute De-registered."
+  },
+  {
+    "source": "Inactive",
+    "target": "Inactive",
+    "reason": "Preserves inactivity; does not infer withdrawal."
+  },
+  {
+    "source": "Rejected",
+    "target": "Rejected",
+    "reason": "Preserves rejection of registration."
+  }
+]

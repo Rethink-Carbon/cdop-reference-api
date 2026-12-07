@@ -40,7 +40,9 @@ export type PodName =
   | "registry-metadata"
   | "validation-metadata"
   | "verification-metadata"
-  | "additionality";
+  | "additionality"
+  | "methodology-metadata"
+  | "vvb";
 
 /**
  * 1 = the published schema on upstream `main`. 2 = a Round 2 draft pod, vendored from an upstream
@@ -71,6 +73,7 @@ export interface FieldRecord {
   dataSource?: string;
   preIssuanceInclusion?: string;
   description?: string;
+  references?: string;
   /** Which pod files declare this path */
   pods: PodName[];
 }

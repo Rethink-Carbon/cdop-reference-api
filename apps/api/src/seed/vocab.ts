@@ -164,7 +164,7 @@ export const STANDARDS: StandardSeed[] = [
     short_code: "GS",
     crediting_program_id: "gold-standard",
     registry_id: "gold-standard",
-    unit_type_verified: "VER, CER",
+    unit_type_verified: "VER",
     vintage_period_years: 1,
     verification_schedule: { first_year: 2, interval_years: 2 },
     status_vocabulary: "gold-standard",

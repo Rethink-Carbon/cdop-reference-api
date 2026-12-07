@@ -31,6 +31,7 @@ export interface ValidationResult {
 }
 
 export const CDOP_ANNOTATION_KEYWORDS = [
+  "x-cdop-references",
   "x-cdop-field-id",
   "x-cdop-field-path",
   "x-cdop-cardinality",
