@@ -36,7 +36,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "CAD Trust warehouse identity. No evidence establishes this as the globally unique CDOP project ID."
+      "note": "This identifies the record in CAD Trust. We have not confirmed that it can also serve as the global CDOP project ID."
     },
     {
       "sourceField": "status",
@@ -46,7 +46,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Same-name mapping to Registered; agreement on lifecycle semantics is still needed."
+      "note": "Both use the word Registered. We still need to check that it means the same thing in each system."
     },
     {
       "sourceField": "statusDate",
@@ -66,7 +66,7 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "Name only. No contact details, organisation ID or address are established."
+      "note": "The source gives a name but no contact details, organisation ID or address."
     },
     {
       "sourceField": "location.country",
@@ -86,7 +86,7 @@
       "decision": "Normalised",
       "emitted": true,
       "fieldValid": true,
-      "note": "India → ISO alpha-3 IND. Explicit country lookup; not a source-provided code."
+      "note": "We looked up the ISO country code IND for India. The source only supplies the country name."
     },
     {
       "sourceField": "location.region",
@@ -126,7 +126,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "Asia Carbon Institute is in this enum. Treating the dashboard standard as the issuing program needs confirmation; the program ID is absent."
+      "note": "Asia Carbon Institute is in the CDOP program list. We need to check that the dashboard’s standard means the issuing program. The program ID is also missing."
     },
     {
       "sourceField": "standard",
@@ -136,7 +136,7 @@
       "decision": "Blocked by vocabulary",
       "emitted": false,
       "fieldValid": false,
-      "note": "Asia Carbon Institute is absent from the registry-name enum. Do not substitute another registry."
+      "note": "Asia Carbon Institute is not in the CDOP registry list, so we have left this field empty."
     },
     {
       "sourceField": "methodology",
@@ -156,7 +156,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "Candidate D35 category matches the wording. Confirm the classification; activity and mitigation type remain unknown."
+      "note": "D35 looks like a possible match, but we need to check the classification. The activity and mitigation type are also missing."
     },
     {
       "sourceField": "description",
@@ -166,7 +166,7 @@
       "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "JSON null: no project description supplied. Do not manufacture one from the title."
+      "note": "No description was supplied. We have left it blank rather than writing one from the title."
     },
     {
       "sourceField": "type",
@@ -176,7 +176,7 @@
       "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "Literal string NULL is a missing-value marker, not a project type."
+      "note": "The source says NULL, so the project type is missing."
     },
     {
       "sourceField": "tags",
@@ -186,7 +186,7 @@
       "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "JSON null; no tags to translate."
+      "note": "No tags were supplied."
     },
     {
       "sourceField": "coveredByNdc",
@@ -206,7 +206,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Parse into a supporting GeoJSON point. CDOP GIS geometry_type allows Polygon/MultiPolygon; a point cannot establish the project boundary or area."
+      "note": "We saved the coordinates as a GeoJSON point. CDOP requires a Polygon or MultiPolygon here. The point does not show the project boundary or area."
     },
     {
       "sourceField": "coBenefits",
@@ -216,7 +216,7 @@
       "decision": "No records supplied",
       "emitted": false,
       "fieldValid": null,
-      "note": "Empty array means no co-benefit records in this snapshot, not proof the project has no benefits."
+      "note": "The saved record has no co-benefit entries. We do not know whether any are recorded elsewhere."
     },
     {
       "sourceField": "validation.body",
@@ -226,7 +226,7 @@
       "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "Literal NULL: no validation organisation established."
+      "note": "The source says NULL, so we do not know which organisation carried out validation."
     },
     {
       "sourceField": "validation.date",
@@ -236,7 +236,7 @@
       "decision": "Unresolved meaning",
       "emitted": false,
       "fieldValid": null,
-      "note": "A timestamp appears without a validation body, event ID, report or outcome. Do not claim a completed validation from this alone."
+      "note": "There is a date, but no validation organisation, event ID, report or result. The date alone does not tell us whether validation was completed."
     },
     {
       "sourceField": "validation.verifications",
@@ -246,7 +246,7 @@
       "decision": "No records supplied",
       "emitted": false,
       "fieldValid": null,
-      "note": "No verification events supplied. Do not invent an audit or credential."
+      "note": "No verification events or credentials were supplied."
     },
     {
       "sourceField": "units.estimated",
@@ -256,7 +256,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+      "note": "The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file."
     },
     {
       "sourceField": "units.issued",
@@ -266,7 +266,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+      "note": "The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file."
     },
     {
       "sourceField": "units.retired",
@@ -276,7 +276,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+      "note": "The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file."
     },
     {
       "sourceField": "units.available",
@@ -286,7 +286,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Dashboard aggregate is 0. Preserve it as reported; it does not establish event-level quantities, serial-number blocks, vintages or a completed estimate."
+      "note": "The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file."
     },
     {
       "sourceField": "units.unitMetric",
@@ -306,7 +306,7 @@
       "decision": "No records supplied",
       "emitted": false,
       "fieldValid": null,
-      "note": "No records supplied in this snapshot; absence is not proof none exist elsewhere."
+      "note": "The saved record has no entries here. There may be records elsewhere."
     },
     {
       "sourceField": "documents",
@@ -316,7 +316,7 @@
       "decision": "No records supplied",
       "emitted": false,
       "fieldValid": null,
-      "note": "No records supplied in this snapshot; absence is not proof none exist elsewhere."
+      "note": "The saved record has no entries here. There may be records elsewhere."
     },
     {
       "sourceField": "watchlists",
@@ -326,7 +326,7 @@
       "decision": "No records supplied",
       "emitted": false,
       "fieldValid": null,
-      "note": "No watchlist records supplied; retain source-only context."
+      "note": "No watchlist records were supplied. The empty list is kept in the source file."
     }
   ],
   "derivedFields": [
@@ -339,35 +339,35 @@
   "missingInformation": [
     [
       "Global project identity",
-      "Agree/obtain project.project_id and propagate it to entity joins. Neither source identifier is automatically a global CDOP ID."
+      "We need an agreed global project ID to link the CDOP records. We cannot assume either ID in the source is suitable."
     ],
     [
       "Registry and program",
-      "Obtain controlled registry_id and crediting_program_id; confirm the program interpretation and add/agree ACI in the registry-name vocabulary."
+      "We need the registry and crediting program IDs, and confirmation that the source standard refers to the crediting program. Asia Carbon Institute also needs to be added to the CDOP registry list."
     ],
     [
       "Dates and history",
-      "Obtain actual registration date, registration history and confirmed status semantics. The snapshot date and status timestamp cannot substitute."
+      "We need the registration date and history, and confirmation of what Registered means in the source. The date we saved the record and the status date do not tell us when the project was registered."
     ],
     [
       "Project and methodology",
-      "Obtain description, activity/mitigation type, approved methodology ID/name/version and methodology-use history."
+      "We need a project description, the activity and mitigation type, and the methodology ID, name, version and history."
     ],
     [
-      "Location evidence",
-      "Obtain a project boundary GIS file, its provenance and validity dates. The supplied point is insufficient."
+      "Project boundary",
+      "We need a file showing the project boundary, where it came from and when it applies. The supplied coordinates only give us a point."
     ],
     [
       "Assessment and audit evidence",
-      "Obtain additionality assessment, validation/verification records, VVB details and reports where applicable."
+      "We need the additionality assessment and any validation or verification records, including the organisations involved and their reports."
     ],
     [
       "Credits and finance",
-      "Obtain estimates, issuances, unit blocks, vintages, co-benefit and agreement information where applicable. Do not turn empty arrays or zero counters into fabricated records."
+      "We need any estimates, credit issuances, unit blocks, vintages, co-benefits and agreements that apply. Empty lists and zero counts do not give us enough information to create these records."
     ],
     [
-      "Source contract",
-      "This is a captured dashboard /api/v1 response, not a confirmed CAD Trust v2 API response. Confirm that contract before calling this a complete standards mapping."
+      "CAD Trust API version",
+      "The record came from the dashboard’s /api/v1 endpoint. We still need to check it against the CAD Trust v2 API before treating this as a full comparison of the standards."
     ]
   ],
   "validation": {
