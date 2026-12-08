@@ -4,9 +4,13 @@ This file is the numbered record of every point where the CDOP schema could not 
 
 The register is served by the API at `/rels/feedback` and to MCP clients as the `cdop://feedback` resource.
 
-## Current position: 7 December 2026
+## Synthetic demo update: 8 December 2026
 
-Published **v3.0.0** is now the reference API branch’s served contract. The hosted demo has not yet been redeployed. The [December review](docs/reviews/v3-2026-12-07.md) and [reproducible results](docs/reviews/v3-2026-12-07.json) cover all 18 new examples and targeted Registry/Verification probes. WCC and WCU/PCU support are fixed upstream. Verification credential issuer is required again, superseding the November draft improvement. The counts and per-entry labels below describe the earlier served baseline, not a full v3 closure audit.
+Demo exports now fill missing v3 requirements with explicitly labelled synthetic examples, documented field by field in an alternate manifest (`example_data=1`). This covers illustrative additionality, audit outcomes, credentials and label metadata. It does not resolve the source-evidence concerns in 005, 029, 035, 039 or 042. The original projection (`examples=0`) and real CAD Trust mapping still expose these gaps. No upstream schema was relaxed. Unit histories now derive v3 `Deposited` / `Pending Payment` from canonical state/reason instead of emitting the old combined labels; existing stored rows need no reseed. See [ADR 0017](docs/adr/0017-synthetic-v3-examples.md).
+
+## Migration position: 7 December 2026
+
+Published **v3.0.0** is now the reference API branch’s served contract. The v3 migration was subsequently deployed after PR 8 merged. The [December review](docs/reviews/v3-2026-12-07.md) and [reproducible results](docs/reviews/v3-2026-12-07.json) cover all 18 new examples and targeted Registry/Verification probes. WCC and WCU/PCU support are fixed upstream. Verification credential issuer is required again, superseding the November draft improvement. The counts and per-entry labels below describe the earlier served baseline, not a full v3 closure audit.
 
 ### Migration recheck, 7 December
 

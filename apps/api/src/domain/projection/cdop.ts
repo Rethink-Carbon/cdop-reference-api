@@ -15,12 +15,16 @@ import {
   type ValidationResult,
 } from "@cdop/schemas";
 import type { ProjectAggregate, UnitBlock } from "../../seed/aggregate.js";
+import { cdopUnitStatus } from "../lifecycle/units.js";
 import { SDG_NAMES } from "../../seed/vocab.js";
 import { documentUrl, geoFileUrl, type ProjectionContext } from "./context.js";
 import { buildMetadata, selectVerification } from "./metadata.js";
+import { completeExample, type ExampleData } from "./example-data.js";
 import { buildAdditionality } from "./additionality.js";
 
 export interface ProjectionOptions {
+  /** Explicit synthetic demo completion; never enable for real source mappings. */
+  exampleData?: boolean;
   /** Which block to render as `unit`/`vintage` (default: most recently issued active/pending block). */
   unitId?: string | undefined;
   /** Fill required-but-unavailable fields with flagged placeholders so the document validates. */
@@ -31,6 +35,7 @@ export interface ProjectionOptions {
 
 export interface ProjectionResult {
   pod: PodName;
+  exampleData?: ExampleData;
   document: Record<string, unknown>;
   /** Sections/fields the source data could not supply (informational, also sent as a header). */
   missing: string[];
@@ -542,7 +547,11 @@ export function buildFullList(
         }),
       ],
       status: block.history.map((h) =>
-        compact({ status: h.cdop_status, status_reason: h.reason, is_current: h.is_current }),
+        compact({
+          status: cdopUnitStatus(h.to_state, h.reason),
+          status_reason: h.reason,
+          is_current: h.is_current,
+        }),
       ),
       credit_block: [
         {
@@ -955,6 +964,11 @@ export function buildPodDocument(
   pod: PodName,
   opts: ProjectionOptions = {},
 ): ProjectionResult {
+  if (opts.exampleData) {
+    const raw = buildPodDocument(agg, ctx, pod, { ...opts, exampleData: false, strict: false });
+    const completed = completeExample(raw.document, pod, agg);
+    return { ...raw, ...completed, missing: [], placeholders: [] };
+  }
   const full = buildFullList(agg, ctx, opts);
   if (pod === "full-list") return full;
   const schema = loadSchema(pod);

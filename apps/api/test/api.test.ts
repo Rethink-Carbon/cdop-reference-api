@@ -338,6 +338,30 @@ describe("HTTP API", () => {
     );
   });
 
+  it("labels unit exports and links to the matching additions manifest", async (ctx) => {
+    if (!app) return ctx.skip();
+    const first = (await hal("/v2/units?limit=1"))._embedded.units?.[0];
+    expect(first).toBeDefined();
+    const href = `/v2/units/${first?.id}/cdop/full-list`;
+    const response = await get(href);
+    expect(response.status).toBe(200);
+    expect(response.headers.get("x-cdop-conformance")).toBe("valid");
+    expect(response.headers.get("x-cdop-data-classification")).toBe("synthetic");
+    expect(response.headers.get("link")).toContain("example_data=1");
+    const manifestResponse = await get(`${href}?example_data=1`);
+    const manifest = (await manifestResponse.json()) as {
+      document: unknown;
+      validation: { valid: boolean };
+      example_data: { additions: unknown[] };
+    };
+    expect(manifest.document).toEqual(await response.json());
+    expect(manifest.validation.valid).toBe(true);
+    expect(manifest.example_data.additions.length).toBeGreaterThan(0);
+    expect(manifestResponse.headers.get("etag")).not.toBe(response.headers.get("etag"));
+    const raw = await get(`${href}?examples=0`);
+    expect(raw.headers.get("x-cdop-conformance")).toMatch(/^invalid/);
+  });
+
   it("walks root -> project -> every CDOP document, each labelled with its conformance", async (ctx) => {
     if (!app) return ctx.skip();
     const project = await hal(
@@ -354,7 +378,29 @@ describe("HTTP API", () => {
       );
       expect(res.headers.get("link")).toContain('rel="describedby"');
       const conformance = res.headers.get("x-cdop-conformance") ?? "";
-      expect(conformance, d.name).toMatch(/^(valid|invalid; )/);
+      expect(conformance, d.name).toBe("valid");
+      expect(res.headers.get("x-cdop-data-classification")).toBe("synthetic");
+      const labelled = await get(`${d.href}?example_data=1`);
+      const manifest = (await labelled.json()) as {
+        document: unknown;
+        validation: { valid: boolean };
+        example_data: { classification: string; additions: unknown[] };
+      };
+      expect(manifest.validation.valid).toBe(true);
+      expect(manifest.example_data.classification).toBe("synthetic");
+      expect(manifest.document).toEqual(await res.json());
+      expect(labelled.headers.get("etag")).not.toBe(res.headers.get("etag"));
+      const cached = await get(`${d.href}?example_data=1`, {
+        "if-none-match": labelled.headers.get("etag") ?? "",
+      });
+      expect(cached.status).toBe(304);
+      expect(cached.headers.get("x-cdop-data-classification")).toBe("synthetic");
+      if (d.name === "full-list") {
+        expect(manifest.example_data.additions.length).toBeGreaterThan(0);
+        const raw = await get(`${d.href}?examples=0`);
+        expect(raw.headers.get("x-cdop-conformance")).toMatch(/^invalid/);
+        expect(raw.headers.get("etag")).not.toBe(res.headers.get("etag"));
+      }
       expect(conformance, d.name).not.toContain("unexplained");
     }
   });

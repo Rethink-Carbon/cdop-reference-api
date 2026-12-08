@@ -4,7 +4,7 @@
     "title": "CDOP reference API",
     "version": "0.1.0",
     "summary": "Reference implementation of an API for the Carbon Data Open Protocol (CDOP)",
-    "description": "HAL + HAL-FORMS hypermedia over the CDOP v3 entity model, with schema-pure CDOP documents per pod, a CloudEvents stream and an MCP server.\n\nBuilt and run by [Rethink Carbon](https://rethinkcarbon.co.uk). It implements the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol), the open, multi-stakeholder schema that standardises data about carbon crediting projects and carbon credits.\n\nEmbedded CDOP schema version: **[3.0.0+380aa0e](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/380aa0eac27876405efde5eac9d52b1408c62182/json_schema)** (vendored verbatim from the [CDOP repository](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) under `components.schemas.cdop.v3.*`).\n\nAll 18 pods use published CDOP v3.0.0, including Additionality, Registry, Methodology, Validation, Verification and VVB. Missing assessment evidence is reported as non-conformance; it is never inferred from lifecycle status.\n\nEvery response carries `X-API-Version` and `X-CDOP-Schema-Version`; the API major (`/v2`) is independent of the schema version.\n\n**[Open the visual explorer](/atlas/)**: every project and registry account on a map, with status histories, issuances, units, documents and charts. It is built only on the public endpoints documented here.\n\nLicences of the third-party code and data this service serves, including this page: [/licenses](/licenses).",
+    "description": "HAL + HAL-FORMS hypermedia over the CDOP v3 entity model, with schema-pure CDOP documents per pod, a CloudEvents stream and an MCP server.\n\nBuilt and run by [Rethink Carbon](https://rethinkcarbon.co.uk). It implements the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol), the open, multi-stakeholder schema that standardises data about carbon crediting projects and carbon credits.\n\nEmbedded CDOP schema version: **[3.0.0+380aa0e](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/380aa0eac27876405efde5eac9d52b1408c62182/json_schema)** (vendored verbatim from the [CDOP repository](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) under `components.schemas.cdop.v3.*`).\n\nAll 18 pods use published CDOP v3.0.0, including Additionality, Registry, Methodology, Validation, Verification and VVB. Synthetic demo documents include explicitly labelled schema-completion examples. Use example_data=1 to inspect exact additions, or examples=0 to view the uncompleted aggregate. Schema validity does not establish evidence or audit completion.\n\nEvery response carries `X-API-Version` and `X-CDOP-Schema-Version`; the API major (`/v2`) is independent of the schema version.\n\n**[Open the visual explorer](/atlas/)**: every project and registry account on a map, with status histories, issuances, units, documents and charts. It is built only on the public endpoints documented here.\n\nLicences of the third-party code and data this service serves, including this page: [/licenses](/licenses).",
     "license": {
       "name": "MIT",
       "url": "https://opensource.org/licenses/MIT"
@@ -21809,7 +21809,7 @@
           "CDOP documents"
         ],
         "summary": "CDOP document for a project",
-        "description": "A schema-pure document validating against the named CDOP pod. `unit`/`vintage` sections use the block given by `unit_id` (default: most recent). `strict=1` fills required-but-unpublished fields with flagged placeholders. Conformance is reported in the X-CDOP-Conformance header.\n\nAll 18 pods use published CDOP v3.0.0. Additionality reports missing assessment evidence without inventing results. Full List contains all validation and verification events. Verification Metadata describes one event selected by verification_id (default: latest completed), and returns 404 if there is no event.",
+        "description": "A schema-pure document validating against the named CDOP pod. `unit`/`vintage` sections use the block given by `unit_id` (default: most recent). Synthetic examples are added by default. `example_data=1` returns a field-by-field additions manifest alongside the document; `examples=0` disables completion. `strict=1` retains its legacy placeholder behaviour only when examples=0. Conformance is reported in the X-CDOP-Conformance header.\n\nAll 18 pods use published CDOP v3.0.0. Additionality contains an explicitly labelled illustrative assessment, not a real determination. Full List contains all validation and verification events. Verification Metadata describes one event selected by verification_id (default: latest completed), and returns 404 if there is no event.",
         "parameters": [
           {
             "schema": {
@@ -21869,6 +21869,26 @@
             },
             "required": false,
             "name": "strict",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Default: labelled synthetic completion; 0 returns the uncompleted aggregate projection"
+            },
+            "required": false,
+            "description": "Default: labelled synthetic completion; 0 returns the uncompleted aggregate projection",
+            "name": "examples",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "1 returns document, validation and a field-by-field synthetic additions manifest"
+            },
+            "required": false,
+            "description": "1 returns document, validation and a field-by-field synthetic additions manifest",
+            "name": "example_data",
             "in": "query"
           }
         ],
@@ -22456,6 +22476,22 @@
             },
             "required": false,
             "name": "strict",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "examples",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": false,
+            "name": "example_data",
             "in": "query"
           }
         ],

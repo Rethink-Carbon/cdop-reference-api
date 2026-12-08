@@ -6,8 +6,8 @@ export type CdopUnitStatus =
   | "Active"
   | "On Hold"
   | "Pending Transfer"
-  | "Accepted Pending Payment"
-  | "Deposited Released"
+  | "Pending Payment"
+  | "Deposited"
   | "Retired"
   | "Cancelled";
 
@@ -134,10 +134,10 @@ export function cdopUnitStatus(state: UnitState, reason?: string | null): CdopUn
       return "Active";
     case "on_hold":
       if (reason === "pending_transfer") return "Pending Transfer";
-      if (reason === "accepted_pending_payment") return "Accepted Pending Payment";
+      if (reason === "accepted_pending_payment") return "Pending Payment";
       return "On Hold";
     case "buffer":
-      return "Deposited Released";
+      return "Deposited";
     case "retired":
       return "Retired";
     case "cancelled":
