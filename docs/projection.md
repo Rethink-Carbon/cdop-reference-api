@@ -27,8 +27,14 @@ Full List contains all observed audit events. The standalone Verification Metada
 
 Registry history contains only the current association available in the aggregate. Listing dates do not replace missing registration dates. Local `modified_at` is not presented as the source registry's update watermark. Transfer history remains a separate worked proposal until stored source history exists.
 
-## Missing evidence and strict mode
+## Synthetic demo completion and raw evidence
 
-The default document contains known facts. `X-CDOP-Conformance` reports validation failures, missing paths and feedback references. `?strict=1` adds supported, explicitly flagged placeholders; it is not a guarantee of validity. Neither mode manufactures additionality assessments, completed audit outcomes, accreditation expiry or potential compliance eligibility. Required unknown values can make Full List invalid even when its individual sections are correctly mapped.
+The HTTP demo adds reviewed synthetic values only where required fields are missing. Free-text values say `SYNTHETIC EXAMPLE`; illustrative evidence URLs use `example.invalid` and credential IDs use `did:example`. Constrained dates, quantities and enums are identified by JSON Pointer in the manifest returned by `?example_data=1`. The envelope contains `document`, its `validation` result and `example_data`; it is not itself a CDOP pod. The ordinary response remains schema-pure.
 
-Tests cover seven seeded standards, every pod and both modes, all 18 official examples, join stability, audit selection, unknown dates and label separation. PostgreSQL-backed HTTP tests exercise discovery, documents and validation. Historical v2/draft reviews remain archived; [ADR 0016](adr/0016-published-v3.md) describes the migration decisions.
+Every response has `X-CDOP-Data-Classification: synthetic`, an additions count and an alternate `Link` to the manifest. Atlas links to it beside each export. The completion profile is versioned in the ETag. Existing values and lifecycle states are preserved. Dates, quantities and reports on pending audits are illustrative only, not evidence that an audit completed. Additionality includes an explicitly hypothetical funding-gap assessment. No new fields are added to the upstream schemas.
+
+Use `?examples=0` for the underlying projection described above. Its missing evidence remains visible in `X-CDOP-Conformance`. With `examples=0`, legacy `strict=1` adds supported placeholders but does not guarantee validity. Real CAD Trust mapping and historical proposals never enable synthetic completion.
+
+Unit status is derived from each history row's canonical state and reason, including rows already stored in the database: buffer maps to v3 `Deposited`, and an accepted payment hold maps to `Pending Payment`. Reasons and history are retained. No reseed is needed.
+
+Tests validate all 370 seeded projects across all applicable pods, all unit blocks and individual verification selections; every inserted value is accounted for and removing additions restores the raw document. PostgreSQL-backed HTTP tests exercise discovery, validation, labels, manifests and cache variants. See [ADR 0017](adr/0017-synthetic-v3-examples.md).

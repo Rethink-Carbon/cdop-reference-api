@@ -320,15 +320,15 @@ A transfer changes the owner and MAY split the block; a split returns the new bl
 
 ### 9.2 Projection onto CDOP `unit.status`
 
-| Canonical state    | `state_reason`             | CDOP `status`            |
-| ------------------ | -------------------------- | ------------------------ |
-| pending, active    | any                        | Active                   |
-| on_hold            | `pending_transfer`         | Pending Transfer         |
-| on_hold            | `accepted_pending_payment` | Accepted Pending Payment |
-| on_hold            | other                      | On Hold                  |
-| buffer             | any                        | Deposited Released       |
-| retired            | any                        | Retired                  |
-| cancelled, expired | any                        | Cancelled                |
+| Canonical state    | `state_reason`             | CDOP `status`    |
+| ------------------ | -------------------------- | ---------------- |
+| pending, active    | any                        | Active           |
+| on_hold            | `pending_transfer`         | Pending Transfer |
+| on_hold            | `accepted_pending_payment` | Pending Payment  |
+| on_hold            | other                      | On Hold          |
+| buffer             | any                        | Deposited        |
+| retired            | any                        | Retired          |
+| cancelled, expired | any                        | Cancelled        |
 
 ### 9.3 Cross-walk to the CAD Trust picklist
 

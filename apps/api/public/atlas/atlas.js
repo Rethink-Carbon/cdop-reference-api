@@ -1349,7 +1349,7 @@ async function projectDetail(id, tab, ctx) {
       );
     body = section(
       "CDOP documents",
-      "Each pod is a schema-pure CDOP document for this project. The API validates it against the vendored schema named in the Schema column and reports the result in X-CDOP-Conformance, citing the schema feedback register entry behind each error. All 18 pods use the published CDOP v3.0.0 release. Missing assessment evidence is reported as non-conformance.",
+      "Each pod is a schema-pure CDOP document for this project. The API validates it against the vendored schema named in the Schema column and reports the result in X-CDOP-Conformance, citing the schema feedback register entry behind each error. All 18 pods use the published CDOP v3.0.0 release. These are synthetic examples, not evidence. Missing required fields are filled with labelled demonstration values; audit lifecycle states are unchanged. Use the example-data links for exact additions, or examples=0 for the uncompleted export.",
       h(
         "div",
         { class: "table-wrap" },
@@ -1358,7 +1358,7 @@ async function projectDetail(id, tab, ctx) {
             { label: "Pod" },
             { label: "Schema", nowrap: true },
             { label: "Result" },
-            { label: "Register entries" },
+            { label: "Example data / feedback" },
           ],
           results.map(({ pod, status, conformance, schema }) => {
             const valid = conformance.startsWith("valid");
@@ -1379,23 +1379,27 @@ async function projectDetail(id, tab, ctx) {
                   ? h(
                       "span",
                       { class: "ok" },
-                      pod.name === "additionality" ? "✓ schema valid · not assessed" : "✓ valid",
+                      pod.name === "additionality"
+                        ? "✓ schema valid · synthetic example"
+                        : "✓ valid",
                     )
                   : h(
                       "span",
                       { class: "bad" },
                       `✗ ${detail.errors ?? "?"} error${detail.errors === "1" ? "" : "s"}`,
                     ),
-              detail.ref
-                ? detail.ref
-                    .split(",")
-                    .map((r, i) => [
-                      i ? ", " : "",
-                      h("a", { href: "/rels/feedback", target: "_blank", rel: "noopener" }, r),
-                    ])
-                : detail.missing
-                  ? `missing ${detail.missing}`
-                  : "",
+              valid
+                ? external(local(pod.href) + "?example_data=1", "View synthetic additions")
+                : detail.ref
+                  ? detail.ref
+                      .split(",")
+                      .map((r, i) => [
+                        i ? ", " : "",
+                        h("a", { href: "/rels/feedback", target: "_blank", rel: "noopener" }, r),
+                      ])
+                  : detail.missing
+                    ? `missing ${detail.missing}`
+                    : "",
             ];
           }),
         ),
@@ -1511,7 +1515,7 @@ async function projectDetail(id, tab, ctx) {
         h(
           "p",
           {},
-          "Explore the published v3 schema. Project data contains known facts only; additionality has not been assessed. The worked example is hypothetical.",
+          "Explore the published v3 schema. Demo exports include a labelled, hypothetical additionality assessment. It illustrates the required fields and is not evidence about a real project.",
         ),
         h(
           "div",

@@ -1,3 +1,4 @@
+import { EXAMPLE_PROFILE, EXAMPLE_WARNING } from "../domain/projection/example-data.js";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import { createRoute } from "@hono/zod-openapi";
 import { mount } from "../http/mount.js";
@@ -393,7 +394,7 @@ export function registerProjectRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): 
       tags: ["CDOP documents"],
       summary: "CDOP document for a project",
       description:
-        "A schema-pure document validating against the named CDOP pod. `unit`/`vintage` sections use the block given by `unit_id` (default: most recent). `strict=1` fills required-but-unpublished fields with flagged placeholders. Conformance is reported in the X-CDOP-Conformance header.\n\nAll 18 pods use published CDOP v3.0.0. Additionality reports missing assessment evidence without inventing results. Full List contains all validation and verification events. Verification Metadata describes one event selected by verification_id (default: latest completed), and returns 404 if there is no event.",
+        "A schema-pure document validating against the named CDOP pod. `unit`/`vintage` sections use the block given by `unit_id` (default: most recent). Synthetic examples are added by default. `example_data=1` returns a field-by-field additions manifest alongside the document; `examples=0` disables completion. `strict=1` retains its legacy placeholder behaviour only when examples=0. Conformance is reported in the X-CDOP-Conformance header.\n\nAll 18 pods use published CDOP v3.0.0. Additionality contains an explicitly labelled illustrative assessment, not a real determination. Full List contains all validation and verification events. Verification Metadata describes one event selected by verification_id (default: latest completed), and returns 404 if there is no event.",
       request: {
         params: z.object({
           id: z.string().openapi({ param: { name: "id", in: "path" } }),
@@ -405,6 +406,18 @@ export function registerProjectRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): 
           unit_id: z.string().optional(),
           verification_id: z.string().optional(),
           strict: z.string().optional(),
+          examples: z
+            .string()
+            .optional()
+            .describe(
+              "Default: labelled synthetic completion; 0 returns the uncompleted aggregate projection",
+            ),
+          example_data: z
+            .string()
+            .optional()
+            .describe(
+              "1 returns document, validation and a field-by-field synthetic additions manifest",
+            ),
         }),
       },
       responses: {
@@ -434,6 +447,7 @@ export function registerProjectRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): 
             : `Project ${id} has no verification event, so it has no Verification Metadata document`,
         );
       const result = buildPodDocument(agg, ctx, pod, {
+        exampleData: q.examples !== "0",
         unitId: q.unit_id,
         verificationId: q.verification_id,
         strict: q.strict === "1" || q.strict === "true",
@@ -442,16 +456,35 @@ export function registerProjectRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): 
       const schemaVersion = POD_ROUND[pod] === 2 ? schemaVersionLabel(pod) : deps.schemaVersion;
       // The schema label is part of the ETag so re-vendoring a schema invalidates cached copies.
       const etag = strongEtag(
-        `${await currentVersion(deps, id)}-${pod}-${q.unit_id ?? ""}-${q.verification_id ?? ""}-${q.strict ?? ""}-${schemaVersion}`,
+        `${await currentVersion(deps, id)}-${pod}-${q.unit_id ?? ""}-${q.verification_id ?? ""}-${q.strict ?? ""}-${schemaVersion}-${EXAMPLE_PROFILE}-${q.examples ?? "1"}-${q.example_data ?? "0"}`,
       );
+      const provenanceUrl = new URL(c.req.url);
+      provenanceUrl.searchParams.set("example_data", "1");
       const headers = {
-        link: `<${linker.url(`/v2/schemas/${SCHEMA_FILES[pod]}`)}>; rel="describedby"; type="application/schema+json", <${linker.url(`/v2/projects/${id}`)}>; rel="up"`,
+        "x-cdop-data-classification": "synthetic",
+        "x-cdop-example-additions": String(result.exampleData?.additions.length ?? 0),
+        link: `<${provenanceUrl.toString()}>; rel="alternate"; title="Synthetic example additions", <${linker.url(`/v2/schemas/${SCHEMA_FILES[pod]}`)}>; rel="describedby"; type="application/schema+json", <${linker.url(`/v2/projects/${id}`)}>; rel="up"`,
         "x-cdop-schema-version": schemaVersion,
         "x-cdop-conformance": conformanceHeader(validation, result),
       };
       const nm = notModified(c, etag, headers);
       if (nm) return nm;
-      return json(c, result.document, 200, { etag, ...headers });
+      return json(
+        c,
+        q.example_data === "1"
+          ? {
+              document: result.document,
+              validation,
+              example_data: result.exampleData ?? {
+                classification: "synthetic",
+                warning: EXAMPLE_WARNING,
+                additions: [],
+              },
+            }
+          : result.document,
+        200,
+        { etag, ...headers },
+      );
     },
   );
 

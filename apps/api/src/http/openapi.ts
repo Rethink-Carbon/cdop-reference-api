@@ -19,7 +19,7 @@ export function openApiConfig(deps: AppDeps) {
         "",
         `Embedded CDOP schema version: **[${deps.schemaVersion}](${CDOP_SCHEMA_TREE_URL})** (vendored verbatim from the [CDOP repository](${CDOP_REPO_URL}) under \`components.schemas.cdop.v3.*\`).`,
         "",
-        "All 18 pods use published CDOP v3.0.0, including Additionality, Registry, Methodology, Validation, Verification and VVB. Missing assessment evidence is reported as non-conformance; it is never inferred from lifecycle status.",
+        "All 18 pods use published CDOP v3.0.0, including Additionality, Registry, Methodology, Validation, Verification and VVB. Synthetic demo documents include explicitly labelled schema-completion examples. Use example_data=1 to inspect exact additions, or examples=0 to view the uncompleted aggregate. Schema validity does not establish evidence or audit completion.",
         "",
         "Every response carries `X-API-Version` and `X-CDOP-Schema-Version`; the API major (`/v2`) is independent of the schema version.",
         "",

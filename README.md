@@ -94,13 +94,13 @@ curl -s -X POST "http://localhost:3000/v2/validate?schema=full-list" \
   -H 'content-type: application/json' --data @full-list.json | jq '{valid, errors: (.errors | length)}'
 ```
 
-The result depends on the project. v2.1.0 makes `compliance_market_id` optional, so voluntary-market projects can now validate without fabricated compliance membership. Remaining gaps include absent required sections (`CDOP-FB-005`), pending audit outcomes and missing assessment evidence. The `X-CDOP-Conformance` header names the register entries behind failures. Add `?strict=1` to fill supported required-but-unpublished sections with flagged placeholders:
+The synthetic demo exports validate against v3 by default. Missing required values are supplied as explicitly labelled examples, not evidence. The `X-CDOP-Data-Classification: synthetic` header and Atlas labels identify the demo data. Follow the alternate `Link`, or append `?example_data=1`, to inspect every added field with its JSON Pointer and value:
 
 ```bash
-ESTIMATIONS=$(curl -s "$PROJECT" | jq -r '._links["cdop:document"][] | select(.name == "estimations") | .href')
-curl -s "$ESTIMATIONS?strict=1" | curl -s -X POST "http://localhost:3000/v2/validate?schema=estimations" \
-  -H 'content-type: application/json' --data @- | jq '{valid}'
+curl -s "$FULL_LIST?example_data=1" | jq '.example_data'
 ```
+
+Use `?examples=0` to inspect the original projection and its unresolved evidence gaps. Legacy `strict=1` placeholders are available with `examples=0`; they do not guarantee conformance.
 
 A longer walkthrough, including `If-None-Match`, the URN resolver, HAL-FORMS templates and problem details, is in [docs/hateoas-tour.md](docs/hateoas-tour.md).
 
@@ -124,7 +124,7 @@ The 18 published schemas and examples are vendored verbatim in `packages/cdop-sc
 - `pnpm cdop:drift --ref main` compares upstream main with the served pin.
 - `pnpm cdop:v3:check`, `pnpm cad-trust:check` and `pnpm proposals:check` reproduce the worked examples.
 
-All 18 published examples validate. Tests project seven standards through all 18 pods in default and strict modes and reject undeclared output fields, even where upstream allows additional properties. Missing evidence remains visible in `X-CDOP-Conformance`: pending audits lack final outcomes, credential issuers are unknown, and the demo has no additionality assessment. Strict mode labels supported placeholders; it does not invent assessment conclusions or completed audits.
+All 18 published examples validate. Tests validate all 370 synthetic projects across all applicable pods and every unit block and selected verification event. Demo exports include explicit synthetic additions for missing required fields; these are documented in the alternate manifest and never overwrite existing source values. Pending lifecycle states remain unchanged: illustrative dates and quantities do not establish completed audits. Raw exports (`examples=0`) and the real CAD Trust mapping retain their missing evidence. See [ADR 0017](docs/adr/0017-synthetic-v3-examples.md).
 
 The old v2.1.0 and draft files remain archived for historical reviews, not as separately served contracts. See [projection details](docs/projection.md) and [ADR 0016](docs/adr/0016-published-v3.md) for the breaking document changes and identifier mapping.
 
@@ -137,7 +137,7 @@ X-CDOP-Schema-Version: 3.0.0+380aa0e
 X-API-Version: 0.1.0
 ```
 
-All 18 pods carry the same published schema header. The `/v2` route prefix is retained; clients must use the schema header when interpreting CDOP documents. This release changes document fields and nesting. `X-CDOP-Conformance` reports missing values and flagged placeholders in both default and strict modes.
+All 18 pods carry the same published schema header. The `/v2` route prefix is retained; clients must use the schema header when interpreting CDOP documents. This release changes document fields and nesting. `X-CDOP-Conformance` reports validation of the document; synthetic provenance is reported separately. Schema validity does not verify the claims.
 
 ## Self-hosted UIs and optional external services
 

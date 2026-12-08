@@ -1,3 +1,4 @@
+import { EXAMPLE_PROFILE, EXAMPLE_WARNING } from "../domain/projection/example-data.js";
 import type { OpenAPIHono } from "@hono/zod-openapi";
 import { createRoute } from "@hono/zod-openapi";
 import { mount } from "../http/mount.js";
@@ -263,7 +264,11 @@ export function registerUnitRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): voi
       summary: "CDOP document for a unit block (unit-description or full-list)",
       request: {
         params: z.object({ id: z.string(), pod: z.enum(["unit-description", "full-list"]) }),
-        query: z.object({ strict: z.string().optional() }),
+        query: z.object({
+          strict: z.string().optional(),
+          examples: z.string().optional(),
+          example_data: z.string().optional(),
+        }),
       },
       responses: {
         200: {
@@ -278,17 +283,42 @@ export function registerUnitRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): voi
       const { agg, block, version } = await loadBlock(id);
       const ctx = await contextForAggregates(deps, [agg]);
       const strict = input.query.strict === "1";
-      const result = buildPodDocument(agg, ctx, pod, { unitId: block.id, strict });
+      const result = buildPodDocument(agg, ctx, pod, {
+        unitId: block.id,
+        strict,
+        exampleData: input.query.examples !== "0",
+      });
       const validation = validateDocument(pod, result.document);
-      const etag = strongEtag(`${version}-${pod}-${strict ? "s" : ""}-${deps.schemaVersion}`);
+      const etag = strongEtag(
+        `${version}-${pod}-${strict ? "s" : ""}-${deps.schemaVersion}-${EXAMPLE_PROFILE}-${input.query.examples ?? "1"}-${input.query.example_data ?? "0"}`,
+      );
+      const provenanceUrl = new URL(c.req.url);
+      provenanceUrl.searchParams.set("example_data", "1");
       const headers = {
-        link: `<${linker.url(`/v2/schemas/${SCHEMA_FILES[pod]}`)}>; rel="describedby"; type="application/schema+json", <${linker.url(`/v2/units/${id}`)}>; rel="up"`,
+        "x-cdop-data-classification": "synthetic",
+        "x-cdop-example-additions": String(result.exampleData?.additions.length ?? 0),
+        link: `<${provenanceUrl.toString()}>; rel="alternate"; title="Synthetic example additions", <${linker.url(`/v2/schemas/${SCHEMA_FILES[pod]}`)}>; rel="describedby"; type="application/schema+json", <${linker.url(`/v2/units/${id}`)}>; rel="up"`,
         "x-cdop-schema-version": deps.schemaVersion,
         "x-cdop-conformance": conformanceHeader(validation, result),
       };
       const nm = notModified(c, etag, headers);
       if (nm) return nm;
-      return json(c, result.document, 200, { etag, ...headers });
+      return json(
+        c,
+        input.query.example_data === "1"
+          ? {
+              document: result.document,
+              validation,
+              example_data: result.exampleData ?? {
+                classification: "synthetic",
+                warning: EXAMPLE_WARNING,
+                additions: [],
+              },
+            }
+          : result.document,
+        200,
+        { etag, ...headers },
+      );
     },
   );
 

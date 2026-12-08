@@ -199,26 +199,30 @@ export function buildMcpServer(
       description:
         "Schema-pure CDOP document for a project (or a unit block) plus the Ajv conformance result. Pods: " +
         POD_NAMES.join(", ") +
-        ". All pods use published CDOP v3.0.0. Additionality contains known facts only and reports missing assessment evidence. Verification Metadata describes one selected event (default: latest completed); Full List includes all events.",
+        ". All pods use published CDOP v3.0.0. Demo exports include labelled synthetic schema-completion values; the alternate Link exposes their field-by-field manifest. Verification Metadata describes one selected event (default: latest completed); Full List includes all events.",
       inputSchema: z.object({
         project_id: z.string().optional(),
         unit_id: z.string().optional(),
         verification_id: z.string().optional(),
         pod: z.enum(POD_NAMES as [string, ...string[]]).default("full-list"),
+        examples: z
+          .boolean()
+          .optional()
+          .describe("Include labelled synthetic additions (default true)"),
         strict: z
           .boolean()
           .optional()
-          .describe("Fill required-but-unpublished fields with flagged placeholders"),
+          .describe("Legacy placeholders; used only when examples is false"),
       }),
     },
-    async ({ project_id, unit_id, verification_id, pod, strict }) => {
+    async ({ project_id, unit_id, verification_id, pod, strict, examples }) => {
       if (!project_id && !unit_id) return errorResult("Provide project_id or unit_id");
       const pathname = unit_id
         ? `/v2/units/${unit_id}/cdop/${pod}`
         : `/v2/projects/${project_id}/cdop/${pod}`;
       const { status, body, headers } = await call(pathname, {
         strict: strict ? "1" : undefined,
-        unit_id: unit_id ? undefined : undefined,
+        examples: examples === false ? "0" : undefined,
         verification_id: unit_id ? undefined : verification_id,
       });
       if (status !== 200) return errorResult(`HTTP ${status}`, { body });
@@ -235,6 +239,17 @@ export function buildMcpServer(
               header: headers.get("x-cdop-conformance"),
             }
           : undefined,
+        data_classification: headers.get("x-cdop-data-classification"),
+        example_additions: headers.get("x-cdop-example-additions"),
+        example_data_url:
+          pathname +
+          "?" +
+          new URLSearchParams({
+            example_data: "1",
+            ...(examples === false ? { examples: "0" } : {}),
+            ...(strict ? { strict: "1" } : {}),
+            ...(!unit_id && verification_id ? { verification_id } : {}),
+          }).toString(),
         document: body,
       });
     },

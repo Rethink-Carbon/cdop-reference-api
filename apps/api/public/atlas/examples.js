@@ -283,7 +283,7 @@ async function additionality() {
         { class: "card" },
         el("h2", {}, "How it fits v3"),
         paragraph(
-          "The example uses published CDOP v3. Project ID, approaches, an explanation and a conclusion are required. Demo project exports include known facts only and report missing assessment evidence.",
+          "The example uses published CDOP v3. Project ID, approaches, an explanation and a conclusion are required. Demo project exports include a labelled, hypothetical assessment; their example-data links identify the added values. Raw exports (examples=0) retain missing assessment evidence.",
         ),
         paragraph(`Schema version: ${example.version}`, "description"),
       ),

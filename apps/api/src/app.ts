@@ -79,6 +79,8 @@ export function createApp(deps: AppDeps): OpenAPIHono<AppEnv> {
         "link",
         "x-cdop-schema-version",
         "x-cdop-conformance",
+        "x-cdop-data-classification",
+        "x-cdop-example-additions",
         "x-api-version",
         "x-request-id",
       ],
