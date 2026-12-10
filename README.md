@@ -121,8 +121,10 @@ The 18 published schemas and examples are vendored verbatim in `packages/cdop-sc
 - `pnpm cdop:verify` checks vendored hashes.
 - `pnpm cdop:lint` reports upstream schema concerns.
 - `pnpm cdop:sync --ref v3.0.0` vendors an explicit release; review changes in a PR.
-- `pnpm cdop:drift --ref main` compares upstream main with the served pin.
+- `pnpm cdop:drift --ref main` compares upstream main with the served pin. It compares JSON content, ignoring whitespace and object-key order, and excludes non-schema generator reports. The positional form `pnpm cdop:drift main` also works.
 - `pnpm cdop:v3:check`, `pnpm cad-trust:check` and `pnpm proposals:check` reproduce the worked examples.
+
+The weekly schema check opens or updates a GitHub issue for changed schema/example JSON, including added or removed files. It keeps published schemas separate from archived Round 2 drafts. An unavailable upstream, invalid JSON or a damaged local pin opens a check-failure issue and fails the workflow. Repeated identical results do not add comments; recovered checks close their error issues, and changes that have been resolved close their drift issues. Results are saved as a workflow artifact. No check automatically updates the served schemas.
 
 All 18 published examples validate. Tests validate all 370 synthetic projects across all applicable pods and every unit block and selected verification event. Demo exports include explicit synthetic additions for missing required fields; these are documented in the alternate manifest and never overwrite existing source values. Pending lifecycle states remain unchanged: illustrative dates and quantities do not establish completed audits. Raw exports (`examples=0`) and the real CAD Trust mapping retain their missing evidence. See [ADR 0017](docs/adr/0017-synthetic-v3-examples.md).
 
