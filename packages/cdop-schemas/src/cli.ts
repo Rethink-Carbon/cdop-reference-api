@@ -1,3 +1,4 @@
+import { requestedRef } from "./cli-options.js";
 import { lintSchemas } from "./lint.js";
 import { driftReport, syncFromUpstream, verifyVendored } from "./sync.js";
 import { loadUpstream } from "./index.js";
@@ -9,7 +10,6 @@ const round = args.includes("--additionality")
   : args.includes("--round2")
     ? 2
     : 1;
-const positional = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--ref");
 
 async function main(): Promise<number> {
   switch (cmd) {
@@ -44,8 +44,7 @@ async function main(): Promise<number> {
       return 0;
     }
     case "sync": {
-      const refIdx = args.indexOf("--ref");
-      const ref = refIdx >= 0 ? args[refIdx + 1] : undefined;
+      const ref = requestedRef(args);
       const pin = await syncFromUpstream(ref, round);
       console.log(
         `vendored ${Object.keys(pin.files).length} files from ${pin.repo}@${pin.commit.slice(0, 7)}`,
@@ -53,7 +52,7 @@ async function main(): Promise<number> {
       return 0;
     }
     case "drift": {
-      const r = await driftReport(positional[0], round);
+      const r = await driftReport(requestedRef(args), round);
       const drifted = r.changed.length + r.added.length + r.removed.length > 0;
       console.log(JSON.stringify(r, null, 2));
       if (drifted) {
@@ -62,12 +61,12 @@ async function main(): Promise<number> {
         );
         return args.includes("--fail-on-drift") ? 2 : 0;
       }
-      console.log("no drift");
+      console.error("no drift");
       return 0;
     }
     default:
       console.error(
-        "usage: cli <verify|lint [--json]|sync [--ref x] [--round2 | --additionality]|drift [ref] [--round2 | --additionality] [--fail-on-drift]>",
+        "usage: cli <verify|lint [--json]|sync [--ref x] [--round2 | --additionality]|drift [ref | --ref ref] [--round2 | --additionality] [--fail-on-drift]>",
       );
       return 1;
   }

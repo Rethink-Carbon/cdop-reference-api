@@ -9,6 +9,11 @@ permissions:
   contents: read
   issues: write
 
+# Do not race two runs creating/updating the same alert.
+concurrency:
+  group: upstream-schema-drift
+  cancel-in-progress: false
+
 jobs:
   drift:
     runs-on: ubuntu-latest
@@ -20,43 +25,20 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - id: drift
-        run: |
-          set +e
-          pnpm --filter @cdop/schemas drift main --fail-on-drift > drift.json
-          echo "code=$?" >> "$GITHUB_OUTPUT"
-      - name: Open or update the drift issue
-        if: steps.drift.outputs.code == '2'
+      - name: Check published schemas and archived Round 2 drafts
+        working-directory: packages/cdop-schemas
+        run: pnpm exec tsx src/check-drift.ts "$GITHUB_WORKSPACE/drift-results.json"
+      - name: Report changes and check failures
+        if: ${{ !cancelled() }}
         uses: actions/github-script@v7
         with:
           script: |
-            const fs = require('fs');
-            const body = '```json\n' + fs.readFileSync('drift.json', 'utf8') + '\n```\nRun `pnpm cdop:sync --ref <sha>` in a PR to re-vendor.';
-            const title = 'Upstream CDOP schema drift detected';
-            const { data: issues } = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'schema-drift' });
-            if (issues.length) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issues[0].number, body });
-            } else {
-              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['schema-drift'] });
-            }
-      # Round 2 draft pods follow the upstream test branch they were published on (ADR 0013).
-      # A deleted branch exits 1 and opens nothing: the pin keeps the commit.
-      - id: drift-round2
-        run: |
-          set +e
-          pnpm --filter @cdop/schemas drift --round2 --fail-on-drift > drift-round2.json
-          echo "code=$?" >> "$GITHUB_OUTPUT"
-      - name: Open or update the Round 2 drift issue
-        if: steps.drift-round2.outputs.code == '2'
-        uses: actions/github-script@v7
+            const { loadResults, reportChecks } = await import(`${process.env.GITHUB_WORKSPACE}/.github/scripts/report-schema-drift.mjs`);
+            await reportChecks({ github, context, core, results: loadResults('drift-results.json') });
+      - name: Save check results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
         with:
-          script: |
-            const fs = require('fs');
-            const body = '```json\n' + fs.readFileSync('drift-round2.json', 'utf8') + '\n```\nRun `pnpm cdop:sync --round2 --ref <sha>` in a PR to re-vendor the Round 2 drafts.';
-            const title = 'Upstream Round 2 draft pods changed';
-            const { data: issues } = await github.rest.issues.listForRepo({ owner: context.repo.owner, repo: context.repo.repo, state: 'open', labels: 'schema-drift-round2' });
-            if (issues.length) {
-              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: issues[0].number, body });
-            } else {
-              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ['schema-drift-round2'] });
-            }
+          name: schema-drift-results
+          path: drift-results.json
+          if-no-files-found: warn
