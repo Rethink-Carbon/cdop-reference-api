@@ -1,3 +1,4 @@
+import "./header.css";
 import type { ZudokuConfig } from "zudoku";
 
 // The documentation at /docs: the guides from docs/ and the API reference, built by Zudoku into
@@ -22,6 +23,13 @@ const config: ZudokuConfig = {
     description:
       "Guides and the API reference for the CDOP reference API, built and run by Rethink Carbon.",
     favicon: "/favicon.png",
+  },
+  slots: {
+    "head-navigation-start": () => (
+      <a href="/" className="cdop-home">
+        cdop.rethinkcarbon.co.uk
+      </a>
+    ),
   },
   aiAssistants: false,
   // Pagefind: a static index built with the site and searched in the browser; no service.
@@ -49,7 +57,6 @@ const config: ZudokuConfig = {
       to: "https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#outstanding",
       label: "Current feedback",
     },
-    { type: "link", to: "https://cdop.rethinkcarbon.co.uk/", label: "CDOP home" },
   ],
   apis: { type: "file", input: "../api/openapi/openapi.json", path: "/api" },
 };
