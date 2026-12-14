@@ -158,6 +158,7 @@ describe("HTTP API", () => {
       expect(res.status, page).toBe(200);
       const csp = res.headers.get("content-security-policy") ?? "";
       const html = await res.text();
+      expect(html, page).toContain('<a href="/" class="cdop-home">cdop.rethinkcarbon.co.uk</a>');
       // Zudoku's template preconnects to its CDN, which no CSP directive covers.
       expect(html, page).not.toContain("cdn.zudoku.dev");
       expect(html, page).not.toContain("api-origin.cdop.invalid");

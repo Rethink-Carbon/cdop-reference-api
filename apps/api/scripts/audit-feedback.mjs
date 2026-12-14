@@ -673,7 +673,7 @@ const labels = { Bugs: "Validation issues", Decisions: "For discussion" };
 const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CDOP v3 feedback · Rethink Carbon</title><link rel="icon" href="data:,"><style>${read("apps/api/scripts/feedback.css")}</style><script src="feedback.js" defer></script></head>
 <body id="top" data-hosted-demo="${new URL(docs).origin}"><main>
-<nav aria-label="Feedback"><a href="/" id="home">← CDOP home</a><a href="review.html#feedback">Walkthrough</a><a href="${docs}">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
+<nav aria-label="Feedback"><a href="/" id="home"><img src="rethink-logo-black.svg" width="101" height="20" alt="Rethink Carbon"><span>cdop.rethinkcarbon.co.uk</span></a><a href="review.html#feedback">Walkthrough</a><a href="${docs}">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
 <header><div>RETHINK CARBON &nbsp; / &nbsp; 14 DECEMBER 2026</div>
 <h1>CDOP v3 feedback</h1>
 <p>${findings.length} items reviewed against <a href="https://github.com/${pin.repo}/releases/tag/${pin.ref}">${pin.ref}</a>. All 18 published examples passed. We also tested ${variations} variations and checked the field definitions.</p>

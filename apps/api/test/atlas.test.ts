@@ -49,6 +49,22 @@ const directive = (csp: string, name: string) =>
     .find((d) => d.startsWith(`${name} `)) ?? "";
 
 describe("atlas", () => {
+  it("links the visible CDOP address back to the root beside each Rethink logo", async () => {
+    const app = appWith();
+    for (const path of [
+      "/",
+      "/atlas/",
+      "/atlas/review.html",
+      "/atlas/examples.html",
+      "/atlas/feedback.html",
+    ]) {
+      const html = await (await app.request(path)).text();
+      const brand = html.match(/<a [^>]*href="\/"[^>]*>[\s\S]*?<\/a\s*>/)?.[0];
+      expect(brand, path).toContain("rethink-logo-black.svg");
+      expect(brand, path).toContain("cdop.rethinkcarbon.co.uk</span>");
+    }
+  });
+
   it("opens the review homepage without a redirect, map token or database", async () => {
     const app = appWith("pk.preview");
     const response = await app.request("/");

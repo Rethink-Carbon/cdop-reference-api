@@ -33,6 +33,21 @@ footer {
   padding: 22px 0;
   font-size: 14px;
 }
+#home {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: clamp(12px, 3.25vw, 14px);
+  text-decoration: none;
+  color: #11372e;
+}
+#home span {
+  border-left: 1px solid #bccfc5;
+  padding-left: 12px;
+}
+#home:hover span {
+  text-decoration: underline;
+}
 nav a:first-child {
   margin-right: auto;
 }
@@ -308,7 +323,7 @@ main:has(#Bugs:checked) header {
 }
 </style><script src="feedback.js" defer></script></head>
 <body id="top" data-hosted-demo="https://cdop.rethinkcarbon.co.uk"><main>
-<nav aria-label="Feedback"><a href="/" id="home">← CDOP home</a><a href="review.html#feedback">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
+<nav aria-label="Feedback"><a href="/" id="home"><img src="rethink-logo-black.svg" width="101" height="20" alt="Rethink Carbon"><span>cdop.rethinkcarbon.co.uk</span></a><a href="review.html#feedback">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
 <header><div>RETHINK CARBON &nbsp; / &nbsp; 14 DECEMBER 2026</div>
 <h1>CDOP v3 feedback</h1>
 <p>42 items reviewed against <a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0">v3.0.0</a>. All 18 published examples passed. We also tested 60 variations and checked the field definitions.</p>
