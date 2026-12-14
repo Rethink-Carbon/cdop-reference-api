@@ -175,55 +175,91 @@
         "date": "2025-08-07",
         "quantity": 2140,
         "serial": "15411-691692432-691694571-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+        "retirementReason": "Retirement for Person or Organization",
+        "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003",
         "prefix": "15411",
         "start": 691692432,
         "end": 691694571,
-        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "displayName": "CO2 Advisor"
       },
       {
         "date": "2025-08-07",
         "quantity": 12140,
         "serial": "15411-691701083-691713222-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+        "retirementReason": "Retirement for Person or Organization",
+        "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003",
         "prefix": "15411",
         "start": 691701083,
         "end": 691713222,
-        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "displayName": "CO2 Advisor"
       },
       {
         "date": "2025-08-07",
         "quantity": 24338,
         "serial": "15411-691621712-691646049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+        "retirementReason": "Retirement for Person or Organization",
+        "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003",
         "prefix": "15411",
         "start": 691621712,
         "end": 691646049,
-        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "displayName": "CO2 Advisor"
       },
       {
         "date": "2025-08-07",
         "quantity": 11382,
         "serial": "15411-691671050-691682431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+        "retirementReason": "Retirement for Person or Organization",
+        "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003",
         "prefix": "15411",
         "start": 691671050,
         "end": 691682431,
-        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "displayName": "CO2 Advisor"
       },
       {
         "date": "2024-02-27",
         "quantity": 1629,
         "serial": "15411-691620083-691621711-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "beneficialOwner": "Sunshine Coast Airport",
+        "retirementReason": "Environmental Benefit",
+        "retirementReasonDetails": "Retired on behalf of Sunshine Coast Airport for the ACI Carbon Accreditation Scheme",
         "prefix": "15411",
         "start": 691620083,
         "end": 691621711,
-        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "displayName": "Sunshine Coast Airport"
       },
       {
         "date": "2025-08-05",
         "quantity": 10000,
         "serial": "15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "beneficialOwner": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo",
+        "retirementReason": "Retirement for Person or Organization",
+        "retirementReasonDetails": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo",
         "prefix": "15411",
         "start": 691682432,
         "end": 691692431,
-        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+        "suffix": "VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+        "displayName": "CO2 Advisor"
+      }
+    ],
+    "ownerTotals": [
+      {
+        "name": "CO2 Advisor",
+        "entries": 5,
+        "credits": 60000
+      },
+      {
+        "name": "Sunshine Coast Airport",
+        "entries": 1,
+        "credits": 1629
       }
     ],
     "activeHoldings": [
@@ -276,6 +312,157 @@
       "coveredCredits": 106967,
       "completeCoverage": true,
       "uniqueQuantities": true
+    }
+  },
+  "publicReports": {
+    "observedOn": "2026-12-14",
+    "scope": "Default visible columns in the public reports. API schemas and underlying storage were not compared.",
+    "programmes": {
+      "VCS": {
+        "url": "https://registry.verra.org/verra/public/program/VCS",
+        "columns": {
+          "Issuances": [
+            "Issuance Date",
+            "Project ID",
+            "Project Name",
+            "Sectoral Scope",
+            "Methodology",
+            "Additional Certifications/Labels",
+            "Sustainable Development Contributions",
+            "Vintage",
+            "Serial Number",
+            "Units",
+            "Unit Type",
+            "Verifier",
+            "Region",
+            "Country",
+            "State/Province"
+          ],
+          "Holdings": [
+            "Issuance Date",
+            "Project ID",
+            "Project Name",
+            "Sectoral Scope",
+            "Methodology",
+            "Additional Certifications/Labels",
+            "Sustainable Development Contributions",
+            "Region",
+            "Country",
+            "State/Province",
+            "Vintage",
+            "Serial Number",
+            "Units",
+            "Unit Type",
+            "Verifier",
+            "Status"
+          ],
+          "Retirements": [
+            "Retirement Date",
+            "Project ID",
+            "Project Name",
+            "Sectoral Scope",
+            "Methodology",
+            "Additional Certifications/Labels",
+            "Sustainable Development Contributions",
+            "Vintage",
+            "Serial Number",
+            "Retirement QTY",
+            "Unit Type",
+            "Region",
+            "Country",
+            "State/Province",
+            "Beneficial Owner",
+            "Retirement Reason",
+            "Retirement Reason Details"
+          ]
+        }
+      },
+      "WCC": {
+        "url": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc",
+        "columns": {
+          "Issuances": [
+            "Account Name",
+            "Project Name",
+            "Project Type",
+            "Vintage",
+            "Serial Number",
+            "Verifier",
+            "Units",
+            "Unit Type",
+            "Class",
+            "Measurement"
+          ],
+          "Holdings": [
+            "Account Name",
+            "Project Name",
+            "Project Type",
+            "Vintage",
+            "Serial Number",
+            "Verifier",
+            "Units",
+            "Unit Type",
+            "Class",
+            "Measurement"
+          ],
+          "Retirements": [
+            "Account Name",
+            "Project Name",
+            "Project Type",
+            "Vintage",
+            "Serial Number",
+            "Units",
+            "Unit Type",
+            "Class",
+            "Measurement",
+            "Retirement Date",
+            "Retiree",
+            "Comments"
+          ]
+        }
+      },
+      "PC": {
+        "url": "https://registry.spglobal.com/uklandcarbonregistry/public/pc",
+        "columns": {
+          "Issuances": [
+            "Account Name",
+            "Project Name",
+            "Project Type",
+            "Vintage",
+            "Serial Number",
+            "Verifier",
+            "Units",
+            "Unit Type",
+            "Class",
+            "Measurement"
+          ],
+          "Holdings": [
+            "Account Name",
+            "Project Name",
+            "Project Type",
+            "Vintage",
+            "Serial Number",
+            "Verifier",
+            "Units",
+            "Unit Type",
+            "Class",
+            "Measurement"
+          ],
+          "Retirements": [
+            "Account Name",
+            "Project Name",
+            "Project Type",
+            "Vintage",
+            "Serial Number",
+            "Units",
+            "Unit Type",
+            "Class",
+            "Measurement",
+            "Retirement Date",
+            "Retiree",
+            "Comments"
+          ]
+        }
+      }
     }
   },
   "rows": [

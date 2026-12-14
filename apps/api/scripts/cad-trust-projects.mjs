@@ -7,7 +7,7 @@ const review = {
   "verra-1582": {
     registry: "Verra",
     method: "CDM - ACM0002",
-    topic: "Verra serial numbers for all six retirements",
+    topic: "Who the credits were retired for",
     registryNote:
       "The registry name matches the CDOP list. Its registry ID still needs confirmation.",
     methodNote:
@@ -197,6 +197,7 @@ function mapProject(p, createMapping, validate) {
 export function buildProjectComparisons({
   observations,
   verra,
+  publicReports,
   pin,
   createMapping,
   validate,
@@ -245,7 +246,7 @@ export function buildProjectComparisons({
       issuanceColumns: observations.issuanceColumns,
       observations: p,
       checks,
-      ...(registryTrace ? { registryTrace } : {}),
+      ...(registryTrace ? { registryTrace, publicReports } : {}),
       ...result,
     };
     const count = result.rows.filter((x) => x.emitted).length;
@@ -254,7 +255,7 @@ export function buildProjectComparisons({
     files[p.slug + ".html"] =
       `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.shortName)} · CAD Trust to CDOP v3</title><link rel="icon" href="data:,"><style>${stylesheet}</style>
-<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a>${registryTrace ? '<a href="#serials">Serial numbers</a>' : ""}<a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a></nav></header>
+<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a>${registryTrace ? '<a href="#serials">Retirements</a><a href="#uk-reports">WCC &amp; PC</a>' : ""}<a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a></nav></header>
 <main><div class="eyebrow">${r.registry} · ${esc(p.registryId)} · ${esc(p.country)} · ${esc(p.status)}</div>
 <h1>${esc(p.shortName)}</h1>
 <p>${esc(p.name)} · <a href="${esc(p.projectUrl)}">CAD Trust project ↗</a></p>
@@ -267,7 +268,7 @@ export function buildProjectComparisons({
 <section class="card"><h3>Verification evidence</h3>
 <p>${s.periodStart} to ${s.periodEnd}<br>${esc(s.verifier ?? "CAD Trust does not name the verifier")}</p>
 <p>Report date on project page · ${s.tableReportDate}<br>Report date on issuance page · ${s.detailReportDate ?? "Missing"}</p></section></div>
-${registryTrace ? renderSerials(registryTrace, esc, number) : `<p class="evidence">${r.question}</p>`}
+${registryTrace ? renderSerials(registryTrace, publicReports, esc, number) : `<p class="evidence">${r.question}</p>`}
 <h2 id="field-details">Proposed CDOP v3 mapping</h2>
 <p>${count} values pass individual field checks. <b>Full List validation fails</b> on missing fields. Proposed matches need review. The partial CDOP record only uses dashboard data. Global IDs and serial numbers remain blank.</p>
 ${renderFields(result.rows)}

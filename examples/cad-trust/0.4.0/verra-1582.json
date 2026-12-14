@@ -20,32 +20,50 @@
     {
       "date": "2025-08-07",
       "quantity": 12140,
-      "serial": "15411-691701083-691713222-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+      "serial": "15411-691701083-691713222-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+      "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+      "retirementReason": "Retirement for Person or Organization",
+      "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003"
     },
     {
       "date": "2025-08-07",
       "quantity": 2140,
-      "serial": "15411-691692432-691694571-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+      "serial": "15411-691692432-691694571-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+      "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+      "retirementReason": "Retirement for Person or Organization",
+      "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003"
     },
     {
       "date": "2025-08-07",
       "quantity": 24338,
-      "serial": "15411-691621712-691646049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+      "serial": "15411-691621712-691646049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+      "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+      "retirementReason": "Retirement for Person or Organization",
+      "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003"
     },
     {
       "date": "2025-08-07",
       "quantity": 11382,
-      "serial": "15411-691671050-691682431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+      "serial": "15411-691671050-691682431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+      "beneficialOwner": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+      "retirementReason": "Retirement for Person or Organization",
+      "retirementReasonDetails": "CO2 Advisor – Rif. CO_2023_701 ord 003"
     },
     {
       "date": "2025-08-05",
       "quantity": 10000,
-      "serial": "15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+      "serial": "15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+      "beneficialOwner": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo",
+      "retirementReason": "Retirement for Person or Organization",
+      "retirementReasonDetails": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo"
     },
     {
       "date": "2024-02-27",
       "quantity": 1629,
-      "serial": "15411-691620083-691621711-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+      "serial": "15411-691620083-691621711-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+      "beneficialOwner": "Sunshine Coast Airport",
+      "retirementReason": "Environmental Benefit",
+      "retirementReasonDetails": "Retired on behalf of Sunshine Coast Airport for the ACI Carbon Accreditation Scheme"
     }
   ],
   "activeHoldings": [

@@ -487,6 +487,7 @@ function renderFields(rows) {
 const included = rows.filter((r) => r.emitted).length;
 const stylesheet = read("apps/api/scripts/comparison.css");
 const extra = buildProjectComparisons({
+  publicReports: JSON.parse(read("examples/cad-trust/0.4.0/public-reports.json")),
   verra: JSON.parse(read("examples/cad-trust/0.4.0/verra-1582.json")),
   observations: JSON.parse(read("examples/cad-trust/0.4.0/observations.json")),
   pin,

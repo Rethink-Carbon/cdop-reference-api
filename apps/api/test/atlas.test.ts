@@ -136,7 +136,14 @@ describe("atlas", () => {
       registryTrace: {
         url: string;
         issuance: unknown;
-        retirements: { quantity: number; serial: string }[];
+        retirements: {
+          quantity: number;
+          serial: string;
+          beneficialOwner: string;
+          retirementReason: string;
+          retirementReasonDetails: string;
+        }[];
+        ownerTotals: unknown;
         activeHoldings: { serial: string }[];
         checks: unknown;
       };
@@ -159,6 +166,31 @@ describe("atlas", () => {
       start: 691692432,
       end: 691694571,
     });
+    expect(trace.ownerTotals).toEqual([
+      { name: "CO2 Advisor", credits: 60000, entries: 5 },
+      { name: "Sunshine Coast Airport", credits: 1629, entries: 1 },
+    ]);
+    for (const row of trace.retirements) {
+      if (row.quantity === 1629) {
+        expect(row.beneficialOwner).toBe("Sunshine Coast Airport");
+        expect(row.retirementReason).toBe("Environmental Benefit");
+        expect(row.retirementReasonDetails).toContain("ACI Carbon Accreditation Scheme");
+      } else {
+        expect(row.beneficialOwner).toContain(
+          row.quantity === 10000 ? "CO_2023_1001" : "CO_2023_701",
+        );
+        expect(row.retirementReason).toBe("Retirement for Person or Organization");
+        expect(row.retirementReasonDetails).toBe(row.beneficialOwner);
+      }
+      expect(html).toContain(row.retirementReason);
+      expect(html).toContain(row.retirementReasonDetails);
+    }
+    expect(html).toContain("Unit Retirement Beneficiary");
+    expect(html).toContain("CAD-Trust-Version-2.0-Technical-Report.pdf#page=38");
+    expect(html).toContain('id="uk-reports"');
+    expect(html).toContain("Project Name, Vintage, Serial Number, Verifier, Units, Unit Type");
+    for (const code of ["wcc", "pc"])
+      expect(html).toContain("https://registry.spglobal.com/uklandcarbonregistry/public/" + code);
     expect(trace.activeHoldings).toHaveLength(4);
     expect(trace.checks).toMatchObject({ activeCredits: 45338, coveredCredits: 106967 });
     for (const row of [...trace.retirements, ...trace.activeHoldings]) {

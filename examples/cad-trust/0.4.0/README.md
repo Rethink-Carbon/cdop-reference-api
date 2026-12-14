@@ -22,4 +22,10 @@ In the [Verra Registry](https://registry.verra.org/verra/public/program/VCS), fi
 
 The [comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/verra-1582.html#serials) checks each inclusive range against its quantity and checks that retired and active ranges cover the original issuance exactly. The six quantities are unique within this issuance, so we can match them even though the two sites list them in different orders. The public dashboard shows no common retirement ID. The JSON report keeps the registry evidence in `registryTrace`, separate from the proposed CDOP fields.
 
+Verra’s Retirements tab supplies Beneficial Owner, Retirement Reason and Retirement Reason Details for each serial. The dashboard showed `--` for all six notes. The [retirement comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/verra-1582.html#serials) groups the two order references under CO2 Advisor (60,000 VCUs) and preserves each original string in the JSON. Only the Sunshine Coast Airport row (1,629 VCUs) names a specific scheme. The other rows identify no further client.
+
+## UK and Verra public reports
+
+[Public report columns](public-reports.json) records the default visible headings under Issuances, Holdings and Retirements for [VCS](https://registry.verra.org/verra/public/program/VCS), [WCC](https://registry.spglobal.com/uklandcarbonregistry/public/wcc) and [PC](https://registry.spglobal.com/uklandcarbonregistry/public/pc) on 14 December 2026. Compare the same tabs in each programme. The shared headings suggest which fields to test first. They cannot establish a shared API or database. The [UK guide](https://www.spglobal.com/content/dam/spglobal/corporate/en/documents/general/UK_Land_Registry_User_Guide.pdf#page=105) describes the two ways to record a retiree.
+
 Data attribution belongs to the respective registries via the [CAD Trust dashboard](https://climateactiondata.org/user-terms-and-conditions/). This analysis is independent and the project records remain separate from the synthetic API.
