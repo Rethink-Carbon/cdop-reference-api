@@ -10,6 +10,13 @@ function followLink() {
     if (filter) window.scrollTo(0, 0);
     return;
   }
+  if (hash === "list") {
+    document.querySelector(".index").open = true;
+    // A shared link should reopen the active filter even after returning to the list.
+    const selected = filters.find((input) => input.checked);
+    history.replaceState(null, "", "#" + selected.id.toLowerCase());
+    return;
+  }
   const item = document.getElementById(hash);
   if (item?.matches("article") && !item.getClientRects().length) {
     filters[0].checked = true;

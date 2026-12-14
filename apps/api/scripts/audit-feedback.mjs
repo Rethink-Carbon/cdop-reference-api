@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { explanations } from "./feedback-examples.mjs";
 
 const root = new URL("../../../", import.meta.url);
 const read = (file) => readFileSync(new URL(file, root), "utf8");
@@ -173,6 +174,11 @@ fullTest(
   "Use obsolete Feasability",
   (d) => (d.agreement.project_financing_stage = "Feasability"),
 );
+fullTest(
+  9,
+  "Use correct Feasibility spelling",
+  (d) => (d.agreement.project_financing_stage = "Feasibility"),
+);
 record(10, {
   global: describe("project.project_id"),
   local: describe(reg + ".registry_project_id"),
@@ -186,6 +192,7 @@ record(11, {
   validationLink: describe("estimations.validation_id"),
 });
 validationTest(11, "Use an integer validation ID", (v) => (v.validation_id = 1));
+validationTest(11, "Use a lettered validation ID", (v) => (v.validation_id = "VAL-007"));
 record(12, {
   states: choices("unit.status.status"),
   reason: describe("unit.status.status_reason"),
@@ -249,6 +256,11 @@ record(18, {
   formats: unique(fields.map((f) => f.node.format).filter(Boolean)),
   timestampFormat: paths["geolocation_file.location.file_created_on"].format ?? null,
 });
+verificationTest(
+  18,
+  "Supply a correctly formatted report URL",
+  (v) => (v.verification_report_url = ["https://example.com/report.pdf"]),
+);
 verificationTest(18, "Supply a non-URL report", (v) => (v.verification_report_url = ["not a URL"]));
 registryTest(18, "Use a malformed update timestamp", (r) => (r.last_updated_at = "yesterday"));
 const fullFields = fields.filter((f) => f.pod === "Full_List");
@@ -266,6 +278,7 @@ record(20, {
 });
 assert(!("compliance_market_id" in example("Full_List").project));
 fullTest(20, "Empty compliance list", (d) => (d.project.compliance_market_id = []));
+fullTest(20, "One compliance market ID", (d) => (d.project.compliance_market_id = ["EXAMPLE-01"]));
 const program = "crediting_program.crediting_program.crediting_program_name";
 const registry = "registry.registry_name",
   method = "methodology.details.methodology_name";
@@ -312,6 +325,10 @@ fullTest(
   "Add misspelled project_nmae alongside the required name",
   (d) => (d.project.project_nmae = "typo"),
 );
+fullTest(26, "Replace required project name with typo", (d) => {
+  d.project.project_nmae = d.project.project_name;
+  delete d.project.project_name;
+});
 record(27, {
   transportFields: matching(
     /(last_updated_at|modified_at|cursor|page_size|change_feed|deleted_at|tombstone)$/,
@@ -582,13 +599,13 @@ assert.equal(sections.length, 42);
 assert.equal(Object.keys(evidence).length, sections.length);
 // Group validation issues separately from status. Display them in register order.
 const issues = new Map([
-  [18, "The report link can be invalid"],
-  [33, "An exit date can precede registration"],
+  [18, "An invalid report link passes"],
+  [33, "A project can leave before it registers"],
   [35, "Pending audits require final results"],
   [36, "The status can be “Not started” after a final report"],
   [39, "An issuer is required even without a credential"],
   [40, "Negative quantities and reversed periods pass"],
-  [41, "Rules and labels differ for 16 fields"],
+  [41, "16 fields have conflicting instructions"],
 ]);
 const findings = sections.map((section, index) => {
   const [, id, status, title] = /^(\d{3}) · (Resolved|Open|Partial) · (.+)/.exec(section);
@@ -648,13 +665,57 @@ const esc = (s) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const docs = "https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback";
+// Keep the public explanation tied to the correct assessment and the actual test result.
+assert.equal(Object.keys(explanations).length, findings.length);
+const explanationFor = (f) => explanations[Number(f.id.slice(-3))];
+function exampleRow(f, row) {
+  let { actual, matches } = row;
+  // A real acceptance can also illustrate a policy question with no agreed yes/no answer.
+  if (row.acceptedTest) {
+    assert(
+      f.tests.some((t) => t.label === row.acceptedTest && t.accepted),
+      f.id + " " + row.acceptedTest,
+    );
+  }
+  if (row.test) {
+    const runs = f.tests.filter((t) => t.label === row.test && (!row.pod || row.pod === t.pod));
+    assert.equal(runs.length, 1, f.id + " cannot identify test " + row.test);
+    assert(["Accept", "Reject"].includes(row.expected));
+    actual = runs[0].accepted ? "Accepted" : "Rejected";
+    matches = runs[0].accepted === (row.expected === "Accept");
+  }
+  assert(row.example && row.expected && actual && typeof matches === "boolean", f.id);
+  return `<tr><th scope="row">${esc(row.example)}</th><td>${esc(row.expected)}</td>
+<td class="${matches ? "match" : "gap"}"><div><span aria-hidden="true">${matches ? "✓" : "!"}</span><span class="sr-only">${matches ? "As expected" : "Different from expected"}. </span>${esc(actual)}</div></td></tr>`;
+}
 function card(f) {
+  const e = explanationFor(f);
+  assert(e && e.title && e.problem && e.example && e.why && e.fixed && e.left, f.id);
+  assert.equal(e.rows.length, 3, f.id);
+  const heading = f.id + "-example";
+  const allTrials = e.rows.every((row) => row.test);
   return `<article class="${f.status}" id="${f.id}" data-review="${f.review ?? ""}">
- <div class="meta"><a href="#${f.id}">${f.id}</a><span>${f.status}</span>${f.review === "Bugs" ? '<a class="back" href="#bugs">↑ Issue list</a>' : ""}</div>
- <div><h2>${esc(f.title)}</h2><p>${esc(f.result)}</p>
-${f.action ? `<p class="action"><b>Next step</b> &nbsp;${esc(f.action)}</p>` : ""}
- <details><summary>Evidence${f.tests.length ? " and test results" : ""}</summary>
-${f.tests.length ? `<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul>${f.tests.map((t) => `<li><b>${t.accepted ? "Accepted" : "Rejected"}</b> · ${esc(t.label)} <small>(${esc(t.pod)})</small></li>`).join("")}</ul>` : ""}
+ <div class="meta"><a href="#${f.id}">${f.id}</a><span>${f.status}</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="${f.id}-title">${esc(e.title)}</h2>
+ <h3>What’s the problem?</h3><p>${esc(e.problem)}</p>
+ <h3 id="${heading}">A real-world example</h3><p>${esc(e.example)}</p>
+ <table aria-labelledby="${f.id}-title ${heading}"><thead><tr>
+ <th scope="col">${allTrials ? "What we entered" : "What we checked"}</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody>${e.rows.map((row) => exampleRow(f, row)).join("")}</tbody></table>
+ <h3>Why does it matter?</h3><p>${esc(e.why)}</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>${esc(e.fixed)}</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>${esc(e.left)}</p></div></div>
+ <details class="technical"><summary>Technical evidence${f.tests.length ? " and test results" : " and field definitions"}</summary>
+ <h4>${esc(f.title)}</h4><p>${esc(f.result)}</p>
+${f.action ? `<p><b>For discussion</b> &nbsp;${esc(f.action)}</p>` : ""}
+ ${
+   f.tests.length
+     ? `<p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul>${f.tests.map((t) => `<li><b>${t.accepted ? "Accepted" : "Rejected"}</b> · ${esc(t.label)} <small>(${esc(t.pod)})</small></li>`).join("")}</ul>`
+     : "<p>We checked the published definitions and examples for this item.</p>"
+ }
  <p><a href="${docs}#${f.anchor}">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>${esc(JSON.stringify(f.facts, null, 2))}</pre></details></details>
  </div></article>`;
@@ -684,7 +745,7 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><met
   .join("")}</div>
 </header>
 <p class="lead"><b>${outstanding} items still need work.</b> These include <a href="#bugs">${filters.Bugs} validation issues</a> and <a href="#decisions">${filters.Decisions} points for discussion</a>.</p>
-<fieldset><legend>Choose which findings to show</legend>${Object.entries(filters)
+<fieldset id="list"><legend>Choose which findings to show</legend>${Object.entries(filters)
   .map(
     ([name, count]) =>
       `<label><input type="radio" name="status" id="${name}" ${name === "All" ? "checked" : ""}>${labels[name] ?? name} · ${count}</label>`,
@@ -693,9 +754,12 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><met
 <section aria-label="Findings">
 <div class="shortlist">
 <h2>Validation issues by feedback number</h2>
-<p>Select an issue for the test results and suggested next step.</p>
+<p>Choose an issue to see an example and the results of our checks.</p>
 ${shortlist.map(({ finding, label }) => `<a href="#${finding.id}"><b>${finding.id.slice(-3)}</b> ${esc(label)}</a>`).join("\n")}
 </div>
+<details class="index"><summary>Find an item by number or topic</summary>
+<div>${findings.map((f) => `<a class="jump ${f.status}" href="#${f.id}" data-review="${f.review ?? ""}"><b>${f.id.slice(-3)}</b> ${esc(explanationFor(f).title)}</a>`).join("\n")}</div></details>
+<p class="guide">These are illustrative examples. We compare what we’d expect with the v3 rules and test results. <strong>✓</strong> means they agree. <strong>!</strong> shows where they differ.</p>
 ${findings.map(card).join("\n")}</section>
 <footer><a href="#top">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>
 `;

@@ -114,13 +114,15 @@ i {
   max-width: 83ch;
 }
 fieldset {
+  scroll-margin-top: 18px;
   gap: 8px;
   margin: 0 0 18px;
   border: none;
   padding: 0;
   min-width: 0;
 }
-legend {
+legend,
+.sr-only {
   position: absolute;
   clip-path: inset(100%);
   height: 1px;
@@ -186,14 +188,14 @@ h2 {
   margin: 0;
 }
 article p {
-  margin: 10px 0;
+  margin: 5px 0 0;
   color: #425d54;
 }
 .action {
   padding-left: 12px;
   border-left: 3px solid var(--tone);
 }
-.action b {
+.action h3 {
   color: var(--ink);
 }
 summary {
@@ -209,9 +211,9 @@ pre {
   font: 13px/1.5 monospace;
 }
 fieldset:has(#Outstanding:checked) + section .Resolved,
-fieldset:has(#Open:checked) + section article:not(.Open),
-fieldset:has(#Partial:checked) + section article:not(.Partial),
-fieldset:has(#Resolved:checked) + section article:not(.Resolved) {
+fieldset:has(#Open:checked) + section :is(article, .jump):not(.Open),
+fieldset:has(#Partial:checked) + section :is(article, .jump):not(.Partial),
+fieldset:has(#Resolved:checked) + section :is(article, .jump):not(.Resolved) {
   display: none;
 }
 @media (max-width: 680px) {
@@ -263,17 +265,20 @@ fieldset:has(#Resolved:checked) + section article:not(.Resolved) {
   margin: 0;
   grid-column: 1/-1;
 }
-.shortlist a {
+.shortlist a,
+.jump {
   display: flex;
   gap: 10px;
   align-items: baseline;
   font-size: 15px;
   text-decoration: none;
 }
-.shortlist a:hover {
+.shortlist a:hover,
+.jump:hover {
   text-decoration: underline;
 }
-.shortlist b {
+.shortlist b,
+.jump b {
   flex: none;
   font-variant-numeric: tabular-nums;
   color: #51675c;
@@ -283,8 +288,8 @@ fieldset:has(#Bugs:checked) + section .shortlist {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 385px), 1fr));
 }
-fieldset:has(#Bugs:checked) + section article:not([data-review="Bugs"]),
-fieldset:has(#Decisions:checked) + section article:not([data-review="Decisions"]) {
+fieldset:has(#Bugs:checked) + section :is(article, .jump):not([data-review="Bugs"]),
+fieldset:has(#Decisions:checked) + section :is(article, .jump):not([data-review="Decisions"]) {
   display: none;
 }
 @media (min-width: 900px) {
@@ -293,7 +298,7 @@ fieldset:has(#Decisions:checked) + section article:not([data-review="Decisions"]
   }
 }
 main:has(#Bugs:checked) .lead,
-main:not(:has(#Bugs:checked)) .back {
+main:has(#Bugs:checked) .index {
   display: none;
 }
 main:has(#Bugs:checked) header {
@@ -321,35 +326,309 @@ main:has(#Bugs:checked) header {
     flex-wrap: wrap;
   }
 }
+
+.index {
+  background: white;
+  border: 1px solid #d8e3dd;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+.index > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 375px), 1fr));
+  gap: 12px 26px;
+  margin-top: 16px;
+}
+.index summary {
+  font-size: 16px;
+}
+.guide {
+  margin: 16px 5px;
+  font-size: 14px;
+  color: #425d54;
+  max-width: 100ch;
+}
+h2 {
+  font-size: clamp(22px, 2.3vw, 27px);
+  text-wrap: balance;
+}
+h3 {
+  margin: 17px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+h4 {
+  margin: 16px 0 0;
+}
+table {
+  border-radius: 12px;
+  border: 1px solid #d8e3dd;
+  margin: 15px 0 18px;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  overflow: hidden;
+  font-size: 15px;
+  line-height: 1.4;
+}
+td,
+th {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+thead th {
+  background: #17483c;
+  color: white;
+  font-size: 14px;
+  font-weight: 650;
+}
+thead th:first-child {
+  width: 36%;
+}
+thead th:nth-child(2) {
+  width: 29%;
+}
+tbody th {
+  font-weight: 550;
+}
+tbody tr:nth-child(even) {
+  background: #f6f9f6;
+}
+tbody tr + tr > * {
+  border-top: 1px solid #e0ebe4;
+}
+td:last-child {
+  font-weight: 620;
+}
+td div {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+}
+td span[aria-hidden],
+.guide strong {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  line-height: 1;
+  font-weight: 800;
+  font-size: 13px;
+  border-radius: 50%;
+  background: #d8f1d7;
+  color: #14603b;
+}
+.gap span[aria-hidden],
+.guide strong:last-child {
+  background: #ffe3b2;
+  color: #75400a;
+}
+.match {
+  color: #176042;
+}
+.gap {
+  color: #7b4512;
+}
+.outcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin: 20px 0;
+}
+.outcome h3 {
+  margin: 0;
+}
+.outcome p {
+  font-size: 15px;
+}
+.technical {
+  border-top: 1px solid #dde6df;
+  padding-top: 14px;
+}
+.technical p,
+.technical ul {
+  font-size: 15px;
+  margin: 10px 0;
+}
+.technical ul {
+  padding-left: 20px;
+}
+.technical li {
+  margin: 7px 0;
+}
+@media (max-width: 925px) {
+  article {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 20px;
+  }
+  .meta {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .back {
+    margin-left: auto;
+  }
+}
+@media (max-width: 620px) {
+  article {
+    padding: 16px;
+  }
+  .outcome {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+  .guide {
+    font-size: 13px;
+  }
+  table {
+    font-size: 13px;
+  }
+  thead th {
+    font-size: 13px;
+  }
+  td,
+  th {
+    padding: 9px 7px;
+  }
+  td div {
+    display: block;
+  }
+  td span[aria-hidden] {
+    margin: 0 4px 2px 0;
+    width: 15px;
+    height: 15px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 390px) {
+  article {
+    padding: 14px 12px;
+  }
+  td,
+  th {
+    padding: 8px 5px;
+  }
+  .meta {
+    gap: 6px;
+  }
+  .meta span {
+    padding: 3px 6px;
+  }
+}
+@media print {
+  .back,
+  .index,
+  .shortlist,
+  .guide {
+    display: none !important;
+  }
+  article {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 13px;
+  }
+  .meta {
+    flex-direction: row;
+    align-items: center;
+  }
+  thead th {
+    color: black;
+  }
+}
 </style><script src="feedback.js" defer></script></head>
 <body id="top" data-hosted-demo="https://cdop.rethinkcarbon.co.uk"><main>
 <nav aria-label="Feedback"><a href="/" id="home"><img src="rethink-logo-black.svg" width="101" height="20" alt="Rethink Carbon"><span>cdop.rethinkcarbon.co.uk</span></a><a href="review.html#feedback">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
 <header><div>RETHINK CARBON &nbsp; / &nbsp; 14 DECEMBER 2026</div>
 <h1>CDOP v3 feedback</h1>
-<p>42 items reviewed against <a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0">v3.0.0</a>. All 18 published examples passed. We also tested 60 variations and checked the field definitions.</p>
+<p>42 items reviewed against <a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0">v3.0.0</a>. All 18 published examples passed. We also tested 65 variations and checked the field definitions.</p>
 <div class="bar" aria-hidden="true"><i class="Resolved" style="flex:17"></i><i class="Partial" style="flex:15"></i><i class="Open" style="flex:10"></i></div>
 <div class="key"><span class="Resolved"><b>17</b> resolved</span><span class="Partial"><b>15</b> partial</span><span class="Open"><b>10</b> open</span></div>
 </header>
 <p class="lead"><b>25 items still need work.</b> These include <a href="#bugs">7 validation issues</a> and <a href="#decisions">18 points for discussion</a>.</p>
-<fieldset><legend>Choose which findings to show</legend><label><input type="radio" name="status" id="All" checked>All · 42</label><label><input type="radio" name="status" id="Bugs" >Validation issues · 7</label><label><input type="radio" name="status" id="Decisions" >For discussion · 18</label><label><input type="radio" name="status" id="Outstanding" >Outstanding · 25</label><label><input type="radio" name="status" id="Open" >Open · 10</label><label><input type="radio" name="status" id="Partial" >Partial · 15</label><label><input type="radio" name="status" id="Resolved" >Resolved · 17</label></fieldset>
+<fieldset id="list"><legend>Choose which findings to show</legend><label><input type="radio" name="status" id="All" checked>All · 42</label><label><input type="radio" name="status" id="Bugs" >Validation issues · 7</label><label><input type="radio" name="status" id="Decisions" >For discussion · 18</label><label><input type="radio" name="status" id="Outstanding" >Outstanding · 25</label><label><input type="radio" name="status" id="Open" >Open · 10</label><label><input type="radio" name="status" id="Partial" >Partial · 15</label><label><input type="radio" name="status" id="Resolved" >Resolved · 17</label></fieldset>
 <section aria-label="Findings">
 <div class="shortlist">
 <h2>Validation issues by feedback number</h2>
-<p>Select an issue for the test results and suggested next step.</p>
-<a href="#CDOP-FB-018"><b>018</b> The report link can be invalid</a>
-<a href="#CDOP-FB-033"><b>033</b> An exit date can precede registration</a>
+<p>Choose an issue to see an example and the results of our checks.</p>
+<a href="#CDOP-FB-018"><b>018</b> An invalid report link passes</a>
+<a href="#CDOP-FB-033"><b>033</b> A project can leave before it registers</a>
 <a href="#CDOP-FB-035"><b>035</b> Pending audits require final results</a>
 <a href="#CDOP-FB-036"><b>036</b> The status can be “Not started” after a final report</a>
 <a href="#CDOP-FB-039"><b>039</b> An issuer is required even without a credential</a>
 <a href="#CDOP-FB-040"><b>040</b> Negative quantities and reversed periods pass</a>
-<a href="#CDOP-FB-041"><b>041</b> Rules and labels differ for 16 fields</a>
+<a href="#CDOP-FB-041"><b>041</b> 16 fields have conflicting instructions</a>
 </div>
+<details class="index"><summary>Find an item by number or topic</summary>
+<div><a class="jump Resolved" href="#CDOP-FB-001" data-review=""><b>001</b> How do we identify a project’s design review?</a>
+<a class="jump Resolved" href="#CDOP-FB-002" data-review=""><b>002</b> Spaces in field names made data easy to miss</a>
+<a class="jump Resolved" href="#CDOP-FB-003" data-review=""><b>003</b> Where does a group of serial numbers begin?</a>
+<a class="jump Resolved" href="#CDOP-FB-004" data-review=""><b>004</b> Do CDOP’s own examples pass its checks?</a>
+<a class="jump Open" href="#CDOP-FB-005" data-review="Decisions"><b>005</b> Can we share a project before it has issued credits?</a>
+<a class="jump Resolved" href="#CDOP-FB-006" data-review=""><b>006</b> The Verified Carbon Standard was misspelled</a>
+<a class="jump Resolved" href="#CDOP-FB-007" data-review=""><b>007</b> Could the instructions for a field be mixed up?</a>
+<a class="jump Resolved" href="#CDOP-FB-008" data-review=""><b>008</b> How do registries describe the same type of project?</a>
+<a class="jump Resolved" href="#CDOP-FB-009" data-review=""><b>009</b> The financing form used a different spelling for feasibility</a>
+<a class="jump Partial" href="#CDOP-FB-010" data-review="Decisions"><b>010</b> How do we recognise a project that changes registry?</a>
+<a class="jump Resolved" href="#CDOP-FB-011" data-review=""><b>011</b> Can a reference number contain letters or leading zeros?</a>
+<a class="jump Partial" href="#CDOP-FB-012" data-review="Decisions"><b>012</b> Are credits being held, deposited or released?</a>
+<a class="jump Open" href="#CDOP-FB-013" data-review="Decisions"><b>013</b> Can a registered project also be inactive?</a>
+<a class="jump Resolved" href="#CDOP-FB-014" data-review=""><b>014</b> Has a verifier checked the work, or have credits been issued?</a>
+<a class="jump Open" href="#CDOP-FB-015" data-review="Decisions"><b>015</b> Who changed a status, and when?</a>
+<a class="jump Partial" href="#CDOP-FB-016" data-review="Decisions"><b>016</b> Which dates and serial numbers belong together?</a>
+<a class="jump Partial" href="#CDOP-FB-017" data-review="Decisions"><b>017</b> Can someone open the project boundary on a map?</a>
+<a class="jump Partial" href="#CDOP-FB-018" data-review="Bugs"><b>018</b> Can an invalid report link pass the checks?</a>
+<a class="jump Open" href="#CDOP-FB-019" data-review="Decisions"><b>019</b> What can a registry leave out of a public record?</a>
+<a class="jump Resolved" href="#CDOP-FB-020" data-review=""><b>020</b> Does every project need a compliance market number?</a>
+<a class="jump Partial" href="#CDOP-FB-021" data-review="Decisions"><b>021</b> Do the registry, programme and standard belong together?</a>
+<a class="jump Partial" href="#CDOP-FB-022" data-review="Decisions"><b>022</b> What happens when a programme publishes a new method?</a>
+<a class="jump Open" href="#CDOP-FB-023" data-review="Decisions"><b>023</b> When was the credit reserve measured?</a>
+<a class="jump Open" href="#CDOP-FB-024" data-review="Decisions"><b>024</b> Can software read the risks a project reports?</a>
+<a class="jump Resolved" href="#CDOP-FB-025" data-review=""><b>025</b> Can UK credits keep their own unit names?</a>
+<a class="jump Open" href="#CDOP-FB-026" data-review="Decisions"><b>026</b> Can a spelling mistake slip through?</a>
+<a class="jump Partial" href="#CDOP-FB-027" data-review="Decisions"><b>027</b> How does another system keep its copy up to date?</a>
+<a class="jump Resolved" href="#CDOP-FB-028" data-review=""><b>028</b> Can UK projects name the calculators they use?</a>
+<a class="jump Partial" href="#CDOP-FB-029" data-review="Decisions"><b>029</b> Can we record an approval before every detail is known?</a>
+<a class="jump Resolved" href="#CDOP-FB-030" data-review=""><b>030</b> Does each field number mean just one thing?</a>
+<a class="jump Partial" href="#CDOP-FB-031" data-review="Decisions"><b>031</b> Which project does a separately sent report belong to?</a>
+<a class="jump Resolved" href="#CDOP-FB-032" data-review=""><b>032</b> Can we identify the registry and programme consistently?</a>
+<a class="jump Partial" href="#CDOP-FB-033" data-review="Bugs"><b>033</b> Can a project leave a registry before it joins?</a>
+<a class="jump Resolved" href="#CDOP-FB-034" data-review=""><b>034</b> Can we keep each audit’s details together?</a>
+<a class="jump Open" href="#CDOP-FB-035" data-review="Bugs"><b>035</b> What if the audit hasn’t finished yet?</a>
+<a class="jump Open" href="#CDOP-FB-036" data-review="Bugs"><b>036</b> How can a review have a final report and still say “Not started”?</a>
+<a class="jump Resolved" href="#CDOP-FB-037" data-review=""><b>037</b> Does the same detail have the same name in every document?</a>
+<a class="jump Partial" href="#CDOP-FB-038" data-review="Decisions"><b>038</b> Can an auditor describe exactly what they’re approved to check?</a>
+<a class="jump Open" href="#CDOP-FB-039" data-review="Bugs"><b>039</b> Why ask for an issuer when there’s no digital proof?</a>
+<a class="jump Partial" href="#CDOP-FB-040" data-review="Bugs"><b>040</b> Do the reported quantities and dates make sense?</a>
+<a class="jump Partial" href="#CDOP-FB-041" data-review="Bugs"><b>041</b> Why does a field marked optional stop a file from passing?</a>
+<a class="jump Partial" href="#CDOP-FB-042" data-review="Decisions"><b>042</b> Does a claim about additionality have evidence behind it?</a></div></details>
+<p class="guide">These are illustrative examples. We compare what we’d expect with the v3 rules and test results. <strong>✓</strong> means they agree. <strong>!</strong> shows where they differ.</p>
 <article class="Resolved" id="CDOP-FB-001" data-review="">
- <div class="meta"><a href="#CDOP-FB-001">CDOP-FB-001</a><span>Resolved</span></div>
- <div><h2>Validation identifier</h2><p>Both the Full List and Validation Metadata use validation_id. Replacing it with the old _id key fails.</p>
+ <div class="meta"><a href="#CDOP-FB-001">CDOP-FB-001</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-001-title">How do we identify a project’s design review?</h2>
+ <h3>What’s the problem?</h3><p>An earlier version gave the review number a vague name. A system looking for the validation ID could miss it.</p>
+ <h3 id="CDOP-FB-001-example">A real-world example</h3><p>A woodland project sends its full record to a buyer. The auditor sends just the design review, known as the validation. The buyer needs to recognise the same review in both.</p>
+ <table aria-labelledby="CDOP-FB-001-title CDOP-FB-001-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Full project record</th><td>Identify the design review</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Has a validation ID</div></td></tr><tr><th scope="row">Review sent separately</th><td>Use the same field</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Uses the same name</div></td></tr><tr><th scope="row">Only the old ID field</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A buyer could otherwise attach the auditor’s findings to the wrong review.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both records use the same name for the validation ID. The old field alone fails the check.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for the name of this field.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Validation identifier</h4><p>Both the Full List and Validation Metadata use validation_id. Replacing it with the old _id key fails.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Replace validation_id with _id <small>(Validation_Metadata)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Replace validation_id with _id <small>(Validation_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-001-identifier-key-on-the-validation-record-historical">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;validationID&quot;: &quot;project.validation[].validation_id&quot;,
@@ -357,11 +636,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-002" data-review="">
- <div class="meta"><a href="#CDOP-FB-002">CDOP-FB-002</a><span>Resolved</span></div>
- <div><h2>Spaces in field names</h2><p>All property names across the 18 schemas pass the naming check. Both the duration and co-benefit tracking paths use underscores.</p>
+ <div class="meta"><a href="#CDOP-FB-002">CDOP-FB-002</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-002-title">Spaces in field names made data easy to miss</h2>
+ <h3>What’s the problem?</h3><p>Some field names contained spaces where software expected underscores. A tiny difference in spelling can make a field look missing.</p>
+ <h3 id="CDOP-FB-002-example">A real-world example</h3><p>A developer imports a project’s crediting period. The import looks for one exact name to find out how long the project can earn credits.</p>
+ <table aria-labelledby="CDOP-FB-002-title CDOP-FB-002-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Length of the crediting period</th><td>Use underscores between words</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Uses underscores</div></td></tr><tr><th scope="row">How other benefits are tracked</th><td>Use the same naming rule</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Uses underscores</div></td></tr><tr><th scope="row">All 18 document types</th><td>No spaces in field names</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>No exceptions found</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>An import can silently skip a value even when it looks perfectly clear to someone reading the file.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>All the field names we checked follow the same spelling pattern.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>None for the current release. The check covers new names when we rerun it.</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Spaces in field names</h4><p>All property names across the 18 schemas pass the naming check. Both the duration and co-benefit tracking paths use underscores.</p>
 
- <details><summary>Evidence</summary>
-
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-002-property-names-containing-spaces">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;invalidNames&quot;: [],
@@ -370,11 +663,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-003" data-review="">
- <div class="meta"><a href="#CDOP-FB-003">CDOP-FB-003</a><span>Resolved</span></div>
- <div><h2>Credit block start</h2><p>Full List and Unit Description both require block_start inside each credit block. Neither declares the old joined key.</p>
+ <div class="meta"><a href="#CDOP-FB-003">CDOP-FB-003</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-003-title">Where does a group of serial numbers begin?</h2>
+ <h3>What’s the problem?</h3><p>The old rules ran two field names together. That made it unclear where to put the first serial number in a group of credits.</p>
+ <h3 id="CDOP-FB-003-example">A real-world example</h3><p>A registry sends 500 credits as a single range. The buyer needs the first and last numbers to identify the credits.</p>
+ <table aria-labelledby="CDOP-FB-003-title CDOP-FB-003-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Range with a start, end and quantity</th><td>Keep all three together</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>All three belong to the range</div></td></tr><tr><th scope="row">Start missing from the project record</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">Start missing from the credit record</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Knowing there are 500 credits is different from knowing which 500 the buyer owns.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both documents now require the first number inside each range.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The field placement is resolved. This check alone cannot confirm the serials are genuine.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Credit block start</h4><p>Full List and Unit Description both require block_start inside each credit block. Neither declares the old joined key.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Remove nested block_start <small>(Full_List)</small></li><li><b>Rejected</b> · Remove nested block_start <small>(Unit_Description)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Remove nested block_start <small>(Full_List)</small></li><li><b>Rejected</b> · Remove nested block_start <small>(Unit_Description)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-003-unitcredit_blockblock_start-is-mangled-and-required">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;start&quot;: &quot;unit.credit_block[].block_start&quot;,
@@ -391,11 +699,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-004" data-review="">
- <div class="meta"><a href="#CDOP-FB-004">CDOP-FB-004</a><span>Resolved</span></div>
- <div><h2>Published examples</h2><p>All 18 published examples validate against their matching schemas. The field scan found no undeclared example paths.</p>
+ <div class="meta"><a href="#CDOP-FB-004">CDOP-FB-004</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-004-title">Do CDOP’s own examples pass its checks?</h2>
+ <h3>What’s the problem?</h3><p>Some earlier sample files failed the rules they were meant to illustrate.</p>
+ <h3 id="CDOP-FB-004-example">A real-world example</h3><p>A registry developer tries a file supplied by CDOP before connecting their own records. A working example gives them a reliable comparison if their import fails.</p>
+ <table aria-labelledby="CDOP-FB-004-title CDOP-FB-004-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Published full project example</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Published credit example</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">All published examples</th><td>All 18 should pass</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>18 out of 18 passed</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>If the sample itself fails, a developer can spend hours looking for a fault in their own software.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Every v3 sample passed its checks. We also found a definition for every field used in those files.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The samples are fixed. We still need real project records to find gaps that tidy examples can hide.</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Published examples</h4><p>All 18 published examples validate against their matching schemas. The field scan found no undeclared example paths.</p>
 
- <details><summary>Evidence</summary>
-
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-004-published-examples-do-not-validate-against-the-published-schemas">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;validated&quot;: [
@@ -422,11 +744,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-005" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-005">CDOP-FB-005</a><span>Open</span></div>
- <div><h2>Required sections before issuance</h2><p>Full List requires 16 sections. A record without units, vintage, agreement and additionality fails even when it has no issuance.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree which sections apply before issuance and how to represent projects without an agreement.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Omit unit, vintage, agreement and additionality before issuance <small>(Full_List)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-005">CDOP-FB-005</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-005-title">Can we share a project before it has issued credits?</h2>
+ <h3>What’s the problem?</h3><p>The full CDOP record asks for information a newly registered project may not have yet.</p>
+ <h3 id="CDOP-FB-005-example">A real-world example</h3><p>A peatland project has registered. It has no credits, no credit year and no signed agreement. The registry wants to share what it knows today.</p>
+ <table aria-labelledby="CDOP-FB-005-title CDOP-FB-005-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">No record of credits being issued</th><td>Allow this section to be absent</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Issuance section is optional</div></td></tr><tr><th scope="row">No credits or credit year yet</th><td>Allow both to wait</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Both sections are required</div></td></tr><tr><th scope="row">No credits, credit year, agreement or assessment of whether carbon finance is needed</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A registry may have to delay sharing a genuine project or be tempted to fill in details it cannot substantiate.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The issuance section can be left out. The full record still requires 16 other sections.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which sections apply at registration, which can wait, and how should a project say that no agreement applies?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Required sections before issuance</h4><p>Full List requires 16 sections. A record without units, vintage, agreement and additionality fails even when it has no issuance.</p>
+<p><b>For discussion</b> &nbsp;Agree which sections apply before issuance and how to represent projects without an agreement.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Omit unit, vintage, agreement and additionality before issuance <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-005-mechanically-derived-full_listrequired-overconstrains-project-documents">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;required&quot;: [
@@ -452,11 +789,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-006" data-review="">
- <div class="meta"><a href="#CDOP-FB-006">CDOP-FB-006</a><span>Resolved</span></div>
- <div><h2>Verified Carbon Standard spelling</h2><p>The standard list contains Verified Carbon Standard (VCS) and rejects the old Verificed spelling.</p>
+ <div class="meta"><a href="#CDOP-FB-006">CDOP-FB-006</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-006-title">The Verified Carbon Standard was misspelled</h2>
+ <h3>What’s the problem?</h3><p>An earlier list misspelled “Verified”. A registry using the correct name could fail a spelling check.</p>
+ <h3 id="CDOP-FB-006-example">A real-world example</h3><p>A Verra project records its standard as Verified Carbon Standard, often shortened to VCS.</p>
+ <table aria-labelledby="CDOP-FB-006-title CDOP-FB-006-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Official name in the list</th><td>Use “Verified”</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Spelled correctly</div></td></tr><tr><th scope="row">Published example with the correct name</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Old spelling “Verificed”</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Two spellings can split projects from one standard into separate groups in a report.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The list uses “Verified Carbon Standard (VCS)” and the earlier spelling fails.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>No further spelling change needed.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Verified Carbon Standard spelling</h4><p>The standard list contains Verified Carbon Standard (VCS) and rejects the old Verificed spelling.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use legacy Verificed spelling <small>(Full_List)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Use legacy Verificed spelling <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-006-enum-typo-verificed-carbon-standard-vcs">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;VCS&quot;: [
@@ -465,11 +817,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-007" data-review="">
- <div class="meta"><a href="#CDOP-FB-007">CDOP-FB-007</a><span>Resolved</span></div>
- <div><h2>Annotation spelling and swapped values</h2><p>Across 816 field occurrences, mutability, visibility and pre-issuance flags use the expected lowercase values. The old column mix-up is gone. Requiredness still needs a separate check under 041.</p>
+ <div class="meta"><a href="#CDOP-FB-007">CDOP-FB-007</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-007-title">Could the instructions for a field be mixed up?</h2>
+ <h3>What’s the problem?</h3><p>Some instructions for software appeared under the wrong heading or used inconsistent capital letters.</p>
+ <h3 id="CDOP-FB-007-example">A real-world example</h3><p>A registry builds a form from CDOP’s instructions. It needs to know whether a value can change, whether it is public and whether it belongs on the form before credits are issued.</p>
+ <table aria-labelledby="CDOP-FB-007-title CDOP-FB-007-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Can someone edit the value?</th><td>An editing rule</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Changeable or fixed</div></td></tr><tr><th scope="row">Who can see it?</th><td>A visibility rule</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Public or private</div></td></tr><tr><th scope="row">Include before issuing credits?</th><td>A yes or no answer</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Consistent yes or no values</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A form could show the wrong instructions or miss a privacy label.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Across 816 field entries, these three instructions use the expected words and spelling.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>This mix-up is resolved. Item 041 covers a different question about which fields are compulsory.</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Annotation spelling and swapped values</h4><p>Across 816 field occurrences, mutability, visibility and pre-issuance flags use the expected lowercase values. The old column mix-up is gone. Requiredness still needs a separate check under 041.</p>
 
- <details><summary>Evidence</summary>
-
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-007-x-cdop--annotation-values-are-inconsistent">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;occurrences&quot;: 816,
@@ -504,11 +870,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-008" data-review="">
- <div class="meta"><a href="#CDOP-FB-008">CDOP-FB-008</a><span>Resolved</span></div>
- <div><h2>Unrestricted activity type</h2><p>V3 removes the free-text activity_type field. The mitigation project type list has 112 values and rejects an unlisted type.</p>
+ <div class="meta"><a href="#CDOP-FB-008">CDOP-FB-008</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-008-title">How do registries describe the same type of project?</h2>
+ <h3>What’s the problem?</h3><p>When anyone could type an activity name, similar projects could end up under different labels.</p>
+ <h3 id="CDOP-FB-008-example">A real-world example</h3><p>Two registries describe tidal energy projects. A researcher wants to find both with one search.</p>
+ <table aria-labelledby="CDOP-FB-008-title CDOP-FB-008-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Tidal project in the published example</th><td>Recognise the listed type</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepts “Tidal”</div></td></tr><tr><th scope="row">Available project types</th><td>Offer shared choices</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Lists 112 choices</div></td></tr><tr><th scope="row">An unlisted project type</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Inconsistent labels make it easy to miss projects when comparing totals across registries.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>CDOP now provides a list of project types in place of the old free-text activity field.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The naming issue is resolved. Whether a particular project is classified correctly still depends on the data supplied.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Unrestricted activity type</h4><p>V3 removes the free-text activity_type field. The mitigation project type list has 112 values and rejects an unlisted type.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Supply a project type outside the list <small>(Full_List)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Supply a project type outside the list <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-008-projectactivity_type-has-no-enumeration">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;activity&quot;: [],
@@ -516,11 +897,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-009" data-review="">
- <div class="meta"><a href="#CDOP-FB-009">CDOP-FB-009</a><span>Resolved</span></div>
- <div><h2>Financing stage spelling</h2><p>The financing and project stage lists now match. The schema rejects the old Feasability spelling.</p>
+ <div class="meta"><a href="#CDOP-FB-009">CDOP-FB-009</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-009-title">The financing form used a different spelling for feasibility</h2>
+ <h3>What’s the problem?</h3><p>One list used “Feasability” while the project record used “Feasibility”.</p>
+ <h3 id="CDOP-FB-009-example">A real-world example</h3><p>A developer is checking whether a woodland project is viable. Its funding agreement and project record should describe that stage in the same way.</p>
+ <table aria-labelledby="CDOP-FB-009-title CDOP-FB-009-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Financing stage “Feasibility”</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Old spelling “Feasability”</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">Project and financing forms</th><td>Offer the same stage names</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>The lists match</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A funder can now group projects by stage without correcting spelling differences first.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The two lists agree and the misspelling fails the check.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for this spelling.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Financing stage spelling</h4><p>The financing and project stage lists now match. The schema rejects the old Feasability spelling.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use obsolete Feasability <small>(Full_List)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Use obsolete Feasability <small>(Full_List)</small></li><li><b>Accepted</b> · Use correct Feasibility spelling <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-009-agreementproject_financing_stage-typos-and-duplication">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;stages&quot;: [
@@ -546,11 +942,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-010" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-010">CDOP-FB-010</a><span>Partial</span></div>
- <div><h2>Global project identity</h2><p>V3 distinguishes global project IDs from registry references. An empty global ID still passes, and the schema does not assign an issuing authority.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree who issues the ID, how to prevent duplicates and how a new registry preserves it.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Empty global project ID <small>(Full_List)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-010">CDOP-FB-010</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-010-title">How do we recognise a project that changes registry?</h2>
+ <h3>What’s the problem?</h3><p>Each registry can give a project its own number. The number that should stay with the project across registries can still be blank.</p>
+ <h3 id="CDOP-FB-010-example">A real-world example</h3><p>Imagine a project moves from registry A to registry B. Its local number changes from A-14 to B-82. A buyer needs to know these are two registrations of the same project.</p>
+ <table aria-labelledby="CDOP-FB-010-title CDOP-FB-010-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Different local numbers</th><td>Keep each with its registry</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Each registration has its own ID</div></td></tr><tr><th scope="row">Global project ID left blank</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">A second registry takes over</th><td>Know who keeps the global ID unique</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No issuing authority specified</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Without a reliable link, someone combining the two registers could count the project twice or lose its earlier history.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 gives the project’s global ID and each registry’s local number separate places.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Who assigns the global ID, checks for duplicates and makes sure it follows the project when it moves?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Global project identity</h4><p>V3 distinguishes global project IDs from registry references. An empty global ID still passes, and the schema does not assign an issuing authority.</p>
+<p><b>For discussion</b> &nbsp;Agree who issues the ID, how to prevent duplicates and how a new registry preserves it.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Empty global project ID <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-010-three-overlapping-project-identifiers-and-an-unspecified-urn">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;global&quot;: {
@@ -569,11 +980,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-011" data-review="">
- <div class="meta"><a href="#CDOP-FB-011">CDOP-FB-011</a><span>Resolved</span></div>
- <div><h2>Integer identifiers</h2><p>All fields ending in _id now take strings. A numeric validation ID fails. Estimations explicitly reference the validation event.</p>
+ <div class="meta"><a href="#CDOP-FB-011">CDOP-FB-011</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-011-title">Can a reference number contain letters or leading zeros?</h2>
+ <h3>What’s the problem?</h3><p>Treating an ID as a number can strip leading zeros and rules out references that contain letters.</p>
+ <h3 id="CDOP-FB-011-example">A real-world example</h3><p>An auditor labels a design review VAL-007. The registry needs to keep every character when it links the review to an estimate.</p>
+ <table aria-labelledby="CDOP-FB-011-title CDOP-FB-011-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Reference “VAL-007”</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">A number entered as a number</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">Estimate referring to the review</th><td>Point to the validation ID</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Names the review it refers to</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Changing 007 to 7 can break a link or match a different reference.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 treats IDs as text. Estimates can refer directly to the review that supports them.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The format is resolved. A separate check would be needed to confirm the referenced review exists.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Integer identifiers</h4><p>All fields ending in _id now take strings. A numeric validation ID fails. Estimations explicitly reference the validation event.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use an integer validation ID <small>(Validation_Metadata)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Use an integer validation ID <small>(Validation_Metadata)</small></li><li><b>Accepted</b> · Use a lettered validation ID <small>(Validation_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-011-integer-identifiers">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;identifiers&quot;: [
@@ -631,11 +1057,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-012" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-012">CDOP-FB-012</a><span>Partial</span></div>
- <div><h2>Unit status and reasons</h2><p>Deposited and Released are separate states. The old combined label fails. Pending Payment and Pending Transfer remain states and the reason is free text.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree how to represent holds, transfers and reasons across registries.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use old combined buffer state <small>(Unit_Description)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-012">CDOP-FB-012</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-012-title">Are credits being held, deposited or released?</h2>
+ <h3>What’s the problem?</h3><p>A credit’s status can mix what happened to it with the reason it is waiting.</p>
+ <h3 id="CDOP-FB-012-example">A real-world example</h3><p>A registry puts credits into a shared reserve against future losses. Later it releases some. Other credits might be on hold while a payment clears.</p>
+ <table aria-labelledby="CDOP-FB-012-title CDOP-FB-012-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Into or out of the reserve</th><td>Show the direction</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Separate “Deposited” and “Released” choices</div></td></tr><tr><th scope="row">Old “Deposited Released” label</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">On hold awaiting payment</th><td>Distinguish the hold from its cause</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>“Pending Payment” is also a status</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Two registries might report the same hold differently, making it hard to tell which credits can move.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Deposits and releases now have separate labels. The combined wording fails.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>How should registries describe a hold, a pending transfer and the reason for each? They can still write the reason in their own words.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Unit status and reasons</h4><p>Deposited and Released are separate states. The old combined label fails. Pending Payment and Pending Transfer remain states and the reason is free text.</p>
+<p><b>For discussion</b> &nbsp;Agree how to represent holds, transfers and reasons across registries.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Use old combined buffer state <small>(Unit_Description)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-012-three-unit-status-vocabularies">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;states&quot;: [
@@ -656,11 +1097,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-013" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-013">CDOP-FB-013</a><span>Open</span></div>
- <div><h2>Project status and authorisation</h2><p>The same 17 values still mix lifecycle, activity and authorisation. Registered and Inactive can both be current.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree which status dimensions can coexist and how to represent the registry’s own wording.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Mark both Registered and Inactive as current <small>(Full_List)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-013">CDOP-FB-013</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-013-title">Can a registered project also be inactive?</h2>
+ <h3>What’s the problem?</h3><p>One list describes several things, including registration, activity and authorisation. It doesn’t say which combinations make sense.</p>
+ <h3 id="CDOP-FB-013-example">A real-world example</h3><p>A project stays on the register while fieldwork pauses. The registry wants to show both facts without implying that registration has ended.</p>
+ <table aria-labelledby="CDOP-FB-013-title CDOP-FB-013-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Registration recorded</th><td>Show “Registered”</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>The list includes it</div></td></tr><tr><th scope="row">Work pauses</th><td>Show activity separately</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>“Inactive” shares the same list</div></td></tr><tr><th scope="row">Both marked current</th><td>Explain when both apply</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepts both without a rule</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>One reader might treat a paused project as deregistered. Another might assume it is still operating.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 can hold both labels, but the original ambiguity remains.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which statuses can apply together? How should a registry record its own wording, activity and authorisation?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Project status and authorisation</h4><p>The same 17 values still mix lifecycle, activity and authorisation. Registered and Inactive can both be current.</p>
+<p><b>For discussion</b> &nbsp;Agree which status dimensions can coexist and how to represent the registry’s own wording.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Mark both Registered and Inactive as current <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-013-project_status-conflates-funnel-stages-authorisation-and-activity">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;statuses&quot;: [
@@ -686,11 +1142,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-014" data-review="">
- <div class="meta"><a href="#CDOP-FB-014">CDOP-FB-014</a><span>Resolved</span></div>
- <div><h2>Verification and issuance status</h2><p>V3 removes issuance_status and adds a string reference to the verification event. This removes the conflicting Verified state. The link remains optional.</p>
+ <div class="meta"><a href="#CDOP-FB-014">CDOP-FB-014</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-014-title">Has a verifier checked the work, or have credits been issued?</h2>
+ <h3>What’s the problem?</h3><p>A verifier can confirm a project’s results before a registry creates any credits. An old status mixed up these two events.</p>
+ <h3 id="CDOP-FB-014-example">A real-world example</h3><p>A verifier signs a report in April. The registry issues the credits in May. Both dates need to keep their own meaning.</p>
+ <table aria-labelledby="CDOP-FB-014-title CDOP-FB-014-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Verifier signs the report</th><td>Record the verification separately</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Has a verification record</div></td></tr><tr><th scope="row">Registry creates a batch</th><td>Record when credits were issued</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Has an issue date and a link to the review</div></td></tr><tr><th scope="row">Batch without a review link</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A buyer should be able to tell whether there are credits to buy or only a report confirming results.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The old “Verified” issuance status is gone. A batch can refer to its verification by ID.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The status issue is resolved. The link is optional, so a batch alone may not identify its report.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Verification and issuance status</h4><p>V3 removes issuance_status and adds a string reference to the verification event. This removes the conflicting Verified state. The link remains optional.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Omit verification link on first batch <small>(Issuances)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Omit verification link on first batch <small>(Issuances)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-014-issuance_status-mixes-a-precondition-with-process-states">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;issuanceFields&quot;: [
@@ -710,11 +1181,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-015" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-015">CDOP-FB-015</a><span>Open</span></div>
- <div><h2>Who changed a status and when</h2><p>The registry record has an update timestamp. Individual project, unit and audit status entries still lack the time, actor and order of each change.</p>
-<p class="action"><b>Next step</b> &nbsp;Define an event history with effective dates, recorded times, responsible parties and ordering.</p>
- <details><summary>Evidence</summary>
-
+ <div class="meta"><a href="#CDOP-FB-015">CDOP-FB-015</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-015-title">Who changed a status, and when?</h2>
+ <h3>What’s the problem?</h3><p>The registry can say when it last updated a record without saying who made each change or when it took effect.</p>
+ <h3 id="CDOP-FB-015-example">A real-world example</h3><p>A project was put on hold in March and reinstated in May. In June someone corrected a spelling mistake. A buyer asks whether the project was on hold in April.</p>
+ <table aria-labelledby="CDOP-FB-015-title CDOP-FB-015-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Latest edit to the record</th><td>Give the update time</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Has a last updated time</div></td></tr><tr><th scope="row">Hold and reinstatement</th><td>Date and order each change</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No timeline for each status</div></td></tr><tr><th scope="row">Person or organisation making the change</th><td>Identify who did it</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No place on the status entry</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>The June edit alone cannot tell the buyer what was true in April.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The last update time helps identify records that changed. The history of individual decisions is still missing.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>How should each change record who made it, when it applied and when it was entered?</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Who changed a status and when</h4><p>The registry record has an update timestamp. Individual project, unit and audit status entries still lack the time, actor and order of each change.</p>
+<p><b>For discussion</b> &nbsp;Define an event history with effective dates, recorded times, responsible parties and ordering.</p>
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-015-status-records-carry-no-timestamp-actor-or-sequence">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;histories&quot;: {
@@ -768,11 +1253,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-016" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-016">CDOP-FB-016</a><span>Partial</span></div>
- <div><h2>Matching records across arrays</h2><p>Validation data now sits under each event. An extra vintage row or a second credit block without a second reference still passes.</p>
-<p class="action"><b>Next step</b> &nbsp;Specify how vintage estimates, monitoring periods, serial ranges and retirements link to one another.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Duplicate only the first vintage row <small>(Estimations)</small></li><li><b>Accepted</b> · Add a second credit block without a second reference <small>(Unit_Description)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-016">CDOP-FB-016</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-016-title">Which dates and serial numbers belong together?</h2>
+ <h3>What’s the problem?</h3><p>Related details sit in separate lists. A record can pass even when one list gains an entry and the others stay the same.</p>
+ <h3 id="CDOP-FB-016-example">A real-world example</h3><p>A registry sends two groups of credits but only one serial reference. The recipient has to work out which credits that reference covers.</p>
+ <table aria-labelledby="CDOP-FB-016-title CDOP-FB-016-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Details of a design review</th><td>Keep them with that review</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Grouped by review</div></td></tr><tr><th scope="row">Duplicate one year’s estimate only</th><td>Check which period it belongs to</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepts the extra entry</div></td></tr><tr><th scope="row">Two credit groups with one reference</th><td>Make the link clear</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepts both groups</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Matching lists by position could assign an estimate to the wrong year or associate the wrong credits with a retirement.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Each validation now groups its own review details.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>How should estimates, monitoring periods, credit ranges and retirements point to one another, including when one reference covers several groups?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Matching records across arrays</h4><p>Validation data now sits under each event. An extra vintage row or a second credit block without a second reference still passes.</p>
+<p><b>For discussion</b> &nbsp;Specify how vintage estimates, monitoring periods, serial ranges and retirements link to one another.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Duplicate only the first vintage row <small>(Estimations)</small></li><li><b>Accepted</b> · Add a second credit block without a second reference <small>(Unit_Description)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-016-parallel-arrays-without-keys-scalars-beside-arrays">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;estimationArrays&quot;: [
@@ -819,11 +1319,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-017" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-017">CDOP-FB-017</a><span>Partial</span></div>
- <div><h2>Project boundaries and location files</h2><p>A project ID now links the location file to the project. The record describes the file and geometry type but provides no file URL, coordinates or content hash.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree how to retrieve and verify the boundary and distinguish file availability from lifecycle status.</p>
- <details><summary>Evidence</summary>
-
+ <div class="meta"><a href="#CDOP-FB-017">CDOP-FB-017</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-017-title">Can someone open the project boundary on a map?</h2>
+ <h3>What’s the problem?</h3><p>CDOP can describe a boundary file without telling the recipient where to find it or how to check its contents.</p>
+ <h3 id="CDOP-FB-017-example">A real-world example</h3><p>A woodland developer supplies a file called boundary.geojson. A buyer wants to see if the site overlaps another project.</p>
+ <table aria-labelledby="CDOP-FB-017-title CDOP-FB-017-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Which project owns the file?</th><td>Include the project ID</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Has a project ID</div></td></tr><tr><th scope="row">Where is the boundary?</th><td>Provide the shape or a download link</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Describes the file but supplies neither</div></td></tr><tr><th scope="row">Is this the right copy?</th><td>Provide a way to verify the contents</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No digital fingerprint for the file</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A filename alone won’t let the buyer draw a boundary or check for overlaps.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The location record now refers to the project and describes the file and shape type.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>How should someone retrieve and verify the file? How should the record distinguish a file being available from a project being active?</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Project boundaries and location files</h4><p>A project ID now links the location file to the project. The record describes the file and geometry type but provides no file URL, coordinates or content hash.</p>
+<p><b>For discussion</b> &nbsp;Agree how to retrieve and verify the boundary and distinguish file availability from lifecycle status.</p>
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-017-geolocation_file-has-no-link-geometry-or-project-reference">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;location&quot;: [
@@ -856,11 +1370,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-018" data-review="Bugs">
- <div class="meta"><a href="#CDOP-FB-018">CDOP-FB-018</a><span>Partial</span><a class="back" href="#bugs">↑ Issue list</a></div>
- <div><h2>URL and timestamp formats</h2><p>The registry update timestamp rejects invalid date-times. A verification report containing “not a URL” still passes. File creation times lack a format constraint.</p>
-<p class="action"><b>Next step</b> &nbsp;Apply URI and time formats where intended and specify how validators should enforce them.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Supply a non-URL report <small>(Verification_Metadata)</small></li><li><b>Rejected</b> · Use a malformed update timestamp <small>(Registry_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-018">CDOP-FB-018</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-018-title">Can an invalid report link pass the checks?</h2>
+ <h3>What’s the problem?</h3><p>A registry can put ordinary words where the web address of a verification report should go. V3 still accepts the record.</p>
+ <h3 id="CDOP-FB-018-example">A real-world example</h3><p>Imagine a woodland registry sends a buyer a verification report link. We tried a properly formatted address, some plain text and an invalid update time.</p>
+ <table aria-labelledby="CDOP-FB-018-title CDOP-FB-018-example"><thead><tr>
+ <th scope="col">What we entered</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">https://example.com/report.pdf</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">“not a URL” as the report link</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">“yesterday” as the update time</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>The buyer might only discover the problem when they try to open the report. A format check can catch a badly written address, but it can’t tell whether the report exists.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The registry’s last update time must follow a recognised date and time format. Our check caught “yesterday”.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Report links still accept plain text. File creation times lack a format rule too. Which formats should registries use and how should software check them?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>URL and timestamp formats</h4><p>The registry update timestamp rejects invalid date-times. A verification report containing “not a URL” still passes. File creation times lack a format constraint.</p>
+<p><b>For discussion</b> &nbsp;Apply URI and time formats where intended and specify how validators should enforce them.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Supply a correctly formatted report URL <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Supply a non-URL report <small>(Verification_Metadata)</small></li><li><b>Rejected</b> · Use a malformed update timestamp <small>(Registry_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-018-only-format-date-is-used">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;formats&quot;: [
@@ -871,11 +1400,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-019" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-019">CDOP-FB-019</a><span>Open</span></div>
- <div><h2>Private fields in public records</h2><p>Omitting the private owner account ID fails Unit Description. The Full List has no account entity. Expected price is optional in JSON despite its mandatory annotation.</p>
-<p class="action"><b>Next step</b> &nbsp;Define what a public export can omit or redact and how it should refer to an account.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Omit private owner account <small>(Unit_Description)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-019">CDOP-FB-019</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-019-title">What can a registry leave out of a public record?</h2>
+ <h3>What’s the problem?</h3><p>Some details marked private are also compulsory. A registry may be unable to remove them and still pass the checks.</p>
+ <h3 id="CDOP-FB-019-example">A real-world example</h3><p>A registry wants to publish details of a batch of credits while keeping the owner’s account number private.</p>
+ <table aria-labelledby="CDOP-FB-019-title CDOP-FB-019-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Owner’s account number</th><td>Identify sensitive details</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Marked private</div></td></tr><tr><th scope="row">Public credit record without that number</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr><tr><th scope="row">Expected credit price</th><td>Give a consistent instruction</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Label says required, check allows omission</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A publisher needs to know how to protect private information without making the public file unusable.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>There are privacy labels, but they do not yet explain how to share a record with private details removed.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>What can a public file omit or conceal? Could it refer to an account without giving its private number?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Private fields in public records</h4><p>Omitting the private owner account ID fails Unit Description. The Full List has no account entity. Expected price is optional in JSON despite its mandatory annotation.</p>
+<p><b>For discussion</b> &nbsp;Define what a public export can omit or redact and how it should refer to an account.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Omit private owner account <small>(Unit_Description)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-019-required-and-private-no-account-entity">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;requiredPrivate&quot;: [
@@ -892,11 +1436,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-020" data-review="">
- <div class="meta"><a href="#CDOP-FB-020">CDOP-FB-020</a><span>Resolved</span></div>
- <div><h2>Compliance market IDs</h2><p>Full List accepts both an omitted compliance market list and an empty one. The minimum is zero.</p>
+ <div class="meta"><a href="#CDOP-FB-020">CDOP-FB-020</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-020-title">Does every project need a compliance market number?</h2>
+ <h3>What’s the problem?</h3><p>A voluntary project may have no registration in a market where organisations must meet emissions obligations. An earlier rule still asked for a market ID.</p>
+ <h3 id="CDOP-FB-020-example">A real-world example</h3><p>A woodland developer registers a voluntary project. The registry has no compliance market number to supply.</p>
+ <table aria-labelledby="CDOP-FB-020-title CDOP-FB-020-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Leave out the market list</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Published example passes</div></td></tr><tr><th scope="row">Send an empty market list</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Supply one market reference</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>The registry can describe a voluntary project without inventing a number or adding a placeholder.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The list is optional and it may contain zero entries.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for projects with no market ID.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Compliance market IDs</h4><p>Full List accepts both an omitted compliance market list and an empty one. The minimum is zero.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Empty compliance list <small>(Full_List)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Empty compliance list <small>(Full_List)</small></li><li><b>Accepted</b> · One compliance market ID <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-020-compliance_market_id-required-with-minitems-1">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;required&quot;: false,
@@ -904,11 +1463,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-021" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-021">CDOP-FB-021</a><span>Partial</span></div>
- <div><h2>Registry, programme and standard</h2><p>The accreditation path now agrees across schemas and registration links to a programme ID. The schema accepts a Woodland Carbon Code programme paired with the VCS standard.</p>
-<p class="action"><b>Next step</b> &nbsp;Publish the permitted combinations or specify where to check them.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Pair the Woodland Carbon Code programme with the VCS standard <small>(Full_List)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-021">CDOP-FB-021</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-021-title">Do the registry, programme and standard belong together?</h2>
+ <h3>What’s the problem?</h3><p>V3 checks names individually, so a record can combine familiar names without showing that the combination makes sense.</p>
+ <h3 id="CDOP-FB-021-example">A real-world example</h3><p>Imagine a project lists the Woodland Carbon Code as its programme and the Verified Carbon Standard as its standard. Both names are recognised. A buyer needs to know how the two relate.</p>
+ <table aria-labelledby="CDOP-FB-021-title CDOP-FB-021-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Project registration</th><td>Identify its programme</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Can refer to a programme ID</div></td></tr><tr><th scope="row">Woodland Carbon Code and its own standard</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted in our UK test</div></td></tr><tr><th scope="row">Woodland Carbon Code paired with VCS</th><td>Check the combination</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepts the pair</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Someone could attribute credits to the wrong scheme even though every name is spelled correctly.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Registrations now link to a programme ID. The records describing accreditation use consistent field names.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which combinations are valid, and should CDOP or the registry check them?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Registry, programme and standard</h4><p>The accreditation path now agrees across schemas and registration links to a programme ID. The schema accepts a Woodland Carbon Code programme paired with the VCS standard.</p>
+<p><b>For discussion</b> &nbsp;Publish the permitted combinations or specify where to check them.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Pair the Woodland Carbon Code programme with the VCS standard <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-021-three-overlapping-standard-concepts">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;accreditation&quot;: [
@@ -932,11 +1506,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-022" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-022">CDOP-FB-022</a><span>Partial</span></div>
- <div><h2>Methodology identifiers and versions</h2><p>V3 adds methodology codes, version records and history. The name list still has 498 fixed values and rejects a new method name.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree who maintains the list and how a registry can publish a new version or method.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Supply a new methodology name <small>(Methodology_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-022">CDOP-FB-022</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-022-title">What happens when a programme publishes a new method?</h2>
+ <h3>What’s the problem?</h3><p>CDOP recognises a fixed list of 498 method names. A newly published method can be missing from the list.</p>
+ <h3 id="CDOP-FB-022-example">A real-world example</h3><p>Suppose a woodland programme approves a new way to estimate carbon. We used a made-up name to represent a future release. The registry wants to identify the method and the exact version the project used.</p>
+ <table aria-labelledby="CDOP-FB-022-title CDOP-FB-022-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Existing method</th><td>Give it a code and name</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Provides fields for both</div></td></tr><tr><th scope="row">Revised method</th><td>Keep the version and dates</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Provides version records and history</div></td></tr><tr><th scope="row">Newly approved method, illustrated by “WCC - Future method”</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A registry could be ready to share an approved method before CDOP recognises its name.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 can carry method codes, dated versions and a history of which method a project used.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Who updates the list, and how can registries exchange a new method while they wait for the list to change?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Methodology identifiers and versions</h4><p>V3 adds methodology codes, version records and history. The name list still has 498 fixed values and rejects a new method name.</p>
+<p><b>For discussion</b> &nbsp;Agree who maintains the list and how a registry can publish a new version or method.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Supply a new methodology name <small>(Methodology_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-022-methodology-is-a-496-value-enum-with-embedded-prefixes">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;fields&quot;: [
@@ -955,11 +1544,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-023" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-023">CDOP-FB-023</a><span>Open</span></div>
- <div><h2>Dates for buffer pool balances</h2><p>The buffer pool still has four totals without a reporting date or an issuance reference.</p>
-<p class="action"><b>Next step</b> &nbsp;Specify an as-of date or link each movement to a dated ledger entry.</p>
- <details><summary>Evidence</summary>
-
+ <div class="meta"><a href="#CDOP-FB-023">CDOP-FB-023</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-023-title">When was the credit reserve measured?</h2>
+ <h3>What’s the problem?</h3><p>A buffer pool is a reserve of credits set aside to cover losses. CDOP gives totals without a date for those figures.</p>
+ <h3 id="CDOP-FB-023-example">A real-world example</h3><p>A woodland project reports 500 credits deposited in the reserve. A later file says 550. A reviewer wants to match the increase to a batch of credits.</p>
+ <table aria-labelledby="CDOP-FB-023-title CDOP-FB-023-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Credits put into the reserve</th><td>Show the total deposited</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Has a deposit total</div></td></tr><tr><th scope="row">Balance at year end</th><td>Show the date it covers</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No date beside the totals</div></td></tr><tr><th scope="row">Another 50 credits deposited</th><td>Identify the batch they came from</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No batch link in the totals</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A reviewer cannot tell from the totals alone when the extra 50 arrived or whether two files cover the same period.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 records four totals, including deposits and releases. The timing question remains open.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Should each set of totals carry a date, or should the record show each movement with its date and source?</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Dates for buffer pool balances</h4><p>The buffer pool still has four totals without a reporting date or an issuance reference.</p>
+<p><b>For discussion</b> &nbsp;Specify an as-of date or link each movement to a dated ledger entry.</p>
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-023-buffer_pool-totals-without-dates">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;fields&quot;: [
@@ -971,11 +1574,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-024" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-024">CDOP-FB-024</a><span>Open</span></div>
- <div><h2>Project risk data</h2><p>A nested risk object fails while arbitrary text passes. The field still requires a string.</p>
-<p class="action"><b>Next step</b> &nbsp;Define an object for structured risk data or specify how to validate the encoded text.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Supply a nested risk object <small>(Full_List)</small></li><li><b>Accepted</b> · Supply unstructured text <small>(Full_List)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-024">CDOP-FB-024</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-024-title">Can software read the risks a project reports?</h2>
+ <h3>What’s the problem?</h3><p>The guidance describes risk in categories and scores, but the field accepts plain text and rejects a set of separate, named values.</p>
+ <h3 id="CDOP-FB-024-example">A real-world example</h3><p>A woodland project records fire under natural risks and gives it a score of 1. An insurer wants to compare fire scores across sites.</p>
+ <table aria-labelledby="CDOP-FB-024-title CDOP-FB-024-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Fire score of 1 inside natural risks</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr><tr><th scope="row">The words “not json”</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">Find the fire score automatically</th><td>Read a named score</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No common layout inside the text</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A reviewer may have to read each entry manually before comparing risks.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>There is a place for risk information. It still only checks that the entry is text.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>How should registries organise and check the categories and scores inside a risk assessment?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Project risk data</h4><p>A nested risk object fails while arbitrary text passes. The field still requires a string.</p>
+<p><b>For discussion</b> &nbsp;Define an object for structured risk data or specify how to validate the encoded text.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Supply a nested risk object <small>(Full_List)</small></li><li><b>Accepted</b> · Supply unstructured text <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-024-project_risk-is-json-in-a-string">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;risk&quot;: {
@@ -985,11 +1603,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-025" data-review="">
- <div class="meta"><a href="#CDOP-FB-025">CDOP-FB-025</a><span>Resolved</span></div>
- <div><h2>UK carbon units</h2><p>Unit Description accepts WCU and PCU. VER and CER are distinct values, as are A6.4 ER and MCU. The old combined VER, CER label fails.</p>
+ <div class="meta"><a href="#CDOP-FB-025">CDOP-FB-025</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-025-title">Can UK credits keep their own unit names?</h2>
+ <h3>What’s the problem?</h3><p>Earlier rules left out two UK credit types and combined some other types into a single choice.</p>
+ <h3 id="CDOP-FB-025-example">A real-world example</h3><p>A buyer holds both Woodland Carbon Units and Peatland Carbon Units. The registry needs to label each holding accurately.</p>
+ <table aria-labelledby="CDOP-FB-025-title CDOP-FB-025-example"><thead><tr>
+ <th scope="col">What we entered</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Woodland Carbon Unit (WCU)</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Peatland Carbon Unit (PCU)</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Two types in one label, “VER, CER”</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>The buyer can now separate woodland and peatland credits without relying on a note or a made-up category.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both UK unit types pass. The previously combined credit types are now separate choices.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for these unit names.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>UK carbon units</h4><p>Unit Description accepts WCU and PCU. VER and CER are distinct values, as are A6.4 ER and MCU. The old combined VER, CER label fails.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Use WCU <small>(Unit_Description)</small></li><li><b>Accepted</b> · Use PCU <small>(Unit_Description)</small></li><li><b>Rejected</b> · Use VER, CER <small>(Unit_Description)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Use WCU <small>(Unit_Description)</small></li><li><b>Accepted</b> · Use PCU <small>(Unit_Description)</small></li><li><b>Rejected</b> · Use VER, CER <small>(Unit_Description)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-025-unitdescriptortype-lacks-wcu-and-pcu-ver-cer-is-two-values">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;types&quot;: [
@@ -1015,22 +1648,51 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-026" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-026">CDOP-FB-026</a><span>Open</span></div>
- <div><h2>Misspelled and undeclared fields</h2><p>Adding project_nmae alongside the correct name passes validation. This permissive behaviour can hide typos.</p>
-<p class="action"><b>Next step</b> &nbsp;Decide whether to offer a strict mode and how to identify legitimate extensions.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Add misspelled project_nmae alongside the required name <small>(Full_List)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-026">CDOP-FB-026</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-026-title">Can a spelling mistake slip through?</h2>
+ <h3>What’s the problem?</h3><p>A record can contain an extra field with a misspelled name. The checker may accept the file even if the receiving system ignores that field.</p>
+ <h3 id="CDOP-FB-026-example">A real-world example</h3><p>A registry sends a corrected project name. By mistake, the new name goes in “project_nmae” while the old name stays in “project_name”.</p>
+ <table aria-labelledby="CDOP-FB-026-title CDOP-FB-026-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Correct name field only</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Published example passes</div></td></tr><tr><th scope="row">Misspelled field instead of the required name</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">Correct field plus a misspelled copy</th><td>Flag the unfamiliar spelling</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepts both fields</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>The sender may think the correction went through while the buyer continues to see the old name.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The correct project name is required. Extra fields are still allowed, which can also help registries add local details.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Could a stricter check flag likely typos while allowing deliberate additions?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Misspelled and undeclared fields</h4><p>Adding project_nmae alongside the correct name passes validation. This permissive behaviour can hide typos.</p>
+<p><b>For discussion</b> &nbsp;Decide whether to offer a strict mode and how to identify legitimate extensions.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Add misspelled project_nmae alongside the required name <small>(Full_List)</small></li><li><b>Rejected</b> · Replace required project name with typo <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-026-additionalproperties-true-everywhere">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;openObjects&quot;: 71
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-027" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-027">CDOP-FB-027</a><span>Partial</span></div>
- <div><h2>API conventions</h2><p>Registry history now has a last-updated timestamp for synchronisation. The release still lacks a common API contract for pagination, deletions and change feeds.</p>
-<p class="action"><b>Next step</b> &nbsp;Decide which rules belong in a companion API specification and review the reference implementation’s proposal.</p>
- <details><summary>Evidence</summary>
-
+ <div class="meta"><a href="#CDOP-FB-027">CDOP-FB-027</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-027-title">How does another system keep its copy up to date?</h2>
+ <h3>What’s the problem?</h3><p>CDOP describes project records. It gives limited guidance on how software should request the next set of records or discover changes and deletions.</p>
+ <h3 id="CDOP-FB-027-example">A real-world example</h3><p>A developer downloads a registry in pages of 100 projects. Overnight a project changes and another disappears. The developer needs to update yesterday’s copy.</p>
+ <table aria-labelledby="CDOP-FB-027-title CDOP-FB-027-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">A registry record changes</th><td>Know when it changed</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Has a last updated time</div></td></tr><tr><th scope="row">More than one page of results</th><td>Know how to fetch the next page</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No shared paging rule</div></td></tr><tr><th scope="row">A project disappears</th><td>Receive notice of the deletion</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No shared deletion or changes feed</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A service combining several registries could miss updates or keep showing records that have been removed.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 provides a time for the last change in the source registry.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which rules should the registries share for downloads and updates? Our demonstration API shows one possible approach.</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>API conventions</h4><p>Registry history now has a last-updated timestamp for synchronisation. The release still lacks a common API contract for pagination, deletions and change feeds.</p>
+<p><b>For discussion</b> &nbsp;Decide which rules belong in a companion API specification and review the reference implementation’s proposal.</p>
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-027-no-api-conventions">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;transportFields&quot;: [
@@ -1043,11 +1705,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-028" data-review="">
- <div class="meta"><a href="#CDOP-FB-028">CDOP-FB-028</a><span>Resolved</span></div>
- <div><h2>UK programmes and calculators</h2><p>Both UK combinations pass Full List validation using the WCC Carbon Calculation Spreadsheet and Peatland Code Emissions Calculator entries. The earlier review had only confirmed the programme change.</p>
+ <div class="meta"><a href="#CDOP-FB-028">CDOP-FB-028</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-028-title">Can UK projects name the calculators they use?</h2>
+ <h3>What’s the problem?</h3><p>A UK project needs to identify both the programme it belongs to and the calculator it used to estimate emissions or removals.</p>
+ <h3 id="CDOP-FB-028-example">A real-world example</h3><p>A developer sends one woodland project and one peatland project. The two use different tools, and the reviewer needs to recognise each one.</p>
+ <table aria-labelledby="CDOP-FB-028-title CDOP-FB-028-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Woodland Carbon Code with its carbon calculation spreadsheet</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">UK Peatland Programme with the Peatland Code emissions calculator</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">UK standards in the list</th><td>Name both codes separately</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Woodland and Peatland Code are both listed</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>The reviewer can see which tool produced an estimate without guessing from the project name.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both combinations passed the full project check. We tested the calculators as well as the programme names.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The naming issue is resolved. These checks do not assess the calculations themselves.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>UK programmes and calculators</h4><p>Both UK combinations pass Full List validation using the WCC Carbon Calculation Spreadsheet and Peatland Code Emissions Calculator entries. The earlier review had only confirmed the programme change.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Woodland Carbon Code and calculator <small>(Full_List)</small></li><li><b>Accepted</b> · IUCN UK Peatland Programme and calculator <small>(Full_List)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Woodland Carbon Code and calculator <small>(Full_List)</small></li><li><b>Accepted</b> · IUCN UK Peatland Programme and calculator <small>(Full_List)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-028-the-uk-codes-are-missing-from-the-program-and-methodology-enums">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;standards&quot;: [
@@ -1065,11 +1742,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-029" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-029">CDOP-FB-029</a><span>Partial</span></div>
- <div><h2>Accreditation and compliance</h2><p>Unit accreditation and compliance can now appear independently. Missing accreditation expiry or potential compliance eligibility still fails when the corresponding record is present.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree how to record an accreditation without an expiry date and an unknown eligibility decision.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Omit unit compliance <small>(Labels_Certifications)</small></li><li><b>Accepted</b> · Omit unit accreditation <small>(Labels_Certifications)</small></li><li><b>Rejected</b> · Omit expiry and potential eligibility <small>(Labels_Certifications)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-029">CDOP-FB-029</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-029-title">Can we record an approval before every detail is known?</h2>
+ <h3>What’s the problem?</h3><p>A credit can have a certification without a decision on whether a particular market will accept it. Some details are compulsory as soon as a record is included.</p>
+ <h3 id="CDOP-FB-029-example">A real-world example</h3><p>A programme awards a label with no expiry date. A market is still considering whether the credits qualify.</p>
+ <table aria-labelledby="CDOP-FB-029-title CDOP-FB-029-example"><thead><tr>
+ <th scope="col">What we entered</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Certification without a market record</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Market record without a certification</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Both records, but no expiry or potential eligibility decision</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A registry could have to leave out useful information because it cannot give a date or a decision that doesn’t exist.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Accreditation and market eligibility can now be sent independently.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>How should a registry distinguish an approval that never expires from an expiry date it doesn’t know? How should it show an undecided application?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Accreditation and compliance</h4><p>Unit accreditation and compliance can now appear independently. Missing accreditation expiry or potential compliance eligibility still fails when the corresponding record is present.</p>
+<p><b>For discussion</b> &nbsp;Agree how to record an accreditation without an expiry date and an unknown eligibility decision.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Omit unit compliance <small>(Labels_Certifications)</small></li><li><b>Accepted</b> · Omit unit accreditation <small>(Labels_Certifications)</small></li><li><b>Rejected</b> · Omit expiry and potential eligibility <small>(Labels_Certifications)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-029-unit_level-requires-an-accreditation-and-a-compliance-eligibility-on-every-entry">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;accreditation&quot;: [
@@ -1118,11 +1810,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-030" data-review="">
- <div class="meta"><a href="#CDOP-FB-030">CDOP-FB-030</a><span>Resolved</span></div>
- <div><h2>Field ID collisions</h2><p>The 18 schemas contain 408 distinct field IDs for 408 paths. No ID refers to two different paths in this release. Future allocation still needs a check.</p>
+ <div class="meta"><a href="#CDOP-FB-030">CDOP-FB-030</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-030-title">Does each field number mean just one thing?</h2>
+ <h3>What’s the problem?</h3><p>CDOP gives fields reference numbers so systems can recognise them across documents. Earlier drafts reused some numbers for different information.</p>
+ <h3 id="CDOP-FB-030-example">A real-world example</h3><p>A developer builds a lookup list for an import. If one number meant both a report date and a project name, the software could put a date in the wrong place.</p>
+ <table aria-labelledby="CDOP-FB-030-title CDOP-FB-030-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Different field locations</th><td>One number for each</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>408 locations and 408 numbers</div></td></tr><tr><th scope="row">Check for reused numbers</th><td>No conflicts</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>None found</div></td></tr><tr><th scope="row">Recorded location of each field</th><td>Agree with the actual location</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>All matched</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A reference number is only useful if two systems can look it up and agree on its meaning.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>We found no conflicting field numbers across the 18 published documents.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>No current conflict. The same check can catch a reused number in a later release.</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Field ID collisions</h4><p>The 18 schemas contain 408 distinct field IDs for 408 paths. No ID refers to two different paths in this release. Future allocation still needs a check.</p>
 
- <details><summary>Evidence</summary>
-
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-030-draft-field-ids-collide-with-other-draft-and-published-fields">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;distinctIDs&quot;: 408,
@@ -1132,11 +1838,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-031" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-031">CDOP-FB-031</a><span>Partial</span></div>
- <div><h2>Project links in standalone records</h2><p>Registry Metadata accepts both project IDs being absent. The standalone Validation and Verification schemas declare no project ID under project.</p>
-<p class="action"><b>Next step</b> &nbsp;Define a reliable project link for standalone event records and require it when exchanged independently.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Remove history project ID <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Remove both project IDs <small>(Registry_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-031">CDOP-FB-031</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-031-title">Which project does a separately sent report belong to?</h2>
+ <h3>What’s the problem?</h3><p>A registry or audit file can arrive on its own without a reliable project number to link it back to the right project.</p>
+ <h3 id="CDOP-FB-031-example">A real-world example</h3><p>An auditor sends two reports for neighbouring woodland projects with similar names. The recipient needs to match them without guessing from the filenames.</p>
+ <table aria-labelledby="CDOP-FB-031-title CDOP-FB-031-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Registry file with both project IDs removed</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">Design review sent on its own</th><td>Identify the project directly</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No project ID field in that section</div></td></tr><tr><th scope="row">Verification sent on its own</th><td>Identify the project directly</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No project ID field in that section</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A review may have its own unique number and still leave the recipient unsure which project it covers.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The registry document now has places for project IDs, but neither is compulsory.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>What link should every separately shared document carry so that a recipient can find its project?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Project links in standalone records</h4><p>Registry Metadata accepts both project IDs being absent. The standalone Validation and Verification schemas declare no project ID under project.</p>
+<p><b>For discussion</b> &nbsp;Define a reliable project link for standalone event records and require it when exchanged independently.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Remove history project ID <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Remove both project IDs <small>(Registry_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-031-no-project-identifier-in-registry-metadata-or-validation-metadata">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;projectKeys&quot;: {
@@ -1156,11 +1877,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-032" data-review="">
- <div class="meta"><a href="#CDOP-FB-032">CDOP-FB-032</a><span>Resolved</span></div>
- <div><h2>Registry and programme identifiers</h2><p>Registration uses string IDs and references the registry and programme. Their name lists agree across the relevant schemas. Unknown registry names and numeric IDs fail.</p>
+ <div class="meta"><a href="#CDOP-FB-032">CDOP-FB-032</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-032-title">Can we identify the registry and programme consistently?</h2>
+ <h3>What’s the problem?</h3><p>Earlier rules mixed numbers and text for identifiers and left room for different spellings of registry names.</p>
+ <h3 id="CDOP-FB-032-example">A real-world example</h3><p>A developer combines registration details with a list of programmes. Both files need to use the same reference for the same organisation.</p>
+ <table aria-labelledby="CDOP-FB-032-title CDOP-FB-032-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Names across the different forms</th><td>Offer matching choices</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Both sets of lists agree</div></td></tr><tr><th scope="row">Registry name outside the list</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">Registry ID supplied as a number</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A numeric ID can lose its leading zeros. Different names can also make one registry look like two.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Registrations now refer to registry and programme IDs as text and use matching name lists.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The naming and ID formats are resolved. Item 021 covers whether particular combinations belong together.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Registry and programme identifiers</h4><p>Registration uses string IDs and references the registry and programme. Their name lists agree across the relevant schemas. Unknown registry names and numeric IDs fail.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Unknown registration name <small>(Registry_Metadata)</small></li><li><b>Rejected</b> · Integer registry ID <small>(Registry_Metadata)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Unknown registration name <small>(Registry_Metadata)</small></li><li><b>Rejected</b> · Integer registry ID <small>(Registry_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-032-integer-registry-and-program-ids-and-free-text-names-where-round-1-has-enums">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;ids&quot;: [
@@ -1267,11 +2003,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-033" data-review="Bugs">
- <div class="meta"><a href="#CDOP-FB-033">CDOP-FB-033</a><span>Partial</span><a class="back" href="#bugs">↑ Issue list</a></div>
- <div><h2>Registration history</h2><p>Dates and current flags exist. Empty registration lists, two current registrations and an exit before registration all pass.</p>
-<p class="action"><b>Next step</b> &nbsp;Decide when concurrent registrations are valid. Define date checks and link each status change to its registration.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Empty registrations <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Two current registrations <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Exit before registration <small>(Registry_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-033">CDOP-FB-033</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-033-title">Can a project leave a registry before it joins?</h2>
+ <h3>What’s the problem?</h3><p>V3 records registration dates and whether a registration is current. It can still accept a history that is empty or out of order.</p>
+ <h3 id="CDOP-FB-033-example">A real-world example</h3><p>A project joins a registry in 2023. A typing error says it left in 1900. Someone tracing the project’s move to another registry needs to spot the mistake.</p>
+ <table aria-labelledby="CDOP-FB-033-title CDOP-FB-033-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Exit in 1900, registration in 2023</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">Two registrations marked current</th><td>Check when overlap is allowed</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepts both</div></td></tr><tr><th scope="row">No registrations in the history</th><td>Check whether a record is needed</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepts an empty list</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A buyer tracing an older batch could be unsure which registry was responsible when the credits were issued.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 provides dates, a current marker and a last update time for the registry record.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>How should dates be checked? When can registrations overlap, and which registration does each status change belong to?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Registration history</h4><p>Dates and current flags exist. Empty registration lists, two current registrations and an exit before registration all pass.</p>
+<p><b>For discussion</b> &nbsp;Decide when concurrent registrations are valid. Define date checks and link each status change to its registration.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Empty registrations <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Two current registrations <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Exit before registration <small>(Registry_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-033-registry-history-arrays-and-dates-are-underspecified">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;registration&quot;: [
@@ -1292,11 +2043,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-034" data-review="">
- <div class="meta"><a href="#CDOP-FB-034">CDOP-FB-034</a><span>Resolved</span></div>
- <div><h2>Validation and verification event records</h2><p>Each event groups its own dates, body references, reports and status. Removing either event ID fails. Issuances can reference a verification ID.</p>
+ <div class="meta"><a href="#CDOP-FB-034">CDOP-FB-034</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-034-title">Can we keep each audit’s details together?</h2>
+ <h3>What’s the problem?</h3><p>Earlier records kept related details in separate lists. It was hard to tell which date, report and reviewer belonged to the same check.</p>
+ <h3 id="CDOP-FB-034-example">A real-world example</h3><p>A project has one review of its design and two later checks of its results. A buyer wants the report for the second check.</p>
+ <table aria-labelledby="CDOP-FB-034-title CDOP-FB-034-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">A review with its report and date</th><td>Keep them under the same review</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Groups them together</div></td></tr><tr><th scope="row">Design review without its ID</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">Verification without its ID</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A buyer can follow a specific review without assuming that the second date always goes with the second report.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Each validation or verification needs its own ID and can carry its own dates, reviewer references, reports and status.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>The grouping issue is resolved. Item 040 explains why duplicate review IDs are a separate concern.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Validation and verification event records</h4><p>Each event groups its own dates, body references, reports and status. Removing either event ID fails. Issuances can reference a verification ID.</p>
 
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Remove validation event ID <small>(Validation_Metadata)</small></li><li><b>Rejected</b> · Remove verification event ID <small>(Verification_Metadata)</small></li></ul>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Remove validation event ID <small>(Validation_Metadata)</small></li><li><b>Rejected</b> · Remove verification event ID <small>(Verification_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-034-sibling-arrays-with-no-key-to-their-validation-or-verification-event">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;validation&quot;: [
@@ -1354,11 +2120,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-035" data-review="Bugs">
- <div class="meta"><a href="#CDOP-FB-035">CDOP-FB-035</a><span>Open</span><a class="back" href="#bugs">↑ Issue list</a></div>
- <div><h2>Audits in progress</h2><p>A planned validation fails without its final date. A pending verification fails without a date, verified quantity and report URL.</p>
-<p class="action"><b>Next step</b> &nbsp;Make outcomes depend on audit status and agree which fields remain mandatory while work is pending.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Planned validation without final date <small>(Validation_Metadata)</small></li><li><b>Rejected</b> · Pending audit without final date, quantity or report <small>(Verification_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-035">CDOP-FB-035</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-035-title">What if the audit hasn’t finished yet?</h2>
+ <h3>What’s the problem?</h3><p>A registry can say that a review is still in progress, but it can’t always submit the record without the final results.</p>
+ <h3 id="CDOP-FB-035-example">A real-world example</h3><p>A verifier has begun checking a woodland project. Nobody knows the final quantity of carbon removed, and the verifier hasn’t issued a report.</p>
+ <table aria-labelledby="CDOP-FB-035-title CDOP-FB-035-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Published review with its final results</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Planned design review without a final date</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr><tr><th scope="row">Ongoing verification without a final date, quantity or report link</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>The registry might have to hide work in progress or enter placeholder results that somebody could mistake for real figures.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The status list recognises pending work. The rules still ask for the final results in those cases.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which details should be compulsory while a review is under way, and which should become compulsory only when it finishes?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Audits in progress</h4><p>A planned validation fails without its final date. A pending verification fails without a date, verified quantity and report URL.</p>
+<p><b>For discussion</b> &nbsp;Make outcomes depend on audit status and agree which fields remain mandatory while work is pending.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Planned validation without final date <small>(Validation_Metadata)</small></li><li><b>Rejected</b> · Pending audit without final date, quantity or report <small>(Verification_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-035-required-values-that-registries-do-not-publish-or-that-do-not-exist-yet">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;validation&quot;: [
@@ -1393,11 +2174,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-036" data-review="Bugs">
- <div class="meta"><a href="#CDOP-FB-036">CDOP-FB-036</a><span>Open</span><a class="back" href="#bugs">↑ Issue list</a></div>
- <div><h2>Contradictory validation statuses</h2><p>Planned flag, stages and status all remain. A final report can be marked issued while the current status is Not started.</p>
-<p class="action"><b>Next step</b> &nbsp;Choose one authoritative event status or enforce consistent combinations.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Final report issued but status Not started <small>(Validation_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-036">CDOP-FB-036</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-036-title">How can a review have a final report and still say “Not started”?</h2>
+ <h3>What’s the problem?</h3><p>Different parts of the record describe the progress of a design review. They can disagree without triggering an error.</p>
+ <h3 id="CDOP-FB-036-example">A real-world example</h3><p>An auditor issues the final report. The registry updates the list of completed stages but leaves the current status as “Not started”.</p>
+ <table aria-labelledby="CDOP-FB-036-title CDOP-FB-036-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Completed review with final report</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Published example passes</div></td></tr><tr><th scope="row">Final report issued and current status “Not started”</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">Two progress indicators disagree</th><td>Say which one to trust</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>No rule resolves the conflict</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>One dashboard could show the review as finished while another shows that work has yet to begin.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 records whether the review is planned, its stages and its current status. The conflict between them remains possible.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which field should a reader rely on? Could the checks flag combinations that contradict each other?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Contradictory validation statuses</h4><p>Planned flag, stages and status all remain. A final report can be marked issued while the current status is Not started.</p>
+<p><b>For discussion</b> &nbsp;Choose one authoritative event status or enforce consistent combinations.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Final report issued but status Not started <small>(Validation_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-036-validation-status-modelled-three-ways">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;planned&quot;: {
@@ -1423,11 +2219,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Resolved" id="CDOP-FB-037" data-review="">
- <div class="meta"><a href="#CDOP-FB-037">CDOP-FB-037</a><span>Resolved</span></div>
- <div><h2>Duplicate fields across schemas</h2><p>The reviewed validation type, period, verification date and report now have consistent paths and IDs across their schemas. Only one validation type list remains. Event deductions and pool balances describe different facts.</p>
+ <div class="meta"><a href="#CDOP-FB-037">CDOP-FB-037</a><span>Resolved</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-037-title">Does the same detail have the same name in every document?</h2>
+ <h3>What’s the problem?</h3><p>Some details appeared under different names or numbers in different documents, making them look like separate facts.</p>
+ <h3 id="CDOP-FB-037-example">A real-world example</h3><p>A registry receives the full project file and a separate verification report. The importer needs to recognise the same verification date in both.</p>
+ <table aria-labelledby="CDOP-FB-037-title CDOP-FB-037-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Type of design review</th><td>Use one set of choices</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>The lists agree</div></td></tr><tr><th scope="row">Date of verification</th><td>Use one field number</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Both use 298</div></td></tr><tr><th scope="row">Link to the verification report</th><td>Use one field number</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Both use 303</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A system can update one date or report link instead of creating a duplicate every time a different file arrives.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The details we checked now have consistent names, locations and numbers across documents.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>No duplicate remains among the fields reviewed. A deduction for one audit and a project’s total reserve are separate figures.</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Duplicate fields across schemas</h4><p>The reviewed validation type, period, verification date and report now have consistent paths and IDs across their schemas. Only one validation type list remains. Event deductions and pool balances describe different facts.</p>
 
- <details><summary>Evidence</summary>
-
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-037-round-2-restates-round-1-fields-under-new-ids-names-and-vocabularies">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;concepts&quot;: [
@@ -1502,11 +2312,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-038" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-038">CDOP-FB-038</a><span>Partial</span></div>
- <div><h2>Accreditation scopes for land use</h2><p>The optional VVB list includes broader forestry, wetland and engineered removal scopes. Specific REDD+, improved forest management, peatland restoration and biochar labels fail.</p>
-<p class="action"><b>Next step</b> &nbsp;Confirm which broader scopes cover these activities and whether programme-specific accreditation codes are needed.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · REDD+ <small>(VVB)</small></li><li><b>Rejected</b> · Improved forest management <small>(VVB)</small></li><li><b>Rejected</b> · Peatland restoration <small>(VVB)</small></li><li><b>Rejected</b> · Biochar <small>(VVB)</small></li><li><b>Accepted</b> · Other engineered removals <small>(VVB)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-038">CDOP-FB-038</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-038-title">Can an auditor describe exactly what they’re approved to check?</h2>
+ <h3>What’s the problem?</h3><p>The list of work an auditor can record includes broad categories. It leaves out some specific activities used by land projects.</p>
+ <h3 id="CDOP-FB-038-example">A real-world example</h3><p>A developer wants to know whether an auditor is approved for peatland restoration. A broad wetlands category may leave that question unanswered.</p>
+ <table aria-labelledby="CDOP-FB-038-title CDOP-FB-038-example"><thead><tr>
+ <th scope="col">What we entered</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Peatland restoration</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr><tr><th scope="row">Improved forest management</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr><tr><th scope="row">Other engineered removals</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A project owner may need to ask the auditor for more evidence before deciding if their approval covers the work.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 offers broader forestry, wetland and engineered removal categories. The list is optional.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which activities do the broad categories cover? Would codes from the individual programmes express the approvals more precisely?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Accreditation scopes for land use</h4><p>The optional VVB list includes broader forestry, wetland and engineered removal scopes. Specific REDD+, improved forest management, peatland restoration and biochar labels fail.</p>
+<p><b>For discussion</b> &nbsp;Confirm which broader scopes cover these activities and whether programme-specific accreditation codes are needed.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · REDD+ <small>(VVB)</small></li><li><b>Rejected</b> · Improved forest management <small>(VVB)</small></li><li><b>Rejected</b> · Peatland restoration <small>(VVB)</small></li><li><b>Rejected</b> · Biochar <small>(VVB)</small></li><li><b>Accepted</b> · Other engineered removals <small>(VVB)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-038-the-sectoral-scope-list-is-the-cdm-list-no-scope-for-redd-ifm-wetlands-peat-or-biochar">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;scopes&quot;: [
@@ -1534,11 +2359,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Open" id="CDOP-FB-039" data-review="Bugs">
- <div class="meta"><a href="#CDOP-FB-039">CDOP-FB-039</a><span>Open</span><a class="back" href="#bugs">↑ Issue list</a></div>
- <div><h2>Verification credentials</h2><p>V3 requires an issuer even without a digital proof or signature. A missing issuer fails but an empty string passes. This reverses the November draft improvement.</p>
-<p class="action"><b>Next step</b> &nbsp;Require a meaningful issuer only when the relevant credential exists. Agree what to disclose when it is unknown.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Omit all credential fields <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Use blank credential issuer <small>(Verification_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-039">CDOP-FB-039</a><span>Open</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-039-title">Why ask for an issuer when there’s no digital proof?</h2>
+ <h3>What’s the problem?</h3><p>V3 can demand an issuer’s ID even when a verifier has supplied no digital proof or signature. A blank ID can still pass.</p>
+ <h3 id="CDOP-FB-039-example">A real-world example</h3><p>A verifier sends a conventional report without a digital credential. The registry has no credential issuer to name.</p>
+ <table aria-labelledby="CDOP-FB-039-title CDOP-FB-039-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Digital proof with an issuer ID</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Published example passes</div></td></tr><tr><th scope="row">No digital proof, signature or issuer</th><td>Accept</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr><tr><th scope="row">Proof supplied with an empty issuer ID</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>An honest omission fails, while an empty answer can give the impression that the record is complete.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The published version still requires the issuer field. The earlier draft’s improvement didn’t carry through.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>When should an issuer ID be required? If there is a credential, how should a missing or unknown issuer be recorded?</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Verification credentials</h4><p>V3 requires an issuer even without a digital proof or signature. A missing issuer fails but an empty string passes. This reverses the November draft improvement.</p>
+<p><b>For discussion</b> &nbsp;Require a meaningful issuer only when the relevant credential exists. Agree what to disclose when it is unknown.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Omit all credential fields <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Use blank credential issuer <small>(Verification_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-039-a-decentralised-identifier-is-required-on-every-verification">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;issuer&quot;: {
@@ -1551,11 +2391,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-040" data-review="Bugs">
- <div class="meta"><a href="#CDOP-FB-040">CDOP-FB-040</a><span>Partial</span><a class="back" href="#bugs">↑ Issue list</a></div>
- <div><h2>Verification quantities and periods</h2><p>V3 defines uncertainty as a percentage and groups quantities by event. Negative quantities, 101% uncertainty, reversed periods, duplicate IDs and carbon removal in MWh all pass.</p>
-<p class="action"><b>Next step</b> &nbsp;Agree bounds, unit and deduction rules, event uniqueness and date checks. Specify which controls run outside JSON Schema.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Negative quantity <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Uncertainty of 101 percent <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · End before start <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Carbon removal in MWh <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Duplicate verification ID <small>(Verification_Metadata)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-040">CDOP-FB-040</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-040-title">Do the reported quantities and dates make sense?</h2>
+ <h3>What’s the problem?</h3><p>An entry can use the right kind of value, such as a number or a date, and still describe something that needs investigating.</p>
+ <h3 id="CDOP-FB-040-example">A real-world example</h3><p>A verifier reports carbon removed during 2023. We changed one detail at a time to see what the receiving system would catch.</p>
+ <table aria-labelledby="CDOP-FB-040-title CDOP-FB-040-example"><thead><tr>
+ <th scope="col">What we entered</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Verified removal of −1 tonne</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">Uncertainty deduction of 101%</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">End date before the start date</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A buyer or analyst could use an implausible quantity in a total. A repeated review number could also lead to double counting.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 groups figures with their verification and explains that uncertainty is a percentage.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which checks belong in CDOP and which should registries run? A duplicate review ID and a carbon removal measured in megawatt-hours also passed.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Verification quantities and periods</h4><p>V3 defines uncertainty as a percentage and groups quantities by event. Negative quantities, 101% uncertainty, reversed periods, duplicate IDs and carbon removal in MWh all pass.</p>
+<p><b>For discussion</b> &nbsp;Agree bounds, unit and deduction rules, event uniqueness and date checks. Specify which controls run outside JSON Schema.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Accepted</b> · Negative quantity <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Uncertainty of 101 percent <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · End before start <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Carbon removal in MWh <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Duplicate verification ID <small>(Verification_Metadata)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-040-verified-quantity-unit-uncertainty-basis-and-period-are-ambiguous">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;units&quot;: [
@@ -1588,11 +2443,25 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-041" data-review="Bugs">
- <div class="meta"><a href="#CDOP-FB-041">CDOP-FB-041</a><span>Partial</span><a class="back" href="#bugs">↑ Issue list</a></div>
- <div><h2>Required fields and metadata</h2><p>The missing annotations and original status flag mismatch are fixed. In the Full List, 16 distinct fields still disagree with their requiredness annotations. For example, additionality.project_id is marked optional but required in JSON.</p>
-<p class="action"><b>Next step</b> &nbsp;Reconcile the 16 fields with the workbook and add a generator check for future releases.</p>
- <details><summary>Evidence</summary>
-
+ <div class="meta"><a href="#CDOP-FB-041">CDOP-FB-041</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-041-title">Why does a field marked optional stop a file from passing?</h2>
+ <h3>What’s the problem?</h3><p>The instructions people read and the rules software applies disagree for 16 fields in the full project record.</p>
+ <h3 id="CDOP-FB-041-example">A real-world example</h3><p>A developer follows a label saying a project ID is optional in the section explaining why carbon finance is needed. Leaving it out breaks the software’s rule.</p>
+ <table aria-labelledby="CDOP-FB-041-title CDOP-FB-041-example"><thead><tr>
+ <th scope="col">What we checked</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Project ID in that section</th><td>Optional according to the label</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Software requires it</div></td></tr><tr><th scope="row">Expected price per credit</th><td>Required according to the label</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Software allows omission</div></td></tr><tr><th scope="row">Method name</th><td>Required according to the label</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Software allows omission</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Two developers can follow the same release and build forms that disagree about which boxes have to be filled in.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 restored missing instructions and fixed the original discrepancy about marking a status as current.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>Which rule is correct for each of the 16 fields? Could the labels and software checks be compared automatically before publication?</p></div></div>
+ <details class="technical"><summary>Technical evidence and field definitions</summary>
+ <h4>Required fields and metadata</h4><p>The missing annotations and original status flag mismatch are fixed. In the Full List, 16 distinct fields still disagree with their requiredness annotations. For example, additionality.project_id is marked optional but required in JSON.</p>
+<p><b>For discussion</b> &nbsp;Reconcile the 16 fields with the workbook and add a generator check for future releases.</p>
+ <p>We checked the published definitions and examples for this item.</p>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-041-round-2-drops-annotations-round-1-carries-and-one-cardinality-contradicts-required">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;missingAnnotations&quot;: [],
@@ -1722,11 +2591,26 @@ main:has(#Bugs:checked) header {
 }</pre></details></details>
  </div></article>
 <article class="Partial" id="CDOP-FB-042" data-review="Decisions">
- <div class="meta"><a href="#CDOP-FB-042">CDOP-FB-042</a><span>Partial</span></div>
- <div><h2>Evidence for additionality</h2><p>An ID alone now fails. A regulatory claim without documentation and a financial benchmark without calculations both pass. A blank project ID passes too.</p>
-<p class="action"><b>Next step</b> &nbsp;Set evidence requirements for each approach, require a usable ID and agree who assesses the evidence.</p>
- <details><summary>Evidence and test results</summary>
-<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Only project ID <small>(Additionality)</small></li><li><b>Accepted</b> · Empty project ID <small>(Additionality)</small></li><li><b>Accepted</b> · Regulatory claim without supporting documentation <small>(Additionality)</small></li><li><b>Accepted</b> · Financial benchmark without calculations <small>(Additionality)</small></li><li><b>Rejected</b> · String in place of boolean <small>(Additionality)</small></li></ul>
+ <div class="meta"><a href="#CDOP-FB-042">CDOP-FB-042</a><span>Partial</span>
+ <a class="back" href="#list">↑ Back to list</a></div>
+ <div><h2 id="CDOP-FB-042-title">Does a claim about additionality have evidence behind it?</h2>
+ <h3>What’s the problem?</h3><p>Additionality asks whether the climate benefit would have happened anyway. A record can state a conclusion without including the evidence behind it.</p>
+ <h3 id="CDOP-FB-042-example">A real-world example</h3><p>A developer says a project would not be financially viable without carbon credits. A reviewer wants to see the calculations supporting that claim.</p>
+ <table aria-labelledby="CDOP-FB-042-title CDOP-FB-042-example"><thead><tr>
+ <th scope="col">What we entered</th>
+ <th scope="col">What we’d expect</th><th scope="col">What v3 does</th>
+ </tr></thead><tbody><tr><th scope="row">Project ID alone</th><td>Reject</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Rejected</div></td></tr><tr><th scope="row">Claim that the project goes beyond legal requirements, without documents</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">Financial comparison without calculations</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A file can pass the data checks while a reviewer still lacks the evidence needed to assess the claim.</p>
+ <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 asks for the approach, an explanation and a conclusion. A project ID on its own fails.</p></div>
+ <div class="action"><h3>What remains outstanding?</h3><p>What evidence should accompany each approach, and who assesses it? A blank project ID also passed when the other required answers were present.</p></div></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <h4>Evidence for additionality</h4><p>An ID alone now fails. A regulatory claim without documentation and a financial benchmark without calculations both pass. A blank project ID passes too.</p>
+<p><b>For discussion</b> &nbsp;Set evidence requirements for each approach, require a usable ID and agree who assesses the evidence.</p>
+ <p>Each test starts with a published example and changes the detail described below. “Accepted” means the file passed the rules, even if the data was inconsistent.</p>
+ <ul><li><b>Rejected</b> · Only project ID <small>(Additionality)</small></li><li><b>Accepted</b> · Empty project ID <small>(Additionality)</small></li><li><b>Accepted</b> · Regulatory claim without supporting documentation <small>(Additionality)</small></li><li><b>Accepted</b> · Financial benchmark without calculations <small>(Additionality)</small></li><li><b>Rejected</b> · String in place of boolean <small>(Additionality)</small></li></ul>
  <p><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-042-additionality-validation-does-not-establish-assessment-completeness">Original feedback and earlier checks ↗</a></p>
  <details><summary>Schema details (JSON)</summary><pre>{
   &quot;required&quot;: [

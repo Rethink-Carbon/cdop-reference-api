@@ -158,6 +158,44 @@ describe("atlas", () => {
     ]);
   });
 
+  it("explains each finding before revealing the technical evidence", async () => {
+    const page = await (await appWith().request("/atlas/feedback.html")).text();
+    const cards = [
+      ...page.matchAll(/<article [^>]*id="(CDOP-FB-\d+)"[^>]*>([\s\S]*?)<\/article>/g),
+    ];
+    expect(cards).toHaveLength(42);
+    for (const [, id, content = ""] of cards) {
+      const [intro = "", detail] = content.split('<details class="technical">');
+      expect(intro, id).not.toContain("<pre>");
+      expect(
+        [...intro.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map((m) => m[1]),
+        id,
+      ).toEqual([
+        "What’s the problem?",
+        "A real-world example",
+        "Why does it matter?",
+        "What’s already been fixed?",
+        "What remains outstanding?",
+      ]);
+      expect(intro.match(/scope="col"/g), id).toHaveLength(3);
+      const rows = [...intro.matchAll(/<tr><th scope="row">([\s\S]*?)<\/tr>/g)];
+      expect(rows, id).toHaveLength(3);
+      for (const row of rows) expect(row[0].match(/<td[ >]/g), id).toHaveLength(2);
+      expect(detail, id).toContain("Original feedback and earlier checks");
+      expect(detail, id).toContain("<details><summary>Schema details (JSON)</summary>");
+      expect(page, id).toContain(`href="#${id}" data-review=`);
+    }
+    const linkCheck = cards.find(([, id]) => id === "CDOP-FB-018")?.[2] ?? "";
+    expect(linkCheck).toContain("https://example.com/report.pdf");
+    expect(linkCheck).toContain("“not a URL”");
+    expect(linkCheck).toContain("“yesterday”");
+    expect([...linkCheck.matchAll(/<td class="(match|gap)">/g)].map((m) => m[1])).toEqual([
+      "match",
+      "gap",
+      "match",
+    ]);
+  });
+
   it("serves the real CAD Trust comparison and matching downloads without database access", async () => {
     const app = appWith();
     const root = await app.request("/atlas/");
