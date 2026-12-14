@@ -1,6 +1,6 @@
 # CDOP reference API
 
-Explore the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) with a working API, synthetic projects and a separate, real CAD Trust example. Built by [Rethink Carbon](https://rethinkcarbon.co.uk) for community review. [MIT licence](LICENSE).
+Explore the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) with a working API, synthetic projects and four separate CAD Trust examples. Built by [Rethink Carbon](https://rethinkcarbon.co.uk) for community review. [MIT licence](LICENSE).
 
 **[Atlas](https://cdop.rethinkcarbon.co.uk/atlas/) · [CAD Trust comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html) · [API docs](https://cdop.rethinkcarbon.co.uk/docs/) · [Run locally](#quickstart) · [Contribute](CONTRIBUTING.md)**
 
@@ -12,13 +12,13 @@ Explore the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Prot
 
 Open [review.html](apps/api/public/atlas/review.html) in a browser from your checkout, or visit [the local walkthrough](http://localhost:3000/atlas/review.html) after [starting the API](#quickstart). Use the arrow keys to move between topics. The walkthrough and saved comparison work offline. Atlas and the developer tools need the API.
 
-| Topic                 | What to look for                                                                                                       | Evidence                                                                                                                      |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 1 · API coverage      | 370 synthetic projects across seven standards. Labelled sample values can be switched off with `examples=0`.           | [Conformance](#conformance) · [Sample data](docs/adr/0017-synthetic-v3-examples.md)                                           |
-| 2 · CAD Trust         | One saved dashboard record, 29 source fields, nine mapped values. The Full List still fails on missing information.    | [Comparison files](examples/cad-trust/0.3.0/) · [CDOP fragment](examples/cad-trust/0.3.0/cdop-fragment.json)                  |
-| 3 · Registry transfer | A hypothetical move preserves project identity while the local reference changes. Assignment of global IDs is open.    | [Transfer example](https://cdop.rethinkcarbon.co.uk/atlas/examples.html#registry-transfer) · [Proposal](docs/twg-proposal.md) |
-| 4 · Feedback          | Start with the 7 December recheck. November labels and totals are historical.                                          | [Current findings](SCHEMA-FEEDBACK.md#migration-recheck-7-december) · [Validation results](docs/reviews/v3-2026-12-07.json)   |
-| 5 · Next test         | Confirm the CAD Trust API version and status meanings. Repeat with a project that has issued units and audit evidence. | [Mapping report](examples/cad-trust/0.3.0/mapping-report.json)                                                                |
+| Topic                 | What to look for                                                                                                    | Evidence                                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 1 · API coverage      | 370 synthetic projects across seven standards. Labelled sample values can be switched off with `examples=0`.        | [Conformance](#conformance) · [Sample data](docs/adr/0017-synthetic-v3-examples.md)                                           |
+| 2 · CAD Trust         | Three issued projects and one registration. Compare credit totals, dates and registry names.                        | [Four projects](examples/cad-trust/0.4.0/) · [CDOP fragment](examples/cad-trust/0.3.0/cdop-fragment.json)                     |
+| 3 · Registry transfer | A hypothetical move preserves project identity while the local reference changes. Assignment of global IDs is open. | [Transfer example](https://cdop.rethinkcarbon.co.uk/atlas/examples.html#registry-transfer) · [Proposal](docs/twg-proposal.md) |
+| 4 · Feedback          | Start with the 7 December recheck. November labels and totals are historical.                                       | [Current findings](SCHEMA-FEEDBACK.md#migration-recheck-7-december) · [Validation results](docs/reviews/v3-2026-12-07.json)   |
+| 5 · Next test         | Trace one Verra issuance to six retirements. Confirm serials and verification evidence against the full API.        | [Verra mapping report](apps/api/public/atlas/cad-trust/verra-1582.json)                                                       |
 
 ## Why this exists
 
@@ -243,7 +243,7 @@ docker-compose.dokploy.yml  API only, for the hosted demo behind Traefik
 
 ## Documentation
 
-- [CAD Trust ↔ CDOP v3 side-by-side comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html): all 29 fields from the same saved project, with mapped values, proposed equivalences and missing information. Served in Atlas with downloadable source and mapped JSON; [machine-readable report](examples/cad-trust/0.3.0/mapping-report.json). Reproduce with `pnpm cad-trust:compare:check`.
+- [CAD Trust ↔ CDOP v3 side-by-side comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html) covers the [original 29 fields](examples/cad-trust/0.3.0/mapping-report.json) and [three projects with issued units](examples/cad-trust/0.4.0/). Each new example traces one issuance to its retirement entries. Run `pnpm cad-trust:compare:check` offline to reproduce the comparisons.
 
 - **Historical v2.1.0 material** — [November CAD Trust example](docs/cad-trust/briefing.md), [offline technical appendix](docs/cad-trust/technical-appendix.md) and [three-page briefing](output/pdf/cdop-cad-trust-briefing.pdf). Use the v3 comparison above for current identifier rules.
 
@@ -259,7 +259,7 @@ docker-compose.dokploy.yml  API only, for the hosted demo behind Traefik
 
 ## Data
 
-The API dataset and hosted demo are synthetic. Names, places, identifiers, dates and figures are generated deterministically from a seed. The separate offline [CAD Trust worked example](docs/cad-trust/technical-appendix.md) contains a dated public source snapshot for mapping review; it is not loaded into the API or demo.
+The API dataset and hosted demo are synthetic. Names, places, identifiers, dates and figures are generated deterministically from a seed. The [CAD Trust comparisons](examples/cad-trust/0.4.0/) use dated public observations in static files. These projects are excluded from the synthetic dataset.
 
 ## Licence
 

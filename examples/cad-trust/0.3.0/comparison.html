@@ -298,15 +298,140 @@ footer {
     background: #eee;
   }
 }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 18px;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #ceded6;
+  padding: 20px;
+  color: #12382f;
+}
+.project:hover {
+  border-color: #08654e;
+  box-shadow: 0 4px 14px #122f2910;
+}
+.project strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.project .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.stats b {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.notice .stats {
+  justify-content: start;
+  gap: 12px 8vw;
+  margin-bottom: 18px;
+}
+.notice .stats b {
+  color: #cefa89;
+  font-size: clamp(23px, 3vw, 34px);
+}
+.topic {
+  border-top: 1px solid #d5e1db;
+  color: #08654e;
+  padding-top: 12px;
+  font-size: 14px;
+  margin-top: auto;
+}
+.evidence {
+  background: #e2efdc;
+  padding: 16px 20px;
+  border-radius: 12px;
+  max-width: none;
+  color: #122f29;
+}
+#projects {
+  border-bottom: 1px solid #d5e1db;
+  padding-bottom: 24px;
+}
+.card h3 {
+  margin-top: 0;
+  font-size: 21px;
+}
+@media (max-width: 1010px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .project {
+    gap: 8px;
+  }
+  .project .stats {
+    justify-content: start;
+    gap: 10px 6vw;
+  }
+}
+@media (max-width: 480px) {
+  .project {
+    padding: 14px;
+  }
+  .stats b {
+    font-size: 15px;
+  }
+  .project .stats {
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .notice .stats {
+    gap: 12px;
+  }
+  .notice .stats b {
+    font-size: 19px;
+  }
+  header nav {
+    gap: 6px 11px;
+  }
+}
 </style>
-<header><nav aria-label="Comparison"><a href="../../../apps/api/public/atlas/review.html#mapping">← V3 walkthrough</a><a href="#map">Map</a><a href="#field-details">All fields</a><a href="#gaps">Gaps</a><a href="#json">JSON</a></nav></header>
+<header><nav aria-label="Comparison"><a href="../../../apps/api/public/atlas/review.html#mapping">← V3 walkthrough</a><a href="#projects">Projects</a><a href="#baseline">ACI 1</a><a href="#map">Map</a><a href="#field-details">Fields</a><a href="#gaps">Gaps</a><a href="#json">JSON</a></nav></header>
 <main><div class="eyebrow">Rethink Carbon · CAD Trust comparison</div>
 <h1>CAD Trust to CDOP v3</h1>
+<section id="projects" aria-label="Project comparison">
+ <p>Compare four public records. The first three include issuance and retirement data. The original Asia Carbon Institute example shows the limits of a registration alone.</p>
+ <div class="projects"><a class="project" href="../../../apps/api/public/atlas/cad-trust/verra-1582.html">
+ <span class="eyebrow">Verra · 1582 · India</span>
+ <strong>Hero wind →</strong>
+ <span class="stats"><span><b>1,224,168</b>issued</span><span><b>667,013</b>retired</span><span><b>557,155</b>available</span></span>
+ <span class="topic">Six retirements, one issuance</span></a><a class="project" href="../../../apps/api/public/atlas/cad-trust/cercarbono-67.html">
+ <span class="eyebrow">Cercarbono · 67 · Colombia</span>
+ <strong>Isana y Surubi →</strong>
+ <span class="stats"><span><b>618,507</b>issued</span><span><b>329,767</b>retired</span><span><b>288,740</b>available</span></span>
+ <span class="topic">Two report dates</span></a><a class="project" href="../../../apps/api/public/atlas/cad-trust/cats-p160339.html">
+ <span class="eyebrow">CATS · P160339 · Ghana</span>
+ <strong>Ghana Cocoa Forest →</strong>
+ <span class="stats"><span><b>5,702,785</b>issued</span><span><b>24,882</b>retired</span><span><b>5,677,903</b>available</span></span>
+ <span class="topic">One acronym, two names</span></a></div>
+ <p class="evidence">Checked 14 December 2026 · 76 issuance rows reconcile with the issued and available totals across the three projects. Each example follows one issuance to its retirement entries. Figures are in tCO2e.</p>
+ <a href="#baseline">Original example · Asia Carbon Institute 1 · No units issued ↓</a></section>
+<h2 id="baseline">Asia Carbon Institute · Project 1</h2>
 <p><strong>Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources</strong><br>Registry project ID 1 · Asia Carbon Institute · India</p>
 <div class="notice"><strong>29 source fields · 9 mapped values · Full List validation fails</strong><br>We used a real CAD Trust dashboard record saved on 24 November 2026. This partial mapping is our proposal, not a separately published registry record. The snapshot does not update automatically.</div>
 <h2 id="map">How the fields map</h2><p>The arrows show where each CAD Trust value goes in CDOP. Dashed arrows show matches we need to check. Lines without an arrow show where we could not make a match.</p><div class="map-key"><span>🟢 Copied or reformatted</span><span>🟠 Needs checking</span><span>🔴 Cannot map yet</span></div><div class="map-scroll" role="region" tabindex="0" aria-label="Visual map of eight fields"><img class="visual-map" src="mapping.svg" alt="Visual mapping of eight key fields from CAD Trust to CDOP v3. Project name, developer, country and local registry ID map across. Status and program need confirmation. The registry name is not in the CDOP list, and the project boundary is missing." width="1200" height="1515"></div><p><a href="mapping.svg" download>Download the visual map (SVG)</a> · <a href="#field-details">See every field and its exact CDOP path</a></p>
 <div class="cards"><section class="card"><h2>Saved CAD Trust record</h2><p>We saved this record from the dashboard’s /api/v1 endpoint. All 29 fields are shown below, including those with no data.</p><a href="https://data.climateactiondata.org/project?id=466051c2-f798-43be-b764-daae030fb32c">Source project page</a></section><section class="card"><h2>Our CDOP v3 mapping</h2><p>We mapped 9 values and marked the saved status as current at the time it was captured. These values pass the individual CDOP field checks. <strong>Full List validation fails</strong> because required information is missing.</p><a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/380aa0eac27876405efde5eac9d52b1408c62182/json_schema">CDOP v3 schemas used for this check</a></section></div>
-<nav aria-label="Download comparison data"><a href="cad-trust-source.json" download>CAD Trust source JSON</a> <a href="cdop-fragment.json" download>CDOP v3 JSON</a> <a href="mapping-report.json" download>Full mapping report</a> <a href="source-location.geojson" download>Location point</a></nav><section id="field-details"><h2>All 29 source fields</h2>
+<nav aria-label="Download comparison data"><a href="cad-trust-source.json" download>CAD Trust source JSON</a> <a href="cdop-fragment.json" download>CDOP v3 JSON</a> <a href="mapping-report.json" download>Full mapping report</a> <a href="source-location.geojson" download>Location point</a></nav><section id="field-details"><h2>ACI 1 · All 29 source fields</h2>
 <p>A source field can have several targets. Each row shows one decision. The proposed matches overlap with the other filters.</p><p>The CDOP JSON includes the values marked <strong>Copied</strong> or <strong>Normalised</strong>. Normalised means we changed the format, such as looking up a country code. A <strong>Proposed equivalence</strong> is a match that still needs checking. Of those proposed matches, only Registered is included in the JSON. The table also shows values we could not map and fields with no data.</p><fieldset><legend>Filter mapping decisions</legend>
 <label><input type="radio" name="filter" checked>All rows (32)</label>
 <label><input type="radio" name="filter" id="included">In JSON (9)</label>
@@ -314,6 +439,7 @@ footer {
 <label><input type="radio" name="filter" id="excluded">Outside JSON (23)</label>
 </fieldset>
 <div class="scroll" tabindex="0" role="region" aria-label="Mapping decisions"><table><thead><tr><th>Decision</th><th>CAD Trust: saved value</th><th>CDOP v3: target and value</th><th>What this means</th></tr></thead><tbody><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>name</code><br>Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources</td><td><code>project.project_name</code><br>Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources<small>CDOP field check: passes; see the mapping note</small></td><td>Exact source title, even though it begins “Methodology”.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>id</code><br>1</td><td><code>project_registry_history.registrations.0.registry_project_id</code><br>1<small>CDOP field check: passes; see the mapping note</small></td><td>Registry-local ID only; never use it as the global project ID.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>warehouseProjectId</code><br>466051c2-f798-43be-b764-daae030fb32c</td><td>Not included in CDOP</td><td>This identifies the record in CAD Trust. We have not confirmed that it can also serve as the global CDOP project ID.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>status</code><br>Registered</td><td><code>project.status.0.project_status</code><br>Registered<small>CDOP field check: passes; see the mapping note</small></td><td>Both use the word Registered. We still need to check that it means the same thing in each system.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>statusDate</code><br>2024-10-07T15:29:44.000Z</td><td>Not included in CDOP</td><td>Source status timestamp. CDOP project status has no equivalent timestamp field. It is not a registration date or source last-modified time.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>developer</code><br>Sustainability Economics PTE LTD</td><td><code>project_stakeholder.project_developer_name</code><br>Sustainability Economics PTE LTD<small>CDOP field check: passes; see the mapping note</small></td><td>The source gives a name but no contact details, organisation ID or address.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>location.country</code><br>India</td><td><code>project.location.0.country_name</code><br>India<small>CDOP field check: passes; see the mapping note</small></td><td>Exact source country name.</td></tr><tr class="included"><td><span class="tag yes">Normalised</span><small>Included in CDOP JSON</small></td><td><code>location.country</code><br>India</td><td><code>project.location.0.country_code</code><br>IND<small>CDOP field check: passes; see the mapping note</small></td><td>We looked up the ISO country code IND for India. The source only supplies the country name.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>location.region</code><br>Andhra Pradesh</td><td><code>project.location.0.country_subdivision_name</code><br>Andhra Pradesh<small>CDOP field check: passes; see the mapping note</small></td><td>State name; do not confuse it with CDOP’s M49 geographical region.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>link</code><br>https://registry.asiacarboninstitute.org/projects/1</td><td><code>project_registry_history.registrations.0.registry_project_link</code><br>https://registry.asiacarboninstitute.org/projects/1<small>CDOP field check: passes; see the mapping note</small></td><td>Exact project-page URL. Not a registry homepage.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>link</code><br>https://registry.asiacarboninstitute.org/projects/1</td><td><code>project.current_registry_project_link</code><br>https://registry.asiacarboninstitute.org/projects/1<small>CDOP field check: passes; see the mapping note</small></td><td>Same source project-page URL.</td></tr><tr class="excluded proposed"><td><span class="tag ">Proposed equivalence</span><small>Not included</small></td><td><code>standard</code><br>Asia Carbon Institute</td><td><code>crediting_program.crediting_program.0.crediting_program_name</code><br>Asia Carbon Institute<small>CDOP field check: passes; see the mapping note</small></td><td>Asia Carbon Institute is in the CDOP program list. We need to check that the dashboard’s standard means the issuing program. The program ID is also missing.</td></tr><tr class="excluded"><td><span class="tag ">Blocked by vocabulary</span><small>Not included</small></td><td><code>standard</code><br>Asia Carbon Institute</td><td><code>registry.registry_name</code><br>Asia Carbon Institute<small>CDOP field check: fails; not included</small></td><td>Asia Carbon Institute is not in the CDOP registry list, so we have left this field empty.</td></tr><tr class="excluded"><td><span class="tag ">Missing detail</span><small>Not included</small></td><td><code>methodology</code><br>Other</td><td><code>methodology.details.methodology_name</code><br>Other<small>CDOP field check: fails; not included</small></td><td>“Other” does not identify a methodology or version and is not an accepted methodology name.</td></tr><tr class="excluded proposed"><td><span class="tag ">Proposed equivalence</span><small>Not included</small></td><td><code>sector</code><br>Electricity; gas, steam and air conditioning supply</td><td><code>project.mitigation.0.project_sector</code><br>D35 - Electricity, gas, steam and air conditioning supply<small>CDOP field check: passes; see the mapping note</small></td><td>D35 looks like a possible match, but we need to check the classification. The activity and mitigation type are also missing.</td></tr><tr class="excluded"><td><span class="tag ">Missing source value</span><small>Not included</small></td><td><code>description</code><br>null</td><td>Not included in CDOP</td><td>No description was supplied. We have left it blank rather than writing one from the title.</td></tr><tr class="excluded"><td><span class="tag ">Missing source value</span><small>Not included</small></td><td><code>type</code><br>NULL</td><td>Not included in CDOP</td><td>The source says NULL, so the project type is missing.</td></tr><tr class="excluded"><td><span class="tag ">Missing source value</span><small>Not included</small></td><td><code>tags</code><br>null</td><td>Not included in CDOP</td><td>No tags were supplied.</td></tr><tr class="excluded"><td><span class="tag ">Unresolved meaning</span><small>Not included</small></td><td><code>coveredByNdc</code><br>Unknown</td><td>Not included in CDOP</td><td>Unknown is not false, and does not establish Article 6 authorisation or a corresponding adjustment.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>location.geoCoordinates</code><br>{&quot;latitude&quot;:15.109078214272714,&quot;longitude&quot;:78.0583013249285}</td><td>Not included in CDOP</td><td>We saved the coordinates as a GeoJSON point. CDOP requires a Polygon or MultiPolygon here. The point does not show the project boundary or area.</td></tr><tr class="excluded"><td><span class="tag ">No records supplied</span><small>Not included</small></td><td><code>coBenefits</code><br>[]</td><td>Not included in CDOP</td><td>The saved record has no co-benefit entries. We do not know whether any are recorded elsewhere.</td></tr><tr class="excluded"><td><span class="tag ">Missing source value</span><small>Not included</small></td><td><code>validation.body</code><br>NULL</td><td>Not included in CDOP</td><td>The source says NULL, so we do not know which organisation carried out validation.</td></tr><tr class="excluded"><td><span class="tag ">Unresolved meaning</span><small>Not included</small></td><td><code>validation.date</code><br>2024-10-07T15:29:44.920Z</td><td>Not included in CDOP</td><td>There is a date, but no validation organisation, event ID, report or result. The date alone does not tell us whether validation was completed.</td></tr><tr class="excluded"><td><span class="tag ">No records supplied</span><small>Not included</small></td><td><code>validation.verifications</code><br>[]</td><td>Not included in CDOP</td><td>No verification events or credentials were supplied.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>units.estimated</code><br>0</td><td>Not included in CDOP</td><td>The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>units.issued</code><br>0</td><td>Not included in CDOP</td><td>The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>units.retired</code><br>0</td><td>Not included in CDOP</td><td>The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>units.available</code><br>0</td><td>Not included in CDOP</td><td>The dashboard reports a total of 0. It gives no individual records for quantities, serial numbers, vintages or estimates, so we have kept the total in the source file.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>units.unitMetric</code><br>tCO2e</td><td>Not included in CDOP</td><td>tCO2e is the dashboard unit label. No unit/verification record exists to attach it to.</td></tr><tr class="excluded"><td><span class="tag ">No records supplied</span><small>Not included</small></td><td><code>issuances</code><br>[]</td><td>Not included in CDOP</td><td>The saved record has no entries here. There may be records elsewhere.</td></tr><tr class="excluded"><td><span class="tag ">No records supplied</span><small>Not included</small></td><td><code>documents</code><br>[]</td><td>Not included in CDOP</td><td>The saved record has no entries here. There may be records elsewhere.</td></tr><tr class="excluded"><td><span class="tag ">No records supplied</span><small>Not included</small></td><td><code>watchlists</code><br>[]</td><td>Not included in CDOP</td><td>No watchlist records were supplied. The empty list is kept in the source file.</td></tr></tbody></table></div>
+
 <p><code>project.status[0].is_current = true</code> comes from the status in the saved record. It describes the status on 24 November 2026, which may have changed since then.</p>
 </section><h2 id="gaps">What is still missing?</h2><div class="cards"><section class="card"><strong>Global project identity</strong><p>We need an agreed global project ID to link the CDOP records. We cannot assume either ID in the source is suitable.</p></section><section class="card"><strong>Registry and program</strong><p>We need the registry and crediting program IDs, and confirmation that the source standard refers to the crediting program. Asia Carbon Institute also needs to be added to the CDOP registry list.</p></section><section class="card"><strong>Dates and history</strong><p>We need the registration date and history, and confirmation of what Registered means in the source. The date we saved the record and the status date do not tell us when the project was registered.</p></section><section class="card"><strong>Project and methodology</strong><p>We need a project description, the activity and mitigation type, and the methodology ID, name, version and history.</p></section><section class="card"><strong>Project boundary</strong><p>We need a file showing the project boundary, where it came from and when it applies. The supplied coordinates only give us a point.</p></section><section class="card"><strong>Assessment and audit evidence</strong><p>We need the additionality assessment and any validation or verification records, including the organisations involved and their reports.</p></section><section class="card"><strong>Credits and finance</strong><p>We need any estimates, credit issuances, unit blocks, vintages, co-benefits and agreements that apply. Empty lists and zero counts do not give us enough information to create these records.</p></section><section class="card"><strong>CAD Trust API version</strong><p>The record came from the dashboard’s /api/v1 endpoint. We still need to check it against the CAD Trust v2 API before treating this as a full comparison of the standards.</p></section></div>
 <h2 id="json">Compare the JSON files</h2><div class="json"><section><h3>Saved CAD Trust record</h3><pre>{

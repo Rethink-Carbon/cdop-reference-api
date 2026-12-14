@@ -33,10 +33,10 @@
             <span class="label">Carbon Data Open Protocol &nbsp; / &nbsp; December 2026</span>
             <h1>CDOP v3 in practice</h1>
             <p>
-              All 18 published examples pass validation. What happens when we try a real project
+              All 18 published examples pass validation. What happens when we try four real projects
               from CAD Trust?
             </p>
-            <a class="button" href="#mapping">Compare the record →</a>
+            <a class="button" href="#mapping">Compare projects →</a>
           </div>
           <svg viewBox="0 0 400 320" aria-hidden="true">
             <defs>
@@ -92,11 +92,11 @@
             <a href="/atlas/">Browse Atlas ↗</a>
           </article>
           <article>
-            <span class="label">Public snapshot</span>
-            <h2>1 real project</h2>
+            <span class="label">Public dashboard</span>
+            <h2>4 real projects</h2>
             <p>
-              A separate dashboard record tests how far we can get using only the published
-              information.
+              A registration and three projects with issued credits reveal gaps in identity, dates
+              and credit tracing.
             </p>
             <a href="#mapping">See what maps →</a>
           </article>
@@ -104,43 +104,43 @@
       </section>
 
       <section id="mapping">
-        <span class="label">Saved dashboard record · 24 November 2026 · /api/v1</span>
+        <span class="label">CAD Trust dashboard · 24 November and 14 December 2026</span>
         <h1>From CAD Trust to CDOP</h1>
         <p class="intro">
-          Asia Carbon Institute · Andhra Pradesh, India. We reviewed 29 source fields. Nine mapped
-          values pass individual field checks. The Full List remains incomplete.
+          We checked 76 issuance rows across three projects. Each project's totals add up. Can we
+          trace the credits to their underlying records?
         </p>
         <div class="matrix">
           <div class="head">
-            <span>CAD Trust</span><span>CDOP v3</span><span>Mapping decision</span>
+            <span>CAD Trust project</span><span>Dashboard evidence</span
+            ><span>What needs agreement?</span>
           </div>
           <div>
-            <span>Registry ID <b>1</b></span
-            ><span><code>registry_project_id</code></span
-            ><span>Keep the ID with its registry.</span>
+            <span><a href="cad-trust/comparison.html#baseline">Asia Carbon Institute 1 ↗</a></span
+            ><span>Registered · No issuance</span><span>Who assigns the global project ID?</span>
           </div>
           <div>
-            <span>Warehouse ID <b>466051c2…</b></span
-            ><span><code>project_id</code> left blank</span
-            ><span>Retain the tracking ID with the source.</span>
+            <span><a href="cad-trust/verra-1582.html">Verra 1582 · India ↗</a></span
+            ><span>106,967 in one issuance</span
+            ><span>Which serials link six retirements to this issuance?</span>
           </div>
           <div>
-            <span>Status <b>Registered</b></span
-            ><span><code>project_status</code> = Registered</span
-            ><span>Check whether both systems mean the same thing.</span>
+            <span><a href="cad-trust/cercarbono-67.html">Cercarbono 67 · Colombia ↗</a></span
+            ><span>31 Dec 2020 vs 21 Sep 2023</span
+            ><span>Which date belongs on the verification report?</span>
           </div>
           <div>
-            <span>Status date <b>7 Oct 2024</b></span
-            ><span>Kept with the source</span><span>The registration date is still unknown.</span>
+            <span><a href="cad-trust/cats-p160339.html">CATS P160339 · Ghana ↗</a></span
+            ><span>“Tracking” vs “Trading”</span
+            ><span>Which registry name and ID should CDOP use?</span>
           </div>
         </div>
         <p class="ask">
-          Where can we find the full record, registry and programme IDs, and audit evidence?
+          Can we check one issuance against a full API response and its verification report?
         </p>
         <div class="links">
-          <a href="cad-trust/comparison.html#field-details">Compare all 29 fields ↗</a
-          ><a href="cad-trust/cdop-fragment.json">Mapped JSON ↗</a
-          ><a href="cad-trust/cad-trust-source.json">Original JSON ↗</a>
+          <a href="cad-trust/comparison.html#projects">Compare all four projects ↗</a
+          ><a href="cad-trust/comparison.html#field-details">Original 29 fields ↗</a>
         </div>
       </section>
 
@@ -232,8 +232,8 @@
           <article>
             <h2>CAD Trust</h2>
             <p>
-              Confirm the API version, full project response and status definitions. Suggest a
-              second public record with issuance, verification and retirement data.
+              Confirm the API version and share the records linking Verra 1582’s 2022 issuance to
+              its verification and six retirement entries.
             </p>
           </article>
           <article>
@@ -246,7 +246,7 @@
           <article>
             <h2>Rethink Carbon</h2>
             <p>
-              Rerun the mapping on both records, trace one credit through the mock transfer and
+              Check the mapping against the API, trace one credit through the mock transfer and
               publish the remaining gaps for review.
             </p>
           </article>
@@ -254,7 +254,7 @@
         <p class="ask">
           Who will provide each input, by when, and who will review the result in January?
         </p>
-        <a href="#mapping">Return to the source record →</a>
+        <a href="#mapping">Return to the projects →</a>
       </section>
       <footer hidden>
         <a id="previous">← Back</a><span id="position"></span><a class="button" id="forward"></a>

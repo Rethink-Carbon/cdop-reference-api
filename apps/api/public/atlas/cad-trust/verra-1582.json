@@ -1,0 +1,797 @@
+{
+  "observedOn": "2026-12-14",
+  "source": "CAD Trust Public Data Dashboard",
+  "cdopRelease": "3.0.0",
+  "cdopCommit": "380aa0eac27876405efde5eac9d52b1408c62182",
+  "scope": "Selected dashboard observations and one proposed issuance mapping. Only the displayed fields were reviewed. is_current refers to the capture date.",
+  "issuanceColumns": [
+    "vintage",
+    "quantity",
+    "available"
+  ],
+  "observations": {
+    "slug": "verra-1582",
+    "shortName": "Hero wind",
+    "projectUrl": "https://data.climateactiondata.org/project?id=000fcf27-f95c-4c4b-9811-ae19361dcb07&searchFlow=project",
+    "name": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+    "registry": "Verra",
+    "registryId": "1582",
+    "developer": "Hero Future Energies Private Limited",
+    "country": "India",
+    "iso3": "IND",
+    "link": "https://registry.verra.org/app/projectDetail/VCS/1582",
+    "status": "Registered",
+    "statusUpdated": "2023-04-26",
+    "methodology": "ACM0002",
+    "validationBody": "Carbon Check (Pty) Ltd",
+    "validationDate": null,
+    "unit": "tCO2e",
+    "issued": 1224168,
+    "retired": 667013,
+    "available": 557155,
+    "issuanceRows": [
+      [
+        2022,
+        106967,
+        45338
+      ],
+      [
+        2021,
+        164179,
+        39610
+      ],
+      [
+        2021,
+        39732,
+        29732
+      ],
+      [
+        2020,
+        121223,
+        16909
+      ],
+      [
+        2020,
+        68951,
+        55869
+      ],
+      [
+        2019,
+        155968,
+        150000
+      ],
+      [
+        2019,
+        50000,
+        50000
+      ],
+      [
+        2018,
+        199800,
+        94412
+      ],
+      [
+        2017,
+        20000,
+        0
+      ],
+      [
+        2017,
+        157287,
+        47803
+      ],
+      [
+        2017,
+        22317,
+        20
+      ],
+      [
+        2016,
+        23780,
+        19398
+      ],
+      [
+        2016,
+        8064,
+        8064
+      ],
+      [
+        2016,
+        12000,
+        0
+      ],
+      [
+        2016,
+        15000,
+        0
+      ],
+      [
+        2016,
+        7000,
+        0
+      ],
+      [
+        2016,
+        20900,
+        0
+      ],
+      [
+        2016,
+        5000,
+        0
+      ],
+      [
+        2016,
+        6000,
+        0
+      ],
+      [
+        2016,
+        20000,
+        0
+      ]
+    ],
+    "sample": {
+      "issuanceUrl": "https://data.climateactiondata.org/issuance?id=1562cdb8-25ba-4b67-b32f-eb77061c2dfd",
+      "vintage": 2022,
+      "quantity": 106967,
+      "available": 45338,
+      "retirements": [
+        2140,
+        12140,
+        24338,
+        11382,
+        1629,
+        10000
+      ],
+      "tableReportDate": "2022-06-30",
+      "detailReportDate": null,
+      "periodStart": "2022-01-01",
+      "periodEnd": "2022-06-30",
+      "verifier": null
+    }
+  },
+  "checks": {
+    "issuanceRowCount": 20,
+    "sampleRetired": 61629,
+    "retirementRowCount": 6
+  },
+  "rows": [
+    {
+      "sourceField": "name",
+      "sourceValue": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+      "target": "project.project_name",
+      "targetValue": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Name shown on the dashboard."
+    },
+    {
+      "sourceField": "registryId",
+      "sourceValue": "1582",
+      "target": "project_registry_history.registrations.0.registry_project_id",
+      "targetValue": "1582",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Local to this registry. Global project_id remains unknown."
+    },
+    {
+      "sourceField": "developer",
+      "sourceValue": "Hero Future Energies Private Limited",
+      "target": "project_stakeholder.project_developer_name",
+      "targetValue": "Hero Future Energies Private Limited",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Organisation name as displayed."
+    },
+    {
+      "sourceField": "country",
+      "sourceValue": "India",
+      "target": "project.location.0.country_name",
+      "targetValue": "India",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Dashboard country."
+    },
+    {
+      "sourceField": "country",
+      "sourceValue": "India",
+      "target": "project.location.0.country_code",
+      "targetValue": "IND",
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "ISO alpha-3 lookup from the country name."
+    },
+    {
+      "sourceField": "status",
+      "sourceValue": "Registered",
+      "target": "project.status.0.project_status",
+      "targetValue": "Registered",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Same label in both vocabularies. Confirm its meaning with the registry."
+    },
+    {
+      "sourceField": "statusUpdated",
+      "sourceValue": "2023-04-26",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "The status update does not establish the registration date."
+    },
+    {
+      "sourceField": "registry",
+      "sourceValue": "Verra",
+      "target": "registry.registry_name",
+      "targetValue": "Verra",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The registry name matches the CDOP list. Its registry ID still needs confirmation."
+    },
+    {
+      "sourceField": "link",
+      "sourceValue": "https://registry.verra.org/app/projectDetail/VCS/1582",
+      "target": "project_registry_history.registrations.0.registry_project_link",
+      "targetValue": "https://registry.verra.org/app/projectDetail/VCS/1582",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Project-specific registry link."
+    },
+    {
+      "sourceField": "methodology",
+      "sourceValue": "ACM0002",
+      "target": "methodology.details.methodology_name",
+      "targetValue": "CDM - ACM0002",
+      "decision": "Proposed equivalence",
+      "emitted": false,
+      "fieldValid": true,
+      "note": "ACM0002 has a candidate in CDOP. Confirm the programme and version before using the prefixed code."
+    },
+    {
+      "sourceField": "validationBody",
+      "sourceValue": "Carbon Check (Pty) Ltd",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Validation and verification are separate events. A complete validation event was not established."
+    },
+    {
+      "sourceField": "validationDate",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Validation and verification are separate events. A complete validation event was not established."
+    },
+    {
+      "sourceField": "issued",
+      "sourceValue": 1224168,
+      "target": "issuance.issuance.0.cumulative_issued_volume",
+      "targetValue": 1224168,
+      "decision": "Proposed equivalence",
+      "emitted": false,
+      "fieldValid": true,
+      "note": "This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology."
+    },
+    {
+      "sourceField": "retired",
+      "sourceValue": 667013,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Project total only. Individual credit blocks require serial ranges."
+    },
+    {
+      "sourceField": "available",
+      "sourceValue": 557155,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Project total only. Individual credit blocks require serial ranges."
+    },
+    {
+      "sourceField": "sample.quantity",
+      "sourceValue": 106967,
+      "target": "issuance.issuance.0.batch_issued_volume",
+      "targetValue": 106967,
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID."
+    },
+    {
+      "sourceField": "sample.vintage",
+      "sourceValue": 2022,
+      "target": "vintage.vintage",
+      "targetValue": "2022",
+      "decision": "Missing detail",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "CDOP asks for a full date. The dashboard gives only a year."
+    },
+    {
+      "sourceField": "sample.available",
+      "sourceValue": 45338,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Remaining quantity for this issuance. The serial ranges are unknown."
+    },
+    {
+      "sourceField": "sample.retirements",
+      "sourceValue": [
+        2140,
+        12140,
+        24338,
+        11382,
+        1629,
+        10000
+      ],
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Retirement quantities selected under this issuance. No beneficiaries or serial ranges inferred."
+    },
+    {
+      "sourceField": "sample.tableReportDate",
+      "sourceValue": "2022-06-30",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Kept separately. Neither date establishes a verification decision or when the credits were issued."
+    },
+    {
+      "sourceField": "sample.detailReportDate",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Kept separately. Neither date establishes a verification decision or when the credits were issued."
+    },
+    {
+      "sourceField": "sample.periodStart",
+      "sourceValue": "2022-01-01",
+      "target": "project.verification.0.verification_reporting_period_start",
+      "targetValue": "2022-01-01",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+    },
+    {
+      "sourceField": "sample.periodEnd",
+      "sourceValue": "2022-06-30",
+      "target": "project.verification.0.verification_reporting_period_end",
+      "targetValue": "2022-06-30",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "A displayed name cannot supply a verification body ID or credential issuer."
+    }
+  ],
+  "fragment": {
+    "project": {
+      "project_name": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+      "location": [
+        {
+          "country_name": "India",
+          "country_code": "IND"
+        }
+      ],
+      "status": [
+        {
+          "project_status": "Registered",
+          "is_current": true
+        }
+      ],
+      "verification": [
+        {
+          "verification_reporting_period_start": "2022-01-01",
+          "verification_reporting_period_end": "2022-06-30"
+        }
+      ]
+    },
+    "project_registry_history": {
+      "registrations": [
+        {
+          "registry_project_id": "1582",
+          "registry_project_link": "https://registry.verra.org/app/projectDetail/VCS/1582"
+        }
+      ]
+    },
+    "project_stakeholder": {
+      "project_developer_name": "Hero Future Energies Private Limited"
+    },
+    "registry": {
+      "registry_name": "Verra"
+    },
+    "issuance": {
+      "issuance": [
+        {
+          "batch_issued_volume": 106967
+        }
+      ]
+    }
+  },
+  "fullListValid": false,
+  "errors": [
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "additionality"
+      },
+      "message": "must have required property 'additionality'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "agreement"
+      },
+      "message": "must have required property 'agreement'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "cobenefits"
+      },
+      "message": "must have required property 'cobenefits'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "crediting_program"
+      },
+      "message": "must have required property 'crediting_program'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "estimations"
+      },
+      "message": "must have required property 'estimations'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geolocation_file"
+      },
+      "message": "must have required property 'geolocation_file'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "methodology"
+      },
+      "message": "must have required property 'methodology'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "methodology_version"
+      },
+      "message": "must have required property 'methodology_version'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_methodology_history"
+      },
+      "message": "must have required property 'project_methodology_history'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "unit"
+      },
+      "message": "must have required property 'unit'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vintage"
+      },
+      "message": "must have required property 'vintage'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vvb"
+      },
+      "message": "must have required property 'vvb'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "carbon_credit_ownership_attestation"
+      },
+      "message": "must have required property 'carbon_credit_ownership_attestation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "carbon_credit_ownership_documentation"
+      },
+      "message": "must have required property 'carbon_credit_ownership_documentation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "declaring_entity_name"
+      },
+      "message": "must have required property 'declaring_entity_name'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "legal_compliance_attestation"
+      },
+      "message": "must have required property 'legal_compliance_attestation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "legal_compliance_documentation"
+      },
+      "message": "must have required property 'legal_compliance_documentation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_description"
+      },
+      "message": "must have required property 'project_description'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_governance_structure"
+      },
+      "message": "must have required property 'project_governance_structure'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "country_subdivision_code"
+      },
+      "message": "must have required property 'country_subdivision_code'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "country_subdivision_name"
+      },
+      "message": "must have required property 'country_subdivision_name'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geographical_region_code"
+      },
+      "message": "must have required property 'geographical_region_code'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geographical_region_name"
+      },
+      "message": "must have required property 'geographical_region_name'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_applied_standard"
+      },
+      "message": "must have required property 'verification_applied_standard'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_claim_type"
+      },
+      "message": "must have required property 'verification_claim_type'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_credential_issuer_id"
+      },
+      "message": "must have required property 'verification_credential_issuer_id'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_date"
+      },
+      "message": "must have required property 'verification_date'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_description"
+      },
+      "message": "must have required property 'verification_description'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_id"
+      },
+      "message": "must have required property 'verification_id'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_quantity_uom"
+      },
+      "message": "must have required property 'verification_quantity_uom'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_report_url"
+      },
+      "message": "must have required property 'verification_report_url'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verified_quantity"
+      },
+      "message": "must have required property 'verified_quantity'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "crediting_program_id"
+      },
+      "message": "must have required property 'crediting_program_id'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "is_current"
+      },
+      "message": "must have required property 'is_current'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registration_date"
+      },
+      "message": "must have required property 'registration_date'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_id"
+      },
+      "message": "must have required property 'registry_id'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_name"
+      },
+      "message": "must have required property 'registry_name'"
+    },
+    {
+      "instancePath": "/registry",
+      "schemaPath": "#/properties/registry/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_id"
+      },
+      "message": "must have required property 'registry_id'"
+    }
+  ]
+}

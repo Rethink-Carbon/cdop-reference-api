@@ -1,0 +1,822 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero wind · CAD Trust to CDOP v3</title><link rel="icon" href="data:,"><style>* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 80px;
+}
+body {
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+  color: #122f29;
+  background: #f5f7f3;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+main,
+header nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px clamp(16px, 4vw, 48px);
+}
+header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #d5e1db;
+  z-index: 2;
+}
+nav,
+fieldset,
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 14px;
+}
+header nav {
+  padding-block: 16px;
+}
+header a:first-child {
+  margin-right: auto;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin: 10px 0 16px;
+}
+h2 {
+  margin-top: 40px;
+  font-size: 28px;
+}
+a {
+  color: #08654e;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+a:focus-visible,
+summary:focus-visible,
+label:focus-within {
+  outline: 3px solid #327db3;
+  outline-offset: 3px;
+}
+p {
+  max-width: 90ch;
+  color: #476059;
+}
+.eyebrow,
+legend {
+  color: #08654e;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.notice {
+  background: #103b32;
+  color: white;
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.notice strong {
+  color: #cefa89;
+}
+.visual-map {
+  display: block;
+  width: 100%;
+  min-width: 820px;
+  height: auto;
+}
+.map-scroll {
+  overflow: auto;
+  margin: 18px 0;
+}
+.map-key span {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: white;
+}
+.cards,
+.json {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.card,
+pre,
+details {
+  background: white;
+  border: 1px solid #d5e1db;
+  border-radius: 14px;
+  padding: 20px;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+main nav {
+  margin: 24px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+}
+td,
+th {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px;
+  border-bottom: 1px solid #d5e1db;
+}
+th {
+  background: #103b32;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+td:nth-child(1) {
+  width: 17%;
+}
+td:nth-child(2),
+td:nth-child(3) {
+  width: 25%;
+}
+code,
+pre {
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+}
+small {
+  display: block;
+  color: #476059;
+  margin-top: 8px;
+}
+.tag {
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #edf0f2;
+}
+.yes {
+  background: #dcf2e9;
+  color: #14583f;
+}
+.proposed .tag {
+  background: #fff2d5;
+  color: #684500;
+}
+pre {
+  white-space: pre-wrap;
+  max-height: 540px;
+  overflow: auto;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.scroll {
+  overflow: auto;
+  max-height: 65vh;
+  border-radius: 12px;
+}
+fieldset {
+  padding: 8px 0 16px;
+  border: 0;
+  margin: 0;
+  gap: 8px;
+}
+label {
+  cursor: pointer;
+  padding: 7px 12px;
+  background: white;
+  border-radius: 8px;
+}
+input {
+  accent-color: #08654e;
+  margin: 0 6px 0 0;
+}
+label:has(:checked) {
+  background: #d6edce;
+}
+fieldset:has(#included:checked) + .scroll tbody tr:not(.included),
+fieldset:has(#proposed:checked) + .scroll tbody tr:not(.proposed),
+fieldset:has(#excluded:checked) + .scroll tbody tr.included {
+  display: none;
+}
+footer {
+  padding: 20px 0;
+  color: #476059;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  header nav {
+    gap: 8px 16px;
+    padding-block: 10px;
+  }
+  header a:first-child {
+    width: 100%;
+  }
+  html {
+    scroll-padding-top: 110px;
+  }
+  .cards,
+  .json {
+    grid-template-columns: 1fr;
+  }
+  table,
+  tbody,
+  tr,
+  td,
+  td:nth-child(n) {
+    display: block;
+    width: 100%;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    overflow: hidden;
+  }
+  td {
+    border: 0;
+    padding: 6px 16px;
+  }
+  td:nth-child(2):before {
+    content: "CAD Trust · ";
+    font-weight: 650;
+  }
+  td:nth-child(3):before {
+    content: "CDOP · ";
+    font-weight: 650;
+  }
+  tr {
+    padding-block: 12px;
+    border-bottom: 4px solid #f5f7f3;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  header,
+  fieldset {
+    display: none;
+  }
+  main {
+    padding: 0;
+  }
+  .scroll,
+  pre {
+    max-height: none;
+    overflow: visible;
+  }
+  .visual-map {
+    min-width: 0;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  tbody tr {
+    display: table-row !important;
+  }
+  th {
+    position: static;
+    color: black;
+    background: #eee;
+  }
+}
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 26px 0 18px;
+}
+.project {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  text-decoration: none;
+  background: white;
+  border-radius: 16px;
+  border: 1px solid #ceded6;
+  padding: 20px;
+  color: #12382f;
+}
+.project:hover {
+  border-color: #08654e;
+  box-shadow: 0 4px 14px #122f2910;
+}
+.project strong {
+  font-size: 22px;
+  letter-spacing: -0.04em;
+}
+.project .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.stats {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 400;
+}
+.stats b {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.notice .stats {
+  justify-content: start;
+  gap: 12px 8vw;
+  margin-bottom: 18px;
+}
+.notice .stats b {
+  color: #cefa89;
+  font-size: clamp(23px, 3vw, 34px);
+}
+.topic {
+  border-top: 1px solid #d5e1db;
+  color: #08654e;
+  padding-top: 12px;
+  font-size: 14px;
+  margin-top: auto;
+}
+.evidence {
+  background: #e2efdc;
+  padding: 16px 20px;
+  border-radius: 12px;
+  max-width: none;
+  color: #122f29;
+}
+#projects {
+  border-bottom: 1px solid #d5e1db;
+  padding-bottom: 24px;
+}
+.card h3 {
+  margin-top: 0;
+  font-size: 21px;
+}
+@media (max-width: 1010px) {
+  .projects {
+    grid-template-columns: 1fr;
+  }
+  .project {
+    gap: 8px;
+  }
+  .project .stats {
+    justify-content: start;
+    gap: 10px 6vw;
+  }
+}
+@media (max-width: 480px) {
+  .project {
+    padding: 14px;
+  }
+  .stats b {
+    font-size: 15px;
+  }
+  .project .stats {
+    justify-content: space-between;
+    gap: 7px;
+  }
+  .notice .stats {
+    gap: 12px;
+  }
+  .notice .stats b {
+    font-size: 19px;
+  }
+  header nav {
+    gap: 6px 11px;
+  }
+}
+</style>
+<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a><a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a></nav></header>
+<main><div class="eyebrow">Verra · 1582 · India · Registered</div>
+<h1>Hero wind</h1>
+<p>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03) · <a href="https://data.climateactiondata.org/project?id=000fcf27-f95c-4c4b-9811-ae19361dcb07&amp;searchFlow=project">CAD Trust project ↗</a></p>
+<div class="notice"><div class="stats"><span><b>1,224,168</b>issued</span><span><b>667,013</b>retired</span><span><b>557,155</b>available</span></div>Project totals in tCO2e · 20 issuance rows · Observed 14 December 2026</div>
+<h2 id="issuance">Follow one issuance · 2022 vintage</h2>
+<div class="cards"><section class="card"><h3>106,967 issued</h3>
+<p>2,140 + 12,140 + 24,338 + 11,382 + 1,629 + 10,000 = <b>61,629 retired</b> across 6 entries.</p>
+<p>61,629 retired + 45,338 available = 106,967 issued.</p>
+<a href="https://data.climateactiondata.org/issuance?id=1562cdb8-25ba-4b67-b32f-eb77061c2dfd">CAD Trust issuance ↗</a></section>
+<section class="card"><h3>Verification evidence</h3>
+<p>2022-01-01 to 2022-06-30<br>Verifier unspecified</p>
+<p>Report date on project page · 2022-06-30<br>Report date on issuance page · Missing</p></section></div>
+<p class="evidence"><b>Six retirements, one issuance</b> · Which serial ranges connect the six retirement entries to this issuance? The dashboard shows the quantities but leaves the retirement notes blank.</p>
+<h2 id="field-details">Proposed CDOP v3 mapping</h2>
+<p>11 values pass individual field checks. <b>Full List validation fails</b> on missing fields. Proposed matches need review. The fragment leaves global IDs and credit serials unset.</p>
+<fieldset><legend>Filter mapping decisions</legend>
+<label><input type="radio" name="filter" checked>All rows (24)</label>
+<label><input type="radio" name="filter" id="included">In JSON (11)</label>
+<label><input type="radio" name="filter" id="proposed">Needs checking (6)</label>
+<label><input type="radio" name="filter" id="excluded">Outside JSON (13)</label>
+</fieldset>
+<div class="scroll" tabindex="0" role="region" aria-label="Mapping decisions"><table><thead><tr><th>Decision</th><th>CAD Trust: saved value</th><th>CDOP v3: target and value</th><th>What this means</th></tr></thead><tbody><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>name</code><br>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)</td><td><code>project.project_name</code><br>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)<small>CDOP field check: passes; see the mapping note</small></td><td>Name shown on the dashboard.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>registryId</code><br>1582</td><td><code>project_registry_history.registrations.0.registry_project_id</code><br>1582<small>CDOP field check: passes; see the mapping note</small></td><td>Local to this registry. Global project_id remains unknown.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>developer</code><br>Hero Future Energies Private Limited</td><td><code>project_stakeholder.project_developer_name</code><br>Hero Future Energies Private Limited<small>CDOP field check: passes; see the mapping note</small></td><td>Organisation name as displayed.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>country</code><br>India</td><td><code>project.location.0.country_name</code><br>India<small>CDOP field check: passes; see the mapping note</small></td><td>Dashboard country.</td></tr><tr class="included"><td><span class="tag yes">Normalised</span><small>Included in CDOP JSON</small></td><td><code>country</code><br>India</td><td><code>project.location.0.country_code</code><br>IND<small>CDOP field check: passes; see the mapping note</small></td><td>ISO alpha-3 lookup from the country name.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>status</code><br>Registered</td><td><code>project.status.0.project_status</code><br>Registered<small>CDOP field check: passes; see the mapping note</small></td><td>Same label in both vocabularies. Confirm its meaning with the registry.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>statusUpdated</code><br>2023-04-26</td><td>Not included in CDOP</td><td>The status update does not establish the registration date.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>registry</code><br>Verra</td><td><code>registry.registry_name</code><br>Verra<small>CDOP field check: passes; see the mapping note</small></td><td>The registry name matches the CDOP list. Its registry ID still needs confirmation.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>link</code><br>https://registry.verra.org/app/projectDetail/VCS/1582</td><td><code>project_registry_history.registrations.0.registry_project_link</code><br>https://registry.verra.org/app/projectDetail/VCS/1582<small>CDOP field check: passes; see the mapping note</small></td><td>Project-specific registry link.</td></tr><tr class="excluded proposed"><td><span class="tag ">Proposed equivalence</span><small>Not included</small></td><td><code>methodology</code><br>ACM0002</td><td><code>methodology.details.methodology_name</code><br>CDM - ACM0002<small>CDOP field check: passes; see the mapping note</small></td><td>ACM0002 has a candidate in CDOP. Confirm the programme and version before using the prefixed code.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>validationBody</code><br>Carbon Check (Pty) Ltd</td><td>Not included in CDOP</td><td>Validation and verification are separate events. A complete validation event was not established.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>validationDate</code><br>null</td><td>Not included in CDOP</td><td>Validation and verification are separate events. A complete validation event was not established.</td></tr><tr class="excluded proposed"><td><span class="tag ">Proposed equivalence</span><small>Not included</small></td><td><code>issued</code><br>1224168</td><td><code>issuance.issuance.0.cumulative_issued_volume</code><br>1224168<small>CDOP field check: passes; see the mapping note</small></td><td>This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>retired</code><br>667013</td><td>Not included in CDOP</td><td>Project total only. Individual credit blocks require serial ranges.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>available</code><br>557155</td><td>Not included in CDOP</td><td>Project total only. Individual credit blocks require serial ranges.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.quantity</code><br>106967</td><td><code>issuance.issuance.0.batch_issued_volume</code><br>106967<small>CDOP field check: passes; see the mapping note</small></td><td>Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID.</td></tr><tr class="excluded"><td><span class="tag ">Missing detail</span><small>Not included</small></td><td><code>sample.vintage</code><br>2022</td><td><code>vintage.vintage</code><br>2022<small>CDOP field check: fails; not included</small></td><td>CDOP asks for a full date. The dashboard gives only a year.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.available</code><br>45338</td><td>Not included in CDOP</td><td>Remaining quantity for this issuance. The serial ranges are unknown.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.retirements</code><br>[2140,12140,24338,11382,1629,10000]</td><td>Not included in CDOP</td><td>Retirement quantities selected under this issuance. No beneficiaries or serial ranges inferred.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.tableReportDate</code><br>2022-06-30</td><td>Not included in CDOP</td><td>Kept separately. Neither date establishes a verification decision or when the credits were issued.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.detailReportDate</code><br>null</td><td>Not included in CDOP</td><td>Kept separately. Neither date establishes a verification decision or when the credits were issued.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.periodStart</code><br>2022-01-01</td><td><code>project.verification.0.verification_reporting_period_start</code><br>2022-01-01<small>CDOP field check: passes; see the mapping note</small></td><td>Displayed verification period for the sample. The event ID, report and verified quantity are still missing.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.periodEnd</code><br>2022-06-30</td><td><code>project.verification.0.verification_reporting_period_end</code><br>2022-06-30<small>CDOP field check: passes; see the mapping note</small></td><td>Displayed verification period for the sample. The event ID, report and verified quantity are still missing.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.verifier</code><br>null</td><td>Not included in CDOP</td><td>A displayed name cannot supply a verification body ID or credential issuer.</td></tr></tbody></table></div>
+
+<h2 id="json">Partial CDOP document</h2><a href="verra-1582.json" download>Download observations, checks and mapping (JSON)</a>
+<pre>{
+  &quot;project&quot;: {
+    &quot;project_name&quot;: &quot;Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)&quot;,
+    &quot;location&quot;: [
+      {
+        &quot;country_name&quot;: &quot;India&quot;,
+        &quot;country_code&quot;: &quot;IND&quot;
+      }
+    ],
+    &quot;status&quot;: [
+      {
+        &quot;project_status&quot;: &quot;Registered&quot;,
+        &quot;is_current&quot;: true
+      }
+    ],
+    &quot;verification&quot;: [
+      {
+        &quot;verification_reporting_period_start&quot;: &quot;2022-01-01&quot;,
+        &quot;verification_reporting_period_end&quot;: &quot;2022-06-30&quot;
+      }
+    ]
+  },
+  &quot;project_registry_history&quot;: {
+    &quot;registrations&quot;: [
+      {
+        &quot;registry_project_id&quot;: &quot;1582&quot;,
+        &quot;registry_project_link&quot;: &quot;https://registry.verra.org/app/projectDetail/VCS/1582&quot;
+      }
+    ]
+  },
+  &quot;project_stakeholder&quot;: {
+    &quot;project_developer_name&quot;: &quot;Hero Future Energies Private Limited&quot;
+  },
+  &quot;registry&quot;: {
+    &quot;registry_name&quot;: &quot;Verra&quot;
+  },
+  &quot;issuance&quot;: {
+    &quot;issuance&quot;: [
+      {
+        &quot;batch_issued_volume&quot;: 106967
+      }
+    ]
+  }
+}</pre>
+<details><summary>Full List validation errors (38)</summary><pre>[
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;additionality&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;additionality&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;agreement&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;agreement&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;cobenefits&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;cobenefits&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;crediting_program&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;crediting_program&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;estimations&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;estimations&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;geolocation_file&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;geolocation_file&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;methodology&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;methodology&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;methodology_version&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;methodology_version&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;project_methodology_history&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;project_methodology_history&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;unit&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;unit&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;vintage&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;vintage&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;&quot;,
+    &quot;schemaPath&quot;: &quot;#/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;vvb&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;vvb&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;carbon_credit_ownership_attestation&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;carbon_credit_ownership_attestation&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;carbon_credit_ownership_documentation&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;carbon_credit_ownership_documentation&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;declaring_entity_name&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;declaring_entity_name&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;legal_compliance_attestation&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;legal_compliance_attestation&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;legal_compliance_documentation&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;legal_compliance_documentation&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;project_description&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;project_description&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;project_governance_structure&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;project_governance_structure&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/location/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/location/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;country_subdivision_code&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;country_subdivision_code&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/location/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/location/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;country_subdivision_name&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;country_subdivision_name&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/location/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/location/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;geographical_region_code&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;geographical_region_code&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/location/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/location/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;geographical_region_name&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;geographical_region_name&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_applied_standard&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_applied_standard&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_claim_type&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_claim_type&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_credential_issuer_id&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_credential_issuer_id&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_date&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_date&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_description&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_description&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_id&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_id&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_quantity_uom&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_quantity_uom&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verification_report_url&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verification_report_url&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;verified_quantity&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;verified_quantity&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project_registry_history/registrations/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project_registry_history/properties/registrations/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;crediting_program_id&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;crediting_program_id&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project_registry_history/registrations/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project_registry_history/properties/registrations/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;is_current&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;is_current&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project_registry_history/registrations/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project_registry_history/properties/registrations/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;registration_date&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;registration_date&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project_registry_history/registrations/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project_registry_history/properties/registrations/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;registry_id&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;registry_id&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/project_registry_history/registrations/0&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/project_registry_history/properties/registrations/items/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;registry_name&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;registry_name&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/registry&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/registry/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;registry_id&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;registry_id&#39;&quot;
+  }
+]</pre></details>
+<footer>Selected facts from the CAD Trust public dashboard. This is a dated comparison, separate from the synthetic API and pending confirmation against a full API response. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>

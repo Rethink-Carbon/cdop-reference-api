@@ -331,7 +331,7 @@ section > p + a {
     font-weight: 650;
   }
   .matrix span:nth-child(2):before {
-    content: "CDOP · ";
+    content: "Evidence · ";
     font-weight: 650;
   }
   .pair {
@@ -387,7 +387,7 @@ section > p + a {
   .button,
   footer:not([hidden]),
   .links,
-  section a,
+  section > a,
   section > p + a {
     display: none;
   }
