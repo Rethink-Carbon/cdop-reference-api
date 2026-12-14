@@ -240,7 +240,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Remaining quantity for this issuance. The serial ranges are unknown."
+      "note": "Available balance on the CAD Trust dashboard. The dashboard gives a quantity only."
     },
     {
       "sourceField": "sample.retirements",
@@ -252,7 +252,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Retirement quantities selected under this issuance. No beneficiaries or serial ranges inferred."
+      "note": "The dashboard lists the quantities retired. We keep serial numbers from other sources separate."
     },
     {
       "sourceField": "sample.tableReportDate",
