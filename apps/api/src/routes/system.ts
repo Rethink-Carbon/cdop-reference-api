@@ -208,6 +208,4 @@ export function registerSystemRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): v
       PROBLEM_CATALOGUE.map((p) => ({ ...p, type: linker.url(`/problems/${p.slug}`) })),
     ),
   );
-
-  app.get("/", (c) => c.redirect("/docs", 302));
 }

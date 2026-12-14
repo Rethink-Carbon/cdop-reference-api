@@ -255,7 +255,7 @@ export function buildProjectComparisons({
     files[p.slug + ".html"] =
       `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.shortName)} · CAD Trust to CDOP v3</title><link rel="icon" href="data:,"><style>${stylesheet}</style>
-<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a>${registryTrace ? '<a href="#serials">Retirements</a><a href="#uk-reports">WCC &amp; PC</a>' : ""}<a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a></nav></header>
+<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a>${registryTrace ? '<a href="#serials">Retirements</a><a href="#uk-reports">WCC &amp; PC</a>' : ""}<a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
 <main><div class="eyebrow">${r.registry} · ${esc(p.registryId)} · ${esc(p.country)} · ${esc(p.status)}</div>
 <h1>${esc(p.shortName)}</h1>
 <p>${esc(p.name)} · <a href="${esc(p.projectUrl)}">CAD Trust project ↗</a></p>

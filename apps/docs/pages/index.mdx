@@ -1,36 +1,18 @@
-# CDOP reference API
+# CDOP API documentation
 
-[Rethink Carbon](https://rethinkcarbon.co.uk) serves all 18 [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) v3.0.0 documents. The API retains its <code>/v2</code> address. Atlas uses synthetic data. The CAD Trust comparison uses four separate public project records.
+<a href="/">← CDOP home</a> · <a href="/atlas/feedback.html#bugs">**Validation issues**</a> ·
+<a href="/atlas/feedback.html#outstanding">Outstanding feedback</a>
 
-## Project examples and schema feedback
+The API serves all 18 CDOP v3.0.0 documents at <a href="/v2">/v2</a>. It uses synthetic data.
 
-- <a href="/atlas/review.html">**CDOP v3 walkthrough**</a> covers the API, the project comparisons
-  and the questions for the working group.
-- <a href="/atlas/cad-trust/comparison.html">Compare CAD Trust and CDOP</a> across four projects,
-  including the
-  <a href="/atlas/cad-trust/verra-1582.html#serials">Verra serial numbers for six retirements</a>.
-- <a href="/atlas/examples.html#registry-transfer">Follow a hypothetical registry transfer</a> and
-  see which identifiers change.
-- <a href="/atlas/feedback.html">Filter the 42 v3 findings</a> or [read the full
-  register](./guides/schema-feedback).
+## Try the API
 
-## API documentation
+- [Follow a project through the API](./guides/hateoas-tour) or open <a href="/explorer">HAL Explorer</a>.
+- [Browse the API reference](/api) or download the <a href="/v2/openapi.json">OpenAPI document</a>.
+- [Connect an assistant to the MCP server](./guides/mcp).
 
-- **[HATEOAS tour](./guides/hateoas-tour)**: walk the API from its root by following links, the way a client should.
-- **[API reference](/api)**: every route, with the CDOP schemas embedded verbatim and a playground that calls this API.
-- **[CDOP API profile](./guides/api-profile)**: the conventions this API proposes for any CDOP implementation.
-- **[TWG proposal 0.1.0](./guides/twg-proposal)**: historical identity and lifecycle proposal based on v2.1.0.
-- **[Additionality draft review](./guides/additionality-review)**: the earlier proposal, worked example and distinction between schema validity and an assessment.
-- **[Projection map](./guides/projection)**: how the entity model fills each CDOP document.
-- **[MCP server](./guides/mcp)**: connect an AI assistant to the same data; the [endpoint and install steps](/api/mcp) are in the reference.
-- **[Schema feedback register](./guides/schema-feedback)**: every conflict found between the published CDOP schema and a working implementation.
+## Project examples
 
-## Maps and data tools
+Open the <a href="/atlas/review.html">walkthrough</a>, browse <a href="/atlas/">Atlas</a> or compare <a href="/atlas/cad-trust/comparison.html">four real CAD Trust projects</a>.
 
-{/* Plain anchors: Markdown links go through the router, which would put /docs in front. */}
-
-- <a href="/explorer">HAL Explorer</a>: browse the hypermedia by hand.
-- <a href="/atlas/">Atlas</a>: every project and registry account on a map, with charts.
-- <a href="/v2">The API root</a> and <a href="/v2/openapi.json">the OpenAPI document</a>.
-
-Licences of the third-party code and data this service serves: <a href="/licenses">/licenses</a>.
+[Feedback history](./guides/schema-feedback) · <a href="/licenses">Third-party licences</a>

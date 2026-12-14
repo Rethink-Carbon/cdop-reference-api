@@ -49,6 +49,25 @@ const directive = (csp: string, name: string) =>
     .find((d) => d.startsWith(`${name} `)) ?? "";
 
 describe("atlas", () => {
+  it("opens the review homepage without a redirect, map token or database", async () => {
+    const app = appWith("pk.preview");
+    const response = await app.request("/");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-security-policy")).toBe(atlasCsp(false));
+    const html = await response.text();
+    expect(html).not.toContain("pk.preview");
+    const review = await (await app.request("/atlas/feedback.html")).text();
+    for (const id of ["Bugs", "Decisions", "Resolved", "Outstanding"]) {
+      expect(html).toContain('href="/atlas/feedback.html#' + id.toLowerCase() + '"');
+      expect(review).toContain('name="status" id="' + id + '"');
+    }
+    for (const file of ["home.css", "review.html", "cad-trust/comparison.html", "feedback.html"]) {
+      expect(html).toContain('href="/atlas/' + file + '"');
+      expect((await app.request("/atlas/" + file)).status).toBe(200);
+    }
+    expect(html).toContain('href="/docs/"');
+  });
+
   it("connects Atlas to each review step and serves the offline resources without a database", async () => {
     const app = appWith();
     const atlas = await app.request("/atlas/");
@@ -77,11 +96,38 @@ describe("atlas", () => {
     expect((await app.request("/atlas/feedback.js")).status).toBe(200);
     const report = (await (await app.request("/atlas/feedback.json")).json()) as {
       counts: Record<string, number>;
-      findings: { id: string; status: string; action?: string; tests: { accepted: boolean }[] }[];
+      findings: {
+        id: string;
+        status: string;
+        review?: string;
+        action?: string;
+        tests: { accepted: boolean }[];
+      }[];
     };
     expect(report.counts).toEqual({ Resolved: 17, Partial: 15, Open: 10 });
     expect(report.findings).toHaveLength(42);
+    const issues = report.findings.filter((f) => f.review === "Bugs");
+    const decisions = report.findings.filter((f) => f.review === "Decisions");
+    expect(issues.map((f) => f.id.slice(-3))).toEqual([
+      "018",
+      "033",
+      "035",
+      "036",
+      "039",
+      "040",
+      "041",
+    ]);
+    expect(decisions).toHaveLength(18);
+    const home = await (await app.request("/")).text();
+    expect(home).toContain(
+      `--issues: ${issues.length}; --outstanding: ${issues.length + decisions.length}; --total: ${report.findings.length}`,
+    );
+    expect(home).toContain(`<b>${issues.length}</b> Validation issues`);
+    expect(home).toContain(`<b>${decisions.length}</b> For discussion`);
+    expect(home).toContain(`<b>${report.counts.Resolved}</b> Resolved`);
     for (const [i, f] of report.findings.entries()) {
+      expect(Boolean(f.review)).toBe(f.status !== "Resolved");
+      expect(page).toContain(`id="${f.id}" data-review="${f.review ?? ""}"`);
       expect(f.id).toBe("CDOP-FB-" + String(i + 1).padStart(3, "0"));
       expect(page).toContain(`class="${f.status}" id="${f.id}"`);
       expect(Boolean(f.action)).toBe(f.status !== "Resolved");

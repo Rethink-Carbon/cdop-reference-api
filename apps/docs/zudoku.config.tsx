@@ -14,7 +14,7 @@ const config: ZudokuConfig = {
       alt: "Rethink Carbon",
       width: 101,
       height: 20,
-      href: "https://rethinkcarbon.co.uk/",
+      href: "https://cdop.rethinkcarbon.co.uk/",
     },
   },
   metadata: {
@@ -40,10 +40,16 @@ const config: ZudokuConfig = {
         { type: "doc", file: "guides/twg-proposal", label: "TWG proposal 0.1.0" },
         { type: "doc", file: "guides/additionality-review", label: "Additionality draft review" },
         { type: "doc", file: "guides/mcp", label: "MCP server" },
-        { type: "doc", file: "guides/schema-feedback", label: "Schema feedback register" },
+        { type: "doc", file: "guides/schema-feedback", label: "Feedback history" },
       ],
     },
     { type: "link", to: "/api", label: "API reference", icon: "code" },
+    {
+      type: "link",
+      to: "https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#outstanding",
+      label: "Current feedback",
+    },
+    { type: "link", to: "https://cdop.rethinkcarbon.co.uk/", label: "CDOP home" },
   ],
   apis: { type: "file", input: "../api/openapi/openapi.json", path: "/api" },
 };
