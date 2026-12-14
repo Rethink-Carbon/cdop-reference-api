@@ -1,4 +1,5 @@
-// Reproducible comparison of one captured source record with the pinned CDOP v3 contract.
+// Reproducible comparison of captured dashboard observations with the pinned CDOP v3 contract.
+import { buildProjectComparisons } from "./cad-trust-projects.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -18,45 +19,49 @@ assert.equal(createHash("sha256").update(read(sourcePath)).digest("hex"), old.so
 const schema = JSON.parse(schemaText);
 const ajv = new Ajv2020({ strict: false, allErrors: true });
 addFormats(ajv);
-const rows = [];
-const fragment = {};
-const valueAt = (p) => p.split(".").reduce((v, k) => v?.[k], source);
 function nodeAt(path) {
   return path
     .split(".")
     .reduce((s, k) => (/^\d+$/.test(k) ? s?.items : s?.properties?.[k]), schema);
 }
-function set(path, value) {
-  let obj = fragment;
-  const keys = path.split(".");
-  keys.forEach((k, i) => {
-    if (i === keys.length - 1) obj[k] = value;
-    else obj = obj[k] ??= /^\d+$/.test(keys[i + 1]) ? [] : {};
-  });
-}
-function row(sourceField, target, decision, note, value = valueAt(sourceField), emit = false) {
-  const input = valueAt(sourceField);
-  let fieldValid = null;
-  if (target) {
-    const s = nodeAt(target);
-    assert(s, `Undeclared target ${target}`);
-    fieldValid = ajv.compile(s)(value);
+function createMapping(source) {
+  const rows = [];
+  const fragment = {};
+  const valueAt = (p) => p.split(".").reduce((v, k) => v?.[k], source);
+  function set(path, value) {
+    let obj = fragment;
+    const keys = path.split(".");
+    keys.forEach((k, i) => {
+      if (i === keys.length - 1) obj[k] = value;
+      else obj = obj[k] ??= /^\d+$/.test(keys[i + 1]) ? [] : {};
+    });
   }
-  if (emit) {
-    assert.equal(fieldValid, true, target);
-    set(target, value);
+  function row(sourceField, target, decision, note, value = valueAt(sourceField), emit = false) {
+    const input = valueAt(sourceField);
+    let fieldValid = null;
+    if (target) {
+      const s = nodeAt(target);
+      assert(s, `Undeclared target ${target}`);
+      fieldValid = ajv.compile(s)(value);
+    }
+    if (emit) {
+      assert.equal(fieldValid, true, target);
+      set(target, value);
+    }
+    rows.push({
+      sourceField,
+      sourceValue: input,
+      target,
+      targetValue: target ? value : null,
+      decision,
+      emitted: emit,
+      fieldValid,
+      note,
+    });
   }
-  rows.push({
-    sourceField,
-    sourceValue: input,
-    target,
-    targetValue: target ? value : null,
-    decision,
-    emitted: emit,
-    fieldValid,
-    note,
-  });
+  return { rows, fragment, row, set };
 }
+const { rows, fragment, row, set } = createMapping(source);
 row(
   "name",
   "project.project_name",
@@ -467,28 +472,46 @@ ${svgText([rightLabel.toUpperCase()], 768, y + 24, 13, color)}${svgText(wrap(rig
 ${svgText(["Global project ID · registry and program IDs · actual registration date", "Methodology and version · project boundary · assessment and audit evidence", "The CAD Trust warehouse ID and registry ID 1 do not establish a global CDOP ID."], 50, 1399, 18)}
 </svg>`;
 
-const included = rows.filter((r) => r.emitted).length;
-const proposed = rows.filter((r) => r.decision === "Proposed equivalence").length;
-// Both standalone copies embed the stylesheet and use native controls so they also work from disk.
-const html = (
-  reviewPath,
-) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAD Trust project data mapped to CDOP v3</title><link rel="icon" href="data:,">
-<style>${read("apps/api/scripts/comparison.css")}</style>
-<header><nav aria-label="Comparison"><a href="${reviewPath}#mapping">← V3 walkthrough</a><a href="#map">Map</a><a href="#field-details">All fields</a><a href="#gaps">Gaps</a><a href="#json">JSON</a></nav></header>
-<main><div class="eyebrow">Rethink Carbon · CAD Trust comparison</div>
-<h1>CAD Trust to CDOP v3</h1>
-<p><strong>${esc(source.name)}</strong><br>Registry project ID ${esc(source.id)} · ${esc(source.standard)} · ${esc(source.location.country)}</p>
-<div class="notice"><strong>${leaves(source).length} source fields · ${included} mapped values · Full List validation fails</strong><br>We used a real CAD Trust dashboard record saved on 24 November 2026. This partial mapping is our proposal, not a separately published registry record. The snapshot does not update automatically.</div>
-<h2 id="map">How the fields map</h2><p>The arrows show where each CAD Trust value goes in CDOP. Dashed arrows show matches we need to check. Lines without an arrow show where we could not make a match.</p><div class="map-key"><span>🟢 Copied or reformatted</span><span>🟠 Needs checking</span><span>🔴 Cannot map yet</span></div><div class="map-scroll" role="region" tabindex="0" aria-label="Visual map of eight fields"><img class="visual-map" src="mapping.svg" alt="Visual mapping of eight key fields from CAD Trust to CDOP v3. Project name, developer, country and local registry ID map across. Status and program need confirmation. The registry name is not in the CDOP list, and the project boundary is missing." width="1200" height="1515"></div><p><a href="mapping.svg" download>Download the visual map (SVG)</a> · <a href="#field-details">See every field and its exact CDOP path</a></p>
-<div class="cards"><section class="card"><h2>Saved CAD Trust record</h2><p>We saved this record from the dashboard’s /api/v1 endpoint. All ${leaves(source).length} fields are shown below, including those with no data.</p><a href="https://data.climateactiondata.org/project?id=${source.warehouseProjectId}">Source project page</a></section><section class="card"><h2>Our CDOP v3 mapping</h2><p>We mapped ${included} values and marked the saved status as current at the time it was captured. These values pass the individual CDOP field checks. <strong>Full List validation fails</strong> because required information is missing.</p><a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/${pin.commit}/json_schema">CDOP v3 schemas used for this check</a></section></div>
-<nav aria-label="Download comparison data"><a href="cad-trust-source.json" download>CAD Trust source JSON</a> <a href="cdop-fragment.json" download>CDOP v3 JSON</a> <a href="mapping-report.json" download>Full mapping report</a> <a href="source-location.geojson" download>Location point</a></nav><section id="field-details"><h2>All ${leaves(source).length} source fields</h2>
-<p>A source field can have several targets. Each row shows one decision. The proposed matches overlap with the other filters.</p><p>The CDOP JSON includes the values marked <strong>Copied</strong> or <strong>Normalised</strong>. Normalised means we changed the format, such as looking up a country code. A <strong>Proposed equivalence</strong> is a match that still needs checking. Of those proposed matches, only Registered is included in the JSON. The table also shows values we could not map and fields with no data.</p><fieldset><legend>Filter mapping decisions</legend>
+function renderFields(rows) {
+  const included = rows.filter((r) => r.emitted).length;
+  const proposed = rows.filter((r) => r.decision === "Proposed equivalence").length;
+  return `<fieldset><legend>Filter mapping decisions</legend>
 <label><input type="radio" name="filter" checked>All rows (${rows.length})</label>
 <label><input type="radio" name="filter" id="included">In JSON (${included})</label>
 <label><input type="radio" name="filter" id="proposed">Needs checking (${proposed})</label>
 <label><input type="radio" name="filter" id="excluded">Outside JSON (${rows.length - included})</label>
 </fieldset>
 <div class="scroll" tabindex="0" role="region" aria-label="Mapping decisions"><table><thead><tr><th>Decision</th><th>CAD Trust: saved value</th><th>CDOP v3: target and value</th><th>What this means</th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.emitted ? "included" : "excluded"}${r.decision === "Proposed equivalence" ? " proposed" : ""}"><td><span class="tag ${r.emitted ? "yes" : ""}">${esc(r.decision)}</span><small>${r.emitted ? "Included in CDOP JSON" : "Not included"}</small></td><td><code>${esc(r.sourceField)}</code><br>${esc(fmt(r.sourceValue))}</td><td>${r.target ? `<code>${esc(r.target)}</code><br>${esc(fmt(r.targetValue))}<small>CDOP field check: ${r.fieldValid ? "passes; see the mapping note" : "fails; not included"}</small>` : "Not included in CDOP"}</td><td>${esc(r.note)}</td></tr>`).join("")}</tbody></table></div>
+`;
+}
+const included = rows.filter((r) => r.emitted).length;
+const stylesheet = read("apps/api/scripts/comparison.css");
+const extra = buildProjectComparisons({
+  observations: JSON.parse(read("examples/cad-trust/0.4.0/observations.json")),
+  pin,
+  createMapping,
+  validate,
+  renderFields,
+  stylesheet,
+  esc,
+  source,
+});
+// Both standalone copies embed the stylesheet and use native controls so they also work from disk.
+const html = (
+  reviewPath,
+) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAD Trust project data mapped to CDOP v3</title><link rel="icon" href="data:,">
+<style>${stylesheet}</style>
+<header><nav aria-label="Comparison"><a href="${reviewPath}#mapping">← V3 walkthrough</a><a href="#projects">Projects</a><a href="#baseline">ACI 1</a><a href="#map">Map</a><a href="#field-details">Fields</a><a href="#gaps">Gaps</a><a href="#json">JSON</a></nav></header>
+<main><div class="eyebrow">Rethink Carbon · CAD Trust comparison</div>
+<h1>CAD Trust to CDOP v3</h1>
+${extra.summary(reviewPath === "../review.html" ? "" : "../../../apps/api/public/atlas/cad-trust/")}
+<h2 id="baseline">Asia Carbon Institute · Project 1</h2>
+<p><strong>${esc(source.name)}</strong><br>Registry project ID ${esc(source.id)} · ${esc(source.standard)} · ${esc(source.location.country)}</p>
+<div class="notice"><strong>${leaves(source).length} source fields · ${included} mapped values · Full List validation fails</strong><br>We used a real CAD Trust dashboard record saved on 24 November 2026. This partial mapping is our proposal, not a separately published registry record. The snapshot does not update automatically.</div>
+<h2 id="map">How the fields map</h2><p>The arrows show where each CAD Trust value goes in CDOP. Dashed arrows show matches we need to check. Lines without an arrow show where we could not make a match.</p><div class="map-key"><span>🟢 Copied or reformatted</span><span>🟠 Needs checking</span><span>🔴 Cannot map yet</span></div><div class="map-scroll" role="region" tabindex="0" aria-label="Visual map of eight fields"><img class="visual-map" src="mapping.svg" alt="Visual mapping of eight key fields from CAD Trust to CDOP v3. Project name, developer, country and local registry ID map across. Status and program need confirmation. The registry name is not in the CDOP list, and the project boundary is missing." width="1200" height="1515"></div><p><a href="mapping.svg" download>Download the visual map (SVG)</a> · <a href="#field-details">See every field and its exact CDOP path</a></p>
+<div class="cards"><section class="card"><h2>Saved CAD Trust record</h2><p>We saved this record from the dashboard’s /api/v1 endpoint. All ${leaves(source).length} fields are shown below, including those with no data.</p><a href="https://data.climateactiondata.org/project?id=${source.warehouseProjectId}">Source project page</a></section><section class="card"><h2>Our CDOP v3 mapping</h2><p>We mapped ${included} values and marked the saved status as current at the time it was captured. These values pass the individual CDOP field checks. <strong>Full List validation fails</strong> because required information is missing.</p><a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/${pin.commit}/json_schema">CDOP v3 schemas used for this check</a></section></div>
+<nav aria-label="Download comparison data"><a href="cad-trust-source.json" download>CAD Trust source JSON</a> <a href="cdop-fragment.json" download>CDOP v3 JSON</a> <a href="mapping-report.json" download>Full mapping report</a> <a href="source-location.geojson" download>Location point</a></nav><section id="field-details"><h2>ACI 1 · All ${leaves(source).length} source fields</h2>
+<p>A source field can have several targets. Each row shows one decision. The proposed matches overlap with the other filters.</p><p>The CDOP JSON includes the values marked <strong>Copied</strong> or <strong>Normalised</strong>. Normalised means we changed the format, such as looking up a country code. A <strong>Proposed equivalence</strong> is a match that still needs checking. Of those proposed matches, only Registered is included in the JSON. The table also shows values we could not map and fields with no data.</p>${renderFields(rows)}
 <p><code>project.status[0].is_current = true</code> comes from the status in the saved record. It describes the status on 24 November 2026, which may have changed since then.</p>
 </section><h2 id="gaps">What is still missing?</h2><div class="cards">${gaps.map(([title, body]) => `<section class="card"><strong>${esc(title)}</strong><p>${esc(body)}</p></section>`).join("")}</div>
 <h2 id="json">Compare the JSON files</h2><div class="json"><section><h3>Saved CAD Trust record</h3><pre>${esc(JSON.stringify(source, null, 2))}</pre></section><section><h3>CDOP v3 mapping so far</h3><pre>${esc(JSON.stringify(fragment, null, 2))}</pre></section></div>
@@ -504,7 +527,12 @@ const outputs = {
 for (const outputDir of [dir, "apps/api/public/atlas/cad-trust/"]) {
   const reviewPath =
     outputDir === dir ? "../../../apps/api/public/atlas/review.html" : "../review.html";
-  for (const [name, text] of Object.entries({ ...outputs, "comparison.html": html(reviewPath) })) {
+  const files = {
+    ...outputs,
+    "comparison.html": html(reviewPath),
+    ...(outputDir === dir ? {} : extra.files),
+  };
+  for (const [name, text] of Object.entries(files)) {
     const path = outputDir + name;
     if (process.argv.includes("--check")) assert.equal(read(path), text, `Stale ${path}`);
     else {
@@ -520,6 +548,6 @@ console.log(
     emittedMappedValues: rows.filter((r) => r.emitted).length,
     fullListValid: valid,
     validationErrors: validation.errors.length,
-    outputs: [...Object.keys(outputs), "comparison.html"],
+    outputs: [...Object.keys(outputs), "comparison.html", ...Object.keys(extra.files)],
   }),
 );

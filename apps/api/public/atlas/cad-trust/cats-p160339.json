@@ -1,0 +1,702 @@
+{
+  "observedOn": "2026-12-14",
+  "source": "CAD Trust Public Data Dashboard",
+  "cdopRelease": "3.0.0",
+  "cdopCommit": "380aa0eac27876405efde5eac9d52b1408c62182",
+  "scope": "Selected dashboard observations and one proposed issuance mapping. Only the displayed fields were reviewed. is_current refers to the capture date.",
+  "issuanceColumns": [
+    "vintage",
+    "quantity",
+    "available"
+  ],
+  "observations": {
+    "slug": "cats-p160339",
+    "shortName": "Ghana Cocoa Forest",
+    "projectUrl": "https://data.climateactiondata.org/project?id=6fb04349-7f4e-424c-97ac-94dd56b6cf0a&searchFlow=project",
+    "name": "Ghana Cocoa Forest REDD+ Program",
+    "registry": "Carbon Assets Tracking System (CATS)",
+    "registryId": "P160339",
+    "developer": "Forestry Commission",
+    "country": "Ghana",
+    "iso3": "GHA",
+    "link": "https://cats.worldbank.org/",
+    "status": "Registered",
+    "statusUpdated": "2019-06-11",
+    "methodology": "CATS - FCPF",
+    "validationBody": null,
+    "validationDate": null,
+    "unit": "tCO2e",
+    "issued": 5702785,
+    "retired": 24882,
+    "available": 5677903,
+    "issuanceRows": [
+      [
+        2021,
+        4413741,
+        4394419
+      ],
+      [
+        2019,
+        1289044,
+        1283484
+      ]
+    ],
+    "sample": {
+      "issuanceUrl": "https://data.climateactiondata.org/issuance?id=8460cb58-e55a-4638-a0bb-119a418a2a68",
+      "vintage": 2021,
+      "quantity": 4413741,
+      "available": 4394419,
+      "retirements": [
+        19322
+      ],
+      "tableReportDate": "2021-12-31",
+      "detailReportDate": null,
+      "periodStart": "2020-01-01",
+      "periodEnd": "2021-12-31",
+      "verifier": "SCS Global Services"
+    }
+  },
+  "checks": {
+    "issuanceRowCount": 2,
+    "sampleRetired": 19322,
+    "retirementRowCount": 1
+  },
+  "rows": [
+    {
+      "sourceField": "name",
+      "sourceValue": "Ghana Cocoa Forest REDD+ Program",
+      "target": "project.project_name",
+      "targetValue": "Ghana Cocoa Forest REDD+ Program",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Name shown on the dashboard."
+    },
+    {
+      "sourceField": "registryId",
+      "sourceValue": "P160339",
+      "target": "project_registry_history.registrations.0.registry_project_id",
+      "targetValue": "P160339",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Local to this registry. Global project_id remains unknown."
+    },
+    {
+      "sourceField": "developer",
+      "sourceValue": "Forestry Commission",
+      "target": "project_stakeholder.project_developer_name",
+      "targetValue": "Forestry Commission",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Organisation name as displayed."
+    },
+    {
+      "sourceField": "country",
+      "sourceValue": "Ghana",
+      "target": "project.location.0.country_name",
+      "targetValue": "Ghana",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Dashboard country."
+    },
+    {
+      "sourceField": "country",
+      "sourceValue": "Ghana",
+      "target": "project.location.0.country_code",
+      "targetValue": "GHA",
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "ISO alpha-3 lookup from the country name."
+    },
+    {
+      "sourceField": "status",
+      "sourceValue": "Registered",
+      "target": "project.status.0.project_status",
+      "targetValue": "Registered",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Same label in both vocabularies. Confirm its meaning with the registry."
+    },
+    {
+      "sourceField": "statusUpdated",
+      "sourceValue": "2019-06-11",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "The status update does not establish the registration date."
+    },
+    {
+      "sourceField": "registry",
+      "sourceValue": "Carbon Assets Tracking System (CATS)",
+      "target": "registry.registry_name",
+      "targetValue": "Carbon Assets Tracking System (CATS)",
+      "decision": "Blocked by vocabulary",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "The labels differ by Tracking and Trading. Preserve the dashboard spelling pending confirmation."
+    },
+    {
+      "sourceField": "link",
+      "sourceValue": "https://cats.worldbank.org/",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "This link opens a registry homepage."
+    },
+    {
+      "sourceField": "methodology",
+      "sourceValue": "CATS - FCPF",
+      "target": "methodology.details.methodology_name",
+      "targetValue": "CATS - FCPF",
+      "decision": "Missing detail",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "The dashboard label does not establish a CDOP methodology name or version."
+    },
+    {
+      "sourceField": "validationBody",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Validation and verification are separate events. A complete validation event was not established."
+    },
+    {
+      "sourceField": "validationDate",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Validation and verification are separate events. A complete validation event was not established."
+    },
+    {
+      "sourceField": "issued",
+      "sourceValue": 5702785,
+      "target": "issuance.issuance.0.cumulative_issued_volume",
+      "targetValue": 5702785,
+      "decision": "Proposed equivalence",
+      "emitted": false,
+      "fieldValid": true,
+      "note": "This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology."
+    },
+    {
+      "sourceField": "retired",
+      "sourceValue": 24882,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Project total only. Individual credit blocks require serial ranges."
+    },
+    {
+      "sourceField": "available",
+      "sourceValue": 5677903,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Project total only. Individual credit blocks require serial ranges."
+    },
+    {
+      "sourceField": "sample.quantity",
+      "sourceValue": 4413741,
+      "target": "issuance.issuance.0.batch_issued_volume",
+      "targetValue": 4413741,
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID."
+    },
+    {
+      "sourceField": "sample.vintage",
+      "sourceValue": 2021,
+      "target": "vintage.vintage",
+      "targetValue": "2021",
+      "decision": "Missing detail",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "CDOP asks for a full date. The dashboard gives only a year."
+    },
+    {
+      "sourceField": "sample.available",
+      "sourceValue": 4394419,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Remaining quantity for this issuance. The serial ranges are unknown."
+    },
+    {
+      "sourceField": "sample.retirements",
+      "sourceValue": [
+        19322
+      ],
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Retirement quantities selected under this issuance. No beneficiaries or serial ranges inferred."
+    },
+    {
+      "sourceField": "sample.tableReportDate",
+      "sourceValue": "2021-12-31",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Kept separately. Neither date establishes a verification decision or when the credits were issued."
+    },
+    {
+      "sourceField": "sample.detailReportDate",
+      "sourceValue": null,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Kept separately. Neither date establishes a verification decision or when the credits were issued."
+    },
+    {
+      "sourceField": "sample.periodStart",
+      "sourceValue": "2020-01-01",
+      "target": "project.verification.0.verification_reporting_period_start",
+      "targetValue": "2020-01-01",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+    },
+    {
+      "sourceField": "sample.periodEnd",
+      "sourceValue": "2021-12-31",
+      "target": "project.verification.0.verification_reporting_period_end",
+      "targetValue": "2021-12-31",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "SCS Global Services",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "A displayed name cannot supply a verification body ID or credential issuer."
+    }
+  ],
+  "fragment": {
+    "project": {
+      "project_name": "Ghana Cocoa Forest REDD+ Program",
+      "location": [
+        {
+          "country_name": "Ghana",
+          "country_code": "GHA"
+        }
+      ],
+      "status": [
+        {
+          "project_status": "Registered",
+          "is_current": true
+        }
+      ],
+      "verification": [
+        {
+          "verification_reporting_period_start": "2020-01-01",
+          "verification_reporting_period_end": "2021-12-31"
+        }
+      ]
+    },
+    "project_registry_history": {
+      "registrations": [
+        {
+          "registry_project_id": "P160339"
+        }
+      ]
+    },
+    "project_stakeholder": {
+      "project_developer_name": "Forestry Commission"
+    },
+    "issuance": {
+      "issuance": [
+        {
+          "batch_issued_volume": 4413741
+        }
+      ]
+    }
+  },
+  "fullListValid": false,
+  "errors": [
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "additionality"
+      },
+      "message": "must have required property 'additionality'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "agreement"
+      },
+      "message": "must have required property 'agreement'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "cobenefits"
+      },
+      "message": "must have required property 'cobenefits'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "crediting_program"
+      },
+      "message": "must have required property 'crediting_program'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "estimations"
+      },
+      "message": "must have required property 'estimations'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geolocation_file"
+      },
+      "message": "must have required property 'geolocation_file'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "methodology"
+      },
+      "message": "must have required property 'methodology'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "methodology_version"
+      },
+      "message": "must have required property 'methodology_version'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_methodology_history"
+      },
+      "message": "must have required property 'project_methodology_history'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry"
+      },
+      "message": "must have required property 'registry'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "unit"
+      },
+      "message": "must have required property 'unit'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vintage"
+      },
+      "message": "must have required property 'vintage'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vvb"
+      },
+      "message": "must have required property 'vvb'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "carbon_credit_ownership_attestation"
+      },
+      "message": "must have required property 'carbon_credit_ownership_attestation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "carbon_credit_ownership_documentation"
+      },
+      "message": "must have required property 'carbon_credit_ownership_documentation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "declaring_entity_name"
+      },
+      "message": "must have required property 'declaring_entity_name'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "legal_compliance_attestation"
+      },
+      "message": "must have required property 'legal_compliance_attestation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "legal_compliance_documentation"
+      },
+      "message": "must have required property 'legal_compliance_documentation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_description"
+      },
+      "message": "must have required property 'project_description'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_governance_structure"
+      },
+      "message": "must have required property 'project_governance_structure'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "country_subdivision_code"
+      },
+      "message": "must have required property 'country_subdivision_code'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "country_subdivision_name"
+      },
+      "message": "must have required property 'country_subdivision_name'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geographical_region_code"
+      },
+      "message": "must have required property 'geographical_region_code'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geographical_region_name"
+      },
+      "message": "must have required property 'geographical_region_name'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_applied_standard"
+      },
+      "message": "must have required property 'verification_applied_standard'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_claim_type"
+      },
+      "message": "must have required property 'verification_claim_type'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_credential_issuer_id"
+      },
+      "message": "must have required property 'verification_credential_issuer_id'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_date"
+      },
+      "message": "must have required property 'verification_date'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_description"
+      },
+      "message": "must have required property 'verification_description'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_id"
+      },
+      "message": "must have required property 'verification_id'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_quantity_uom"
+      },
+      "message": "must have required property 'verification_quantity_uom'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_report_url"
+      },
+      "message": "must have required property 'verification_report_url'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verified_quantity"
+      },
+      "message": "must have required property 'verified_quantity'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "crediting_program_id"
+      },
+      "message": "must have required property 'crediting_program_id'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "is_current"
+      },
+      "message": "must have required property 'is_current'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registration_date"
+      },
+      "message": "must have required property 'registration_date'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_id"
+      },
+      "message": "must have required property 'registry_id'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_name"
+      },
+      "message": "must have required property 'registry_name'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_project_link"
+      },
+      "message": "must have required property 'registry_project_link'"
+    }
+  ]
+}

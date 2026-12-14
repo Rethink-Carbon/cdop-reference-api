@@ -102,6 +102,28 @@ describe("atlas", () => {
       );
     }
   });
+  it("keeps the three issuance examples traceable and distinct from the registration baseline", async () => {
+    const app = appWith();
+    const page = await (await app.request("/atlas/cad-trust/comparison.html")).text();
+    for (const [slug, id, rowCount, retired] of [
+      ["verra-1582", "1582", 20, 61629],
+      ["cercarbono-67", "67", 54, 7659],
+      ["cats-p160339", "P160339", 2, 19322],
+    ] as const) {
+      expect(page).toContain(`href="${slug}.html"`);
+      const detail = await (await app.request(`/atlas/cad-trust/${slug}.html`)).text();
+      expect(detail).toContain(`href="${slug}.json"`);
+      expect(detail).toContain("https://data.climateactiondata.org/issuance?id=");
+      expect(detail).not.toContain("<script");
+      const report = await app.request(`/atlas/cad-trust/${slug}.json`);
+      expect(await report.json()).toMatchObject({
+        observations: { registryId: id },
+        checks: { issuanceRowCount: rowCount, sampleRetired: retired },
+        fragment: { project_registry_history: { registrations: [{ registry_project_id: id }] } },
+        fullListValid: false,
+      });
+    }
+  });
   it("without a Mapbox token, is served from this origin only, like /docs", async () => {
     const app = appWith();
     expect((await app.request("/atlas")).headers.get("location")).toBe("/atlas/");

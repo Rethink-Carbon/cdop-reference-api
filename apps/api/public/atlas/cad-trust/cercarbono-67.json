@@ -1,0 +1,954 @@
+{
+  "observedOn": "2026-12-14",
+  "source": "CAD Trust Public Data Dashboard",
+  "cdopRelease": "3.0.0",
+  "cdopCommit": "380aa0eac27876405efde5eac9d52b1408c62182",
+  "scope": "Selected dashboard observations and one proposed issuance mapping. Only the displayed fields were reviewed. is_current refers to the capture date.",
+  "issuanceColumns": [
+    "vintage",
+    "quantity",
+    "available"
+  ],
+  "observations": {
+    "slug": "cercarbono-67",
+    "shortName": "Isana y Surubi",
+    "projectUrl": "https://data.climateactiondata.org/project?id=94ee745e-1543-4ba5-88b5-76151ccf0440&searchFlow=project",
+    "name": "Proyecto REDD+ Zona Isana y Surubi",
+    "registry": "Cercarbono",
+    "registryId": "67",
+    "developer": "HUMAN FOREST SAS",
+    "country": "Colombia",
+    "iso3": "COL",
+    "link": "https://www.ecoregistry.io/projects/67",
+    "status": "Approved",
+    "statusUpdated": "2024-07-28",
+    "methodology": "CCB - M/LU-REDD+",
+    "validationBody": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+    "validationDate": "2023-09-21",
+    "unit": "tCO2e",
+    "issued": 618507,
+    "retired": 329767,
+    "available": 288740,
+    "issuanceRows": [
+      [
+        2020,
+        255,
+        255
+      ],
+      [
+        2020,
+        620,
+        620
+      ],
+      [
+        2020,
+        1731,
+        1731
+      ],
+      [
+        2020,
+        1518,
+        1518
+      ],
+      [
+        2020,
+        14890,
+        14890
+      ],
+      [
+        2020,
+        34,
+        34
+      ],
+      [
+        2020,
+        544,
+        544
+      ],
+      [
+        2020,
+        6792,
+        6792
+      ],
+      [
+        2020,
+        932,
+        932
+      ],
+      [
+        2020,
+        3486,
+        3486
+      ],
+      [
+        2020,
+        224,
+        224
+      ],
+      [
+        2020,
+        2861,
+        2861
+      ],
+      [
+        2020,
+        1062,
+        1062
+      ],
+      [
+        2020,
+        7743,
+        7743
+      ],
+      [
+        2020,
+        12087,
+        4428
+      ],
+      [
+        2020,
+        119365,
+        119365
+      ],
+      [
+        2020,
+        38,
+        38
+      ],
+      [
+        2020,
+        26684,
+        0
+      ],
+      [
+        2019,
+        1457,
+        1457
+      ],
+      [
+        2019,
+        7430,
+        7430
+      ],
+      [
+        2019,
+        460,
+        460
+      ],
+      [
+        2019,
+        404,
+        404
+      ],
+      [
+        2019,
+        351,
+        351
+      ],
+      [
+        2019,
+        308,
+        308
+      ],
+      [
+        2019,
+        1917,
+        1917
+      ],
+      [
+        2019,
+        1979,
+        1979
+      ],
+      [
+        2019,
+        1661,
+        1661
+      ],
+      [
+        2019,
+        131,
+        131
+      ],
+      [
+        2019,
+        6517,
+        6517
+      ],
+      [
+        2019,
+        7815,
+        0
+      ],
+      [
+        2019,
+        30147,
+        30147
+      ],
+      [
+        2019,
+        1681,
+        1681
+      ],
+      [
+        2019,
+        7163,
+        7163
+      ],
+      [
+        2019,
+        115,
+        115
+      ],
+      [
+        2019,
+        25597,
+        0
+      ],
+      [
+        2019,
+        114505,
+        0
+      ],
+      [
+        2018,
+        26242,
+        0
+      ],
+      [
+        2018,
+        63,
+        63
+      ],
+      [
+        2018,
+        30097,
+        30097
+      ],
+      [
+        2018,
+        1469,
+        1469
+      ],
+      [
+        2018,
+        1682,
+        1682
+      ],
+      [
+        2018,
+        404,
+        404
+      ],
+      [
+        2018,
+        6573,
+        6573
+      ],
+      [
+        2018,
+        117392,
+        0
+      ],
+      [
+        2018,
+        247,
+        247
+      ],
+      [
+        2018,
+        1917,
+        1917
+      ],
+      [
+        2018,
+        217,
+        217
+      ],
+      [
+        2018,
+        1675,
+        1675
+      ],
+      [
+        2018,
+        993,
+        992
+      ],
+      [
+        2018,
+        55,
+        55
+      ],
+      [
+        2018,
+        7493,
+        7493
+      ],
+      [
+        2018,
+        3872,
+        0
+      ],
+      [
+        2018,
+        460,
+        460
+      ],
+      [
+        2018,
+        7152,
+        7152
+      ]
+    ],
+    "sample": {
+      "issuanceUrl": "https://data.climateactiondata.org/issuance?id=396375e4-a236-4dc5-9b57-b5f25e5dd4b1",
+      "vintage": 2020,
+      "quantity": 12087,
+      "available": 4428,
+      "retirements": [
+        7659
+      ],
+      "tableReportDate": "2020-12-31",
+      "detailReportDate": "2023-09-21",
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-12-31",
+      "verifier": "Colombian Institute for Technical Standards and Certification (ICONTEC)"
+    }
+  },
+  "checks": {
+    "issuanceRowCount": 54,
+    "sampleRetired": 7659,
+    "retirementRowCount": 1
+  },
+  "rows": [
+    {
+      "sourceField": "name",
+      "sourceValue": "Proyecto REDD+ Zona Isana y Surubi",
+      "target": "project.project_name",
+      "targetValue": "Proyecto REDD+ Zona Isana y Surubi",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Name shown on the dashboard."
+    },
+    {
+      "sourceField": "registryId",
+      "sourceValue": "67",
+      "target": "project_registry_history.registrations.0.registry_project_id",
+      "targetValue": "67",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Local to this registry. Global project_id remains unknown."
+    },
+    {
+      "sourceField": "developer",
+      "sourceValue": "HUMAN FOREST SAS",
+      "target": "project_stakeholder.project_developer_name",
+      "targetValue": "HUMAN FOREST SAS",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Organisation name as displayed."
+    },
+    {
+      "sourceField": "country",
+      "sourceValue": "Colombia",
+      "target": "project.location.0.country_name",
+      "targetValue": "Colombia",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Dashboard country."
+    },
+    {
+      "sourceField": "country",
+      "sourceValue": "Colombia",
+      "target": "project.location.0.country_code",
+      "targetValue": "COL",
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "ISO alpha-3 lookup from the country name."
+    },
+    {
+      "sourceField": "status",
+      "sourceValue": "Approved",
+      "target": "project.status.0.project_status",
+      "targetValue": "Approved",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Same label in both vocabularies. Confirm its meaning with the registry."
+    },
+    {
+      "sourceField": "statusUpdated",
+      "sourceValue": "2024-07-28",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "The status update does not establish the registration date."
+    },
+    {
+      "sourceField": "registry",
+      "sourceValue": "Cercarbono",
+      "target": "registry.registry_name",
+      "targetValue": "Cercarbono",
+      "decision": "Blocked by vocabulary",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "Cercarbono appears in the programme list. The project link points to EcoRegistry. Confirm the roles before assigning a registry."
+    },
+    {
+      "sourceField": "link",
+      "sourceValue": "https://www.ecoregistry.io/projects/67",
+      "target": "project_registry_history.registrations.0.registry_project_link",
+      "targetValue": "https://www.ecoregistry.io/projects/67",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Project-specific registry link."
+    },
+    {
+      "sourceField": "methodology",
+      "sourceValue": "CCB - M/LU-REDD+",
+      "target": "methodology.details.methodology_name",
+      "targetValue": "CCB - M/LU-REDD+",
+      "decision": "Proposed equivalence",
+      "emitted": false,
+      "fieldValid": true,
+      "note": "The code is the prefix of the displayed methodology. Confirm its version and identifier."
+    },
+    {
+      "sourceField": "validationBody",
+      "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Validation and verification are separate events. A complete validation event was not established."
+    },
+    {
+      "sourceField": "validationDate",
+      "sourceValue": "2023-09-21",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Validation and verification are separate events. A complete validation event was not established."
+    },
+    {
+      "sourceField": "issued",
+      "sourceValue": 618507,
+      "target": "issuance.issuance.0.cumulative_issued_volume",
+      "targetValue": 618507,
+      "decision": "Proposed equivalence",
+      "emitted": false,
+      "fieldValid": true,
+      "note": "This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology."
+    },
+    {
+      "sourceField": "retired",
+      "sourceValue": 329767,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Project total only. Individual credit blocks require serial ranges."
+    },
+    {
+      "sourceField": "available",
+      "sourceValue": 288740,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Project total only. Individual credit blocks require serial ranges."
+    },
+    {
+      "sourceField": "sample.quantity",
+      "sourceValue": 12087,
+      "target": "issuance.issuance.0.batch_issued_volume",
+      "targetValue": 12087,
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID."
+    },
+    {
+      "sourceField": "sample.vintage",
+      "sourceValue": 2020,
+      "target": "vintage.vintage",
+      "targetValue": "2020",
+      "decision": "Missing detail",
+      "emitted": false,
+      "fieldValid": false,
+      "note": "CDOP asks for a full date. The dashboard gives only a year."
+    },
+    {
+      "sourceField": "sample.available",
+      "sourceValue": 4428,
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Remaining quantity for this issuance. The serial ranges are unknown."
+    },
+    {
+      "sourceField": "sample.retirements",
+      "sourceValue": [
+        7659
+      ],
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Retirement quantities selected under this issuance. No beneficiaries or serial ranges inferred."
+    },
+    {
+      "sourceField": "sample.tableReportDate",
+      "sourceValue": "2020-12-31",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Kept separately. Neither date establishes a verification decision or when the credits were issued."
+    },
+    {
+      "sourceField": "sample.detailReportDate",
+      "sourceValue": "2023-09-21",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "Kept separately. Neither date establishes a verification decision or when the credits were issued."
+    },
+    {
+      "sourceField": "sample.periodStart",
+      "sourceValue": "2020-01-01",
+      "target": "project.verification.0.verification_reporting_period_start",
+      "targetValue": "2020-01-01",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+    },
+    {
+      "sourceField": "sample.periodEnd",
+      "sourceValue": "2020-12-31",
+      "target": "project.verification.0.verification_reporting_period_end",
+      "targetValue": "2020-12-31",
+      "decision": "Proposed equivalence",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "target": null,
+      "targetValue": null,
+      "decision": "Retained outside CDOP",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "A displayed name cannot supply a verification body ID or credential issuer."
+    }
+  ],
+  "fragment": {
+    "project": {
+      "project_name": "Proyecto REDD+ Zona Isana y Surubi",
+      "location": [
+        {
+          "country_name": "Colombia",
+          "country_code": "COL"
+        }
+      ],
+      "status": [
+        {
+          "project_status": "Approved",
+          "is_current": true
+        }
+      ],
+      "verification": [
+        {
+          "verification_reporting_period_start": "2020-01-01",
+          "verification_reporting_period_end": "2020-12-31"
+        }
+      ]
+    },
+    "project_registry_history": {
+      "registrations": [
+        {
+          "registry_project_id": "67",
+          "registry_project_link": "https://www.ecoregistry.io/projects/67"
+        }
+      ]
+    },
+    "project_stakeholder": {
+      "project_developer_name": "HUMAN FOREST SAS"
+    },
+    "issuance": {
+      "issuance": [
+        {
+          "batch_issued_volume": 12087
+        }
+      ]
+    }
+  },
+  "fullListValid": false,
+  "errors": [
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "additionality"
+      },
+      "message": "must have required property 'additionality'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "agreement"
+      },
+      "message": "must have required property 'agreement'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "cobenefits"
+      },
+      "message": "must have required property 'cobenefits'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "crediting_program"
+      },
+      "message": "must have required property 'crediting_program'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "estimations"
+      },
+      "message": "must have required property 'estimations'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geolocation_file"
+      },
+      "message": "must have required property 'geolocation_file'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "methodology"
+      },
+      "message": "must have required property 'methodology'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "methodology_version"
+      },
+      "message": "must have required property 'methodology_version'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_methodology_history"
+      },
+      "message": "must have required property 'project_methodology_history'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry"
+      },
+      "message": "must have required property 'registry'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "unit"
+      },
+      "message": "must have required property 'unit'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vintage"
+      },
+      "message": "must have required property 'vintage'"
+    },
+    {
+      "instancePath": "",
+      "schemaPath": "#/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vvb"
+      },
+      "message": "must have required property 'vvb'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "carbon_credit_ownership_attestation"
+      },
+      "message": "must have required property 'carbon_credit_ownership_attestation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "carbon_credit_ownership_documentation"
+      },
+      "message": "must have required property 'carbon_credit_ownership_documentation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "declaring_entity_name"
+      },
+      "message": "must have required property 'declaring_entity_name'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "legal_compliance_attestation"
+      },
+      "message": "must have required property 'legal_compliance_attestation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "legal_compliance_documentation"
+      },
+      "message": "must have required property 'legal_compliance_documentation'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_description"
+      },
+      "message": "must have required property 'project_description'"
+    },
+    {
+      "instancePath": "/project",
+      "schemaPath": "#/properties/project/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "project_governance_structure"
+      },
+      "message": "must have required property 'project_governance_structure'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "country_subdivision_code"
+      },
+      "message": "must have required property 'country_subdivision_code'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "country_subdivision_name"
+      },
+      "message": "must have required property 'country_subdivision_name'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geographical_region_code"
+      },
+      "message": "must have required property 'geographical_region_code'"
+    },
+    {
+      "instancePath": "/project/location/0",
+      "schemaPath": "#/properties/project/properties/location/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "geographical_region_name"
+      },
+      "message": "must have required property 'geographical_region_name'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_applied_standard"
+      },
+      "message": "must have required property 'verification_applied_standard'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_claim_type"
+      },
+      "message": "must have required property 'verification_claim_type'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_credential_issuer_id"
+      },
+      "message": "must have required property 'verification_credential_issuer_id'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_date"
+      },
+      "message": "must have required property 'verification_date'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_description"
+      },
+      "message": "must have required property 'verification_description'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_id"
+      },
+      "message": "must have required property 'verification_id'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_quantity_uom"
+      },
+      "message": "must have required property 'verification_quantity_uom'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verification_report_url"
+      },
+      "message": "must have required property 'verification_report_url'"
+    },
+    {
+      "instancePath": "/project/verification/0",
+      "schemaPath": "#/properties/project/properties/verification/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "verified_quantity"
+      },
+      "message": "must have required property 'verified_quantity'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "crediting_program_id"
+      },
+      "message": "must have required property 'crediting_program_id'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "is_current"
+      },
+      "message": "must have required property 'is_current'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registration_date"
+      },
+      "message": "must have required property 'registration_date'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_id"
+      },
+      "message": "must have required property 'registry_id'"
+    },
+    {
+      "instancePath": "/project_registry_history/registrations/0",
+      "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_name"
+      },
+      "message": "must have required property 'registry_name'"
+    }
+  ]
+}
