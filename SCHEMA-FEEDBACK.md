@@ -8,7 +8,7 @@
 
 The outstanding items fall into two groups, [seven validation issues](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#bugs) and [18 points for discussion](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#decisions). Both lists include open and partly resolved items.
 
-[Filter the 42 findings](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html) · [Download the evidence](https://cdop.rethinkcarbon.co.uk/atlas/feedback.json) · [Published release](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0)
+[Read the plain-English examples for all 42 items](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html) · [Download the evidence](https://cdop.rethinkcarbon.co.uk/atlas/feedback.json) · [Published release](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0)
 
 ### Decisions for the working group
 
@@ -71,7 +71,7 @@ The outstanding items fall into two groups, [seven validation issues](https://cd
 
 ### How we checked the release
 
-We compared all 18 JSON schemas and 18 examples with the [latest upstream main commit checked](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/commit/f3b25fb4ce5775b830883440090b9d5f4083166d). Only documentation changed after [v3.0.0](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/380aa0eac27876405efde5eac9d52b1408c62182). We validated the published examples and tested 60 variations with Ajv 2020 and format checks. We inspected field definitions, lists, references and required fields across the schemas. For API scope and governance we also reviewed the release documentation. No registry data or generated demo values were needed.
+We compared all 18 JSON schemas and 18 examples with the [latest upstream main commit checked](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/commit/f3b25fb4ce5775b830883440090b9d5f4083166d). Only documentation changed after [v3.0.0](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/380aa0eac27876405efde5eac9d52b1408c62182). We validated the published examples and tested 65 variations with Ajv 2020 and format checks. We inspected field definitions, lists, references and required fields across the schemas. For API scope and governance we also reviewed the release documentation. No registry data or generated demo values were needed.
 
 Run `pnpm feedback:check` to replay the [checks](https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs) offline and verify the register against the saved evidence. An accepted test case means the validator allowed it, even if it describes an impossible event. Issue classifications and recommendations are review judgements. A single item can involve more than one test.
 

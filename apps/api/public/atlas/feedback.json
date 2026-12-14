@@ -3,7 +3,7 @@
   "release": "v3.0.0",
   "commit": "380aa0eac27876405efde5eac9d52b1408c62182",
   "examples": 18,
-  "variations": 60,
+  "variations": 65,
   "counts": {
     "Resolved": 17,
     "Partial": 15,
@@ -321,6 +321,12 @@
               "must be equal to one of the allowed values"
             ]
           ]
+        },
+        {
+          "pod": "Full_List",
+          "label": "Use correct Feasibility spelling",
+          "accepted": true,
+          "errors": []
         }
       ]
     },
@@ -428,6 +434,12 @@
               "must be string"
             ]
           ]
+        },
+        {
+          "pod": "Validation_Metadata",
+          "label": "Use a lettered validation ID",
+          "accepted": true,
+          "errors": []
         }
       ]
     },
@@ -724,6 +736,12 @@
       "tests": [
         {
           "pod": "Verification_Metadata",
+          "label": "Supply a correctly formatted report URL",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Verification_Metadata",
           "label": "Supply a non-URL report",
           "accepted": true,
           "errors": []
@@ -792,6 +810,12 @@
         {
           "pod": "Full_List",
           "label": "Empty compliance list",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Full_List",
+          "label": "One compliance market ID",
           "accepted": true,
           "errors": []
         }
@@ -997,6 +1021,18 @@
           "label": "Add misspelled project_nmae alongside the required name",
           "accepted": true,
           "errors": []
+        },
+        {
+          "pod": "Full_List",
+          "label": "Replace required project name with typo",
+          "accepted": false,
+          "errors": [
+            [
+              "/project",
+              "required",
+              "must have required property 'project_name'"
+            ]
+          ]
         }
       ]
     },
