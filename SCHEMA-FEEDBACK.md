@@ -1,19 +1,83 @@
 # CDOP schema feedback register
 
-This file is the numbered record of every point where the CDOP schema could not be implemented as published, was ambiguous, needed an extension, or left an API concern unspecified. It is the deliverable the Technical Working Group asked for alongside the reference API: "document any gaps, ambiguities or decisions that could affect schema development".
-
-The register is served by the API at `/rels/feedback` and to MCP clients as the `cdop://feedback` resource.
-
 ## Reading the register for v3
 
-**Start with the [7 December migration recheck](#migration-recheck-7-december).** It supersedes earlier notes for the entries it covers. The 42 numbered entries preserve the history of implementation. The November totals and individual status labels have not all been reassessed against v3.
+**14 December 2026 · All 42 items reviewed against CDOP v3.0.0**
 
-| Review question                                    | Entries       | December position                                                        |
-| -------------------------------------------------- | ------------- | ------------------------------------------------------------------------ |
-| Which published changes can we adopt?              | 025, 028, 034 | WCC, WCU, PCU and nested verification events are in v3.                  |
-| How does identity survive a transfer?              | 010, 031, 032 | Keep registry IDs local. Global ID assignment remains open.              |
-| What can a source supply before an audit finishes? | 005, 035, 039 | Required outcomes and credential issuers can be unavailable.             |
-| What evidence supports the claims?                 | 029, 042      | Check accreditation, eligibility and additionality against real sources. |
+**17 resolved · 15 partial · 10 open**. The 25 outstanding items include design decisions and API proposals as well as validation gaps. These are Rethink Carbon’s assessments for the working group. Only the working group can confirm its decisions.
+
+[Filter the 42 findings](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html) · [Download the evidence](https://cdop.rethinkcarbon.co.uk/atlas/feedback.json) · [Published release](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0)
+
+### Decisions for the working group
+
+1. **Pending audits and evidence (035, 039, 042).** Which outcomes and credentials must exist at each stage? A pending verification currently fails without its final report.
+2. **Project identity and history (010, 015, 031, 033).** Who issues global IDs? Can two registrations be current? Which records must identify the project and the person responsible for a change?
+3. **Data quality (018, 040, 041).** Which checks belong in the schema and which should publishers run? Negative quantities and reversed periods pass. Sixteen Full List fields disagree with their requiredness annotations.
+
+### Results by status
+
+**Open (10)**. The original problem remains.
+
+- [005 · Required sections before issuance](#cdop-fb-005-mechanically-derived-full_listrequired-overconstrains-project-documents)
+- [013 · Project status and authorisation](#cdop-fb-013-project_status-conflates-funnel-stages-authorisation-and-activity)
+- [015 · Who changed a status and when](#cdop-fb-015-status-records-carry-no-timestamp-actor-or-sequence)
+- [019 · Private fields in public records](#cdop-fb-019-required-and-private-no-account-entity)
+- [023 · Dates for buffer pool balances](#cdop-fb-023-buffer_pool-totals-without-dates)
+- [024 · Project risk data](#cdop-fb-024-project_risk-is-json-in-a-string)
+- [026 · Misspelled and undeclared fields](#cdop-fb-026-additionalproperties-true-everywhere)
+- [035 · Audits in progress](#cdop-fb-035-required-values-that-registries-do-not-publish-or-that-do-not-exist-yet)
+- [036 · Contradictory validation statuses](#cdop-fb-036-validation-status-modelled-three-ways)
+- [039 · Verification credentials](#cdop-fb-039-a-decentralised-identifier-is-required-on-every-verification)
+
+**Partial (15)**. V3 addresses part of the problem. Each item still needs action.
+
+- [010 · Global project identity](#cdop-fb-010-three-overlapping-project-identifiers-and-an-unspecified-urn)
+- [012 · Unit status and reasons](#cdop-fb-012-three-unit-status-vocabularies)
+- [016 · Matching records across arrays](#cdop-fb-016-parallel-arrays-without-keys-scalars-beside-arrays)
+- [017 · Project boundaries and location files](#cdop-fb-017-geolocation_file-has-no-link-geometry-or-project-reference)
+- [018 · URL and timestamp formats](#cdop-fb-018-only-format-date-is-used)
+- [021 · Registry, programme and standard](#cdop-fb-021-three-overlapping-standard-concepts)
+- [022 · Methodology identifiers and versions](#cdop-fb-022-methodology-is-a-496-value-enum-with-embedded-prefixes)
+- [027 · API conventions](#cdop-fb-027-no-api-conventions)
+- [029 · Accreditation and compliance](#cdop-fb-029-unit_level-requires-an-accreditation-and-a-compliance-eligibility-on-every-entry)
+- [031 · Project links in standalone records](#cdop-fb-031-no-project-identifier-in-registry-metadata-or-validation-metadata)
+- [033 · Registration history](#cdop-fb-033-registry-history-arrays-and-dates-are-underspecified)
+- [038 · Accreditation scopes for land use](#cdop-fb-038-the-sectoral-scope-list-is-the-cdm-list-no-scope-for-redd-ifm-wetlands-peat-or-biochar)
+- [040 · Verification quantities and periods](#cdop-fb-040-verified-quantity-unit-uncertainty-basis-and-period-are-ambiguous)
+- [041 · Required fields and metadata](#cdop-fb-041-round-2-drops-annotations-round-1-carries-and-one-cardinality-contradicts-required)
+- [042 · Evidence for additionality](#cdop-fb-042-additionality-validation-does-not-establish-assessment-completeness)
+
+**Resolved (17)**. The reported problem no longer occurs in the published contract. This includes fields that v3 removed.
+
+- [001 · Validation identifier](#cdop-fb-001-identifier-key-on-the-validation-record-historical)
+- [002 · Spaces in field names](#cdop-fb-002-property-names-containing-spaces)
+- [003 · Credit block start](#cdop-fb-003-unitcredit_blockblock_start-is-mangled-and-required)
+- [004 · Published examples](#cdop-fb-004-published-examples-do-not-validate-against-the-published-schemas)
+- [006 · Verified Carbon Standard spelling](#cdop-fb-006-enum-typo-verificed-carbon-standard-vcs)
+- [007 · Annotation spelling and swapped values](#cdop-fb-007-x-cdop--annotation-values-are-inconsistent)
+- [008 · Unrestricted activity type](#cdop-fb-008-projectactivity_type-has-no-enumeration)
+- [009 · Financing stage spelling](#cdop-fb-009-agreementproject_financing_stage-typos-and-duplication)
+- [011 · Integer identifiers](#cdop-fb-011-integer-identifiers)
+- [014 · Verification and issuance status](#cdop-fb-014-issuance_status-mixes-a-precondition-with-process-states)
+- [020 · Compliance market IDs](#cdop-fb-020-compliance_market_id-required-with-minitems-1)
+- [025 · UK carbon units](#cdop-fb-025-unitdescriptortype-lacks-wcu-and-pcu-ver-cer-is-two-values)
+- [028 · UK programmes and calculators](#cdop-fb-028-the-uk-codes-are-missing-from-the-program-and-methodology-enums)
+- [030 · Field ID collisions](#cdop-fb-030-draft-field-ids-collide-with-other-draft-and-published-fields)
+- [032 · Registry and programme identifiers](#cdop-fb-032-integer-registry-and-program-ids-and-free-text-names-where-round-1-has-enums)
+- [034 · Validation and verification event records](#cdop-fb-034-sibling-arrays-with-no-key-to-their-validation-or-verification-event)
+- [037 · Duplicate fields across schemas](#cdop-fb-037-round-2-restates-round-1-fields-under-new-ids-names-and-vocabularies)
+
+### How we checked the release
+
+We compared all 18 JSON schemas and 18 examples with the [latest upstream main commit checked](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/commit/f3b25fb4ce5775b830883440090b9d5f4083166d). Only documentation changed after [v3.0.0](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/380aa0eac27876405efde5eac9d52b1408c62182). We validated the published examples and tested 60 variations with Ajv 2020 and format checks. We inspected field definitions, lists, references and required fields across the schemas. For API scope and governance we also reviewed the release documentation. No registry data or generated demo values were needed.
+
+Run `pnpm feedback:check` to replay the [checks](https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs) offline and verify the register against the saved evidence. An accepted test case means the validator allowed it, even if it describes an impossible event. Issue classifications and recommendations are review judgements. A single item can involve more than one test.
+
+The 14 December assessment at the start of each entry takes precedence. The original wording, prior status, code samples and implementation descriptions below it document earlier versions. Numbers remain stable. The API exposes the register through the [feedback relation](https://cdop.rethinkcarbon.co.uk/rels/feedback) and the MCP resource `cdop://feedback`.
+
+## Earlier reviews
+
+The following notes record what we knew at each date. Use the results above for the current position.
 
 ## Synthetic demo update: 8 December 2026
 
@@ -39,7 +103,7 @@ These findings describe source data before the labelled demo additions of 8 Dece
 
 **November snapshot only · v2.1.0** — At that point 6 entries were fixed and 36 were still unresolved. The latter include local proposals, partial improvements and fixes available only in newer drafts.
 
-The **On this page** list labels every entry: **✓ FIXED** means closed in published CDOP; **DRAFT FIX** means addressed in a newer draft but not yet adopted; **PARTIAL** means some of the issue remains; **PROPOSAL / OPEN** means we have a working proposal awaiting agreement; **OPEN** means unresolved. The summary IDs below are clickable.
+The previous edition used these labels: **✓ FIXED** means closed in published CDOP; **DRAFT FIX** means addressed in a newer draft but not yet adopted; **PARTIAL** means some of the issue remains; **PROPOSAL / OPEN** means we have a working proposal awaiting agreement; **OPEN** means unresolved. The summary IDs below are clickable.
 
 Checked the latest release and branch heads on 16 November. Published **v2.1.0** remains current; changes on main since that release affect README/schema descriptions, not the JSON contracts. All twelve published examples pass again. The Registry draft matches the October 26 attachment; the current Verification draft matches the November 6 PAE attachment. The **newer Validation draft has now also been reviewed**, superseding the earlier “not re-reviewed” notes. Additionality remains unchanged.
 
@@ -47,7 +111,7 @@ Sources: [published release](https://github.com/Carbon-Data-Open-Protocol/Carbon
 
 **Scope matters:** the demo uses published v2.1.0, the fast-track pin from 13 October, and the separate Additionality draft. Reviewing a newer draft does not silently replace the served contract. Each entry's latest dated recheck takes precedence over older observations and implementation notes.
 
-## How the register works
+## How earlier entries were recorded
 
 **Implementation snapshot.** Original observations and the "What the reference API does" sections are written against the vendored schema at upstream commit `eff6ca3d634fc4032d9873cc2c423487c8f34a1b` (16 September 2026), schema version 2.0. File paths are relative to `packages/cdop-schemas/`. Field ids are the `x-cdop-field-id` values from the schema. Dated rechecks preserve the evidence at each review. The 20 October audit did not change the pins. On 13 November the published pin and projection were upgraded to v2.1.0 (`363b194`); the Round 2 pin remains unchanged. Original observations below are historical unless a newer recheck says otherwise.
 
@@ -66,58 +130,11 @@ Sources: [published release](https://github.com/Carbon-Data-Open-Protocol/Carbon
 | `extension` | The API needed something the schema cannot express, and added it outside the schema.                      |
 | `api-gap`   | A concern that belongs to an API profile, not to a document schema.                                       |
 
-**Status vocabulary.** `open, not yet raised upstream`, `raised upstream`, `accepted upstream`, `fixed upstream`, `fixed at source (awaiting regenerated JSON)`, `withdrawn`.
+**Earlier status vocabulary.** `open, not yet raised upstream`, `raised upstream`, `accepted upstream`, `fixed upstream`, `fixed at source (awaiting regenerated JSON)`, `withdrawn`.
 
 **Adding an entry.** Take the next number. Fill in every section below (file and field path, category, observation with evidence, impact, what the reference API does, proposal, status). Quote the schema or example JSON verbatim where you can. If you want the discussion to start before the entry goes upstream, open a GitHub issue with the `CDOP schema feedback` template at `.github/ISSUE_TEMPLATE/schema-feedback.yml`; it has the same sections. Link the issue from the entry once it exists. Every deviation the API makes from the schema must have an entry here; the pull request template asks for it.
 
 **Evidence.** Original snippets below are copied from the vendored files. The 20 October upstream recheck uses the exact commits linked in [Upstream watch](#upstream-watch), independently of those vendored files. Run `pnpm cdop:lint` to see the mechanical findings, and `pnpm test --filter @cdop/schemas` for the assertions that pin the defects.
-
-## Summary
-
-| Id                                                                                                                 | Category  | Location                                                                                             | Title                                                                                                              | Status as of 16 November                                |
-| ------------------------------------------------------------------------------------------------------------------ | --------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------- |
-| [CDOP-FB-001](#cdop-fb-001-identifier-key-on-the-validation-record-historical)                                     | defect    | `validation`                                                                                         | Identifier key on the validation record (historical, fixed upstream)                                               | ✓ FIXED · fixed upstream                                |
-| [CDOP-FB-002](#cdop-fb-002-property-names-containing-spaces)                                                       | defect    | `project."crediting period"`, `cobenefits.cobenefit_target[]`                                        | Property names containing spaces                                                                                   | ✓ FIXED · fixed; adopted v2.1.0                         |
-| [CDOP-FB-003](#cdop-fb-003-unitcredit_blockblock_start-is-mangled-and-required)                                    | defect    | `unit.credit_blockblock_start`                                                                       | Mangled key, required, while `block_end` sits in `credit_block[]`                                                  | ✓ FIXED · fixed; adopted v2.1.0                         |
-| [CDOP-FB-004](#cdop-fb-004-published-examples-do-not-validate-against-the-published-schemas)                       | defect    | `examples/v2/*.json`                                                                                 | Published examples do not validate against the published schemas                                                   | ✓ FIXED · fixed in v2.1.0                               |
-| [CDOP-FB-005](#cdop-fb-005-mechanically-derived-full_listrequired-overconstrains-project-documents)                | defect    | `Full_List.required`                                                                                 | Mechanically derived `required` overconstrains project documents                                                   | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-006](#cdop-fb-006-enum-typo-verificed-carbon-standard-vcs)                                                | defect    | `crediting_program.standard[].standard_name`                                                         | Enum typo `Verificed Carbon Standard (VCS)` is the wire contract                                                   | ✓ FIXED · fixed in v2.1.0                               |
-| [CDOP-FB-007](#cdop-fb-007-x-cdop--annotation-values-are-inconsistent)                                             | defect    | `x-cdop-mutability`, `x-cdop-public-private`, `x-cdop-data-source`, `x-cdop-pre-issuance-inclusion`  | Annotation values inconsistent in casing, spelling and column                                                      | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-008](#cdop-fb-008-projectactivity_type-has-no-enumeration)                                                | defect    | `project.activity_type`                                                                              | Described as an enumeration but ships with no list                                                                 | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-009](#cdop-fb-009-agreementproject_financing_stage-typos-and-duplication)                                 | defect    | `agreement.project_financing_stage`                                                                  | Enum typos (`Pre-feasability`, `Feasability`) and duplication of `project_status`                                  | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-010](#cdop-fb-010-three-overlapping-project-identifiers-and-an-unspecified-urn)                           | ambiguity | `project.project_id`, `project_identifier`, `current_registry_project_id`                            | Three overlapping project identifiers and an unspecified country-keyed URN                                         | PROPOSAL / OPEN · proposal live; upstream decision open |
-| [CDOP-FB-011](#cdop-fb-011-integer-identifiers)                                                                    | ambiguity | `validation_id`, `estimation_id`, `previous_project_registration_id`                                 | Integer identifiers                                                                                                | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-012](#cdop-fb-012-three-unit-status-vocabularies)                                                         | ambiguity | `unit.status[].status`                                                                               | Three unit-status vocabularies; states, hold reasons and events mixed                                              | PROPOSAL / OPEN · proposal live; upstream decision open |
-| [CDOP-FB-013](#cdop-fb-013-project_status-conflates-funnel-stages-authorisation-and-activity)                      | ambiguity | `project.status[].project_status`                                                                    | Funnel stages, Article 6 authorisation and activity in one enum                                                    | PROPOSAL / OPEN · proposal live; upstream decision open |
-| [CDOP-FB-014](#cdop-fb-014-issuance_status-mixes-a-precondition-with-process-states)                               | ambiguity | `issuance.issuance[].issuance_status`                                                                | Precondition (`Verified`) mixed with process states                                                                | PROPOSAL / OPEN · proposal live; upstream decision open |
-| [CDOP-FB-015](#cdop-fb-015-status-records-carry-no-timestamp-actor-or-sequence)                                    | ambiguity | `project.status[]`, `unit.status[]`, `estimations.status[]`                                          | Status records carry no timestamp, actor or sequence                                                               | PROPOSAL / OPEN · proposal live; upstream decision open |
-| [CDOP-FB-016](#cdop-fb-016-parallel-arrays-without-keys-scalars-beside-arrays)                                     | ambiguity | `estimations.*`, `validation.*`, `unit.*`                                                            | Parallel arrays without keys; scalars beside arrays                                                                | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-017](#cdop-fb-017-geolocation_file-has-no-link-geometry-or-project-reference)                             | ambiguity | `geolocation_file.location[]`                                                                        | No file link, geometry or project reference; vector and raster, acquisition and lifecycle mixed                    | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-018](#cdop-fb-018-only-format-date-is-used)                                                               | ambiguity | all pods                                                                                             | Only `format: date` is used; no `uri`, `email` or `date-time`                                                      | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-019](#cdop-fb-019-required-and-private-no-account-entity)                                                 | ambiguity | `unit.owner_account_id`, `unit.expected_carbon_credit_price`                                         | Required and Private; no account entity                                                                            | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-020](#cdop-fb-020-compliance_market_id-required-with-minitems-1)                                          | ambiguity | `project.compliance_market_id`                                                                       | Required with `minItems: 1` although "if applicable"                                                               | ✓ FIXED · fixed in v2.1.0                               |
-| [CDOP-FB-021](#cdop-fb-021-three-overlapping-standard-concepts)                                                    | ambiguity | `crediting_program`, `carbon_crediting_standard`, `registry`                                         | Three overlapping "standard" concepts; field 242 has a different path in Full List and Labels & Certifications     | PARTIAL · partly fixed in v2.1.0                        |
-| [CDOP-FB-022](#cdop-fb-022-methodology-is-a-496-value-enum-with-embedded-prefixes)                                 | ambiguity | `methodology.versions[].methodology`                                                                 | A 496-value enum with embedded program prefixes                                                                    | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-023](#cdop-fb-023-buffer_pool-totals-without-dates)                                                       | ambiguity | `project.buffer_pool[]`                                                                              | Buffer totals without dates; the buffer is a ledger                                                                | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-024](#cdop-fb-024-project_risk-is-json-in-a-string)                                                       | ambiguity | `project.project_risk`                                                                               | JSON stored in a string                                                                                            | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-025](#cdop-fb-025-unitdescriptortype-lacks-wcu-and-pcu-ver-cer-is-two-values)                             | ambiguity | `unit.descriptor[].type`                                                                             | Lacks WCU and PCU while including PIU; `"VER, CER"` is two values                                                  | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-026](#cdop-fb-026-additionalproperties-true-everywhere)                                                   | ambiguity | all pods                                                                                             | `additionalProperties: true` everywhere, so misspelled keys validate                                               | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-027](#cdop-fb-027-no-api-conventions)                                                                     | api-gap   | n/a                                                                                                  | No `modified_at`, version, deletion, pagination, change-feed or link conventions                                   | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-028](#cdop-fb-028-the-uk-codes-are-missing-from-the-program-and-methodology-enums)                        | defect    | `crediting_program.crediting_program[].crediting_program_name`, `methodology.versions[].methodology` | The UK codes are in the standard enum but missing from the program and methodology enums                           | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-029](#cdop-fb-029-unit_level-requires-an-accreditation-and-a-compliance-eligibility-on-every-entry)       | defect    | `unit.unit_level[]`                                                                                  | Every unit label must be an accreditation and a compliance eligibility at once; CORSIA phases are spelled two ways | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-030](#cdop-fb-030-draft-field-ids-collide-with-other-draft-and-published-fields)                          | defect    | Round 2 field ids 261 to 325                                                                         | Two Round 2 branches give the same field ids to different fields                                                   | OPEN · open, not yet raised upstream                    |
-| [CDOP-FB-031](#cdop-fb-031-no-project-identifier-in-registry-metadata-or-validation-metadata)                      | ambiguity | `Registry_Metadata`, `Validation_Metadata`                                                           | No project identifier: the records cannot be joined to their project                                               | PARTIAL · partly addressed in current drafts            |
-| [CDOP-FB-032](#cdop-fb-032-integer-registry-and-program-ids-and-free-text-names-where-round-1-has-enums)           | ambiguity | `registry.identification[]`, `registry.program[]`                                                    | Integer registry and program ids, and free-text names where Round 1 has enums                                      | DRAFT FIX · addressed in Registry draft                 |
-| [CDOP-FB-033](#cdop-fb-033-registry-history-arrays-and-dates-are-underspecified)                                   | ambiguity | `registry.original[]`, `creation_date`, `update_date`                                                | Registry history arrays and dates are underspecified                                                               | PARTIAL · partly addressed in new draft                 |
-| [CDOP-FB-034](#cdop-fb-034-sibling-arrays-with-no-key-to-their-validation-or-verification-event)                   | ambiguity | `validation.*[]`, `verification.*[]`                                                                 | Sibling arrays with no key to their validation or verification event                                               | PARTIAL · partly addressed in current drafts            |
-| [CDOP-FB-035](#cdop-fb-035-required-values-that-registries-do-not-publish-or-that-do-not-exist-yet)                | ambiguity | `validation.date[]`, `validation_body.details[]`, `verification.*`                                   | Required values that registries do not publish, or that do not exist yet                                           | OPEN · open; draft rechecked                            |
-| [CDOP-FB-036](#cdop-fb-036-validation-status-modelled-three-ways)                                                  | ambiguity | `project.validation_status`, `project.validation_stage[]`                                            | Validation status modelled three ways                                                                              | PARTIAL · partly addressed in Validation draft          |
-| [CDOP-FB-037](#cdop-fb-037-round-2-restates-round-1-fields-under-new-ids-names-and-vocabularies)                   | ambiguity | `validation.crediting_period[]`, `validation_type`, report links                                     | Round 2 restates Round 1 fields under new ids, names and vocabularies                                              | OPEN · raised upstream                                  |
-| [CDOP-FB-038](#cdop-fb-038-the-sectoral-scope-list-is-the-cdm-list-no-scope-for-redd-ifm-wetlands-peat-or-biochar) | defect    | `validation_body.details[].validation_body_sectoral_scopes`                                          | The sectoral scope list is the CDM list: no scope for REDD+, IFM, wetlands, peat or biochar                        | PARTIAL · scope block removed in draft; model open      |
-| [CDOP-FB-039](#cdop-fb-039-a-decentralised-identifier-is-required-on-every-verification)                           | ambiguity | `verification.verification_credential_issuer_id`                                                     | A decentralised identifier is required on every verification                                                       | DRAFT FIX · addressed in Verification drafts            |
-| [CDOP-FB-040](#cdop-fb-040-verified-quantity-unit-uncertainty-basis-and-period-are-ambiguous)                      | ambiguity | `verification.quantity[]`, `verification.deductions[]`                                               | Verified quantity: unit, uncertainty basis and period are ambiguous                                                | PARTIAL · partly addressed in new draft                 |
-| [CDOP-FB-041](#cdop-fb-041-round-2-drops-annotations-round-1-carries-and-one-cardinality-contradicts-required)     | defect    | Round 2 annotations                                                                                  | Round 2 drops annotations Round 1 carries, and one cardinality contradicts `required`                              | PARTIAL · partly addressed in current drafts            |
-| [CDOP-FB-042](#cdop-fb-042-additionality-validation-does-not-establish-assessment-completeness)                    | design    | Additionality evidence                                                                               | Schema validity does not establish assessment completeness                                                         | OPEN · open, not yet raised upstream                    |
 
 ## November implementation and draft review
 
@@ -169,13 +186,17 @@ The generation workflow still does not validate the examples. The upstream `scri
 
 <a id="cdop-fb-001-identifier-key-on-the-validation-record-historical"></a>
 
-## CDOP-FB-001 · ✓ FIXED: Identifier key on the validation record (historical)
+## CDOP-FB-001 · Resolved · Validation identifier
+
+**V3 check, 14 December 2026.** Both the Full List and Validation Metadata use validation_id. Replacing it with the old _id key fails.
+
+**Original issue.** Identifier key on the validation record (historical)
 
 |                   |                                                    |
 | ----------------- | -------------------------------------------------- |
 | File / field path | `validation` (pre-release v2 draft), the `_id` key |
 | Category          | defect                                             |
-| Status            | fixed upstream                                     |
+| Prior status      | fixed upstream                                     |
 
 **Recheck (16 November 2026).** The malformed validation identifier key remains fixed. Integer identifier types are a separate open issue (011).
 
@@ -193,13 +214,17 @@ The generation workflow still does not validate the examples. The upstream `scri
 
 <a id="cdop-fb-002-property-names-containing-spaces"></a>
 
-## CDOP-FB-002 · ✓ FIXED: Property names containing spaces
+## CDOP-FB-002 · Resolved · Spaces in field names
+
+**V3 check, 14 December 2026.** All property names across the 18 schemas pass the naming check. Both the duration and co-benefit tracking paths use underscores.
+
+**Original issue.** Property names containing spaces
 
 |                   |                                                                                                                                                                                                                                              |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `schemas/v2/Full_List.schema.json`: `project."crediting period"[]` (field 161); `schemas/v2/Co_Benefits.schema.json` and `Full_List.schema.json`: `cobenefits.cobenefit_target[]."overview_of_the_projects_approach_to_ track_and_quantify"` |
 | Category          | defect                                                                                                                                                                                                                                       |
-| Status            | fixed; adopted v2.1.0                                                                                                                                                                                                                        |
+| Prior status      | fixed; adopted v2.1.0                                                                                                                                                                                                                        |
 
 **Recheck (16 November 2026).** The cleaned crediting-period and co-benefit property names are in v2.1.0 and used by the demo.
 
@@ -245,13 +270,17 @@ The second is a key with an embedded space inside a snake_case name:
 
 <a id="cdop-fb-003-unitcredit_blockblock_start-is-mangled-and-required"></a>
 
-## CDOP-FB-003 · ✓ FIXED: `unit.credit_blockblock_start` is mangled and required
+## CDOP-FB-003 · Resolved · Credit block start
+
+**V3 check, 14 December 2026.** Full List and Unit Description both require block_start inside each credit block. Neither declares the old joined key.
+
+**Original issue.** `unit.credit_blockblock_start` is mangled and required
 
 |                   |                                                                                                       |
 | ----------------- | ----------------------------------------------------------------------------------------------------- |
 | File / field path | `schemas/v2/Full_List.schema.json`: `unit.credit_blockblock_start` (field 152), `unit.credit_block[]` |
 | Category          | defect                                                                                                |
-| Status            | fixed; adopted v2.1.0                                                                                 |
+| Prior status      | fixed; adopted v2.1.0                                                                                 |
 
 **Recheck (16 November 2026).** The published and served documents use credit_block[].block_start. The malformed field is gone.
 
@@ -289,13 +318,17 @@ The field path `unit.credit_block[]block_start` is missing the dot, which is the
 
 <a id="cdop-fb-004-published-examples-do-not-validate-against-the-published-schemas"></a>
 
-## CDOP-FB-004 · ✓ FIXED: Published examples do not validate against the published schemas
+## CDOP-FB-004 · Resolved · Published examples
+
+**V3 check, 14 December 2026.** All 18 published examples validate against their matching schemas. The field scan found no undeclared example paths.
+
+**Original issue.** Published examples do not validate against the published schemas
 
 |                   |                                                                                                                                                                                                                                                             |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `examples/v2/full_list.json`, `unit_description.json`, `co_benefits.json`, `project_finance.json` against the matching schemas (four of the eleven examples fail; seven pass, but `additionalProperties: true` hides wrong shapes in some, see CDOP-FB-026) |
 | Category          | defect                                                                                                                                                                                                                                                      |
-| Status            | fixed in v2.1.0                                                                                                                                                                                                                                             |
+| Prior status      | fixed in v2.1.0                                                                                                                                                                                                                                             |
 
 **Recheck (16 November 2026).** All twelve published v2.1.0 examples pass again. Upstream runs example checks. New draft Full List attachment issues remain separate.
 
@@ -331,13 +364,19 @@ The schema defines `status[]` (objects with `status`, `status_reason`, `is_curre
 
 <a id="cdop-fb-005-mechanically-derived-full_listrequired-overconstrains-project-documents"></a>
 
-## CDOP-FB-005 · OPEN: Mechanically derived `Full_List.required` overconstrains project documents
+## CDOP-FB-005 · Open · Required sections before issuance
+
+**V3 check, 14 December 2026.** Full List requires 16 sections. A record without units, vintage, agreement and additionality fails even when it has no issuance.
+
+**Next step.** Agree which sections apply before issuance and how to represent projects without an agreement.
+
+**Original issue.** Mechanically derived `Full_List.required` overconstrains project documents
 
 |                   |                                                                             |
 | ----------------- | --------------------------------------------------------------------------- |
 | File / field path | `schemas/v2/Full_List.schema.json`: top-level `required`; `unit`, `vintage` |
 | Category          | defect                                                                      |
-| Status            | open, not yet raised upstream                                               |
+| Prior status      | open, not yet raised upstream                                               |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -367,13 +406,17 @@ So a valid Full List must contain unit and vintage objects, an agreement with an
 
 <a id="cdop-fb-006-enum-typo-verificed-carbon-standard-vcs"></a>
 
-## CDOP-FB-006 · ✓ FIXED: Enum typo `Verificed Carbon Standard (VCS)`
+## CDOP-FB-006 · Resolved · Verified Carbon Standard spelling
+
+**V3 check, 14 December 2026.** The standard list contains Verified Carbon Standard (VCS) and rejects the old Verificed spelling.
+
+**Original issue.** Enum typo `Verificed Carbon Standard (VCS)`
 
 |                   |                                                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `schemas/v2/Full_List.schema.json` and `Project_Approach_Details.schema.json`: `crediting_program.standard[].standard_name` (field 46) |
 | Category          | defect                                                                                                                                 |
-| Status            | fixed in v2.1.0                                                                                                                        |
+| Prior status      | fixed in v2.1.0                                                                                                                        |
 
 **Recheck (16 November 2026).** The published VCS name is correctly spelled Verified Carbon Standard (VCS).
 
@@ -401,13 +444,17 @@ The upstream example `project_approach_and_details.json` uses the misspelt value
 
 <a id="cdop-fb-007-x-cdop--annotation-values-are-inconsistent"></a>
 
-## CDOP-FB-007 · OPEN: `x-cdop-*` annotation values are inconsistent
+## CDOP-FB-007 · Resolved · Annotation spelling and swapped values
+
+**V3 check, 14 December 2026.** Across 816 field occurrences, mutability, visibility and pre-issuance flags use the expected lowercase values. The old column mix-up is gone. Requiredness still needs a separate check under 041.
+
+**Original issue.** `x-cdop-*` annotation values are inconsistent
 
 |                   |                                                                                                               |
 | ----------------- | ------------------------------------------------------------------------------------------------------------- |
 | File / field path | all pods: `x-cdop-mutability`, `x-cdop-public-private`, `x-cdop-data-source`, `x-cdop-pre-issuance-inclusion` |
 | Category          | defect                                                                                                        |
-| Status            | open, not yet raised upstream                                                                                 |
+| Prior status      | open, not yet raised upstream                                                                                 |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -434,13 +481,17 @@ The upstream example `project_approach_and_details.json` uses the misspelt value
 
 <a id="cdop-fb-008-projectactivity_type-has-no-enumeration"></a>
 
-## CDOP-FB-008 · OPEN: `project.activity_type` has no enumeration
+## CDOP-FB-008 · Resolved · Unrestricted activity type
+
+**V3 check, 14 December 2026.** V3 removes the free-text activity_type field. The mitigation project type list has 112 values and rejects an unlisted type.
+
+**Original issue.** `project.activity_type` has no enumeration
 
 |                   |                                                                                                                |
 | ----------------- | -------------------------------------------------------------------------------------------------------------- |
 | File / field path | `schemas/v2/Full_List.schema.json`: `project.activity_type` (field 61); `schemas/v2/unmatched_enum_fields.csv` |
 | Category          | defect                                                                                                         |
-| Status            | open, not yet raised upstream                                                                                  |
+| Prior status      | open, not yet raised upstream                                                                                  |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -463,13 +514,17 @@ project,activity_type
 
 <a id="cdop-fb-009-agreementproject_financing_stage-typos-and-duplication"></a>
 
-## CDOP-FB-009 · OPEN: `agreement.project_financing_stage` typos and duplication
+## CDOP-FB-009 · Resolved · Financing stage spelling
+
+**V3 check, 14 December 2026.** The financing and project stage lists now match. The schema rejects the old Feasability spelling.
+
+**Original issue.** `agreement.project_financing_stage` typos and duplication
 
 |                   |                                                                                                                       |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `schemas/v2/Full_List.schema.json` and `Project_Finance.schema.json`: `agreement.project_financing_stage` (field 230) |
 | Category          | defect                                                                                                                |
-| Status            | open, not yet raised upstream                                                                                         |
+| Prior status      | open, not yet raised upstream                                                                                         |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -495,13 +550,19 @@ The list is the first twelve values of `project.status[].project_status` (field 
 
 <a id="cdop-fb-010-three-overlapping-project-identifiers-and-an-unspecified-urn"></a>
 
-## CDOP-FB-010 · PROPOSAL / OPEN: Three overlapping project identifiers and an unspecified URN
+## CDOP-FB-010 · Partial · Global project identity
+
+**V3 check, 14 December 2026.** V3 distinguishes global project IDs from registry references. An empty global ID still passes, and the schema does not assign an issuing authority.
+
+**Next step.** Agree who issues the ID, how to prevent duplicates and how a new registry preserves it.
+
+**Original issue.** Three overlapping project identifiers and an unspecified URN
 
 |                   |                                                                                                                                                                                        |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `project.project_id_type` (55), `project.project_id` (56), `project.project_identifier` (87), `project.current_registry_project_id` (139); `issuance.issuance[].batch_identifier` (93) |
 | Category          | ambiguity                                                                                                                                                                              |
-| Status            | proposal live; upstream decision open                                                                                                                                                  |
+| Prior status      | proposal live; upstream decision open                                                                                                                                                  |
 
 **Recheck (16 November 2026).** The proposal is implemented and live for review, including identity preservation, separate statuses and ordered histories where relevant. It is not an approved upstream change; the TWG decision remains outstanding.
 
@@ -537,13 +598,17 @@ No grammar for the URN is published. A country is not an identifier authority: o
 
 <a id="cdop-fb-011-integer-identifiers"></a>
 
-## CDOP-FB-011 · OPEN: Integer identifiers
+## CDOP-FB-011 · Resolved · Integer identifiers
+
+**V3 check, 14 December 2026.** All fields ending in _id now take strings. A numeric validation ID fails. Estimations explicitly reference the validation event.
+
+**Original issue.** Integer identifiers
 
 |                   |                                                                                                                                                                                                             |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `validation.validation[].validation_id` (154), `validation.event[].validation_id` (170), `estimations.estimation_event[].estimation_id` (162), `registry.previous[].previous_project_registration_id` (132) |
 | Category          | ambiguity                                                                                                                                                                                                   |
-| Status            | open, not yet raised upstream                                                                                                                                                                               |
+| Prior status      | open, not yet raised upstream                                                                                                                                                                               |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -567,13 +632,19 @@ The examples use `1`. Nothing says whether the integer is global, per project, o
 
 <a id="cdop-fb-012-three-unit-status-vocabularies"></a>
 
-## CDOP-FB-012 · PROPOSAL / OPEN: Three unit-status vocabularies
+## CDOP-FB-012 · Partial · Unit status and reasons
+
+**V3 check, 14 December 2026.** Deposited and Released are separate states. The old combined label fails. Pending Payment and Pending Transfer remain states and the reason is free text.
+
+**Next step.** Agree how to represent holds, transfers and reasons across registries.
+
+**Original issue.** Three unit-status vocabularies
 
 |                   |                                                                                                    |
 | ----------------- | -------------------------------------------------------------------------------------------------- |
 | File / field path | `unit.status[].status` (146); the CDOP wiki unit state machine; the CAD Trust unit status picklist |
 | Category          | ambiguity                                                                                          |
-| Status            | proposal live; upstream decision open                                                              |
+| Prior status      | proposal live; upstream decision open                                                              |
 
 **Recheck (16 November 2026).** The proposal is implemented and live for review, including identity preservation, separate statuses and ordered histories where relevant. It is not an approved upstream change; the TWG decision remains outstanding.
 
@@ -599,13 +670,19 @@ The examples use `1`. Nothing says whether the integer is global, per project, o
 
 <a id="cdop-fb-013-project_status-conflates-funnel-stages-authorisation-and-activity"></a>
 
-## CDOP-FB-013 · PROPOSAL / OPEN: `project_status` conflates funnel stages, authorisation and activity
+## CDOP-FB-013 · Open · Project status and authorisation
+
+**V3 check, 14 December 2026.** The same 17 values still mix lifecycle, activity and authorisation. Registered and Inactive can both be current.
+
+**Next step.** Agree which status dimensions can coexist and how to represent the registry’s own wording.
+
+**Original issue.** `project_status` conflates funnel stages, authorisation and activity
 
 |                   |                                        |
 | ----------------- | -------------------------------------- |
 | File / field path | `project.status[].project_status` (66) |
 | Category          | ambiguity                              |
-| Status            | proposal live; upstream decision open  |
+| Prior status      | proposal live; upstream decision open  |
 
 **Recheck (16 November 2026).** The proposal is implemented and live for review, including identity preservation, separate statuses and ordered histories where relevant. It is not an approved upstream change; the TWG decision remains outstanding.
 
@@ -631,13 +708,17 @@ Five are developer-side funnel stages before a registry is involved. `Approved` 
 
 <a id="cdop-fb-014-issuance_status-mixes-a-precondition-with-process-states"></a>
 
-## CDOP-FB-014 · PROPOSAL / OPEN: `issuance_status` mixes a precondition with process states
+## CDOP-FB-014 · Resolved · Verification and issuance status
+
+**V3 check, 14 December 2026.** V3 removes issuance_status and adds a string reference to the verification event. This removes the conflicting Verified state. The link remains optional.
+
+**Original issue.** `issuance_status` mixes a precondition with process states
 
 |                   |                                             |
 | ----------------- | ------------------------------------------- |
 | File / field path | `issuance.issuance[].issuance_status` (101) |
 | Category          | ambiguity                                   |
-| Status            | proposal live; upstream decision open       |
+| Prior status      | proposal live; upstream decision open       |
 
 **Recheck (16 November 2026).** The proposal is implemented and live for review, including identity preservation, separate statuses and ordered histories where relevant. It is not an approved upstream change; the TWG decision remains outstanding.
 
@@ -663,13 +744,19 @@ Five are developer-side funnel stages before a registry is involved. `Approved` 
 
 <a id="cdop-fb-015-status-records-carry-no-timestamp-actor-or-sequence"></a>
 
-## CDOP-FB-015 · PROPOSAL / OPEN: Status records carry no timestamp, actor or sequence
+## CDOP-FB-015 · Open · Who changed a status and when
+
+**V3 check, 14 December 2026.** The registry record has an update timestamp. Individual project, unit and audit status entries still lack the time, actor and order of each change.
+
+**Next step.** Define an event history with effective dates, recorded times, responsible parties and ordering.
+
+**Original issue.** Status records carry no timestamp, actor or sequence
 
 |                   |                                                                                                                                 |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `project.status[]` (66 to 68), `unit.status[]` (146 to 148), `estimations.status[]` (164 to 166), `agreement.funding_details[]` |
 | Category          | ambiguity                                                                                                                       |
-| Status            | proposal live; upstream decision open                                                                                           |
+| Prior status      | proposal live; upstream decision open                                                                                           |
 
 **Recheck (16 November 2026).** The proposal is implemented and live for review, including identity preservation, separate statuses and ordered histories where relevant. It is not an approved upstream change; the TWG decision remains outstanding.
 
@@ -696,13 +783,19 @@ There is no `effective_at`, no `recorded_at`, no actor and no sequence number. T
 
 <a id="cdop-fb-016-parallel-arrays-without-keys-scalars-beside-arrays"></a>
 
-## CDOP-FB-016 · OPEN: Parallel arrays without keys; scalars beside arrays
+## CDOP-FB-016 · Partial · Matching records across arrays
+
+**V3 check, 14 December 2026.** Validation data now sits under each event. An extra vintage row or a second credit block without a second reference still passes.
+
+**Next step.** Specify how vintage estimates, monitoring periods, serial ranges and retirements link to one another.
+
+**Original issue.** Parallel arrays without keys; scalars beside arrays
 
 |                   |                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `estimations.estimation_event[]`, `estimations.vintage_mitigation[]`, `estimations.monitoring[]`, `estimations.estimation_event[].estimated_issuance_date[]`; `validation.validation_body_name`/`validation_date`/`validation_report` vs `validation.validation[]`/`validation.event[]`; `unit.descriptor[]`, `unit.reference[]`, `unit.status[]`, `unit.credit_block[]`, `unit.retirement[]` |
 | Category          | ambiguity                                                                                                                                                                                                                                                                                                                                                                                     |
-| Status            | open, not yet raised upstream                                                                                                                                                                                                                                                                                                                                                                 |
+| Prior status      | open, not yet raised upstream                                                                                                                                                                                                                                                                                                                                                                 |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -728,13 +821,19 @@ There is no `effective_at`, no `recorded_at`, no actor and no sequence number. T
 
 <a id="cdop-fb-017-geolocation_file-has-no-link-geometry-or-project-reference"></a>
 
-## CDOP-FB-017 · OPEN: `geolocation_file` has no link, geometry or project reference
+## CDOP-FB-017 · Partial · Project boundaries and location files
+
+**V3 check, 14 December 2026.** A project ID now links the location file to the project. The record describes the file and geometry type but provides no file URL, coordinates or content hash.
+
+**Next step.** Agree how to retrieve and verify the boundary and distinguish file availability from lifecycle status.
+
+**Original issue.** `geolocation_file` has no link, geometry or project reference
 
 |                   |                                          |
 | ----------------- | ---------------------------------------- |
 | File / field path | `geolocation_file.location[]` (34 to 43) |
 | Category          | ambiguity                                |
-| Status            | open, not yet raised upstream            |
+| Prior status      | open, not yet raised upstream            |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -763,13 +862,19 @@ There is no URL, hash or inline geometry, and no field naming the project (the p
 
 <a id="cdop-fb-018-only-format-date-is-used"></a>
 
-## CDOP-FB-018 · OPEN: Only `format: date` is used
+## CDOP-FB-018 · Partial · URL and timestamp formats
+
+**V3 check, 14 December 2026.** The registry update timestamp rejects invalid date-times. A verification report containing “not a URL” still passes. File creation times lack a format constraint.
+
+**Next step.** Apply URI and time formats where intended and specify how validators should enforce them.
+
+**Original issue.** Only `format: date` is used
 
 |                   |                               |
 | ----------------- | ----------------------------- |
 | File / field path | all pods                      |
 | Category          | ambiguity                     |
-| Status            | open, not yet raised upstream |
+| Prior status      | open, not yet raised upstream |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -787,13 +892,19 @@ There is no URL, hash or inline geometry, and no field naming the project (the p
 
 <a id="cdop-fb-019-required-and-private-no-account-entity"></a>
 
-## CDOP-FB-019 · OPEN: Required and Private; no account entity
+## CDOP-FB-019 · Open · Private fields in public records
+
+**V3 check, 14 December 2026.** Omitting the private owner account ID fails Unit Description. The Full List has no account entity. Expected price is optional in JSON despite its mandatory annotation.
+
+**Next step.** Define what a public export can omit or redact and how it should refer to an account.
+
+**Original issue.** Required and Private; no account entity
 
 |                   |                                                                          |
 | ----------------- | ------------------------------------------------------------------------ |
 | File / field path | `unit.owner_account_id` (141), `unit.expected_carbon_credit_price` (206) |
 | Category          | ambiguity                                                                |
-| Status            | open, not yet raised upstream                                            |
+| Prior status      | open, not yet raised upstream                                            |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -817,13 +928,17 @@ There is no URL, hash or inline geometry, and no field naming the project (the p
 
 <a id="cdop-fb-020-compliance_market_id-required-with-minitems-1"></a>
 
-## CDOP-FB-020 · ✓ FIXED: `compliance_market_id` required with `minItems: 1`
+## CDOP-FB-020 · Resolved · Compliance market IDs
+
+**V3 check, 14 December 2026.** Full List accepts both an omitted compliance market list and an empty one. The minimum is zero.
+
+**Original issue.** `compliance_market_id` required with `minItems: 1`
 
 |                   |                                      |
 | ----------------- | ------------------------------------ |
 | File / field path | `project.compliance_market_id` (243) |
 | Category          | ambiguity                            |
-| Status            | fixed in v2.1.0                      |
+| Prior status      | fixed in v2.1.0                      |
 
 **Recheck (16 November 2026).** Compliance-market membership is optional in v2.1.0. Voluntary projects can omit it.
 
@@ -853,13 +968,19 @@ There is no URL, hash or inline geometry, and no field naming the project (the p
 
 <a id="cdop-fb-021-three-overlapping-standard-concepts"></a>
 
-## CDOP-FB-021 · PARTIAL: Three overlapping "standard" concepts
+## CDOP-FB-021 · Partial · Registry, programme and standard
+
+**V3 check, 14 December 2026.** The accreditation path now agrees across schemas and registration links to a programme ID. The schema accepts a Woodland Carbon Code programme paired with the VCS standard.
+
+**Next step.** Publish the permitted combinations or specify where to check them.
+
+**Original issue.** Three overlapping "standard" concepts
 
 |                   |                                                                                                                                                                                                                                                                                                                                                                      |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `crediting_program.crediting_program[]` (44 to 45), `crediting_program.standard[]` (46 to 47), `registry.current_registry` (83); field 242 at `carbon_crediting_standard.carbon_standard_level_accreditation` in `schemas/v2/Full_List.schema.json` and at `crediting_program.carbon_standard_level_accreditation` in `schemas/v2/Labels_Certifications.schema.json` |
 | Category          | ambiguity                                                                                                                                                                                                                                                                                                                                                            |
-| Status            | partly fixed in v2.1.0                                                                                                                                                                                                                                                                                                                                               |
+| Prior status      | partly fixed in v2.1.0                                                                                                                                                                                                                                                                                                                                               |
 
 **Recheck (16 November 2026).** The field-242 path inconsistency is fixed in v2.1.0. The broader program/standard/registry relationship remains unresolved.
 
@@ -901,13 +1022,19 @@ Pods are built as the Full List pruned to the keys each pod's schema declares (`
 
 <a id="cdop-fb-022-methodology-is-a-496-value-enum-with-embedded-prefixes"></a>
 
-## CDOP-FB-022 · OPEN: `methodology` is a 496-value enum with embedded prefixes
+## CDOP-FB-022 · Partial · Methodology identifiers and versions
+
+**V3 check, 14 December 2026.** V3 adds methodology codes, version records and history. The name list still has 498 fixed values and rejects a new method name.
+
+**Next step.** Agree who maintains the list and how a registry can publish a new version or method.
+
+**Original issue.** `methodology` is a 496-value enum with embedded prefixes
 
 |                   |                                           |
 | ----------------- | ----------------------------------------- |
 | File / field path | `methodology.versions[].methodology` (50) |
 | Category          | ambiguity                                 |
-| Status            | open, not yet raised upstream             |
+| Prior status      | open, not yet raised upstream             |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -925,13 +1052,19 @@ Pods are built as the Full List pruned to the keys each pod's schema declares (`
 
 <a id="cdop-fb-023-buffer_pool-totals-without-dates"></a>
 
-## CDOP-FB-023 · OPEN: `buffer_pool[]` totals without dates
+## CDOP-FB-023 · Open · Dates for buffer pool balances
+
+**V3 check, 14 December 2026.** The buffer pool still has four totals without a reporting date or an issuance reference.
+
+**Next step.** Specify an as-of date or link each movement to a dated ledger entry.
+
+**Original issue.** `buffer_pool[]` totals without dates
 
 |                   |                                      |
 | ----------------- | ------------------------------------ |
 | File / field path | `project.buffer_pool[]` (196 to 199) |
 | Category          | ambiguity                            |
-| Status            | open, not yet raised upstream        |
+| Prior status      | open, not yet raised upstream        |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -955,13 +1088,19 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 
 <a id="cdop-fb-024-project_risk-is-json-in-a-string"></a>
 
-## CDOP-FB-024 · OPEN: `project_risk` is JSON in a string
+## CDOP-FB-024 · Open · Project risk data
+
+**V3 check, 14 December 2026.** A nested risk object fails while arbitrary text passes. The field still requires a string.
+
+**Next step.** Define an object for structured risk data or specify how to validate the encoded text.
+
+**Original issue.** `project_risk` is JSON in a string
 
 |                   |                               |
 | ----------------- | ----------------------------- |
 | File / field path | `project.project_risk` (200)  |
 | Category          | ambiguity                     |
-| Status            | open, not yet raised upstream |
+| Prior status      | open, not yet raised upstream |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -979,7 +1118,11 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 
 <a id="cdop-fb-025-unitdescriptortype-lacks-wcu-and-pcu-ver-cer-is-two-values"></a>
 
-## CDOP-FB-025 · OPEN: `unit.descriptor[].type` lacks WCU and PCU; `"VER, CER"` is two values
+## CDOP-FB-025 · Resolved · UK carbon units
+
+**V3 check, 14 December 2026.** Unit Description accepts WCU and PCU. VER and CER are distinct values, as are A6.4 ER and MCU. The old combined VER, CER label fails.
+
+**Original issue.** `unit.descriptor[].type` lacks WCU and PCU; `"VER, CER"` is two values
 
 **Recheck (7 December 2026).** Fixed upstream in v3.0.0: WCU and PCU are present, and VER/CER plus A6.4 ER/MCU are separate values. The served v2.1.0 contract is unchanged. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
@@ -987,7 +1130,7 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 | ----------------- | ------------------------------ |
 | File / field path | `unit.descriptor[].type` (149) |
 | Category          | ambiguity                      |
-| Status            | open, not yet raised upstream  |
+| Prior status      | open, not yet raised upstream  |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -1011,13 +1154,19 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 
 <a id="cdop-fb-026-additionalproperties-true-everywhere"></a>
 
-## CDOP-FB-026 · OPEN: `additionalProperties: true` everywhere
+## CDOP-FB-026 · Open · Misspelled and undeclared fields
+
+**V3 check, 14 December 2026.** Adding project_nmae alongside the correct name passes validation. This permissive behaviour can hide typos.
+
+**Next step.** Decide whether to offer a strict mode and how to identify legitimate extensions.
+
+**Original issue.** `additionalProperties: true` everywhere
 
 |                   |                               |
 | ----------------- | ----------------------------- |
 | File / field path | all pods (141 occurrences)    |
 | Category          | ambiguity                     |
-| Status            | open, not yet raised upstream |
+| Prior status      | open, not yet raised upstream |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -1035,13 +1184,19 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 
 <a id="cdop-fb-027-no-api-conventions"></a>
 
-## CDOP-FB-027 · OPEN: No API conventions
+## CDOP-FB-027 · Partial · API conventions
+
+**V3 check, 14 December 2026.** Registry history now has a last-updated timestamp for synchronisation. The release still lacks a common API contract for pagination, deletions and change feeds.
+
+**Next step.** Decide which rules belong in a companion API specification and review the reference implementation’s proposal.
+
+**Original issue.** No API conventions
 
 |                   |                               |
 | ----------------- | ----------------------------- |
 | File / field path | n/a                           |
 | Category          | api-gap                       |
-| Status            | open, not yet raised upstream |
+| Prior status      | open, not yet raised upstream |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -1059,7 +1214,11 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 
 <a id="cdop-fb-028-the-uk-codes-are-missing-from-the-program-and-methodology-enums"></a>
 
-## CDOP-FB-028 · OPEN: The UK codes are missing from the program and methodology enums
+## CDOP-FB-028 · Resolved · UK programmes and calculators
+
+**V3 check, 14 December 2026.** Both UK combinations pass Full List validation using the WCC Carbon Calculation Spreadsheet and Peatland Code Emissions Calculator entries. The earlier review had only confirmed the programme change.
+
+**Original issue.** The UK codes are missing from the program and methodology enums
 
 **Recheck (7 December 2026).** Partially fixed upstream in v3.0.0: Woodland Carbon Code is now an allowed crediting-program name. This does not establish that every UK methodology is supported. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
@@ -1067,7 +1226,7 @@ No `as_of` date, no per-issuance breakdown, and the array can hold several rows 
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `crediting_program.crediting_program[].crediting_program_name` (44), `crediting_program.standard[].standard_name` (46), `methodology.versions[].methodology` (50) |
 | Category          | defect                                                                                                                                                            |
-| Status            | open, not yet raised upstream                                                                                                                                     |
+| Prior status      | open, not yet raised upstream                                                                                                                                     |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -1091,13 +1250,19 @@ The crediting program enum (43 values) has a program for one of them only. It li
 
 <a id="cdop-fb-029-unit_level-requires-an-accreditation-and-a-compliance-eligibility-on-every-entry"></a>
 
-## CDOP-FB-029 · OPEN: `unit_level[]` requires an accreditation and a compliance eligibility on every entry
+## CDOP-FB-029 · Partial · Accreditation and compliance
+
+**V3 check, 14 December 2026.** Unit accreditation and compliance can now appear independently. Missing accreditation expiry or potential compliance eligibility still fails when the corresponding record is present.
+
+**Next step.** Agree how to record an accreditation without an expiry date and an unknown eligibility decision.
+
+**Original issue.** `unit_level[]` requires an accreditation and a compliance eligibility on every entry
 
 |                   |                                                                                                         |
 | ----------------- | ------------------------------------------------------------------------------------------------------- |
 | File / field path | `unit.unit_level[]` (253 to 260), `carbon_crediting_standard.carbon_standard_level_accreditation` (242) |
 | Category          | defect                                                                                                  |
-| Status            | open, not yet raised upstream                                                                           |
+| Prior status      | open, not yet raised upstream                                                                           |
 
 **Recheck (16 November 2026).** Checked against published v2.1.0. This issue remains unresolved; no later JSON changes on main supersede it. Earlier observations below are retained as historical evidence.
 
@@ -1128,13 +1293,17 @@ The same CORSIA phases are also spelled differently at the two levels:
 
 <a id="cdop-fb-030-draft-field-ids-collide-with-other-draft-and-published-fields"></a>
 
-## CDOP-FB-030 · OPEN: Draft field ids collide with other draft and published fields
+## CDOP-FB-030 · Resolved · Field ID collisions
+
+**V3 check, 14 December 2026.** The 18 schemas contain 408 distinct field IDs for 408 paths. No ID refers to two different paths in this release. Future allocation still needs a check.
+
+**Original issue.** Draft field ids collide with other draft and published fields
 
 |                   |                                                                                                                                       |
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | Round 2 drafts: `Registry_Metadata`, `Validation_Metadata`, `Verification_Metadata` (261 to 330); `Additionality` on `R2P-ST-Testing` |
 | Category          | defect                                                                                                                                |
-| Status            | open, not yet raised upstream                                                                                                         |
+| Prior status      | open, not yet raised upstream                                                                                                         |
 
 **Recheck (16 November 2026).** The Additionality branch is unchanged at daab3d5. The recorded 57 collisions concern the published schema plus the older served fast-track pin; do not treat that breakdown as the numbering of the newer f7b2149 drafts. Separate pins and property paths remain necessary.
 
@@ -1154,13 +1323,19 @@ The same CORSIA phases are also spelled differently at the two levels:
 
 <a id="cdop-fb-031-no-project-identifier-in-registry-metadata-or-validation-metadata"></a>
 
-## CDOP-FB-031 · PARTIAL: No project identifier in Registry Metadata or Validation Metadata
+## CDOP-FB-031 · Partial · Project links in standalone records
+
+**V3 check, 14 December 2026.** Registry Metadata accepts both project IDs being absent. The standalone Validation and Verification schemas declare no project ID under project.
+
+**Next step.** Define a reliable project link for standalone event records and require it when exchanged independently.
+
+**Original issue.** No project identifier in Registry Metadata or Validation Metadata
 
 |                   |                                                                                              |
 | ----------------- | -------------------------------------------------------------------------------------------- |
 | File / field path | `Registry_Metadata.schema.json` (261 to 270), `Validation_Metadata.schema.json` (271 to 306) |
 | Category          | ambiguity                                                                                    |
-| Status            | partly addressed in current drafts                                                           |
+| Prior status      | partly addressed in current drafts                                                           |
 
 **Recheck (16 November 2026).** Both current Registry and Validation drafts now contain string project references. Validation adds validation.validation_project_id, but it is optional. The persistent global ID convention is still unclear, so the join issue is only partly addressed. The served fast-track pin is unchanged.
 
@@ -1180,13 +1355,17 @@ The same CORSIA phases are also spelled differently at the two levels:
 
 <a id="cdop-fb-032-integer-registry-and-program-ids-and-free-text-names-where-round-1-has-enums"></a>
 
-## CDOP-FB-032 · DRAFT FIX: Integer registry and program ids, and free-text names where Round 1 has enums
+## CDOP-FB-032 · Resolved · Registry and programme identifiers
+
+**V3 check, 14 December 2026.** Registration uses string IDs and references the registry and programme. Their name lists agree across the relevant schemas. Unknown registry names and numeric IDs fail.
+
+**Original issue.** Integer registry and program ids, and free-text names where Round 1 has enums
 
 |                   |                                                                                                                                  |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `registry.identification[]` (261, 262), `registry.original[]` (264, 265), `registry.program[]` (267, 268) in `Registry_Metadata` |
 | Category          | ambiguity                                                                                                                        |
-| Status            | addressed in Registry draft                                                                                                      |
+| Prior status      | addressed in Registry draft                                                                                                      |
 
 **Recheck (16 November 2026).** The current Registry schema exactly matches the October 26 attachment already reviewed. String identifiers and controlled names address this draft issue. It is not yet adopted in the demo or the published release; the missing WCC programme remains 028.
 
@@ -1213,7 +1392,13 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 <a id="cdop-fb-033-registry-history-arrays-and-dates-are-underspecified"></a>
 
-## CDOP-FB-033 · PARTIAL: Registry history arrays and dates are underspecified
+## CDOP-FB-033 · Partial · Registration history
+
+**V3 check, 14 December 2026.** Dates and current flags exist. Empty registration lists, two current registrations and an exit before registration all pass.
+
+**Next step.** Decide when concurrent registrations are valid. Define date checks and link each status change to its registration.
+
+**Original issue.** Registry history arrays and dates are underspecified
 
 **Recheck (7 December 2026).** Reproduced against published v3.0.0: empty registrations, two current registrations and exit dates preceding registration dates all validate. Registry status still lacks timestamp, actor and sequence. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
@@ -1221,7 +1406,7 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 | ----------------- | -------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `registry.identification[]`, `registry.original[]`, `registry.program[]`, `creation_date` (269), `update_date` (270) |
 | Category          | ambiguity                                                                                                            |
-| Status            | partly addressed in new draft                                                                                        |
+| Prior status      | partly addressed in new draft                                                                                        |
 
 **Recheck (16 November 2026).** The current Registry schema matches the October 26 attachment. Registration dates/current markers are present; status-to-registration joins, chronology and multiple-current-registration rules remain outstanding.
 
@@ -1241,13 +1426,17 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 <a id="cdop-fb-034-sibling-arrays-with-no-key-to-their-validation-or-verification-event"></a>
 
-## CDOP-FB-034 · PARTIAL: Sibling arrays with no key to their validation or verification event
+## CDOP-FB-034 · Resolved · Validation and verification event records
+
+**V3 check, 14 December 2026.** Each event groups its own dates, body references, reports and status. Removing either event ID fails. Issuances can reference a verification ID.
+
+**Original issue.** Sibling arrays with no key to their validation or verification event
 
 |                   |                                                                                                                                                                  |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `validation.date[]`, `validation.report[]`, `validation.stage[]`, `validation.validation_event[]`, `validation_body.details[]`; the arrays inside `verification` |
 | Category          | ambiguity                                                                                                                                                        |
-| Status            | partly addressed in current drafts                                                                                                                               |
+| Prior status      | partly addressed in current drafts                                                                                                                               |
 
 **Recheck (16 November 2026).** The newer Validation draft flattens event dates, reports and crediting-period details into one validation object; the current Verification PAE schema matches the November 6 attachment and groups each event. This improves the old parallel-array design. Validation still has one shared stage description/document beside a list of stages, and repeat-event/history semantics need agreement. The served schemas remain older.
 
@@ -1267,7 +1456,13 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 <a id="cdop-fb-035-required-values-that-registries-do-not-publish-or-that-do-not-exist-yet"></a>
 
-## CDOP-FB-035 · OPEN: Required values that registries do not publish, or that do not exist yet
+## CDOP-FB-035 · Open · Audits in progress
+
+**V3 check, 14 December 2026.** A planned validation fails without its final date. A pending verification fails without a date, verified quantity and report URL.
+
+**Next step.** Make outcomes depend on audit status and agree which fields remain mandatory while work is pending.
+
+**Original issue.** Required values that registries do not publish, or that do not exist yet
 
 **Recheck (7 December 2026).** Pending verification still fails without verification_date, verified_quantity and verification_report_url in published v3.0.0. Outcomes remain unconditionally required. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
@@ -1275,7 +1470,7 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `validation.date[]` (277 to 279), `validation.validation_event[]` (296, 298, 299), `validation_body.details[]` (292, 294, 295), `verification.reporting[].verification_date` (314), `verification.quantity[].verified_quantity` (315) |
 | Category          | ambiguity                                                                                                                                                                                                                             |
-| Status            | open; draft rechecked                                                                                                                                                                                                                 |
+| Prior status      | open; draft rechecked                                                                                                                                                                                                                 |
 
 **Recheck (16 November 2026).** The current Validation example passes, but a planned validation without validation_date fails. Outcome dates are still unconditionally required. The November 6 Verification alternatives still require completion date, quantity and report for pending events. Keep open.
 
@@ -1295,13 +1490,19 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 <a id="cdop-fb-036-validation-status-modelled-three-ways"></a>
 
-## CDOP-FB-036 · PARTIAL: Validation status modelled three ways
+## CDOP-FB-036 · Open · Contradictory validation statuses
+
+**V3 check, 14 December 2026.** Planned flag, stages and status all remain. A final report can be marked issued while the current status is Not started.
+
+**Next step.** Choose one authoritative event status or enforce consistent combinations.
+
+**Original issue.** Validation status modelled three ways
 
 |                   |                                                                                                                                                       |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `project.validation_status` (305), `project.validation_stage[].current_validation_stage_status` (275), `validation.stage[].validation_stages[]` (304) |
 | Category          | ambiguity                                                                                                                                             |
-| Status            | partly addressed in Validation draft                                                                                                                  |
+| Prior status      | partly addressed in Validation draft                                                                                                                  |
 
 **Recheck (16 November 2026).** The latest Validation draft removes the old project-level boolean and stage-status fields, replacing them with validation_is_planned, validation_stages and a status array. This is an improvement, but overlapping stage/status values and history without ordered audit fields remain. Partly addressed in draft, not fixed in the served pin.
 
@@ -1319,13 +1520,17 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 <a id="cdop-fb-037-round-2-restates-round-1-fields-under-new-ids-names-and-vocabularies"></a>
 
-## CDOP-FB-037 · OPEN: Round 2 restates Round 1 fields under new ids, names and vocabularies
+## CDOP-FB-037 · Resolved · Duplicate fields across schemas
+
+**V3 check, 14 December 2026.** The reviewed validation type, period, verification date and report now have consistent paths and IDs across their schemas. Only one validation type list remains. Event deductions and pool balances describe different facts.
+
+**Original issue.** Round 2 restates Round 1 fields under new ids, names and vocabularies
 
 |                   |                                                                                                                                                                                                                                                                 |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `validation.crediting_period[]` (271 to 273), `validation.validation_event[].validation_type` (288), `validation_body.details[].validation_body_name` (291), `verification.verification_report_url[]` (319), `verification.reporting[].verification_date` (314) |
 | Category          | ambiguity                                                                                                                                                                                                                                                       |
-| Status            | raised upstream                                                                                                                                                                                                                                                 |
+| Prior status      | raised upstream                                                                                                                                                                                                                                                 |
 
 **Recheck (16 November 2026).** The newer Validation draft still duplicates crediting-period information and retains the two-value validation_type enum. The broader vocabulary/alignment issue remains; the old Validation Body block has been removed.
 
@@ -1352,13 +1557,19 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 <a id="cdop-fb-038-the-sectoral-scope-list-is-the-cdm-list-no-scope-for-redd-ifm-wetlands-peat-or-biochar"></a>
 
-## CDOP-FB-038 · PARTIAL: The sectoral scope list is the CDM list: no scope for REDD+, IFM, wetlands, peat or biochar
+## CDOP-FB-038 · Partial · Accreditation scopes for land use
+
+**V3 check, 14 December 2026.** The optional VVB list includes broader forestry, wetland and engineered removal scopes. Specific REDD+, improved forest management, peatland restoration and biochar labels fail.
+
+**Next step.** Confirm which broader scopes cover these activities and whether programme-specific accreditation codes are needed.
+
+**Original issue.** The sectoral scope list is the CDM list: no scope for REDD+, IFM, wetlands, peat or biochar
 
 |                   |                                                                     |
 | ----------------- | ------------------------------------------------------------------- |
 | File / field path | `validation_body.details[].validation_body_sectoral_scopes[]` (293) |
 | Category          | defect                                                              |
-| Status            | scope block removed in draft; model open                            |
+| Prior status      | scope block removed in draft; model open                            |
 
 **Recheck (16 November 2026).** The latest Validation draft removes the entire Validation Body block, including the narrow sectoral-scope enum. That removes the immediate constraint from this draft but supplies no replacement model for body expertise or programme-specific scopes. Treat as partly addressed, not a published fix; the served pin still has the restriction.
 
@@ -1376,7 +1587,13 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 
 <a id="cdop-fb-039-a-decentralised-identifier-is-required-on-every-verification"></a>
 
-## CDOP-FB-039 · DRAFT FIX: A decentralised identifier is required on every verification
+## CDOP-FB-039 · Open · Verification credentials
+
+**V3 check, 14 December 2026.** V3 requires an issuer even without a digital proof or signature. A missing issuer fails but an empty string passes. This reverses the November draft improvement.
+
+**Next step.** Require a meaningful issuer only when the relevant credential exists. Agree what to disclose when it is unknown.
+
+**Original issue.** A decentralised identifier is required on every verification
 
 **Recheck (7 December 2026).** Published v3.0.0 requires verification_credential_issuer_id again. Removing the credential fields from the official example fails on that issuer field. The November draft fix is not present in the release. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
@@ -1384,7 +1601,7 @@ Round 1 already has vocabularies for both concepts: `registry.current_registry` 
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `verification.verification_credential_issuer_id` (320), `verification_cryptographic_proof_type` (321), `verification_digital_signature_payload` (322) |
 | Category          | ambiguity                                                                                                                                             |
-| Status            | addressed in Verification drafts                                                                                                                      |
+| Prior status      | addressed in Verification drafts                                                                                                                      |
 
 **Recheck (16 November 2026).** The current fast-track Verification schema exactly matches the November 6 PAE attachment. Credential fields are optional there and in the reviewed VAE alternative. The older served draft still requires the DID, so this is a draft fix awaiting adoption.
 
@@ -1410,7 +1627,13 @@ It is described as "The decentralized identifier (DID) of the entity issuing the
 
 <a id="cdop-fb-040-verified-quantity-unit-uncertainty-basis-and-period-are-ambiguous"></a>
 
-## CDOP-FB-040 · PARTIAL: Verified quantity: unit, uncertainty basis and period are ambiguous
+## CDOP-FB-040 · Partial · Verification quantities and periods
+
+**V3 check, 14 December 2026.** V3 defines uncertainty as a percentage and groups quantities by event. Negative quantities, 101% uncertainty, reversed periods, duplicate IDs and carbon removal in MWh all pass.
+
+**Next step.** Agree bounds, unit and deduction rules, event uniqueness and date checks. Specify which controls run outside JSON Schema.
+
+**Original issue.** Verified quantity: unit, uncertainty basis and period are ambiguous
 
 **Recheck (7 December 2026).** Published v3.0.0 accepts negative verified quantities, non-URL report strings and duplicate verification IDs. These are reproducible probes in the December review. See [v3 results](docs/reviews/v3-2026-12-07.json).
 
@@ -1418,7 +1641,7 @@ It is described as "The decentralized identifier (DID) of the entity issuing the
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | File / field path | `verification.quantity[]` (315, 316), `verification.deductions[]` (323 to 327), `verification.details[].verification_claim_type` (309) |
 | Category          | ambiguity                                                                                                                              |
-| Status            | partly addressed in new draft                                                                                                          |
+| Prior status      | partly addressed in new draft                                                                                                          |
 
 **Recheck (16 November 2026).** The current Verification PAE schema matches the reviewed November 6 attachment. Event grouping improves period/quantity association; negative quantities, uncertainty basis and unit conventions remain unresolved.
 
@@ -1438,13 +1661,19 @@ It is described as "The decentralized identifier (DID) of the entity issuing the
 
 <a id="cdop-fb-041-round-2-drops-annotations-round-1-carries-and-one-cardinality-contradicts-required"></a>
 
-## CDOP-FB-041 · PARTIAL: Round 2 drops annotations Round 1 carries, and one cardinality contradicts `required`
+## CDOP-FB-041 · Partial · Required fields and metadata
+
+**V3 check, 14 December 2026.** The missing annotations and original status flag mismatch are fixed. In the Full List, 16 distinct fields still disagree with their requiredness annotations. For example, additionality.project_id is marked optional but required in JSON.
+
+**Next step.** Reconcile the 16 fields with the workbook and add a generator check for future releases.
+
+**Original issue.** Round 2 drops annotations Round 1 carries, and one cardinality contradicts `required`
 
 |                   |                                                                                                             |
 | ----------------- | ----------------------------------------------------------------------------------------------------------- |
 | File / field path | every Round 2 field; `verification.status[].is_current` (330); `verification_audit_checkpoint_status` (328) |
 | Category          | defect                                                                                                      |
-| Status            | partly addressed in current drafts                                                                          |
+| Prior status      | partly addressed in current drafts                                                                          |
 
 **Recheck (16 November 2026).** All fields in the current Registry, Validation and Verification schemas now carry mutability and public/private annotations. Status is_current fields are optional with cardinality 0..1, so that contradiction is resolved. Verification enum values still embed definitions, and broader annotation consistency remains an issue. Partly addressed in draft; older served schemas are unchanged.
 
@@ -1466,10 +1695,16 @@ with `"required": ["is_current"]` on its object. The audit status description st
 
 <a id="cdop-fb-042-additionality-validation-does-not-establish-assessment-completeness"></a>
 
-## CDOP-FB-042 · OPEN: Additionality validation does not establish assessment completeness
+## CDOP-FB-042 · Partial · Evidence for additionality
+
+**V3 check, 14 December 2026.** An ID alone now fails. A regulatory claim without documentation and a financial benchmark without calculations both pass. A blank project ID passes too.
+
+**Next step.** Set evidence requirements for each approach, require a usable ID and agree who assesses the evidence.
+
+**Original issue.** Additionality validation does not establish assessment completeness
 
 - Source: standard-track `daab3d58d7b7b01cc26ca849f652194b111a35eb`, reviewed 13 November 2026.
-- Status: open, not yet raised upstream.
+- Prior status: open, not yet raised upstream.
 
 **Recheck (16 November 2026).** The standard-track source is unchanged at daab3d5. Only the project reference is required; empty IDs and unsupported claims can still validate. The visual example presents the unchanged hypothetical data, not an assessment.
 

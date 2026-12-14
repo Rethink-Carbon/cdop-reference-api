@@ -1,0 +1,2041 @@
+{
+  "date": "2026-12-14",
+  "release": "v3.0.0",
+  "commit": "380aa0eac27876405efde5eac9d52b1408c62182",
+  "examples": 18,
+  "variations": 60,
+  "counts": {
+    "Resolved": 17,
+    "Partial": 15,
+    "Open": 10
+  },
+  "outstanding": 25,
+  "method": "Status is the reviewer’s assessment. Accepted means valid under the pinned schema, including deliberately invalid business cases. Each variation starts with the indicated published example. See the script for the exact changes.",
+  "findings": [
+    {
+      "id": "CDOP-FB-001",
+      "status": "Resolved",
+      "title": "Validation identifier",
+      "result": "Both the Full List and Validation Metadata use validation_id. Replacing it with the old _id key fails.",
+      "anchor": "cdop-fb-001-identifier-key-on-the-validation-record-historical",
+      "facts": {
+        "validationID": "project.validation[].validation_id",
+        "malformed": 0
+      },
+      "tests": [
+        {
+          "pod": "Validation_Metadata",
+          "label": "Replace validation_id with _id",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/validation/0",
+              "required",
+              "must have required property 'validation_id'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-002",
+      "status": "Resolved",
+      "title": "Spaces in field names",
+      "result": "All property names across the 18 schemas pass the naming check. Both the duration and co-benefit tracking paths use underscores.",
+      "anchor": "cdop-fb-002-property-names-containing-spaces",
+      "facts": {
+        "invalidNames": [],
+        "duration": "project.crediting_period[].current_crediting_period_duration",
+        "tracking": "cobenefits.cobenefit_target[].overview_of_the_projects_approach_to_track_and_quantify"
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-003",
+      "status": "Resolved",
+      "title": "Credit block start",
+      "result": "Full List and Unit Description both require block_start inside each credit block. Neither declares the old joined key.",
+      "anchor": "cdop-fb-003-unitcredit_blockblock_start-is-mangled-and-required",
+      "facts": {
+        "start": "unit.credit_block[].block_start",
+        "pods": [
+          "Full_List",
+          "Unit_Description"
+        ],
+        "required": [
+          "block_end",
+          "block_start",
+          "quantity"
+        ],
+        "malformed": []
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Remove nested block_start",
+          "accepted": false,
+          "errors": [
+            [
+              "/unit/credit_block/0",
+              "required",
+              "must have required property 'block_start'"
+            ]
+          ]
+        },
+        {
+          "pod": "Unit_Description",
+          "label": "Remove nested block_start",
+          "accepted": false,
+          "errors": [
+            [
+              "/unit/credit_block/0",
+              "required",
+              "must have required property 'block_start'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-004",
+      "status": "Resolved",
+      "title": "Published examples",
+      "result": "All 18 published examples validate against their matching schemas. The field scan found no undeclared example paths.",
+      "anchor": "cdop-fb-004-published-examples-do-not-validate-against-the-published-schemas",
+      "facts": {
+        "validated": [
+          "Additionality",
+          "Co_Benefits",
+          "Crediting_Period",
+          "Disclosures",
+          "Durability_Permanence",
+          "Estimations",
+          "Full_List",
+          "Issuances",
+          "Labels_Certifications",
+          "Location_Details",
+          "Methodology_Metadata",
+          "Project_Approach_Details",
+          "Project_Finance",
+          "Registry_Metadata",
+          "Unit_Description",
+          "VVB",
+          "Validation_Metadata",
+          "Verification_Metadata"
+        ],
+        "unknownExamplePaths": []
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-005",
+      "status": "Open",
+      "title": "Required sections before issuance",
+      "result": "Full List requires 16 sections. A record without units, vintage, agreement and additionality fails even when it has no issuance.",
+      "action": "Agree which sections apply before issuance and how to represent projects without an agreement.",
+      "anchor": "cdop-fb-005-mechanically-derived-full_listrequired-overconstrains-project-documents",
+      "facts": {
+        "required": [
+          "additionality",
+          "agreement",
+          "cobenefits",
+          "crediting_program",
+          "estimations",
+          "geolocation_file",
+          "methodology",
+          "methodology_version",
+          "project",
+          "project_methodology_history",
+          "project_registry_history",
+          "project_stakeholder",
+          "registry",
+          "unit",
+          "vintage",
+          "vvb"
+        ],
+        "unit": "object",
+        "vintage": "object"
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Omit unit, vintage, agreement and additionality before issuance",
+          "accepted": false,
+          "errors": [
+            [
+              "",
+              "required",
+              "must have required property 'additionality'"
+            ],
+            [
+              "",
+              "required",
+              "must have required property 'agreement'"
+            ],
+            [
+              "",
+              "required",
+              "must have required property 'unit'"
+            ],
+            [
+              "",
+              "required",
+              "must have required property 'vintage'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-006",
+      "status": "Resolved",
+      "title": "Verified Carbon Standard spelling",
+      "result": "The standard list contains Verified Carbon Standard (VCS) and rejects the old Verificed spelling.",
+      "anchor": "cdop-fb-006-enum-typo-verificed-carbon-standard-vcs",
+      "facts": {
+        "VCS": [
+          "Verified Carbon Standard (VCS)"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Use legacy Verificed spelling",
+          "accepted": false,
+          "errors": [
+            [
+              "/standard/standard/0/standard_name",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-007",
+      "status": "Resolved",
+      "title": "Annotation spelling and swapped values",
+      "result": "Across 816 field occurrences, mutability, visibility and pre-issuance flags use the expected lowercase values. The old column mix-up is gone. Requiredness still needs a separate check under 041.",
+      "anchor": "cdop-fb-007-x-cdop--annotation-values-are-inconsistent",
+      "facts": {
+        "occurrences": 816,
+        "mutability": [
+          "immutable",
+          "mutable"
+        ],
+        "visibility": [
+          "private",
+          "public"
+        ],
+        "preIssuance": [
+          "no",
+          "yes"
+        ],
+        "sources": [
+          "carbon crediting program",
+          "carbon insurance",
+          "crediting program",
+          "demand-side integrity standards",
+          "financial agreement counterparty",
+          "market regulators",
+          "project developer",
+          "project developer / verification body / registry",
+          "project developer, registry",
+          "project developer, standard",
+          "project stakeholder",
+          "registry",
+          "validation and verification body (VVB)/ certification bodies/ third party auditors"
+        ],
+        "optionalAnnotation": 0
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-008",
+      "status": "Resolved",
+      "title": "Unrestricted activity type",
+      "result": "V3 removes the free-text activity_type field. The mitigation project type list has 112 values and rejects an unlisted type.",
+      "anchor": "cdop-fb-008-projectactivity_type-has-no-enumeration",
+      "facts": {
+        "activity": [],
+        "projectTypeCount": 112
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Supply a project type outside the list",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/mitigation/0/project_type",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-009",
+      "status": "Resolved",
+      "title": "Financing stage spelling",
+      "result": "The financing and project stage lists now match. The schema rejects the old Feasability spelling.",
+      "anchor": "cdop-fb-009-agreementproject_financing_stage-typos-and-duplication",
+      "facts": {
+        "stages": [
+          "Origination",
+          "Pre-feasibility",
+          "Feasibility",
+          "Project design drafting",
+          "Project design finalization",
+          "Listed",
+          "Validation",
+          "Validated",
+          "Registered",
+          "Approved",
+          "Authorized",
+          "Verified and issuing",
+          "Completed",
+          "Withdrawn",
+          "De-registered",
+          "Inactive",
+          "Rejected"
+        ],
+        "sameAsProject": true
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Use obsolete Feasability",
+          "accepted": false,
+          "errors": [
+            [
+              "/agreement/project_financing_stage",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-010",
+      "status": "Partial",
+      "title": "Global project identity",
+      "result": "V3 distinguishes global project IDs from registry references. An empty global ID still passes, and the schema does not assign an issuing authority.",
+      "action": "Agree who issues the ID, how to prevent duplicates and how a new registry preserves it.",
+      "anchor": "cdop-fb-010-three-overlapping-project-identifiers-and-an-unspecified-urn",
+      "facts": {
+        "global": {
+          "type": "string",
+          "description": "The globally unique identifier for the project."
+        },
+        "local": {
+          "type": "string",
+          "description": "Identifier assigned to the project by this registry (e.g. \"VCS-1234\"). Unique within the registry identified by registry_id."
+        },
+        "batch": {
+          "type": "string",
+          "description": "Global unique identifier for the batch of credits issued"
+        },
+        "obsolete": []
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Empty global project ID",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-011",
+      "status": "Resolved",
+      "title": "Integer identifiers",
+      "result": "All fields ending in _id now take strings. A numeric validation ID fails. Estimations explicitly reference the validation event.",
+      "anchor": "cdop-fb-011-integer-identifiers",
+      "facts": {
+        "identifiers": [
+          "additionality.project_id",
+          "agreement.project_id",
+          "cobenefits.cobenefit_impact.indicator_id",
+          "cobenefits.cobenefit_target.indicator_id",
+          "cobenefits.project_id",
+          "crediting_program.crediting_program.crediting_program_id",
+          "crediting_program.project_id",
+          "estimations.estimation_id",
+          "estimations.estimation_project_id",
+          "estimations.validation_id",
+          "facility.project_id",
+          "geolocation_file.project_id",
+          "issuance.issuance.verification_id",
+          "issuance.project_id",
+          "methodology.methodology_id",
+          "methodology.project_id",
+          "methodology_version.methodology_id",
+          "methodology_version.methodology_version_id",
+          "methodology_version.project_id",
+          "project.compliance_market_id",
+          "project.project_id",
+          "project.validation.validation_id",
+          "project.validation.validation_vvb_id",
+          "project.verification.verification_credential_issuer_id",
+          "project.verification.verification_id",
+          "project.verification.verification_vvb_id",
+          "project_methodology_history.methodology_id",
+          "project_methodology_history.methodology_version_id",
+          "project_methodology_history.project_id",
+          "project_methodology_history.project_methodology_history_id",
+          "project_registry_history.project_id",
+          "project_registry_history.registrations.crediting_program_id",
+          "project_registry_history.registrations.registry_account_id",
+          "project_registry_history.registrations.registry_id",
+          "project_registry_history.registrations.registry_project_id",
+          "project_stakeholder.project_id",
+          "registry.project_id",
+          "registry.registry_id",
+          "standard.project_id",
+          "unit.accreditation.unit_level_accreditation_id",
+          "unit.owner_account_id",
+          "unit.project_id",
+          "unit.registry_project_id",
+          "vvb.vvb_id"
+        ],
+        "nonString": [],
+        "validationLink": {
+          "type": "string",
+          "description": "Identification number of the validation event.",
+          "reference": "project.validation[].validation_id"
+        }
+      },
+      "tests": [
+        {
+          "pod": "Validation_Metadata",
+          "label": "Use an integer validation ID",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/validation/0/validation_id",
+              "type",
+              "must be string"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-012",
+      "status": "Partial",
+      "title": "Unit status and reasons",
+      "result": "Deposited and Released are separate states. The old combined label fails. Pending Payment and Pending Transfer remain states and the reason is free text.",
+      "action": "Agree how to represent holds, transfers and reasons across registries.",
+      "anchor": "cdop-fb-012-three-unit-status-vocabularies",
+      "facts": {
+        "states": [
+          "Retired",
+          "Active",
+          "Cancelled",
+          "On Hold",
+          "Pending Transfer",
+          "Pending Payment",
+          "Deposited",
+          "Released"
+        ],
+        "reason": {
+          "type": "string",
+          "description": "The reason for updating the unit status"
+        },
+        "eventLog": []
+      },
+      "tests": [
+        {
+          "pod": "Unit_Description",
+          "label": "Use old combined buffer state",
+          "accepted": false,
+          "errors": [
+            [
+              "/unit/status/0/status",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-013",
+      "status": "Open",
+      "title": "Project status and authorisation",
+      "result": "The same 17 values still mix lifecycle, activity and authorisation. Registered and Inactive can both be current.",
+      "action": "Agree which status dimensions can coexist and how to represent the registry’s own wording.",
+      "anchor": "cdop-fb-013-project_status-conflates-funnel-stages-authorisation-and-activity",
+      "facts": {
+        "statuses": [
+          "Origination",
+          "Pre-feasibility",
+          "Feasibility",
+          "Project design drafting",
+          "Project design finalization",
+          "Listed",
+          "Validation",
+          "Validated",
+          "Registered",
+          "Approved",
+          "Authorized",
+          "Verified and issuing",
+          "Completed",
+          "Withdrawn",
+          "De-registered",
+          "Inactive",
+          "Rejected"
+        ],
+        "separate": []
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Mark both Registered and Inactive as current",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-014",
+      "status": "Resolved",
+      "title": "Verification and issuance status",
+      "result": "V3 removes issuance_status and adds a string reference to the verification event. This removes the conflicting Verified state. The link remains optional.",
+      "anchor": "cdop-fb-014-issuance_status-mixes-a-precondition-with-process-states",
+      "facts": {
+        "issuanceFields": [
+          "batch_identifier",
+          "issuance_url",
+          "date_of_issuance",
+          "batch_issued_volume",
+          "cumulative_issued_volume",
+          "verification_id"
+        ],
+        "link": {
+          "type": "string",
+          "description": "A globally unique identifier for the specific verification event or claim.",
+          "reference": "project.verification[].verification_id"
+        },
+        "required": []
+      },
+      "tests": [
+        {
+          "pod": "Issuances",
+          "label": "Omit verification link on first batch",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-015",
+      "status": "Open",
+      "title": "Who changed a status and when",
+      "result": "The registry record has an update timestamp. Individual project, unit and audit status entries still lack the time, actor and order of each change.",
+      "action": "Define an event history with effective dates, recorded times, responsible parties and ordering.",
+      "anchor": "cdop-fb-015-status-records-carry-no-timestamp-actor-or-sequence",
+      "facts": {
+        "histories": {
+          "project.status": [
+            "project_status",
+            "project_status_reason",
+            "is_current"
+          ],
+          "project.validation.status": [
+            "validation_status",
+            "validation_status_reason",
+            "is_current"
+          ],
+          "project.verification.status": [
+            "verification_audit_checkpoint_status",
+            "verification_audit_checkpoint_status_reason",
+            "is_current"
+          ],
+          "unit.status": [
+            "status",
+            "status_reason",
+            "is_current"
+          ],
+          "estimations.status": [
+            "estimation_status",
+            "estimated_status_reason",
+            "is_current"
+          ],
+          "project_registry_history.status": [
+            "registration_status",
+            "status_reason",
+            "is_current"
+          ],
+          "additionality.status": [
+            "project_status",
+            "project_status_reason",
+            "is_current"
+          ],
+          "methodology_version.status": [
+            "methodology_version_use_status",
+            "methodology_version_use_status_reason",
+            "is_current"
+          ],
+          "project_methodology_history.status": [
+            "use_status",
+            "use_status_reason",
+            "is_current"
+          ]
+        },
+        "watermark": "date-time"
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-016",
+      "status": "Partial",
+      "title": "Matching records across arrays",
+      "result": "Validation data now sits under each event. An extra vintage row or a second credit block without a second reference still passes.",
+      "action": "Specify how vintage estimates, monitoring periods, serial ranges and retirements link to one another.",
+      "anchor": "cdop-fb-016-parallel-arrays-without-keys-scalars-beside-arrays",
+      "facts": {
+        "estimationArrays": [
+          "estimations.status",
+          "estimations.mitigation",
+          "estimations.estimation_event",
+          "estimations.vintage_mitigation",
+          "estimations.monitoring",
+          "estimations.estimated_issuance_date"
+        ],
+        "unitArrays": [
+          "descriptor",
+          "retirement",
+          "reference",
+          "status",
+          "credit_block",
+          "accreditation",
+          "compliance"
+        ],
+        "validation": [
+          "current_crediting_period_end_date",
+          "current_crediting_period_number",
+          "current_crediting_period_start_date",
+          "date_previous_validation",
+          "date_validation_expiration",
+          "date_validation_planned",
+          "date_validation_requested",
+          "lca",
+          "validation_id",
+          "validation_vvb_id",
+          "validation_date",
+          "validation_type",
+          "validation_is_planned",
+          "validation_period_end_date",
+          "validation_period_start_date",
+          "validation_report_link",
+          "validation_report_summary",
+          "validation_report_version",
+          "validation_stage_description",
+          "validation_stage_document_link",
+          "validation_stages",
+          "status"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Estimations",
+          "label": "Duplicate only the first vintage row",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Unit_Description",
+          "label": "Add a second credit block without a second reference",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-017",
+      "status": "Partial",
+      "title": "Project boundaries and location files",
+      "result": "A project ID now links the location file to the project. The record describes the file and geometry type but provides no file URL, coordinates or content hash.",
+      "action": "Agree how to retrieve and verify the boundary and distinguish file availability from lifecycle status.",
+      "anchor": "cdop-fb-017-geolocation_file-has-no-link-geometry-or-project-reference",
+      "facts": {
+        "location": [
+          "file_name",
+          "file_format",
+          "validity_start_date",
+          "validity_end_date",
+          "file_status",
+          "file_created_on",
+          "file_edited_on",
+          "file_deleted_on",
+          "area_type",
+          "geometry_type"
+        ],
+        "project": {
+          "type": "string",
+          "description": "The globally unique identifier for the project. Join key to the Project entity",
+          "reference": "project.project_id"
+        },
+        "statuses": [
+          "ACTIVE",
+          "ARCHIVED",
+          "ACQUIRED",
+          "CANCELLED",
+          "FAILED",
+          "PLANNED",
+          "POTENTIAL",
+          "REJECTED"
+        ]
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-018",
+      "status": "Partial",
+      "title": "URL and timestamp formats",
+      "result": "The registry update timestamp rejects invalid date-times. A verification report containing “not a URL” still passes. File creation times lack a format constraint.",
+      "action": "Apply URI and time formats where intended and specify how validators should enforce them.",
+      "anchor": "cdop-fb-018-only-format-date-is-used",
+      "facts": {
+        "formats": [
+          "date",
+          "date-time"
+        ],
+        "timestampFormat": null
+      },
+      "tests": [
+        {
+          "pod": "Verification_Metadata",
+          "label": "Supply a non-URL report",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Registry_Metadata",
+          "label": "Use a malformed update timestamp",
+          "accepted": false,
+          "errors": [
+            [
+              "/project_registry_history/last_updated_at",
+              "format",
+              "must match format \"date-time\""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-019",
+      "status": "Open",
+      "title": "Private fields in public records",
+      "result": "Omitting the private owner account ID fails Unit Description. The Full List has no account entity. Expected price is optional in JSON despite its mandatory annotation.",
+      "action": "Define what a public export can omit or redact and how it should refer to an account.",
+      "anchor": "cdop-fb-019-required-and-private-no-account-entity",
+      "facts": {
+        "requiredPrivate": [
+          "project.location.country_subdivision_code",
+          "project.location.country_subdivision_name",
+          "project.funding.project_total_funding_required",
+          "project.funding.project_total_funding_secured",
+          "unit.owner_account_id",
+          "agreement.funding_details.funding_source_category",
+          "agreement.funding_details.is_current"
+        ],
+        "accountEntity": false,
+        "priceRequired": false
+      },
+      "tests": [
+        {
+          "pod": "Unit_Description",
+          "label": "Omit private owner account",
+          "accepted": false,
+          "errors": [
+            [
+              "/unit",
+              "required",
+              "must have required property 'owner_account_id'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-020",
+      "status": "Resolved",
+      "title": "Compliance market IDs",
+      "result": "Full List accepts both an omitted compliance market list and an empty one. The minimum is zero.",
+      "anchor": "cdop-fb-020-compliance_market_id-required-with-minitems-1",
+      "facts": {
+        "required": false,
+        "minItems": 0
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Empty compliance list",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-021",
+      "status": "Partial",
+      "title": "Registry, programme and standard",
+      "result": "The accreditation path now agrees across schemas and registration links to a programme ID. The schema accepts a Woodland Carbon Code programme paired with the VCS standard.",
+      "action": "Publish the permitted combinations or specify where to check them.",
+      "anchor": "cdop-fb-021-three-overlapping-standard-concepts",
+      "facts": {
+        "accreditation": [
+          "Full_List",
+          "Labels_Certifications"
+        ],
+        "standard": [
+          "project_id",
+          "standard",
+          "version",
+          "carbon_standard_level_accreditation"
+        ],
+        "registryProgramLink": {
+          "type": "string",
+          "description": "Identifier of the crediting program under which the project is / was registered on this registry. crediting_program.crediting_program[].crediting_program_id",
+          "reference": "crediting_program.crediting_program[].crediting_program_id"
+        },
+        "programs": 44,
+        "standards": 19,
+        "registries": 35
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Pair the Woodland Carbon Code programme with the VCS standard",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-022",
+      "status": "Partial",
+      "title": "Methodology identifiers and versions",
+      "result": "V3 adds methodology codes, version records and history. The name list still has 498 fixed values and rejects a new method name.",
+      "action": "Agree who maintains the list and how a registry can publish a new version or method.",
+      "anchor": "cdop-fb-022-methodology-is-a-496-value-enum-with-embedded-prefixes",
+      "facts": {
+        "fields": [
+          "methodology_name",
+          "crediting_program",
+          "methodology_code"
+        ],
+        "version": [
+          "version_label",
+          "version_publication_date",
+          "version_effective_date",
+          "version_retirement_date",
+          "version_document_url"
+        ],
+        "enumLength": 498
+      },
+      "tests": [
+        {
+          "pod": "Methodology_Metadata",
+          "label": "Supply a new methodology name",
+          "accepted": false,
+          "errors": [
+            [
+              "/methodology/details/methodology_name",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-023",
+      "status": "Open",
+      "title": "Dates for buffer pool balances",
+      "result": "The buffer pool still has four totals without a reporting date or an issuance reference.",
+      "action": "Specify an as-of date or link each movement to a dated ledger entry.",
+      "anchor": "cdop-fb-023-buffer_pool-totals-without-dates",
+      "facts": {
+        "fields": [
+          "buffer_pool_deposits",
+          "buffer_pool_release",
+          "buffer_pool_reversal_coverage",
+          "buffer_pool_reversal_non_coverage"
+        ]
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-024",
+      "status": "Open",
+      "title": "Project risk data",
+      "result": "A nested risk object fails while arbitrary text passes. The field still requires a string.",
+      "action": "Define an object for structured risk data or specify how to validate the encoded text.",
+      "anchor": "cdop-fb-024-project_risk-is-json-in-a-string",
+      "facts": {
+        "risk": {
+          "type": "string",
+          "description": "A nested tree structure to provide a flexible way to store risk data in machine readable format for v1.0 in a way that does not require the large task of normalising all risk documentation across all registries and methodologies into a single schema. Implemented as a JSON format dictionary and stored as a string, this structure can be used to further nest data into sub-categories to support experimentation with structuring, before constraining the fields and types in a full risk schema in later versions. v1.0 recommends (but does not require) the keys: \"natural risks\", \"political risks\", \"business risks\", \"legal risks\" and \"performance risks\""
+        }
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Supply a nested risk object",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/project_risk",
+              "type",
+              "must be string"
+            ]
+          ]
+        },
+        {
+          "pod": "Full_List",
+          "label": "Supply unstructured text",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-025",
+      "status": "Resolved",
+      "title": "UK carbon units",
+      "result": "Unit Description accepts WCU and PCU. VER and CER are distinct values, as are A6.4 ER and MCU. The old combined VER, CER label fails.",
+      "anchor": "cdop-fb-025-unitdescriptortype-lacks-wcu-and-pcu-ver-cer-is-two-values",
+      "facts": {
+        "types": [
+          "ERT",
+          "TREES Credit",
+          "VCC",
+          "CRT",
+          "CER",
+          "CFC",
+          "ACC",
+          "Isometric credit",
+          "JCM",
+          "PVC",
+          "CORC",
+          "VCU",
+          "PIU",
+          "VER",
+          "A6.4 ER",
+          "MCU",
+          "WCU",
+          "PCU"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Unit_Description",
+          "label": "Use WCU",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Unit_Description",
+          "label": "Use PCU",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Unit_Description",
+          "label": "Use VER, CER",
+          "accepted": false,
+          "errors": [
+            [
+              "/unit/descriptor/0/type",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-026",
+      "status": "Open",
+      "title": "Misspelled and undeclared fields",
+      "result": "Adding project_nmae alongside the correct name passes validation. This permissive behaviour can hide typos.",
+      "action": "Decide whether to offer a strict mode and how to identify legitimate extensions.",
+      "anchor": "cdop-fb-026-additionalproperties-true-everywhere",
+      "facts": {
+        "openObjects": 71
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Add misspelled project_nmae alongside the required name",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-027",
+      "status": "Partial",
+      "title": "API conventions",
+      "result": "Registry history now has a last-updated timestamp for synchronisation. The release still lacks a common API contract for pagination, deletions and change feeds.",
+      "action": "Decide which rules belong in a companion API specification and review the reference implementation’s proposal.",
+      "anchor": "cdop-fb-027-no-api-conventions",
+      "facts": {
+        "transportFields": [
+          "project_registry_history.last_updated_at"
+        ],
+        "registryTimestamp": {
+          "type": "string",
+          "description": "Timestamp of the last modification of the source registry record for this project (not of the CDOP payload). Intended to be usable as a synchronisation watermark for incremental (delta) exports."
+        }
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-028",
+      "status": "Resolved",
+      "title": "UK programmes and calculators",
+      "result": "Both UK combinations pass Full List validation using the WCC Carbon Calculation Spreadsheet and Peatland Code Emissions Calculator entries. The earlier review had only confirmed the programme change.",
+      "anchor": "cdop-fb-028-the-uk-codes-are-missing-from-the-program-and-methodology-enums",
+      "facts": {
+        "standards": [
+          "Peatland Code",
+          "Woodland Carbon Code"
+        ],
+        "programs": [
+          "IUCN UK Peatland Programme",
+          "Woodland Carbon Code"
+        ],
+        "methods": [
+          "WCC - Carbon Calculation Spreadsheet",
+          "Peatland Code - Emissions Calculator"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Full_List",
+          "label": "Woodland Carbon Code and calculator",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Full_List",
+          "label": "IUCN UK Peatland Programme and calculator",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-029",
+      "status": "Partial",
+      "title": "Accreditation and compliance",
+      "result": "Unit accreditation and compliance can now appear independently. Missing accreditation expiry or potential compliance eligibility still fails when the corresponding record is present.",
+      "action": "Agree how to record an accreditation without an expiry date and an unknown eligibility decision.",
+      "anchor": "cdop-fb-029-unit_level-requires-an-accreditation-and-a-compliance-eligibility-on-every-entry",
+      "facts": {
+        "accreditation": [
+          "unit_level_accreditation_expiry_date",
+          "unit_level_accreditation_id",
+          "unit_level_accreditation_start_date",
+          "unit_level_accreditation_website"
+        ],
+        "compliance": [
+          "unit_level_compliance_approval_date",
+          "unit_level_compliance_eligibility",
+          "unit_level_compliance_potential_eligibility"
+        ],
+        "corsia": {
+          "project.compliance.project_level_compliance_eligibility": [
+            "CORSIA First Phase scope (2024-2026)",
+            "CORSIA Second Phase scope (2027-2029)",
+            "CORSIA Second Phase scope (2030-2032)",
+            "CORSIA Second Phase scope (2033-2035)"
+          ],
+          "project.compliance.project_level_compliance_potential_eligibility": [
+            "CORSIA First Phase scope (2024-2026)",
+            "CORSIA Second Phase scope (2027-2029)",
+            "CORSIA Second Phase scope (2030-2032)",
+            "CORSIA Second Phase scope (2033-2035)"
+          ],
+          "standard.carbon_standard_level_accreditation": [
+            "CORSIA First Phase approved (2024-2026)",
+            "CORSIA Second Phase approved (2027-2029)",
+            "CORSIA Second Phase approved (2030-2032)",
+            "CORSIA Second Phase approved (2033-2035)"
+          ],
+          "unit.compliance.unit_level_compliance_eligibility": [
+            "CORSIA First Phase scope (2024-2026)",
+            "CORSIA Second Phase scope (2027-2029)",
+            "CORSIA Second Phase scope (2030-2032)",
+            "CORSIA Second Phase scope (2033-2035)"
+          ],
+          "unit.compliance.unit_level_compliance_potential_eligibility": [
+            "CORSIA First Phase scope (2024-2026)",
+            "CORSIA Second Phase scope (2027-2029)",
+            "CORSIA Second Phase scope (2030-2032)",
+            "CORSIA Second Phase scope (2033-2035)"
+          ]
+        }
+      },
+      "tests": [
+        {
+          "pod": "Labels_Certifications",
+          "label": "Omit unit compliance",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Labels_Certifications",
+          "label": "Omit unit accreditation",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Labels_Certifications",
+          "label": "Omit expiry and potential eligibility",
+          "accepted": false,
+          "errors": [
+            [
+              "/unit/accreditation/0",
+              "required",
+              "must have required property 'unit_level_accreditation_expiry_date'"
+            ],
+            [
+              "/unit/compliance/0",
+              "required",
+              "must have required property 'unit_level_compliance_potential_eligibility'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-030",
+      "status": "Resolved",
+      "title": "Field ID collisions",
+      "result": "The 18 schemas contain 408 distinct field IDs for 408 paths. No ID refers to two different paths in this release. Future allocation still needs a check.",
+      "anchor": "cdop-fb-030-draft-field-ids-collide-with-other-draft-and-published-fields",
+      "facts": {
+        "distinctIDs": 408,
+        "distinctPaths": 408,
+        "collisions": [],
+        "wrongPaths": []
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-031",
+      "status": "Partial",
+      "title": "Project links in standalone records",
+      "result": "Registry Metadata accepts both project IDs being absent. The standalone Validation and Verification schemas declare no project ID under project.",
+      "action": "Define a reliable project link for standalone event records and require it when exchanged independently.",
+      "anchor": "cdop-fb-031-no-project-identifier-in-registry-metadata-or-validation-metadata",
+      "facts": {
+        "projectKeys": {
+          "Registry_Metadata": [
+            [
+              "project_registry_history.project_id",
+              false
+            ],
+            [
+              "registry.project_id",
+              false
+            ]
+          ],
+          "Validation_Metadata": [],
+          "Verification_Metadata": []
+        }
+      },
+      "tests": [
+        {
+          "pod": "Registry_Metadata",
+          "label": "Remove history project ID",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Registry_Metadata",
+          "label": "Remove both project IDs",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-032",
+      "status": "Resolved",
+      "title": "Registry and programme identifiers",
+      "result": "Registration uses string IDs and references the registry and programme. Their name lists agree across the relevant schemas. Unknown registry names and numeric IDs fail.",
+      "anchor": "cdop-fb-032-integer-registry-and-program-ids-and-free-text-names-where-round-1-has-enums",
+      "facts": {
+        "ids": [
+          {
+            "type": "string",
+            "description": "Identifier of the registry on which the project is / was registered, taken from the CDOP registry list. References registry.registry_id. Unique across CDOP.",
+            "reference": "registry.registry_id"
+          },
+          {
+            "type": "string",
+            "description": "Identifier of the crediting program under which the project is / was registered on this registry. crediting_program.crediting_program[].crediting_program_id",
+            "reference": "crediting_program.crediting_program[].crediting_program_id"
+          },
+          {
+            "type": "string",
+            "description": "Unique identifier of the registry organisation / system in the CDOP registry list."
+          }
+        ],
+        "sameRegistryList": true,
+        "sameProgramList": true,
+        "registryNames": [
+          "American Carbon Registry (ACR)",
+          "ART Registry",
+          "Biocarbon Registry (BCR)",
+          "Carbon Assets Trading System (CATS)",
+          "CDM Registry",
+          "Chile National Registry",
+          "Climate Action Reserve (CAR)",
+          "Costa Rica National Registry",
+          "Covalent Registry",
+          "Cultivo",
+          "EcoRegistry",
+          "Equitable Earth",
+          "Global Carbon Council (GCC)",
+          "Global Carbon Market Utility (GCMU)",
+          "Gold Standard",
+          "Isometric",
+          "Joint Crediting Mechanism",
+          "Mexico National Registry",
+          "MoorFutures",
+          "Natural Forest Standard (NFS) Registry",
+          "Open Carbon Protocol",
+          "Open Earth Foundation",
+          "PACM Registry",
+          "Pakistan National Registry",
+          "Plan Vivo",
+          "Puro Standard and Registry",
+          "Registry of China Certified Emission Reduction Trading System",
+          "Riverse",
+          "Royal Kingdom of Bhutan",
+          "Singapore National Registry",
+          "Sweden National Registry",
+          "Switzerland National Registry",
+          "UK Land Carbon Registry",
+          "UNFCCC International Registry",
+          "Verra"
+        ],
+        "programNames": [
+          "American Carbon Registry (ACR)",
+          "ACORN",
+          "Architecture for REDD+ Transactions (ART)",
+          "Asia Carbon Institute",
+          "Biocarbon Registry (BCR)",
+          "Carbon Assets Trading System (CATS)",
+          "Carbon Standards International",
+          "CDM",
+          "Cercarbono",
+          "Chile National Registry",
+          "China Certified Emission Reduction Trading System (CCER)",
+          "City Forest Credits",
+          "Climate Action Reserve (CAR)",
+          "Costa Rica National Registry",
+          "Covalent",
+          "Credible Carbon",
+          "Cultivo",
+          "ECO Natural Forest Standard",
+          "EcoRegistry",
+          "Ecosystem Restoration Standard",
+          "Global Carbon Council",
+          "Gold Standard",
+          "Inclusive Carbon Standard",
+          "International Carbon Registry",
+          "Isometric",
+          "IUCN UK Peatland Programme",
+          "Joint Crediting Mechanism",
+          "Mexico National Registry",
+          "MoorFutures",
+          "Open Earth Foundation",
+          "PACM",
+          "Pakistan National Registry",
+          "Plan Vivo",
+          "Puro.earth",
+          "Riverse",
+          "Royal Kingdom of Bhutan",
+          "RUN Carbon Crediting Program",
+          "Singapore National Registry",
+          "SOCIAL CARBON Registry",
+          "Sweden National Registry",
+          "Switzerland National Registry",
+          "Trusted Carbon",
+          "Verra",
+          "Woodland Carbon Code"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Registry_Metadata",
+          "label": "Unknown registration name",
+          "accepted": false,
+          "errors": [
+            [
+              "/project_registry_history/registrations/0/registry_name",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        },
+        {
+          "pod": "Registry_Metadata",
+          "label": "Integer registry ID",
+          "accepted": false,
+          "errors": [
+            [
+              "/project_registry_history/registrations/0/registry_id",
+              "type",
+              "must be string"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-033",
+      "status": "Partial",
+      "title": "Registration history",
+      "result": "Dates and current flags exist. Empty registration lists, two current registrations and an exit before registration all pass.",
+      "action": "Decide when concurrent registrations are valid. Define date checks and link each status change to its registration.",
+      "anchor": "cdop-fb-033-registry-history-arrays-and-dates-are-underspecified",
+      "facts": {
+        "registration": [
+          "crediting_program_id",
+          "is_current",
+          "registration_date",
+          "registry_id",
+          "registry_name",
+          "registry_project_id",
+          "registry_project_link"
+        ],
+        "status": [
+          "registration_status",
+          "status_reason",
+          "is_current"
+        ],
+        "lastUpdatedFormat": "date-time"
+      },
+      "tests": [
+        {
+          "pod": "Registry_Metadata",
+          "label": "Empty registrations",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Registry_Metadata",
+          "label": "Two current registrations",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Registry_Metadata",
+          "label": "Exit before registration",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-034",
+      "status": "Resolved",
+      "title": "Validation and verification event records",
+      "result": "Each event groups its own dates, body references, reports and status. Removing either event ID fails. Issuances can reference a verification ID.",
+      "anchor": "cdop-fb-034-sibling-arrays-with-no-key-to-their-validation-or-verification-event",
+      "facts": {
+        "validation": [
+          "current_crediting_period_end_date",
+          "current_crediting_period_number",
+          "current_crediting_period_start_date",
+          "date_previous_validation",
+          "date_validation_expiration",
+          "date_validation_planned",
+          "date_validation_requested",
+          "lca",
+          "validation_id",
+          "validation_vvb_id",
+          "validation_date",
+          "validation_type",
+          "validation_is_planned",
+          "validation_period_end_date",
+          "validation_period_start_date",
+          "validation_report_link",
+          "validation_report_summary",
+          "validation_report_version",
+          "validation_stage_description",
+          "validation_stage_document_link",
+          "validation_stages",
+          "status"
+        ],
+        "verification": [
+          "verification_id",
+          "verification_vvb_id",
+          "verification_claim_type",
+          "verification_description",
+          "verification_reporting_period_start",
+          "verification_reporting_period_end",
+          "verification_date",
+          "verified_quantity",
+          "verification_quantity_uom",
+          "verification_applied_standard",
+          "verification_applied_methodology_protocol",
+          "verification_report_url",
+          "verification_credential_issuer_id",
+          "verification_cryptographic_proof_type",
+          "verification_digital_signature_payload",
+          "verification_leakage_risk_mitigation",
+          "verification_leakage_risk_mitigation_strategy",
+          "verification_leakage_deduction_quantity",
+          "verification_uncertainty_deduction_margin",
+          "verification_buffer_pool_deduction_quantity",
+          "status"
+        ],
+        "issuanceLink": {
+          "type": "string",
+          "description": "A globally unique identifier for the specific verification event or claim.",
+          "reference": "project.verification[].verification_id"
+        }
+      },
+      "tests": [
+        {
+          "pod": "Validation_Metadata",
+          "label": "Remove validation event ID",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/validation/0",
+              "required",
+              "must have required property 'validation_id'"
+            ]
+          ]
+        },
+        {
+          "pod": "Verification_Metadata",
+          "label": "Remove verification event ID",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/verification/0",
+              "required",
+              "must have required property 'verification_id'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-035",
+      "status": "Open",
+      "title": "Audits in progress",
+      "result": "A planned validation fails without its final date. A pending verification fails without a date, verified quantity and report URL.",
+      "action": "Make outcomes depend on audit status and agree which fields remain mandatory while work is pending.",
+      "anchor": "cdop-fb-035-required-values-that-registries-do-not-publish-or-that-do-not-exist-yet",
+      "facts": {
+        "validation": [
+          "current_crediting_period_end_date",
+          "current_crediting_period_number",
+          "current_crediting_period_start_date",
+          "date_validation_expiration",
+          "date_validation_planned",
+          "date_validation_requested",
+          "validation_date",
+          "validation_id",
+          "validation_is_planned",
+          "validation_period_end_date",
+          "validation_period_start_date",
+          "validation_stages",
+          "validation_type"
+        ],
+        "verification": [
+          "verification_applied_standard",
+          "verification_claim_type",
+          "verification_credential_issuer_id",
+          "verification_date",
+          "verification_description",
+          "verification_id",
+          "verification_quantity_uom",
+          "verification_report_url",
+          "verification_reporting_period_end",
+          "verification_reporting_period_start",
+          "verified_quantity"
+        ],
+        "teamRequired": false
+      },
+      "tests": [
+        {
+          "pod": "Validation_Metadata",
+          "label": "Planned validation without final date",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/validation/0",
+              "required",
+              "must have required property 'validation_date'"
+            ]
+          ]
+        },
+        {
+          "pod": "Verification_Metadata",
+          "label": "Pending audit without final date, quantity or report",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/verification/0",
+              "required",
+              "must have required property 'verification_date'"
+            ],
+            [
+              "/project/verification/0",
+              "required",
+              "must have required property 'verification_report_url'"
+            ],
+            [
+              "/project/verification/0",
+              "required",
+              "must have required property 'verified_quantity'"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-036",
+      "status": "Open",
+      "title": "Contradictory validation statuses",
+      "result": "Planned flag, stages and status all remain. A final report can be marked issued while the current status is Not started.",
+      "action": "Choose one authoritative event status or enforce consistent combinations.",
+      "anchor": "cdop-fb-036-validation-status-modelled-three-ways",
+      "facts": {
+        "planned": {
+          "type": "boolean",
+          "description": "Indicate whether the valiation event is planned."
+        },
+        "stages": [
+          "Desk review",
+          "On-site audits and interviews",
+          "Public comment period",
+          "Resolution of findings",
+          "Final validation report issued"
+        ],
+        "statuses": [
+          "Desk review",
+          "On-site audits and interviews",
+          "Public comment period",
+          "Resolution of findings",
+          "Final validation report issued",
+          "Completed",
+          "Not started"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Validation_Metadata",
+          "label": "Final report issued but status Not started",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-037",
+      "status": "Resolved",
+      "title": "Duplicate fields across schemas",
+      "result": "The reviewed validation type, period, verification date and report now have consistent paths and IDs across their schemas. Only one validation type list remains. Event deductions and pool balances describe different facts.",
+      "anchor": "cdop-fb-037-round-2-restates-round-1-fields-under-new-ids-names-and-vocabularies",
+      "facts": {
+        "concepts": [
+          {
+            "path": "project.buffer_pool.buffer_pool_deposits",
+            "id": 177,
+            "pods": [
+              "Durability_Permanence",
+              "Full_List"
+            ]
+          },
+          {
+            "path": "project.validation.current_crediting_period_end_date",
+            "id": 262,
+            "pods": [
+              "Full_List",
+              "Validation_Metadata"
+            ]
+          },
+          {
+            "path": "project.validation.current_crediting_period_number",
+            "id": 263,
+            "pods": [
+              "Full_List",
+              "Validation_Metadata"
+            ]
+          },
+          {
+            "path": "project.validation.current_crediting_period_start_date",
+            "id": 264,
+            "pods": [
+              "Full_List",
+              "Validation_Metadata"
+            ]
+          },
+          {
+            "path": "project.validation.validation_type",
+            "id": 279,
+            "pods": [
+              "Full_List",
+              "Validation_Metadata"
+            ]
+          },
+          {
+            "path": "project.verification.verification_date",
+            "id": 298,
+            "pods": [
+              "Full_List",
+              "Verification_Metadata"
+            ]
+          },
+          {
+            "path": "project.verification.verification_report_url",
+            "id": 303,
+            "pods": [
+              "Full_List",
+              "Verification_Metadata"
+            ]
+          },
+          {
+            "path": "project.verification.verification_buffer_pool_deduction_quantity",
+            "id": 311,
+            "pods": [
+              "Full_List",
+              "Verification_Metadata"
+            ]
+          }
+        ],
+        "validationTypes": [
+          "Project validation, Program validation"
+        ]
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-038",
+      "status": "Partial",
+      "title": "Accreditation scopes for land use",
+      "result": "The optional VVB list includes broader forestry, wetland and engineered removal scopes. Specific REDD+, improved forest management, peatland restoration and biochar labels fail.",
+      "action": "Confirm which broader scopes cover these activities and whether programme-specific accreditation codes are needed.",
+      "anchor": "cdop-fb-038-the-sectoral-scope-list-is-the-cdm-list-no-scope-for-redd-ifm-wetlands-peat-or-biochar",
+      "facts": {
+        "scopes": [
+          "Energy industries (renewable - / non-renewable sources)",
+          "Energy distribution",
+          "Energy demand",
+          "Manufacturing industries",
+          "Chemical industries",
+          "Construction",
+          "Transport",
+          "Mining/Mineral production",
+          "Metal production",
+          "Fugitive emissions from fuels (solid, oil and gas)",
+          "Fugitive emissions from industrial gases (halocarbons and sulphur hexafluoride)",
+          "Solvents use",
+          "Waste handling and disposal",
+          "Forestry and other land use (forests, wetlands, and grasslands)",
+          "Agriculture",
+          "Energy Supply",
+          "Geological carbon storage",
+          "Other engineered removals",
+          "Oceans and marine resources"
+        ],
+        "required": false
+      },
+      "tests": [
+        {
+          "pod": "VVB",
+          "label": "REDD+",
+          "accepted": false,
+          "errors": [
+            [
+              "/vvb/sectoral_scopes/0",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        },
+        {
+          "pod": "VVB",
+          "label": "Improved forest management",
+          "accepted": false,
+          "errors": [
+            [
+              "/vvb/sectoral_scopes/0",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        },
+        {
+          "pod": "VVB",
+          "label": "Peatland restoration",
+          "accepted": false,
+          "errors": [
+            [
+              "/vvb/sectoral_scopes/0",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        },
+        {
+          "pod": "VVB",
+          "label": "Biochar",
+          "accepted": false,
+          "errors": [
+            [
+              "/vvb/sectoral_scopes/0",
+              "enum",
+              "must be equal to one of the allowed values"
+            ]
+          ]
+        },
+        {
+          "pod": "VVB",
+          "label": "Other engineered removals",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-039",
+      "status": "Open",
+      "title": "Verification credentials",
+      "result": "V3 requires an issuer even without a digital proof or signature. A missing issuer fails but an empty string passes. This reverses the November draft improvement.",
+      "action": "Require a meaningful issuer only when the relevant credential exists. Agree what to disclose when it is unknown.",
+      "anchor": "cdop-fb-039-a-decentralised-identifier-is-required-on-every-verification",
+      "facts": {
+        "issuer": {
+          "type": "string",
+          "description": "The decentralized identifier (DID) of the entity issuing the digital verification token."
+        },
+        "credentialRequirements": [
+          "verification_credential_issuer_id"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Verification_Metadata",
+          "label": "Omit all credential fields",
+          "accepted": false,
+          "errors": [
+            [
+              "/project/verification/0",
+              "required",
+              "must have required property 'verification_credential_issuer_id'"
+            ]
+          ]
+        },
+        {
+          "pod": "Verification_Metadata",
+          "label": "Use blank credential issuer",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-040",
+      "status": "Partial",
+      "title": "Verification quantities and periods",
+      "result": "V3 defines uncertainty as a percentage and groups quantities by event. Negative quantities, 101% uncertainty, reversed periods, duplicate IDs and carbon removal in MWh all pass.",
+      "action": "Agree bounds, unit and deduction rules, event uniqueness and date checks. Specify which controls run outside JSON Schema.",
+      "anchor": "cdop-fb-040-verified-quantity-unit-uncertainty-basis-and-period-are-ambiguous",
+      "facts": {
+        "units": [
+          "tCO2e (Metric tonnes of CO2 equivalent)",
+          "kgCO2e (Kilograms of CO2 equivalent)",
+          "MWh (Megawatt-hours)",
+          "m3_biogas (Cubic meters of biogas)",
+          "ha (Hectares)",
+          "kg_plastic (Kilograms of plastic recovered)"
+        ],
+        "deductions": [
+          {
+            "type": "number",
+            "description": "Volume deducted for this specific reporting period to account for leakage."
+          },
+          {
+            "type": "number",
+            "description": "Percentage deduction applied for this specific reporting period for uncertainty."
+          },
+          {
+            "type": "number",
+            "description": "Volume deducted for this specific reporting period and contributed to the buffer pool."
+          }
+        ],
+        "period": [
+          "verification_reporting_period_end",
+          "verification_reporting_period_start"
+        ],
+        "cumulative": []
+      },
+      "tests": [
+        {
+          "pod": "Verification_Metadata",
+          "label": "Negative quantity",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Verification_Metadata",
+          "label": "Uncertainty of 101 percent",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Verification_Metadata",
+          "label": "End before start",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Verification_Metadata",
+          "label": "Carbon removal in MWh",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Verification_Metadata",
+          "label": "Duplicate verification ID",
+          "accepted": true,
+          "errors": []
+        }
+      ]
+    },
+    {
+      "id": "CDOP-FB-041",
+      "status": "Partial",
+      "title": "Required fields and metadata",
+      "result": "The missing annotations and original status flag mismatch are fixed. In the Full List, 16 distinct fields still disagree with their requiredness annotations. For example, additionality.project_id is marked optional but required in JSON.",
+      "action": "Reconcile the 16 fields with the workbook and add a generator check for future releases.",
+      "anchor": "cdop-fb-041-round-2-drops-annotations-round-1-carries-and-one-cardinality-contradicts-required",
+      "facts": {
+        "missingAnnotations": [],
+        "currentFlags": [
+          [
+            "methodology_version.status.is_current",
+            "0..1",
+            true
+          ],
+          [
+            "project_methodology_history.status.is_current",
+            "0..1",
+            true
+          ],
+          [
+            "project_registry_history.status.is_current",
+            "0..1",
+            false
+          ],
+          [
+            "project.validation.status.is_current",
+            "0..1",
+            false
+          ],
+          [
+            "project.verification.status.is_current",
+            "0..1",
+            false
+          ]
+        ],
+        "contradictions": [
+          [
+            "project.costs_and_revenue.expected_initial_costs",
+            "1..1",
+            false
+          ],
+          [
+            "project.costs_and_revenue.expected_annual_costs",
+            "1..1",
+            false
+          ],
+          [
+            "project.costs_and_revenue.expected_annual_revenue",
+            "1..1",
+            false
+          ],
+          [
+            "project.funding.project_total_funding_required",
+            "0..1",
+            true
+          ],
+          [
+            "project.funding.project_total_funding_secured",
+            "0..1",
+            true
+          ],
+          [
+            "unit.expected_carbon_credit_price",
+            "1..1",
+            false
+          ],
+          [
+            "unit.accreditation.unit_level_accreditation",
+            "1..1",
+            false
+          ],
+          [
+            "agreement.agreement_type",
+            "0..1",
+            true
+          ],
+          [
+            "agreement.insurance.agreement_insurance_policy_exists",
+            "0..1",
+            true
+          ],
+          [
+            "agreement.funding_details.is_current",
+            "0..1",
+            true
+          ],
+          [
+            "additionality.project_id",
+            "0..1",
+            true
+          ],
+          [
+            "additionality.general_additionality_approaches_used_explanation",
+            "0..1",
+            true
+          ],
+          [
+            "methodology.details.methodology_name",
+            "1..1",
+            false
+          ],
+          [
+            "methodology.methodology_id",
+            "1..1",
+            false
+          ],
+          [
+            "methodology_version.status.is_current",
+            "0..1",
+            true
+          ],
+          [
+            "project_methodology_history.status.is_current",
+            "0..1",
+            true
+          ]
+        ],
+        "affectedPods": [
+          "Additionality",
+          "Full_List",
+          "Labels_Certifications",
+          "Methodology_Metadata",
+          "Project_Finance"
+        ],
+        "checkpointLabels": [
+          "Pass (Fully compliant with zero reserves)",
+          "Pass with reservations (Approved, but with Forward Action Requests / FARs)",
+          "Requires corrective action (On hold pending CAR resolution)",
+          "Fail (Non-compliant / verification rejected)",
+          "Pending review (Audit currently in progress)"
+        ]
+      },
+      "tests": []
+    },
+    {
+      "id": "CDOP-FB-042",
+      "status": "Partial",
+      "title": "Evidence for additionality",
+      "result": "An ID alone now fails. A regulatory claim without documentation and a financial benchmark without calculations both pass. A blank project ID passes too.",
+      "action": "Set evidence requirements for each approach, require a usable ID and agree who assesses the evidence.",
+      "anchor": "cdop-fb-042-additionality-validation-does-not-establish-assessment-completeness",
+      "facts": {
+        "required": [
+          "general_additionality_approaches_used",
+          "general_additionality_approaches_used_explanation",
+          "general_additionality_conclusion",
+          "project_id"
+        ],
+        "approaches": [
+          "Financial additionality",
+          "Common Practice",
+          "Barrier Analysis",
+          "Performance-based approach",
+          "Regulatory analysis"
+        ]
+      },
+      "tests": [
+        {
+          "pod": "Additionality",
+          "label": "Only project ID",
+          "accepted": false,
+          "errors": [
+            [
+              "/additionality",
+              "required",
+              "must have required property 'general_additionality_approaches_used'"
+            ],
+            [
+              "/additionality",
+              "required",
+              "must have required property 'general_additionality_approaches_used_explanation'"
+            ],
+            [
+              "/additionality",
+              "required",
+              "must have required property 'general_additionality_conclusion'"
+            ]
+          ]
+        },
+        {
+          "pod": "Additionality",
+          "label": "Empty project ID",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Additionality",
+          "label": "Regulatory claim without supporting documentation",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Additionality",
+          "label": "Financial benchmark without calculations",
+          "accepted": true,
+          "errors": []
+        },
+        {
+          "pod": "Additionality",
+          "label": "String in place of boolean",
+          "accepted": false,
+          "errors": [
+            [
+              "/additionality/financial_additionality_financial_benchmark_approach",
+              "type",
+              "must be boolean"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

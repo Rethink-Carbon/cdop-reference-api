@@ -21,3 +21,6 @@ apps/api/public/atlas/cad-trust/
 
 .playwright-cli/
 apps/docs/pages/guides/
+
+apps/api/public/atlas/feedback.html
+apps/api/public/atlas/feedback.json

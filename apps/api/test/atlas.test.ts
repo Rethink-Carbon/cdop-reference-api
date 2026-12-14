@@ -70,6 +70,32 @@ describe("atlas", () => {
     for (const file of files) expect((await app.request(`/atlas/${file}`)).status, file).toBe(200);
   });
 
+  it("serves the evidence and next steps for every v3 feedback item", async () => {
+    const app = appWith();
+    const page = await (await app.request("/atlas/feedback.html")).text();
+    expect(page).toContain("25 items still need work");
+    expect((await app.request("/atlas/feedback.js")).status).toBe(200);
+    const report = (await (await app.request("/atlas/feedback.json")).json()) as {
+      counts: Record<string, number>;
+      findings: { id: string; status: string; action?: string; tests: { accepted: boolean }[] }[];
+    };
+    expect(report.counts).toEqual({ Resolved: 17, Partial: 15, Open: 10 });
+    expect(report.findings).toHaveLength(42);
+    for (const [i, f] of report.findings.entries()) {
+      expect(f.id).toBe("CDOP-FB-" + String(i + 1).padStart(3, "0"));
+      expect(page).toContain(`class="${f.status}" id="${f.id}"`);
+      expect(Boolean(f.action)).toBe(f.status !== "Resolved");
+    }
+    expect(report.findings[34]?.tests.map((t) => t.accepted)).toEqual([false, false]);
+    expect(report.findings[39]?.tests.map((t) => t.accepted)).toEqual([
+      true,
+      true,
+      true,
+      true,
+      true,
+    ]);
+  });
+
   it("serves the real CAD Trust comparison and matching downloads without database access", async () => {
     const app = appWith();
     const root = await app.request("/atlas/");

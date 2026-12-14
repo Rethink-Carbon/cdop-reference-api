@@ -61,6 +61,8 @@ jobs:
         run: pnpm cad-trust:compare:check
       - name: CDOP v3 compatibility review and mapping match their pins
         run: pnpm cdop:v3:check
+      - name: Verify all 42 feedback assessments against CDOP v3
+        run: pnpm feedback:check
       - name: OpenAPI artefact is up to date
         run: pnpm openapi:check
       - name: Spectral lint
