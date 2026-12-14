@@ -2102,5 +2102,522 @@
         }
       ]
     }
-  ]
+  ],
+  "projectReview": {
+    "date": "2026-12-14",
+    "method": "Separate suggestions based on 12 public projects. Tests use controlled inputs against CDOP v3. Expectations are proposals for discussion. No original assessment has changed.",
+    "findings": [
+      {
+        "id": "CDOP-PF-001",
+        "title": "What should an issuance record tell us?",
+        "cases": [
+          "baudo",
+          "sihwa",
+          "bangkok",
+          "colorados",
+          "cooking",
+          "icraft"
+        ],
+        "related": [
+          "CDOP-FB-005",
+          "CDOP-FB-014",
+          "CDOP-FB-016",
+          "CDOP-FB-034"
+        ],
+        "observation": "Six of our project extracts passed the CDOP Issuances check with only the issue dates. We also tried an empty entry and an empty document. Both passed.",
+        "impact": "A reader cannot tell which batch was issued or how many credits it contained. A missing record and a confirmed issuance need to be distinguishable.",
+        "question": "When a publisher reports an issuance, should it include the batch ID, issue date, volume and a link to the verification? A project before its first issuance could omit the section.",
+        "tests": [
+          {
+            "label": "Batch ID, date and quantity",
+            "expected": "Accept",
+            "pod": "Issuances",
+            "input": {
+              "issuance": {
+                "issuance": [
+                  {
+                    "batch_identifier": "example-1",
+                    "date_of_issuance": "2024-01-01",
+                    "batch_issued_volume": 500
+                  }
+                ]
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "Issue date alone",
+            "expected": "Reject as incomplete",
+            "pod": "Issuances",
+            "input": {
+              "issuance": {
+                "issuance": [
+                  {
+                    "date_of_issuance": "2024-01-01"
+                  }
+                ]
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "An empty issuance entry",
+            "expected": "Reject as incomplete",
+            "pod": "Issuances",
+            "input": {
+              "issuance": {
+                "issuance": [
+                  {}
+                ]
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "An empty document",
+            "expected": "Reject as incomplete",
+            "pod": "Issuances",
+            "input": {},
+            "accepted": true,
+            "errors": []
+          }
+        ]
+      },
+      {
+        "id": "CDOP-PF-002",
+        "title": "Does the quantity match the serial range?",
+        "cases": [
+          "cooking",
+          "icraft"
+        ],
+        "related": [
+          "CDOP-FB-003",
+          "CDOP-FB-012",
+          "CDOP-FB-016",
+          "CDOP-FB-040"
+        ],
+        "observation": "Ethiopia’s cooking programme and Uzbekistan’s iCRAFT record 43 zero balances between them. In each one the end number is lower than the start. These could represent exhausted balances.",
+        "impact": "For consecutive credits numbered 10 to 20, there are 11 credits including both ends. CDOP also accepts a claim of 700. Counting an exhausted balance as a live block could misstate holdings.",
+        "question": "Should a live numeric block require the quantity to equal the last number minus the first plus one? How should a registry mark an exhausted balance?",
+        "tests": [
+          {
+            "label": "10 to 20 · 11 credits",
+            "expected": "Accept",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example",
+                "credit_block": [
+                  {
+                    "block_start": 10,
+                    "block_end": 20,
+                    "quantity": 11
+                  }
+                ]
+              },
+              "vintage": {
+                "vintage": "2022-01-01"
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "10 to 20 · 700 credits",
+            "expected": "Reject",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example",
+                "credit_block": [
+                  {
+                    "block_start": 10,
+                    "block_end": 20,
+                    "quantity": 700
+                  }
+                ]
+              },
+              "vintage": {
+                "vintage": "2022-01-01"
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "1 to 0 · zero credits",
+            "expected": "Reject as a live block",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example",
+                "credit_block": [
+                  {
+                    "block_start": 1,
+                    "block_end": 0,
+                    "quantity": 0
+                  }
+                ]
+              },
+              "vintage": {
+                "vintage": "2022-01-01"
+              }
+            },
+            "accepted": true,
+            "errors": []
+          }
+        ]
+      },
+      {
+        "id": "CDOP-PF-003",
+        "title": "What if the registry only gives a vintage year?",
+        "cases": [
+          "icraft",
+          "sihwa"
+        ],
+        "related": [
+          "CDOP-FB-005",
+          "CDOP-FB-016",
+          "CDOP-FB-040"
+        ],
+        "observation": "All 115 unit rows in our CAD Trust sample give a vintage year. CDOP requires a full date, including a month and day.",
+        "impact": "Two publishers could choose different dates for the same vintage. Neither date is supported by a year alone. The dates below are test inputs.",
+        "question": "Could CDOP accept a year, a full date or a period and preserve exactly how much the source tells us?",
+        "tests": [
+          {
+            "label": "2022",
+            "expected": "Accept as a year",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example"
+              },
+              "vintage": {
+                "vintage": "2022"
+              }
+            },
+            "accepted": false,
+            "errors": [
+              [
+                "/vintage/vintage",
+                "format",
+                "must match format \"date\""
+              ]
+            ]
+          },
+          {
+            "label": "2022-01-01",
+            "expected": "Accept if supplied",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example"
+              },
+              "vintage": {
+                "vintage": "2022-01-01"
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "2022-12-31",
+            "expected": "Accept if supplied",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example"
+              },
+              "vintage": {
+                "vintage": "2022-12-31"
+              }
+            },
+            "accepted": true,
+            "errors": []
+          }
+        ]
+      },
+      {
+        "id": "CDOP-PF-004",
+        "title": "How do we keep the letters in a serial range?",
+        "cases": [
+          "baudo",
+          "colorados"
+        ],
+        "related": [
+          "CDOP-FB-003",
+          "CDOP-FB-016"
+        ],
+        "observation": "We found 21 unit records with text at the start and end of the range. Cuenca Alto Baudo accounts for nine and Carbono 217 in Chile for twelve.",
+        "impact": "CDOP accepts a serial number as text but requires whole numbers for both ends of a block. Stripping the prefix can lose the registry or batch reference. The short codes below illustrate the difference.",
+        "question": "Can we preserve the original start and end identifiers alongside numeric positions where the registry defines them? A text label alone may not tell us how to count the credits.",
+        "tests": [
+          {
+            "label": "Serial number ABC-10",
+            "expected": "Accept",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example",
+                "reference": [
+                  {
+                    "serial_number": "ABC-10"
+                  }
+                ]
+              },
+              "vintage": {
+                "vintage": "2022-01-01"
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "10 to 20 · 11 credits",
+            "expected": "Accept",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example",
+                "credit_block": [
+                  {
+                    "block_start": 10,
+                    "block_end": 20,
+                    "quantity": 11
+                  }
+                ]
+              },
+              "vintage": {
+                "vintage": "2022-01-01"
+              }
+            },
+            "accepted": true,
+            "errors": []
+          },
+          {
+            "label": "ABC-10 to ABC-20",
+            "expected": "Preserve as text",
+            "pod": "Unit_Description",
+            "input": {
+              "unit": {
+                "registry_project_id": "example",
+                "owner_account_id": "example",
+                "credit_block": [
+                  {
+                    "block_start": "ABC-10",
+                    "block_end": "ABC-20",
+                    "quantity": 11
+                  }
+                ]
+              },
+              "vintage": {
+                "vintage": "2022-01-01"
+              }
+            },
+            "accepted": false,
+            "errors": [
+              [
+                "/unit/credit_block/0/block_end",
+                "type",
+                "must be integer"
+              ],
+              [
+                "/unit/credit_block/0/block_start",
+                "type",
+                "must be integer"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "examplesByFinding": {
+      "CDOP-FB-003": [
+        {
+          "key": "baudo",
+          "title": "Cuenca Alto Baudo",
+          "note": "The spelling of block_start is fixed. Preserving letters in a range is a separate question."
+        }
+      ],
+      "CDOP-FB-005": [
+        {
+          "key": "rice",
+          "title": "Climate-smart rice cultivation",
+          "note": "The project is listed and has a validation, but no issuance was linked."
+        },
+        {
+          "key": "lindero",
+          "title": "Lindero solar and battery plant",
+          "note": "The solar and storage project has a validation and no linked verification or units."
+        }
+      ],
+      "CDOP-FB-008": [
+        {
+          "key": "lindero",
+          "title": "Lindero solar and battery plant",
+          "note": "The registry uses a single industrial efficiency category for a plant with solar generation and storage."
+        }
+      ],
+      "CDOP-FB-010": [
+        {
+          "key": "colorados",
+          "title": "Loma Los Colorados",
+          "note": "Two registries use different IDs for the same title. The title alone cannot establish a match."
+        }
+      ],
+      "CDOP-FB-012": [
+        {
+          "key": "cooking",
+          "title": "Ethiopia Clean Cooking",
+          "note": "The source marks rows as Held even when the balance is zero."
+        },
+        {
+          "key": "icraft",
+          "title": "Uzbekistan iCRAFT",
+          "note": "The registry gives retransfer as the reason for holdings. That is different from a retirement."
+        }
+      ],
+      "CDOP-FB-013": [
+        {
+          "key": "pet",
+          "title": "Circular PET",
+          "note": "The source says Verified. No linked issuance supports the stronger label Verified and issuing."
+        },
+        {
+          "key": "bangkok",
+          "title": "Bangkok Electric Bus Programme",
+          "note": "The project is Listed and the units have a separate Article 6 authorisation label."
+        }
+      ],
+      "CDOP-FB-014": [
+        {
+          "key": "baudo",
+          "title": "Cuenca Alto Baudo",
+          "note": "Five issuances refer to one verification. The old status clash is resolved, but the link remains optional."
+        }
+      ],
+      "CDOP-FB-015": [
+        {
+          "key": "bangkok",
+          "title": "Bangkok Electric Bus Programme",
+          "note": "Both retirements have status dates in the source. CDOP unit status has no corresponding date."
+        }
+      ],
+      "CDOP-FB-016": [
+        {
+          "key": "baudo",
+          "title": "Cuenca Alto Baudo",
+          "note": "Nine unit rows span several vintages. Five record retirements."
+        },
+        {
+          "key": "sihwa",
+          "title": "Sihwa Tidal Power Plant",
+          "note": "Nineteen issuances need to stay linked to the right verification period."
+        }
+      ],
+      "CDOP-FB-017": [
+        {
+          "key": "sahbio",
+          "title": "SAHBIO CARBONO",
+          "note": "The point supplied for a Colombian project is east of Greenwich. A point also cannot identify a project boundary."
+        }
+      ],
+      "CDOP-FB-019": [
+        {
+          "key": "bangkok",
+          "title": "Bangkok Electric Bus Programme",
+          "note": "The public beneficiary names who the retirement was for. It cannot substitute for an owner account ID."
+        }
+      ],
+      "CDOP-FB-021": [
+        {
+          "key": "cooking",
+          "title": "Ethiopia Clean Cooking",
+          "note": "The registry says Carbon Assets Tracking System. The CDOP list says Carbon Assets Trading System."
+        },
+        {
+          "key": "sahbio",
+          "title": "SAHBIO CARBONO",
+          "note": "BioCarbon Standard fits the standard list but is not an exact registry label."
+        }
+      ],
+      "CDOP-FB-022": [
+        {
+          "key": "sahbio",
+          "title": "SAHBIO CARBONO",
+          "note": "The project cites two methodologies. Both links need to survive the exchange."
+        },
+        {
+          "key": "delta",
+          "title": "Delta Blue Carbon",
+          "note": "Verra names VM0033 and shows NA for its version."
+        }
+      ],
+      "CDOP-FB-023": [
+        {
+          "key": "delta",
+          "title": "Delta Blue Carbon",
+          "note": "The registry shows a cumulative buffer contribution. It does not explain the difference between project totals."
+        }
+      ],
+      "CDOP-FB-029": [
+        {
+          "key": "bangkok",
+          "title": "Bangkok Electric Bus Programme",
+          "note": "The Swiss authorisation label and international transfer references need to follow the units."
+        }
+      ],
+      "CDOP-FB-031": [
+        {
+          "key": "sihwa",
+          "title": "Sihwa Tidal Power Plant",
+          "note": "The source links each verification to its project. The standalone CDOP verification document has no project ID."
+        }
+      ],
+      "CDOP-FB-033": [
+        {
+          "key": "colorados",
+          "title": "Loma Los Colorados",
+          "note": "The records have overlapping periods. Neither proves that the project transferred registries."
+        }
+      ],
+      "CDOP-FB-034": [
+        {
+          "key": "sihwa",
+          "title": "Sihwa Tidal Power Plant",
+          "note": "The initial validation and renewal have separate event records. A receiver needs to preserve both."
+        }
+      ],
+      "CDOP-FB-035": [
+        {
+          "key": "rice",
+          "title": "Climate-smart rice cultivation",
+          "note": "The public record illustrates the stage before verification. It does not establish that an audit is pending."
+        }
+      ],
+      "CDOP-FB-040": [
+        {
+          "key": "kima",
+          "title": "KIMA fertiliser plant",
+          "note": "A period end does not establish a verified quantity. The source distinguishes N₂O from the reporting unit tCO₂e."
+        },
+        {
+          "key": "icraft",
+          "title": "Uzbekistan iCRAFT",
+          "note": "One verification spans two years. A vintage year cannot replace its start and end dates."
+        }
+      ]
+    }
+  }
 }

@@ -10,6 +10,15 @@ The outstanding items fall into two groups, [seven validation issues](https://cd
 
 [Read the plain-English examples for all 42 items](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html) · [Download the evidence](https://cdop.rethinkcarbon.co.uk/atlas/feedback.json) · [Published release](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0)
 
+### Four additional findings from public projects
+
+These [four proposals](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#projects) come from [12 project comparisons](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/projects.html). They have a separate numbering system and do not change the original 42 assessments or the 25 outstanding items.
+
+- [CDOP-PF-001 · Minimum information for an issuance](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#CDOP-PF-001) — six extracts passed with dates alone. Even an empty issuance entry passes.
+- [CDOP-PF-002 · Quantities and serial ranges](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#CDOP-PF-002) — 43 zero balances had reversed endpoints. How should depleted balances differ from live blocks?
+- [CDOP-PF-003 · Vintage precision](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#CDOP-PF-003) — all 115 unit records supply a year. A full date would require extra information.
+- [CDOP-PF-004 · Text in serial ranges](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#CDOP-PF-004) — 21 records use text endpoints. The numeric block fields cannot preserve them as supplied.
+
 ### Decisions for the working group
 
 1. **Pending audits and evidence (035, 039, 042).** Which outcomes and credentials must exist at each stage? A pending verification currently fails without its final report.
