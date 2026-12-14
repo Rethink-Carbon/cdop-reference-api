@@ -79,7 +79,7 @@ describe("atlas", () => {
     expect(page.headers.get("content-type")).toContain("text/html");
     expect(page.headers.get("content-security-policy")).toBe(atlasCsp(false));
     const html = await page.text();
-    expect(html).toContain("not a separately published registry record");
+    expect(html).toContain("The registry has not published this mapping");
     expect(html).toContain("Full List validation fails");
     expect(html).not.toContain("<script");
     expect(html).toContain("../review.html#mapping");
@@ -123,6 +123,49 @@ describe("atlas", () => {
         fullListValid: false,
       });
     }
+  });
+  it("links the six CAD Trust quantities to the Verra serials in dashboard order", async () => {
+    const app = appWith();
+    const url = "/atlas/cad-trust/verra-1582";
+    const html = await (await app.request(url + ".html")).text();
+    const {
+      registryTrace: trace,
+      observations,
+      fragment,
+    } = (await (await app.request(url + ".json")).json()) as {
+      registryTrace: {
+        url: string;
+        issuance: unknown;
+        retirements: { quantity: number; serial: string }[];
+        activeHoldings: { serial: string }[];
+        checks: unknown;
+      };
+      observations: { sample: { retirements: number[] } };
+      fragment: unknown;
+    };
+    expect(html).toContain('id="serials"');
+    expect(html).toContain(trace.url);
+    expect(trace.issuance).toMatchObject({
+      date: "2023-07-05",
+      quantity: 106967,
+      start: 691620083,
+      end: 691727049,
+    });
+    expect(trace.retirements.map((r) => r.quantity)).toEqual(observations.sample.retirements);
+    expect(trace.retirements).toHaveLength(6);
+    expect(trace.retirements[0]).toMatchObject({
+      date: "2025-08-07",
+      quantity: 2140,
+      start: 691692432,
+      end: 691694571,
+    });
+    expect(trace.activeHoldings).toHaveLength(4);
+    expect(trace.checks).toMatchObject({ activeCredits: 45338, coveredCredits: 106967 });
+    for (const row of [...trace.retirements, ...trace.activeHoldings]) {
+      expect(html).toContain(row.serial);
+      expect(row.serial).toMatch(/^15411-.*-1582-01012022-30062022-0$/);
+    }
+    expect(fragment).not.toHaveProperty("unit");
   });
   it("without a Mapbox token, is served from this origin only, like /docs", async () => {
     const app = appWith();

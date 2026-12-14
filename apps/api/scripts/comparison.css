@@ -404,3 +404,23 @@ footer {
     gap: 6px 11px;
   }
 }
+.serials td:nth-child(2) {
+  width: 18%;
+}
+.serials td:nth-child(3) {
+  width: auto;
+}
+#serials code {
+  user-select: all;
+}
+#serials details table {
+  margin-top: 16px;
+}
+@media (max-width: 760px) {
+  .serials td:nth-child(n) {
+    width: 100%;
+  }
+  .serials td:nth-child(n)::before {
+    content: none;
+  }
+}

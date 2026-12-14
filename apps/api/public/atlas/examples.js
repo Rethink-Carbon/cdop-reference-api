@@ -52,16 +52,16 @@ async function transfer() {
     );
   return [
     el("span", { class: "badge" }, "Rethink proposal 0.1.0 · hypothetical example"),
-    el("h1", {}, "A new registry. The same project."),
+    el("h1", {}, "Project IDs after a registry transfer"),
     paragraph(
-      "Follow one project as its registry and local reference change. The proposed global project ID stays with it, so other records can still identify the same project.",
+      "In this example, a project moves from Verra to a fictional registry. The new registry gives it a different local reference.",
       "intro",
     ),
     el(
       "div",
       { class: "notice" },
       paragraph(
-        "This is an illustration of identity handling, not a claim that these registries or standards permit this transfer. The destination registry is fictional.",
+        "We use this scenario to test project IDs. Whether a transfer is allowed depends on the rules of the registries and standards involved.",
       ),
     ),
     el(
@@ -86,7 +86,7 @@ async function transfer() {
     el(
       "section",
       { class: "card" },
-      el("h2", {}, "What changes, and what stays?"),
+      el("h2", {}, "Project history after the move"),
       paragraph(
         "The registry and its local project reference change. In this example the project name, lifecycle, hold status and existing history are preserved. Importers carry the assigned global ID forward rather than create a new one from the destination registry details.",
       ),
@@ -112,15 +112,15 @@ async function transfer() {
     el(
       "section",
       { class: "question" },
-      el("h2", {}, "For the group to agree"),
+      el("h2", {}, "Who assigns the global ID?"),
       paragraph(
-        "Who assigns the global ID, how imports preserve it, and how we recognise duplicate identities issued by different systems.",
+        "We also need a way to preserve the ID during imports and spot duplicate IDs for the same project.",
       ),
     ),
     el(
       "div",
       { class: "links" },
-      link("#additionality", "Next: Additionality example"),
+      link("#additionality", "Additionality example →"),
       link("/docs/guides/twg-proposal", "Proposal explanation"),
     ),
   ];
@@ -149,7 +149,7 @@ const GROUPS = [
   ],
   [
     "counterfactual_scenario_",
-    "What happens without the project?",
+    "Baseline scenario",
     "Alternative scenarios and the baseline used for comparison.",
   ],
   [
@@ -252,17 +252,17 @@ async function additionality() {
   });
   return [
     el("span", { class: "badge" }, "CDOP v3 Additionality · hypothetical example"),
-    el("h1", {}, "Would this happen without carbon finance?"),
+    el("h1", {}, "Would the project go ahead without carbon finance?"),
     paragraph(
-      "Explore the information supplied in the upstream worked example, organised by the question each test is trying to answer. The values below are taken directly from that example.",
+      "The published CDOP example shows how a project might make its case for additionality. We grouped the answers by test.",
       "intro",
     ),
     el(
       "div",
       { class: "notice" },
-      el("h2", {}, "Example claims, not an assessment"),
+      el("h2", {}, "How to read this example"),
       paragraph(
-        "This is synthetic data, including the financial figures and evidence references. Matching the schema does not establish that a project is additional or that its claims are supported.",
+        "The figures and evidence references are fictional. The schema checks the format of the answers. A reviewer would still need to check the evidence.",
       ),
     ),
     el(
@@ -271,7 +271,7 @@ async function additionality() {
       el(
         "section",
         { class: "card" },
-        el("h2", {}, "The example"),
+        el("h2", {}, "Project details"),
         facts([
           ["Project reference", values.project_id],
           ["Fields supplied", Object.keys(values).length],
@@ -281,7 +281,7 @@ async function additionality() {
       el(
         "section",
         { class: "card" },
-        el("h2", {}, "How it fits v3"),
+        el("h2", {}, "CDOP v3 requirements"),
         paragraph(
           "The example uses published CDOP v3. Project ID, approaches, an explanation and a conclusion are required. Demo project exports include a labelled, hypothetical assessment; their example-data links identify the added values. Raw exports (examples=0) retain missing assessment evidence.",
         ),
@@ -291,9 +291,9 @@ async function additionality() {
     el(
       "section",
       { class: "question" },
-      el("h2", {}, "Still to resolve"),
+      el("h2", {}, "Who checks the evidence?"),
       paragraph(
-        "The schema requires an explanation and conclusion, but cannot verify their supporting evidence. The group still needs to agree how assessment evidence is checked and recorded.",
+        "The working group still needs to decide who reviews the supporting evidence and where to record their findings.",
       ),
     ),
     jump,
