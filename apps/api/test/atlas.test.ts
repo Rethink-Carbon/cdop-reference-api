@@ -185,6 +185,8 @@ describe("atlas", () => {
       expect(html).toContain(row.retirementReason);
       expect(html).toContain(row.retirementReasonDetails);
     }
+    expect(html).toContain("Unit Retirement Beneficiary");
+    expect(html).toContain("CAD-Trust-Version-2.0-Technical-Report.pdf#page=38");
     expect(html).toContain('id="uk-reports"');
     expect(html).toContain("Project Name, Vintage, Serial Number, Verifier, Units, Unit Type");
     for (const code of ["wcc", "pc"])

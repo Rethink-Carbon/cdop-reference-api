@@ -146,7 +146,10 @@ export function renderSerials(trace, reports, esc, number) {
   <thead><tr><th scope="col">Credits and date</th><th scope="col">Beneficial owner</th><th scope="col">Retirement reason, details and serial range</th></tr></thead>
   <tbody>${retirements}</tbody></table>
   <p>For CO2 Advisor, Verra repeats the order reference in both the owner and reason details fields. We show it once per row. The <a href="verra-1582.json" download>JSON download</a> includes both fields in full.</p>
-  <p class="evidence">The six retirements and four active holdings cover the full issuance with no gaps or overlaps. The dashboard shows no shared retirement ID. <b>Which field in the CAD Trust API links each retirement to its Verra record?</b></p>
+  <p>The six retirements and four active holdings cover the full issuance with no gaps or overlaps. The dashboard shows no shared retirement ID.</p>
+  <div class="evidence"><b>What does CAD Trust store for the airport?</b>
+  <p>The <a href="https://climateactiondata.org/wp-content/uploads/2025/10/CAD-Trust-Version-2.0-Technical-Report.pdf#page=38">CAD Trust v2 data model</a> has separate fields for Unit Retirement Beneficiary, Unit Retirement Detail and Unit Status Reason. We need the API response to see which values came through for this project.</p>
+  <p>Could we check the 1,629-credit block together? Look for Sunshine Coast Airport, the accreditation scheme and the reason “Environmental Benefit”. Which ID links this block to the original issuance?</p></div>
   <details><summary>Serial numbers for the ${number(trace.checks.activeCredits)} active credits</summary>${holdings}</details>
   <p>To check the figures, open the <a href="${esc(trace.url)}">Verra Registry ↗</a>. In Issuances, Retirements or Holdings, filter by project ID 1582 and vintage 2022. Look for serials starting with <b>${issue.prefix}-</b>. The separate ${number(other.quantity)} credits for July to December start with <b>${other.prefix}-</b> and are excluded here.</p>
   <small>Registry records checked on ${date(trace.observedOn)}. Project totals above come from CAD Trust.</small></section>
