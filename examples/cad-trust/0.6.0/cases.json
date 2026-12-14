@@ -1,0 +1,126 @@
+[
+  {
+    "key": "delta",
+    "id": "2250",
+    "title": "Delta Blue Carbon",
+    "place": "Pakistan",
+    "activity": "Mangrove restoration",
+    "why": "Can we keep the project start, registration and crediting dates separate, and distinguish a buffer contribution from an active credit?",
+    "finding": "The crediting period began in 2015 and registration followed in 2021. Verra shows 4,802,658 issued, 1,108,851 active and 3,663,186 retired. That leaves 30,621 unexplained by those totals and zero cancellations. The separate 575,431 buffer contribution cannot explain the difference.",
+    "ask": "Which additional unit states explain the remaining 30,621? The project totals alone cannot establish their status."
+  },
+  {
+    "key": "baudo",
+    "id": "COLCX-14-0035",
+    "title": "Cuenca Alto Baudo",
+    "place": "Colombia",
+    "activity": "REDD+ forest conservation",
+    "why": "Can we keep the forecast, verified periods and actual retirements separate in a grouped forest project?",
+    "finding": "The forecast covers 2018 to 2028. The five issuances link to one verification. Five retired blocks total 1,701,353 units, but none names a beneficiary. The eight sustainable development goals describe targets, not measured impacts.",
+    "ask": "How should a receiver preserve the beneficiary gap and the original SDG claims without implying a measured result?"
+  },
+  {
+    "key": "bangkok",
+    "id": "5002",
+    "title": "Bangkok Electric Bus Programme",
+    "place": "Thailand",
+    "activity": "Electric transport · Article 6",
+    "why": "Can a buyer trace each retirement to its beneficiary and the national target it serves?",
+    "finding": "Two adjacent ranges of 919 and 997 units name Switzerland Federal Government / KliK Foundation. Both refer to Switzerland’s 2031–2035 national target. The host country is Thailand. The Swiss registry also supplies an international transfer reference and an authorisation label.",
+    "ask": "Where should CDOP carry the international transfer reference and the authorisation label so the link to each block survives?"
+  },
+  {
+    "key": "colorados",
+    "id": "217",
+    "title": "Loma Los Colorados",
+    "place": "Chile",
+    "activity": "Landfill gas",
+    "why": "Would a shared project name and a common methodology justify combining two registry histories?",
+    "finding": "Carbono 217 and CDM 822 share a title and refer to ACM0001. Their verification periods overlap from March 2021. We tested each record independently. Neither a registry transfer nor double counting can be established from those facts.",
+    "ask": "Is there an authoritative link between the two registry IDs, and which monitoring periods belong to each?",
+    "related": "colorados-cdm",
+    "context": "https://cdm.unfccc.int/Projects/DB/DNV-CUK1166695034.41/view?cp=1"
+  },
+  {
+    "key": "sahbio",
+    "id": "BCR-CO-491-14-001",
+    "title": "SAHBIO CARBONO",
+    "place": "Colombia",
+    "activity": "Savanna and wetland conservation",
+    "why": "Would a location check catch a plausible-looking coordinate in the wrong hemisphere?",
+    "finding": "The location says Colombia but the longitude is +70.13, east of Greenwich. We retained the supplied point as evidence and left the project boundary blank. The project also lists two validations and two methodologies.",
+    "ask": "Can the registry confirm the coordinates and provide a polygon? Changing the sign without evidence could locate the project incorrectly."
+  },
+  {
+    "key": "cooking",
+    "id": "P153425",
+    "title": "Ethiopia Clean Cooking",
+    "place": "Ethiopia",
+    "activity": "Household cooking",
+    "why": "Can we tell a zero balance from a transferable credit block?",
+    "finding": "The observer links four issuances to 48 unit rows. Of these, 28 have a zero count. We kept those rows for review and left them out of numeric credit blocks. The remaining 20 rows are marked Held.",
+    "ask": "Do zero rows record depleted balances, or should they be excluded when sharing current holdings?"
+  },
+  {
+    "key": "rice",
+    "id": "5001",
+    "title": "Climate-smart rice cultivation",
+    "place": "Ghana",
+    "activity": "Rice cultivation · Article 6",
+    "why": "Does a listed project with a validation need to provide verification or credit data yet?",
+    "finding": "The Swiss registry lists a Ghanaian project with a validation and two project types, Agriculture and Methane avoidance. No verification, issuance or unit rows were linked. We did not turn missing quantities into zeros.",
+    "ask": "What should a project be required to supply at listing, before its first verification?"
+  },
+  {
+    "key": "sihwa",
+    "id": "349",
+    "title": "Sihwa Tidal Power Plant",
+    "place": "South Korea",
+    "activity": "Tidal electricity",
+    "why": "Can a renewal be carried forward without overwriting the original crediting period?",
+    "finding": "The observer records an initial validation and a renewal. Two verification records cover consecutive seven-year periods and link to 19 issuances. The vintage year and the issue date describe different events.",
+    "ask": "How should a receiver associate every issuance with the correct period while retaining both validation events?",
+    "context": "https://cdm.unfccc.int/Projects/DB/DNV-CUK1143710269.08/view?cp=1"
+  },
+  {
+    "key": "kima",
+    "id": "8668",
+    "title": "KIMA fertiliser plant",
+    "place": "Egypt",
+    "activity": "Industrial nitrous oxide abatement",
+    "why": "Can we describe the gas being reduced separately from the carbon-equivalent reporting unit?",
+    "finding": "The source reports N2O as a project type and tCO2e as the unit of measure. It has a verification period ending in 2023 but no linked issuance. The end of a period does not establish a verified quantity.",
+    "ask": "Which evidence confirms the final verification outcome, and how should we express an unknown quantity?",
+    "context": "https://cdm.unfccc.int/Projects/DB/RWTUV1355208458.21/view"
+  },
+  {
+    "key": "lindero",
+    "id": "BCR-AR-131-1-005",
+    "title": "Lindero solar and battery plant",
+    "place": "Argentina",
+    "activity": "Industrial solar and storage",
+    "why": "Can the data describe a hybrid plant without losing the industrial use of its electricity?",
+    "finding": "The project title identifies solar generation and battery storage. The observer classifies the project as Energy Efficiency Industry. It records a validation but no verification. A single classification cannot describe all three aspects.",
+    "ask": "Which categories should describe the technology and the host industry, and which should remain in the description?"
+  },
+  {
+    "key": "pet",
+    "id": "214",
+    "title": "Circular PET",
+    "place": "Bangladesh",
+    "activity": "Plastics recycling",
+    "why": "Can we distinguish a waste programme’s project status from evidence that carbon credits have been issued?",
+    "finding": "Economía Circular reports Verified and tCO2e. We found no linked verification, issuance or unit record. CDOP offers Verified and issuing, which would make a stronger claim. We left that status unmapped.",
+    "ask": "What does Verified mean for this programme and what evidence establishes the asset and its unit of account?"
+  },
+  {
+    "key": "icraft",
+    "id": "P180432",
+    "title": "Uzbekistan iCRAFT",
+    "place": "Uzbekistan",
+    "activity": "Energy policy",
+    "why": "Can we trace a programme with a two-year monitoring period and separate annual unit vintages?",
+    "finding": "The earliest verification spans 2021 and 2022. Three verification records link to three issuances. The 25 unit rows include 15 zero balances. The non-zero rows give retransfer as the reason for their status.",
+    "ask": "Which date should identify the vintage when the source supplies only a year? We have not invented a day or month."
+  }
+]

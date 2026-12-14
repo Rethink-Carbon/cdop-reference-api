@@ -1,0 +1,836 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CAD Trust v2 and CDOP v3 | Rethink Carbon</title><link rel="icon" href="data:,">
+ <style>
+ *{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:#14372e;font:16px/1.55 system-ui,sans-serif}main,nav{max-width:1120px;margin:auto;padding:0 22px}header{background:#fff;border-bottom:1px solid #dbe4df}nav{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;padding-block:16px}nav a:first-child{margin-right:auto;font-size:21px;font-weight:800;letter-spacing:-1px;text-decoration:none;color:#142921}b{color:#e61134}a{color:#006649;text-underline-offset:4px;font-weight:600}main{padding-block:42px}h1,h2,h3{line-height:1.14;letter-spacing:-.035em;margin:.4em 0}h1{font-size:clamp(32px,5vw,54px);max-width:22em}h2{font-size:clamp(24px,3vw,32px)}h3{margin-top:1.2em}small{color:#18664e;font-weight:700}p{max-width:85ch;color:#34564b}section,.overview{margin:24px 0;padding:clamp(15px,3vw,31px);background:#fff;border:1px solid #d4e2da;border-radius:16px;scroll-margin-top:14px;overflow-wrap:anywhere}section:target{border-color:#087855}.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:20px;background:#103f33;color:white}.overview a{color:#fff;display:block}.overview span{font-size:15px;color:#d1e7db}.scroll{overflow:auto;margin:16px 0}table{width:100%;font-size:14px;border-collapse:collapse;text-align:left;min-width:500px}th{background:#e9f2ec;color:#174a3b}td,th{padding:10px 12px;border-bottom:1px solid #dee7e1;vertical-align:top;overflow-wrap:anywhere}td:first-child{font-weight:550}details{border-top:1px solid #dce6df;padding:12px 0}summary{cursor:pointer;color:#006649;font-weight:650}pre,code{display:block;background:#eef4ef;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;margin-bottom:20px}pre{max-height:500px;overflow:auto}footer{font-size:14px} @media print{details:not([open]),header{display:none}body{background:white}section{break-before:page}.overview,.overview a,.overview span{color:#14372e;background:white}table{min-width:0}}
+ </style></head><body id="top">
+ <header><nav><a href="https://cdop.rethinkcarbon.co.uk/">rethink<b>.</b></a><a href="projects.html">12 public projects</a><a href="#matches">Project search</a><a href="#wcc">Woodland</a><a href="#pc">Peatland</a><a href="#method">How we checked</a></nav></header>
+ <main><small>14 December 2026 · CAD Trust v2.0.2 field guide · CDOP v3.0.0</small>
+ <h1>Which records can we carry over to CDOP?</h1>
+ <p>We found two of our four dashboard projects on CAD Trust’s public v2 observer. We also tried two Scottish projects directly from the UK Land Carbon Registry. All four examples were missing information needed for a complete CDOP document.</p>
+ <div class="overview"><div><a href="#cats-p160339">Ghana · CATS P160339 ↓</a><span>The quantities agree. The retirement status needs checking.</span></div>
+ <div><a href="#cercarbono-67">Colombia · Cercarbono 67 ↓</a><span>The status differs and we could trace one issuance.</span></div>
+ <div><a href="#uk">UK registry trials ↓</a><span>How should we record pending units without implying verification?</span></div></div>
+ <section id="matches"><h2>Which dashboard projects did we find?</h2>
+ <p>We checked 8,824 unique project IDs across 7 registry labels. None of the dashboard UUIDs opened a v2 record. We matched local IDs and project names together and checked the registry context.</p>
+ <div class="scroll"><table><thead><tr><th scope="col">Dashboard project</th><th scope="col">v2 observer</th><th scope="col">Comparison</th></tr></thead><tbody><tr><td>CATS P160339</td><td>Ghana Cocoa Forest REDD+ Program</td><td>Matched by title and ID</td></tr><tr><td>Cercarbono 67</td><td>Proyecto REDD+ Zona Isana y Surubi</td><td>Matched by title, ID and link</td></tr><tr><td>Asia Carbon Institute 1</td><td>ID 1 belongs to a different CDM project</td><td>No v2 comparison</td></tr><tr><td>Verra 1582</td><td>ID 1582 belongs to a different CDM project</td><td>No v2 comparison</td></tr></tbody></table></div>
+ <p>The observer did not list ACI or Verra under those names. It does not establish what other nodes hold. The six Verra retirements remain <a href="https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/verra-1582.html#serials">separate registry evidence</a>.</p>
+ <details><summary>Project identifiers and excluded matches</summary><div class="scroll"><table><thead><tr><th scope="col">Project</th><th scope="col">Dashboard UUID</th><th scope="col">Matched v2 UUID</th></tr></thead><tbody><tr><td>Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources</td><td>466051c2-f798-43be-b764-daae030fb32c</td><td>—</td></tr><tr><td>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)</td><td>000fcf27-f95c-4c4b-9811-ae19361dcb07</td><td>—</td></tr><tr><td>Proyecto REDD+ Zona Isana y Surubi</td><td>94ee745e-1543-4ba5-88b5-76151ccf0440</td><td>3fd1dc68-da80-4ddc-acbc-928b80d5ae94</td></tr><tr><td>Ghana Cocoa Forest REDD+ Program</td><td>6fb04349-7f4e-424c-97ac-94dd56b6cf0a</td><td>c3037b12-6968-4912-9b71-7f658f23d72e</td></tr></tbody></table></div><pre>[
+  [
+    {
+      &quot;cadTrustProjectId&quot;: &quot;ddc9c765-37b3-483b-b39d-e9d75fde2acf&quot;,
+      &quot;projectId&quot;: &quot;1&quot;,
+      &quot;projectRegistryName&quot;: &quot;CDM UNFCCC&quot;,
+      &quot;projectName&quot;: &quot;Project for GHG emission reduction by thermal oxidation of HFC 23 in Gujarat, India.&quot;
+    }
+  ],
+  [
+    {
+      &quot;cadTrustProjectId&quot;: &quot;fb6fbd72-8e98-4e0b-b3d6-b6bb4567886e&quot;,
+      &quot;projectId&quot;: &quot;1582&quot;,
+      &quot;projectRegistryName&quot;: &quot;CDM UNFCCC&quot;,
+      &quot;projectName&quot;: &quot;Pontianak - GHG emission reduction through improved MSW management  LFG Capture, Flaring and Electricity Generation&quot;
+    }
+  ]
+]</pre></details> </section>
+ <section id="cats-p160339"><small>CAD Trust v2 · CATS P160339 · Ghana</small>
+ <h2>Ghana Cocoa Forest REDD+ Program</h2><p><a href="https://observer.climateactiondata.org/api/v2/project/c3037b12-6968-4912-9b71-7f658f23d72e">Open the v2 record</a> · <a href="https://data.climateactiondata.org/project?id=6fb04349-7f4e-424c-97ac-94dd56b6cf0a">Dashboard record</a></p>
+ <p>Two blocks add up to the 24,882 units shown as retired on the dashboard. In v2 both are marked <strong>Held</strong>, with retirement given as the reason. Until CATS confirms how to interpret this, we have left retirement status out of CDOP.</p>
+ <div class="scroll"><table><thead><tr><th scope="col">Serial ID</th><th scope="col">Vintage</th><th scope="col">Quantity</th><th scope="col">Status</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>000000002110</td><td>2019</td><td>5,560</td><td>Held</td><td>Retirement</td></tr><tr><td>000000002114</td><td>2021</td><td>19,322</td><td>Held</td><td>2020-2021,Retirement</td></tr><tr><td>000000002122</td><td>2019</td><td>0</td><td>Held</td><td>Forward</td></tr><tr><td>000000002126</td><td>2021</td><td>0</td><td>Held</td><td>2020-2021,Forward</td></tr><tr><td>000000000089</td><td>2019</td><td>0</td><td>Held</td><td>Issuance</td></tr><tr><td>000000000479</td><td>2021</td><td>0</td><td>Held</td><td>Issuance</td></tr></tbody></table></div>
+ <p>The other four rows have zero units and end one number before they start. We kept them in the evidence. These six rows cannot establish the dashboard’s full issued total of 5,702,785.</p>
+ <p>CDOP accepts “Registered” and the verification periods. Its list says “Carbon Assets Trading System”, while the v2 registry name says “Carbon Assets Tracking System”. The linked Forestry Commission record identifies an owner, so we did not assign it the developer role.</p>
+ <h3>Which dates came through?</h3>
+ <div class="scroll"><table><thead><tr><th scope="col">Verification period</th><th scope="col">Verifier</th><th scope="col">Issuance ID</th><th scope="col">Issued on</th></tr></thead><tbody><tr><td>2020-01-01 to 2021-12-31</td><td>SCS Global Services</td><td>ISS00011</td><td>2024-04-23</td></tr><tr><td>2019-06-11 to 2019-12-31</td><td>SCS Global Services</td><td>ISS00003</td><td>2022-10-17</td></tr></tbody></table></div>
+ <p>The verification periods and issuance dates fit CDOP. None of these dates tells us when the verification report was published. CAD Trust’s field guide marks the location ID as required on issuance, but the observer returned it empty.</p>
+ <details><summary>CAD Trust field checks</summary><p>We checked populated rows against v2.0.2 field definitions and the observer’s allowed values. A blank foreign key in a UK example means the related CAD Trust record has yet to be created.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Source or proposed value</th><th scope="col">Result</th></tr></thead><tbody><tr><td>project[0].projectRegistryName</td><td>Carbon Assets Tracking System (CATS)</td><td>Fits</td></tr><tr><td>project[0].projectId</td><td>P160339</td><td>Fits</td></tr><tr><td>project[0].projectName</td><td>Ghana Cocoa Forest REDD+ Program</td><td>Fits</td></tr><tr><td>project[0].projectLink</td><td>https://catsweb.worldbank.org/</td><td>Fits</td></tr><tr><td>project[0].projectSector</td><td>Agriculture</td><td>Fits</td></tr><tr><td>project[0].projectType</td><td>Any combination of the above</td><td>Fits</td></tr><tr><td>project[0].projectStatus</td><td>Registered</td><td>Fits</td></tr><tr><td>project[0].projectStatusDate</td><td>2019-06-11</td><td>Fits</td></tr><tr><td>project[0].projectUnitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>location[0].locationCountry</td><td>Ghana</td><td>Fits</td></tr><tr><td>location[0].cadTrustProjectId</td><td>c3037b12-6968-4912-9b71-7f658f23d72e</td><td>Fits</td></tr><tr><td>verification[0].verificationId</td><td>VER00010</td><td>Fits</td></tr><tr><td>verification[0].verificationStartDate</td><td>2020-01-01</td><td>Fits</td></tr><tr><td>verification[0].verificationEndDate</td><td>2021-12-31</td><td>Fits</td></tr><tr><td>verification[0].verificationBody</td><td>SCS Global Services</td><td>Fits</td></tr><tr><td>verification[0].cadTrustProjectId</td><td>c3037b12-6968-4912-9b71-7f658f23d72e</td><td>Fits</td></tr><tr><td>verification[1].verificationId</td><td>VER00003</td><td>Fits</td></tr><tr><td>verification[1].verificationStartDate</td><td>2019-06-11</td><td>Fits</td></tr><tr><td>verification[1].verificationEndDate</td><td>2019-12-31</td><td>Fits</td></tr><tr><td>verification[1].verificationBody</td><td>SCS Global Services</td><td>Fits</td></tr><tr><td>verification[1].cadTrustProjectId</td><td>c3037b12-6968-4912-9b71-7f658f23d72e</td><td>Fits</td></tr><tr><td>issuance[0].issuanceId</td><td>ISS00011</td><td>Fits</td></tr><tr><td>issuance[0].issuanceDate</td><td>2024-04-23</td><td>Fits</td></tr><tr><td>issuance[0].cadTrustVerificationId</td><td>146ea701-7804-413b-82b9-f95ca0c4c794</td><td>Fits</td></tr><tr><td>issuance[0].cadTrustProjectMethodologyId</td><td>df9e9b56-c06b-44b2-8f6e-ff6292dc7e72</td><td>Fits</td></tr><tr><td>issuance[0].cadTrustLocationId</td><td>—</td><td>Missing</td></tr><tr><td>issuance[1].issuanceId</td><td>ISS00003</td><td>Fits</td></tr><tr><td>issuance[1].issuanceDate</td><td>2022-10-17</td><td>Fits</td></tr><tr><td>issuance[1].cadTrustVerificationId</td><td>277b3523-3fe1-4d3c-adf0-815f8f6a302e</td><td>Fits</td></tr><tr><td>issuance[1].cadTrustProjectMethodologyId</td><td>df9e9b56-c06b-44b2-8f6e-ff6292dc7e72</td><td>Fits</td></tr><tr><td>issuance[1].cadTrustLocationId</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitSerialId</td><td>000000002110</td><td>Fits</td></tr><tr><td>unit[0].unitStartBlock</td><td>46586</td><td>Fits</td></tr><tr><td>unit[0].unitEndBlock</td><td>52145</td><td>Fits</td></tr><tr><td>unit[0].unitType</td><td>Not Determined</td><td>Fits</td></tr><tr><td>unit[0].unitVintageYear</td><td>2019</td><td>Fits</td></tr><tr><td>unit[0].unitStatus</td><td>Held</td><td>Fits</td></tr><tr><td>unit[0].unitStatusReason</td><td>Retirement</td><td>Fits</td></tr><tr><td>unit[0].unitStatusDate</td><td>2026-11-28</td><td>Fits</td></tr><tr><td>unit[0].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[0].cadTrustIssuanceId</td><td>7983f5f1-86e1-4eef-935a-9b666ecd5a5a</td><td>Fits</td></tr><tr><td>unit[1].unitSerialId</td><td>000000002114</td><td>Fits</td></tr><tr><td>unit[1].unitStartBlock</td><td>3359840</td><td>Fits</td></tr><tr><td>unit[1].unitEndBlock</td><td>3379161</td><td>Fits</td></tr><tr><td>unit[1].unitType</td><td>Not Determined</td><td>Fits</td></tr><tr><td>unit[1].unitVintageYear</td><td>2021</td><td>Fits</td></tr><tr><td>unit[1].unitStatus</td><td>Held</td><td>Fits</td></tr><tr><td>unit[1].unitStatusReason</td><td>2020-2021,Retirement</td><td>Fits</td></tr><tr><td>unit[1].unitStatusDate</td><td>2026-11-28</td><td>Fits</td></tr><tr><td>unit[1].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[1].cadTrustIssuanceId</td><td>63ef22ea-de58-4748-8c32-0c780330412d</td><td>Fits</td></tr><tr><td>unit[2].unitSerialId</td><td>000000002122</td><td>Fits</td></tr><tr><td>unit[2].unitStartBlock</td><td>46586</td><td>Fits</td></tr><tr><td>unit[2].unitEndBlock</td><td>46585</td><td>Fits</td></tr><tr><td>unit[2].unitType</td><td>Not Determined</td><td>Fits</td></tr><tr><td>unit[2].unitVintageYear</td><td>2019</td><td>Fits</td></tr><tr><td>unit[2].unitStatus</td><td>Held</td><td>Fits</td></tr><tr><td>unit[2].unitStatusReason</td><td>Forward</td><td>Fits</td></tr><tr><td>unit[2].unitStatusDate</td><td>2026-11-28</td><td>Fits</td></tr><tr><td>unit[2].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[2].cadTrustIssuanceId</td><td>7983f5f1-86e1-4eef-935a-9b666ecd5a5a</td><td>Fits</td></tr><tr><td>unit[3].unitSerialId</td><td>000000002126</td><td>Fits</td></tr><tr><td>unit[3].unitStartBlock</td><td>3359840</td><td>Fits</td></tr><tr><td>unit[3].unitEndBlock</td><td>3359839</td><td>Fits</td></tr><tr><td>unit[3].unitType</td><td>Not Determined</td><td>Fits</td></tr><tr><td>unit[3].unitVintageYear</td><td>2021</td><td>Fits</td></tr><tr><td>unit[3].unitStatus</td><td>Held</td><td>Fits</td></tr><tr><td>unit[3].unitStatusReason</td><td>2020-2021,Forward</td><td>Fits</td></tr><tr><td>unit[3].unitStatusDate</td><td>2026-11-28</td><td>Fits</td></tr><tr><td>unit[3].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[3].cadTrustIssuanceId</td><td>63ef22ea-de58-4748-8c32-0c780330412d</td><td>Fits</td></tr><tr><td>unit[4].unitSerialId</td><td>000000000089</td><td>Fits</td></tr><tr><td>unit[4].unitStartBlock</td><td>1</td><td>Fits</td></tr><tr><td>unit[4].unitEndBlock</td><td>0</td><td>Fits</td></tr><tr><td>unit[4].unitType</td><td>Not Determined</td><td>Fits</td></tr><tr><td>unit[4].unitVintageYear</td><td>2019</td><td>Fits</td></tr><tr><td>unit[4].unitStatus</td><td>Held</td><td>Fits</td></tr><tr><td>unit[4].unitStatusReason</td><td>Issuance</td><td>Fits</td></tr><tr><td>unit[4].unitStatusDate</td><td>2026-11-27</td><td>Fits</td></tr><tr><td>unit[4].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[4].cadTrustIssuanceId</td><td>7983f5f1-86e1-4eef-935a-9b666ecd5a5a</td><td>Fits</td></tr><tr><td>unit[5].unitSerialId</td><td>000000000479</td><td>Fits</td></tr><tr><td>unit[5].unitStartBlock</td><td>1</td><td>Fits</td></tr><tr><td>unit[5].unitEndBlock</td><td>0</td><td>Fits</td></tr><tr><td>unit[5].unitType</td><td>Not Determined</td><td>Fits</td></tr><tr><td>unit[5].unitVintageYear</td><td>2021</td><td>Fits</td></tr><tr><td>unit[5].unitStatus</td><td>Held</td><td>Fits</td></tr><tr><td>unit[5].unitStatusReason</td><td>Issuance</td><td>Fits</td></tr><tr><td>unit[5].unitStatusDate</td><td>2026-11-27</td><td>Fits</td></tr><tr><td>unit[5].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[5].cadTrustIssuanceId</td><td>63ef22ea-de58-4748-8c32-0c780330412d</td><td>Fits</td></tr><tr><td>methodology[0].methodologyCode</td><td>01-FCPF</td><td>Fits</td></tr><tr><td>methodology[0].methodologyName</td><td>FCPF Carbon Fund Methodological Framework</td><td>Fits</td></tr></tbody></table></div></details><details><summary>CDOP field checks</summary><p>Included values passed their individual checks. We held back values where the meaning is uncertain. Rejected values failed the target field’s own rules.</p><div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Value</th><th scope="col">CDOP field</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>projectName</td><td>Ghana Cocoa Forest REDD+ Program</td><td>project.project_name</td><td>Included</td><td></td></tr><tr><td>projectId</td><td>P160339</td><td>project_registry_history.registrations.0.registry_project_id</td><td>Included</td><td>The ID stays with its registry. We have no confirmed global CDOP ID.</td></tr><tr><td>projectRegistryName</td><td>Carbon Assets Tracking System (CATS)</td><td>project_registry_history.registrations.0.registry_name</td><td>Rejected</td><td></td></tr><tr><td>projectLink</td><td>https://catsweb.worldbank.org/</td><td>project_registry_history.registrations.0.registry_project_link</td><td>Held back</td><td>The CATS address opens the registry homepage.</td></tr><tr><td>projectStatus</td><td>Registered</td><td>project.status.0.project_status</td><td>Included</td><td>Keep the original wording. The status date is separate from registration.</td></tr><tr><td>verificationStartDate</td><td>2020-01-01</td><td>project.verification.0.verification_reporting_period_start</td><td>Included</td><td></td></tr><tr><td>verificationEndDate</td><td>2021-12-31</td><td>project.verification.0.verification_reporting_period_end</td><td>Included</td><td></td></tr><tr><td>cadTrustVerificationId</td><td>146ea701-7804-413b-82b9-f95ca0c4c794</td><td>project.verification.0.verification_id</td><td>Held back</td><td>Confirm global identity before use.</td></tr><tr><td>verificationStartDate</td><td>2019-06-11</td><td>project.verification.1.verification_reporting_period_start</td><td>Included</td><td></td></tr><tr><td>verificationEndDate</td><td>2019-12-31</td><td>project.verification.1.verification_reporting_period_end</td><td>Included</td><td></td></tr><tr><td>cadTrustVerificationId</td><td>277b3523-3fe1-4d3c-adf0-815f8f6a302e</td><td>project.verification.1.verification_id</td><td>Held back</td><td>Confirm global identity before use.</td></tr><tr><td>issuanceDate</td><td>2024-04-23</td><td>issuance.issuance.0.date_of_issuance</td><td>Included</td><td></td></tr><tr><td>issuanceDate</td><td>2022-10-17</td><td>issuance.issuance.1.date_of_issuance</td><td>Included</td><td></td></tr><tr><td>methodologyCode</td><td>01-FCPF</td><td>methodology.details.methodology_code</td><td>Included</td><td></td></tr><tr><td>methodologyName</td><td>FCPF Carbon Fund Methodological Framework</td><td>methodology.details.methodology_name</td><td>Rejected</td><td></td></tr><tr><td>projectSector[0]</td><td>Agriculture</td><td>project.mitigation.0.project_sector</td><td>Rejected</td><td></td></tr><tr><td>projectType[0]</td><td>Any combination of the above</td><td>project.mitigation.0.project_type</td><td>Included</td><td></td></tr><tr><td>projectId</td><td>P160339</td><td>unit.registry_project_id</td><td>Included</td><td></td></tr><tr><td>unitSerialId</td><td>000000002110</td><td>unit.reference.0.serial_number</td><td>Included</td><td></td></tr><tr><td>unit[0]</td><td>46586</td><td>unit.credit_block.0.block_start</td><td>Included</td><td></td></tr><tr><td>unit[0]</td><td>52145</td><td>unit.credit_block.0.block_end</td><td>Included</td><td></td></tr><tr><td>unit[0]</td><td>5560</td><td>unit.credit_block.0.quantity</td><td>Included</td><td></td></tr><tr><td>unitStatus</td><td>Held</td><td>unit.status.0.status</td><td>Rejected</td><td>Do not infer retirement from the reason.</td></tr><tr><td>unitSerialId</td><td>000000002114</td><td>unit.reference.1.serial_number</td><td>Included</td><td></td></tr><tr><td>unit[1]</td><td>3359840</td><td>unit.credit_block.1.block_start</td><td>Included</td><td></td></tr><tr><td>unit[1]</td><td>3379161</td><td>unit.credit_block.1.block_end</td><td>Included</td><td></td></tr><tr><td>unit[1]</td><td>19322</td><td>unit.credit_block.1.quantity</td><td>Included</td><td></td></tr><tr><td>unitStatus</td><td>Held</td><td>unit.status.1.status</td><td>Rejected</td><td>Do not infer retirement from the reason.</td></tr><tr><td>unitSerialId</td><td>000000002122</td><td>unit.reference.2.serial_number</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[2]</td><td>46586</td><td>unit.credit_block.2.block_start</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[2]</td><td>46585</td><td>unit.credit_block.2.block_end</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[2]</td><td>0</td><td>unit.credit_block.2.quantity</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unitStatus</td><td>Held</td><td>unit.status.2.status</td><td>Rejected</td><td>Do not infer retirement from the reason.</td></tr><tr><td>unitSerialId</td><td>000000002126</td><td>unit.reference.3.serial_number</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[3]</td><td>3359840</td><td>unit.credit_block.3.block_start</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[3]</td><td>3359839</td><td>unit.credit_block.3.block_end</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[3]</td><td>0</td><td>unit.credit_block.3.quantity</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unitStatus</td><td>Held</td><td>unit.status.3.status</td><td>Rejected</td><td>Do not infer retirement from the reason.</td></tr><tr><td>unitSerialId</td><td>000000000089</td><td>unit.reference.4.serial_number</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[4]</td><td>1</td><td>unit.credit_block.4.block_start</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[4]</td><td>0</td><td>unit.credit_block.4.block_end</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[4]</td><td>0</td><td>unit.credit_block.4.quantity</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unitStatus</td><td>Held</td><td>unit.status.4.status</td><td>Rejected</td><td>Do not infer retirement from the reason.</td></tr><tr><td>unitSerialId</td><td>000000000479</td><td>unit.reference.5.serial_number</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[5]</td><td>1</td><td>unit.credit_block.5.block_start</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[5]</td><td>0</td><td>unit.credit_block.5.block_end</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unit[5]</td><td>0</td><td>unit.credit_block.5.quantity</td><td>Held back</td><td>Zero count and reversed range. Kept in evidence only.</td></tr><tr><td>unitStatus</td><td>Held</td><td>unit.status.5.status</td><td>Rejected</td><td>Do not infer retirement from the reason.</td></tr><tr><td>locationCountry</td><td>Ghana</td><td>project.location.0.country_name</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>GHA</td><td>project.location.0.country_code</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>Western Africa</td><td>project.location.0.geographical_region_name</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>011</td><td>project.location.0.geographical_region_code</td><td>Included</td><td></td></tr></tbody></table></div></details><details><summary>Why the CDOP document is incomplete</summary><p>Each row below is a validation message for our partial document. Several messages can stem from one missing record.</p><div class="scroll"><table><thead><tr><th scope="col">Location</th><th scope="col">Validation message</th></tr></thead><tbody><tr><td>Document</td><td>must have required property 'additionality'</td></tr><tr><td>Document</td><td>must have required property 'agreement'</td></tr><tr><td>Document</td><td>must have required property 'cobenefits'</td></tr><tr><td>Document</td><td>must have required property 'crediting_program'</td></tr><tr><td>Document</td><td>must have required property 'estimations'</td></tr><tr><td>Document</td><td>must have required property 'geolocation_file'</td></tr><tr><td>Document</td><td>must have required property 'methodology_version'</td></tr><tr><td>Document</td><td>must have required property 'project_methodology_history'</td></tr><tr><td>Document</td><td>must have required property 'project_stakeholder'</td></tr><tr><td>Document</td><td>must have required property 'registry'</td></tr><tr><td>Document</td><td>must have required property 'vintage'</td></tr><tr><td>Document</td><td>must have required property 'vvb'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_attestation'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_documentation'</td></tr><tr><td>/project</td><td>must have required property 'declaring_entity_name'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_attestation'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_documentation'</td></tr><tr><td>/project</td><td>must have required property 'project_description'</td></tr><tr><td>/project</td><td>must have required property 'project_governance_structure'</td></tr><tr><td>/project/location/0</td><td>must have required property 'country_subdivision_code'</td></tr><tr><td>/project/location/0</td><td>must have required property 'country_subdivision_name'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_applied_standard'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_claim_type'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_credential_issuer_id'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_date'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_description'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_id'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_quantity_uom'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_report_url'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verified_quantity'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_applied_standard'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_claim_type'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_credential_issuer_id'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_date'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_description'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_id'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_quantity_uom'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verification_report_url'</td></tr><tr><td>/project/verification/1</td><td>must have required property 'verified_quantity'</td></tr><tr><td>/unit</td><td>must have required property 'owner_account_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'crediting_program_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'is_current'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registration_date'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registry_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registry_name'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registry_project_link'</td></tr><tr><td>/methodology/details</td><td>must have required property 'crediting_program'</td></tr></tbody></table></div></details><details><summary>Original evidence and proposed mappings</summary><h3>Observer records for this project</h3><pre>{
+  &quot;project&quot;: [
+    {
+      &quot;projectSector&quot;: [
+        &quot;Agriculture&quot;
+      ],
+      &quot;projectType&quot;: [
+        &quot;Any combination of the above&quot;
+      ],
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;projectRegistryName&quot;: &quot;Carbon Assets Tracking System (CATS)&quot;,
+      &quot;projectId&quot;: &quot;P160339&quot;,
+      &quot;projectCreditingProgram&quot;: null,
+      &quot;projectName&quot;: &quot;Ghana Cocoa Forest REDD+ Program&quot;,
+      &quot;projectLink&quot;: &quot;https://catsweb.worldbank.org/&quot;,
+      &quot;projectDescription&quot;: null,
+      &quot;projectSubtype&quot;: null,
+      &quot;projectStatus&quot;: &quot;Registered&quot;,
+      &quot;projectStatusDate&quot;: &quot;2019-06-11&quot;,
+      &quot;projectUnitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;cadTrustReferenceProjectId&quot;: null,
+      &quot;cadTrustProgramId&quot;: null,
+      &quot;cadTrustValidationIds&quot;: [],
+      &quot;cadTrustVerificationIds&quot;: [
+        &quot;146ea701-7804-413b-82b9-f95ca0c4c794&quot;,
+        &quot;277b3523-3fe1-4d3c-adf0-815f8f6a302e&quot;
+      ],
+      &quot;createdAt&quot;: &quot;2026-12-01T17:37:36.064Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:37:36.064Z&quot;
+    }
+  ],
+  &quot;project-methodology&quot;: [
+    {
+      &quot;cadTrustProjectMethodologyId&quot;: &quot;df9e9b56-c06b-44b2-8f6e-ff6292dc7e72&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;cadTrustMethodologyId&quot;: &quot;77ab27f0-532c-490b-9b00-881c5a119961&quot;,
+      &quot;projectMethodologyDate&quot;: null,
+      &quot;projectMethodologyDescription&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:37:35.276Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:37:35.276Z&quot;
+    }
+  ],
+  &quot;verification&quot;: [
+    {
+      &quot;cadTrustVerificationId&quot;: &quot;146ea701-7804-413b-82b9-f95ca0c4c794&quot;,
+      &quot;verificationId&quot;: &quot;VER00010&quot;,
+      &quot;verificationStartDate&quot;: &quot;2020-01-01&quot;,
+      &quot;verificationEndDate&quot;: &quot;2021-12-31&quot;,
+      &quot;verificationBody&quot;: &quot;SCS Global Services&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;cadTrustValidationId&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:58:48.085Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:58:48.085Z&quot;
+    },
+    {
+      &quot;cadTrustVerificationId&quot;: &quot;277b3523-3fe1-4d3c-adf0-815f8f6a302e&quot;,
+      &quot;verificationId&quot;: &quot;VER00003&quot;,
+      &quot;verificationStartDate&quot;: &quot;2019-06-11&quot;,
+      &quot;verificationEndDate&quot;: &quot;2019-12-31&quot;,
+      &quot;verificationBody&quot;: &quot;SCS Global Services&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;cadTrustValidationId&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:59:23.159Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:59:23.159Z&quot;
+    }
+  ],
+  &quot;location&quot;: [
+    {
+      &quot;cadTrustLocationId&quot;: &quot;1df75f8c-d3c6-4080-bcef-ccc7bfc49c90&quot;,
+      &quot;locationCountry&quot;: &quot;Ghana&quot;,
+      &quot;locationRegion&quot;: null,
+      &quot;locationGis&quot;: null,
+      &quot;locationMapType&quot;: null,
+      &quot;locationMapFileLink&quot;: null,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdByOrgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:37:36.067Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:37:36.067Z&quot;
+    }
+  ],
+  &quot;stakeholder-projects&quot;: [
+    {
+      &quot;cadTrustStakeholderProjectId&quot;: &quot;093b9f97-a1fc-4e96-9efd-d2eed6195954&quot;,
+      &quot;cadTrustStakeholderId&quot;: &quot;9f532d80-7283-45a8-8ca8-cf8aae87e7ba&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdByOrgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:37:35.224Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:37:35.224Z&quot;
+    }
+  ],
+  &quot;stakeholder&quot;: [
+    {
+      &quot;cadTrustStakeholderId&quot;: &quot;9f532d80-7283-45a8-8ca8-cf8aae87e7ba&quot;,
+      &quot;stakeholderName&quot;: &quot;Forestry Commission &quot;,
+      &quot;stakeholderType&quot;: &quot;Owner&quot;,
+      &quot;stakeholderLink&quot;: null,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:37:35.969Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:37:35.969Z&quot;
+    }
+  ],
+  &quot;validation&quot;: [],
+  &quot;methodology&quot;: [
+    {
+      &quot;cadTrustMethodologyId&quot;: &quot;77ab27f0-532c-490b-9b00-881c5a119961&quot;,
+      &quot;methodologyCode&quot;: &quot;01-FCPF&quot;,
+      &quot;methodologyName&quot;: &quot;FCPF Carbon Fund Methodological Framework&quot;,
+      &quot;methodologyVersion&quot;: null,
+      &quot;methodologyDate&quot;: null,
+      &quot;methodologyLink&quot;: null,
+      &quot;methodologyType&quot;: null,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:37:02.560Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:37:02.560Z&quot;
+    }
+  ],
+  &quot;issuance&quot;: [
+    {
+      &quot;cadTrustIssuanceId&quot;: &quot;63ef22ea-de58-4748-8c32-0c780330412d&quot;,
+      &quot;issuanceId&quot;: &quot;ISS00011&quot;,
+      &quot;issuanceDate&quot;: &quot;2024-04-23&quot;,
+      &quot;cadTrustVerificationId&quot;: &quot;146ea701-7804-413b-82b9-f95ca0c4c794&quot;,
+      &quot;cadTrustProjectMethodologyId&quot;: &quot;df9e9b56-c06b-44b2-8f6e-ff6292dc7e72&quot;,
+      &quot;cadTrustLocationId&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:58:48.137Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:58:48.137Z&quot;
+    },
+    {
+      &quot;cadTrustIssuanceId&quot;: &quot;7983f5f1-86e1-4eef-935a-9b666ecd5a5a&quot;,
+      &quot;issuanceId&quot;: &quot;ISS00003&quot;,
+      &quot;issuanceDate&quot;: &quot;2022-10-17&quot;,
+      &quot;cadTrustVerificationId&quot;: &quot;277b3523-3fe1-4d3c-adf0-815f8f6a302e&quot;,
+      &quot;cadTrustProjectMethodologyId&quot;: &quot;df9e9b56-c06b-44b2-8f6e-ff6292dc7e72&quot;,
+      &quot;cadTrustLocationId&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:59:23.107Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:59:23.107Z&quot;
+    }
+  ],
+  &quot;unit&quot;: [
+    {
+      &quot;cadTrustUnitId&quot;: &quot;5dd3e06a-3a7b-4b99-8ad0-c54629d5a78b&quot;,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;unitSerialId&quot;: &quot;000000002110&quot;,
+      &quot;unitStartBlock&quot;: &quot;46586&quot;,
+      &quot;unitEndBlock&quot;: &quot;52145&quot;,
+      &quot;unitCount&quot;: 5560,
+      &quot;unitType&quot;: &quot;Not Determined&quot;,
+      &quot;unitVintageYear&quot;: 2019,
+      &quot;unitStatus&quot;: &quot;Held&quot;,
+      &quot;unitStatusReason&quot;: &quot;Retirement&quot;,
+      &quot;unitStatusDate&quot;: &quot;2026-11-28&quot;,
+      &quot;unitRetirementDetail&quot;: null,
+      &quot;unitRetirementBeneficiary&quot;: null,
+      &quot;unitRetirementBeneficiaryId&quot;: null,
+      &quot;unitLink&quot;: null,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;unitItmosReferenceId&quot;: null,
+      &quot;marketplace&quot;: null,
+      &quot;marketplaceLink&quot;: null,
+      &quot;marketplaceIdentifier&quot;: null,
+      &quot;cadTrustIssuanceId&quot;: &quot;7983f5f1-86e1-4eef-935a-9b666ecd5a5a&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T19:10:50.507Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T19:10:50.507Z&quot;
+    },
+    {
+      &quot;cadTrustUnitId&quot;: &quot;3b64335e-8c48-4a89-ab67-02a6483bcfdc&quot;,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;unitSerialId&quot;: &quot;000000002114&quot;,
+      &quot;unitStartBlock&quot;: &quot;3359840&quot;,
+      &quot;unitEndBlock&quot;: &quot;3379161&quot;,
+      &quot;unitCount&quot;: 19322,
+      &quot;unitType&quot;: &quot;Not Determined&quot;,
+      &quot;unitVintageYear&quot;: 2021,
+      &quot;unitStatus&quot;: &quot;Held&quot;,
+      &quot;unitStatusReason&quot;: &quot;2020-2021,Retirement&quot;,
+      &quot;unitStatusDate&quot;: &quot;2026-11-28&quot;,
+      &quot;unitRetirementDetail&quot;: null,
+      &quot;unitRetirementBeneficiary&quot;: null,
+      &quot;unitRetirementBeneficiaryId&quot;: null,
+      &quot;unitLink&quot;: null,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;unitItmosReferenceId&quot;: null,
+      &quot;marketplace&quot;: null,
+      &quot;marketplaceLink&quot;: null,
+      &quot;marketplaceIdentifier&quot;: null,
+      &quot;cadTrustIssuanceId&quot;: &quot;63ef22ea-de58-4748-8c32-0c780330412d&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T19:10:30.468Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T19:10:30.468Z&quot;
+    },
+    {
+      &quot;cadTrustUnitId&quot;: &quot;d88ff857-2b21-4417-ad51-aeadccf8adb5&quot;,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;unitSerialId&quot;: &quot;000000002122&quot;,
+      &quot;unitStartBlock&quot;: &quot;46586&quot;,
+      &quot;unitEndBlock&quot;: &quot;46585&quot;,
+      &quot;unitCount&quot;: 0,
+      &quot;unitType&quot;: &quot;Not Determined&quot;,
+      &quot;unitVintageYear&quot;: 2019,
+      &quot;unitStatus&quot;: &quot;Held&quot;,
+      &quot;unitStatusReason&quot;: &quot;Forward&quot;,
+      &quot;unitStatusDate&quot;: &quot;2026-11-28&quot;,
+      &quot;unitRetirementDetail&quot;: null,
+      &quot;unitRetirementBeneficiary&quot;: null,
+      &quot;unitRetirementBeneficiaryId&quot;: null,
+      &quot;unitLink&quot;: null,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;unitItmosReferenceId&quot;: null,
+      &quot;marketplace&quot;: null,
+      &quot;marketplaceLink&quot;: null,
+      &quot;marketplaceIdentifier&quot;: null,
+      &quot;cadTrustIssuanceId&quot;: &quot;7983f5f1-86e1-4eef-935a-9b666ecd5a5a&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T19:09:50.515Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T19:09:50.515Z&quot;
+    },
+    {
+      &quot;cadTrustUnitId&quot;: &quot;77fe9ae6-83bb-47cd-8253-4fcb636efdd7&quot;,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;unitSerialId&quot;: &quot;000000002126&quot;,
+      &quot;unitStartBlock&quot;: &quot;3359840&quot;,
+      &quot;unitEndBlock&quot;: &quot;3359839&quot;,
+      &quot;unitCount&quot;: 0,
+      &quot;unitType&quot;: &quot;Not Determined&quot;,
+      &quot;unitVintageYear&quot;: 2021,
+      &quot;unitStatus&quot;: &quot;Held&quot;,
+      &quot;unitStatusReason&quot;: &quot;2020-2021,Forward&quot;,
+      &quot;unitStatusDate&quot;: &quot;2026-11-28&quot;,
+      &quot;unitRetirementDetail&quot;: null,
+      &quot;unitRetirementBeneficiary&quot;: null,
+      &quot;unitRetirementBeneficiaryId&quot;: null,
+      &quot;unitLink&quot;: null,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;unitItmosReferenceId&quot;: null,
+      &quot;marketplace&quot;: null,
+      &quot;marketplaceLink&quot;: null,
+      &quot;marketplaceIdentifier&quot;: null,
+      &quot;cadTrustIssuanceId&quot;: &quot;63ef22ea-de58-4748-8c32-0c780330412d&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T19:09:30.482Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T19:09:30.482Z&quot;
+    },
+    {
+      &quot;cadTrustUnitId&quot;: &quot;ad1465b8-aa8a-4e43-970e-868ca896157e&quot;,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;unitSerialId&quot;: &quot;000000000089&quot;,
+      &quot;unitStartBlock&quot;: &quot;1&quot;,
+      &quot;unitEndBlock&quot;: &quot;0&quot;,
+      &quot;unitCount&quot;: 0,
+      &quot;unitType&quot;: &quot;Not Determined&quot;,
+      &quot;unitVintageYear&quot;: 2019,
+      &quot;unitStatus&quot;: &quot;Held&quot;,
+      &quot;unitStatusReason&quot;: &quot;Issuance&quot;,
+      &quot;unitStatusDate&quot;: &quot;2026-11-27&quot;,
+      &quot;unitRetirementDetail&quot;: null,
+      &quot;unitRetirementBeneficiary&quot;: null,
+      &quot;unitRetirementBeneficiaryId&quot;: null,
+      &quot;unitLink&quot;: null,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;unitItmosReferenceId&quot;: null,
+      &quot;marketplace&quot;: null,
+      &quot;marketplaceLink&quot;: null,
+      &quot;marketplaceIdentifier&quot;: null,
+      &quot;cadTrustIssuanceId&quot;: &quot;7983f5f1-86e1-4eef-935a-9b666ecd5a5a&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:59:23.211Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:59:23.211Z&quot;
+    },
+    {
+      &quot;cadTrustUnitId&quot;: &quot;73adac0b-ec41-4c54-ad30-07c05b297c9d&quot;,
+      &quot;orgUid&quot;: &quot;404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6&quot;,
+      &quot;unitSerialId&quot;: &quot;000000000479&quot;,
+      &quot;unitStartBlock&quot;: &quot;1&quot;,
+      &quot;unitEndBlock&quot;: &quot;0&quot;,
+      &quot;unitCount&quot;: 0,
+      &quot;unitType&quot;: &quot;Not Determined&quot;,
+      &quot;unitVintageYear&quot;: 2021,
+      &quot;unitStatus&quot;: &quot;Held&quot;,
+      &quot;unitStatusReason&quot;: &quot;Issuance&quot;,
+      &quot;unitStatusDate&quot;: &quot;2026-11-27&quot;,
+      &quot;unitRetirementDetail&quot;: null,
+      &quot;unitRetirementBeneficiary&quot;: null,
+      &quot;unitRetirementBeneficiaryId&quot;: null,
+      &quot;unitLink&quot;: null,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;unitItmosReferenceId&quot;: null,
+      &quot;marketplace&quot;: null,
+      &quot;marketplaceLink&quot;: null,
+      &quot;marketplaceIdentifier&quot;: null,
+      &quot;cadTrustIssuanceId&quot;: &quot;63ef22ea-de58-4748-8c32-0c780330412d&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;c3037b12-6968-4912-9b71-7f658f23d72e&quot;,
+      &quot;createdAt&quot;: &quot;2026-12-01T17:58:48.084Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-12-01T17:58:48.084Z&quot;
+    }
+  ]
+}</pre><h3>Earlier dashboard figures</h3><pre>{
+  &quot;status&quot;: &quot;Registered&quot;,
+  &quot;statusUpdated&quot;: &quot;2019-06-11&quot;,
+  &quot;issued&quot;: 5702785,
+  &quot;retired&quot;: 24882,
+  &quot;available&quot;: 5677903,
+  &quot;dashboardRows&quot;: 2
+}</pre><h3>Partial CDOP document</h3><pre>{
+  &quot;project&quot;: {
+    &quot;project_name&quot;: &quot;Ghana Cocoa Forest REDD+ Program&quot;,
+    &quot;status&quot;: [
+      {
+        &quot;project_status&quot;: &quot;Registered&quot;
+      }
+    ],
+    &quot;verification&quot;: [
+      {
+        &quot;verification_reporting_period_start&quot;: &quot;2020-01-01&quot;,
+        &quot;verification_reporting_period_end&quot;: &quot;2021-12-31&quot;
+      },
+      {
+        &quot;verification_reporting_period_start&quot;: &quot;2019-06-11&quot;,
+        &quot;verification_reporting_period_end&quot;: &quot;2019-12-31&quot;
+      }
+    ],
+    &quot;mitigation&quot;: [
+      {
+        &quot;project_type&quot;: &quot;Any combination of the above&quot;
+      }
+    ],
+    &quot;location&quot;: [
+      {
+        &quot;country_name&quot;: &quot;Ghana&quot;,
+        &quot;country_code&quot;: &quot;GHA&quot;,
+        &quot;geographical_region_name&quot;: &quot;Western Africa&quot;,
+        &quot;geographical_region_code&quot;: &quot;011&quot;
+      }
+    ]
+  },
+  &quot;project_registry_history&quot;: {
+    &quot;registrations&quot;: [
+      {
+        &quot;registry_project_id&quot;: &quot;P160339&quot;
+      }
+    ]
+  },
+  &quot;issuance&quot;: {
+    &quot;issuance&quot;: [
+      {
+        &quot;date_of_issuance&quot;: &quot;2024-04-23&quot;
+      },
+      {
+        &quot;date_of_issuance&quot;: &quot;2022-10-17&quot;
+      }
+    ]
+  },
+  &quot;methodology&quot;: {
+    &quot;details&quot;: {
+      &quot;methodology_code&quot;: &quot;01-FCPF&quot;
+    }
+  },
+  &quot;unit&quot;: {
+    &quot;registry_project_id&quot;: &quot;P160339&quot;,
+    &quot;reference&quot;: [
+      {
+        &quot;serial_number&quot;: &quot;000000002110&quot;
+      },
+      {
+        &quot;serial_number&quot;: &quot;000000002114&quot;
+      }
+    ],
+    &quot;credit_block&quot;: [
+      {
+        &quot;block_start&quot;: 46586,
+        &quot;block_end&quot;: 52145,
+        &quot;quantity&quot;: 5560
+      },
+      {
+        &quot;block_start&quot;: 3359840,
+        &quot;block_end&quot;: 3379161,
+        &quot;quantity&quot;: 19322
+      }
+    ]
+  }
+}</pre></details></section><section id="cercarbono-67"><small>CAD Trust v2 · Cercarbono 67 · Colombia</small>
+ <h2>Proyecto REDD+ Zona Isana y Surubi</h2><p><a href="https://observer.climateactiondata.org/api/v2/project/3fd1dc68-da80-4ddc-acbc-928b80d5ae94">Open the v2 record</a> · <a href="https://data.climateactiondata.org/project?id=94ee745e-1543-4ba5-88b5-76151ccf0440">Dashboard record</a></p>
+ <p>The earlier dashboard record showed <strong>Approved</strong>. This v2 record says <strong>Certified</strong>, dated 26 October 2026. CDOP has no exact match for Certified. The registry is labelled Carbono in v2 and the project link points to EcoRegistry.</p>
+ <p>We matched the title and project ID and checked the EcoRegistry link. We found one linked issuance for 2018 and no linked unit rows. The dashboard showed 54 issuance rows and 329,767 retired units. We cannot confirm those figures or the 2020 reporting dates from this v2 response.</p>
+ <h3>Which dates came through?</h3>
+ <div class="scroll"><table><thead><tr><th scope="col">Verification period</th><th scope="col">Verifier</th><th scope="col">Issuance ID</th><th scope="col">Issued on</th></tr></thead><tbody><tr><td>2018-01-01 to 2018-12-31</td><td>Versa Expertos en Certificación</td><td>ISS-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018</td><td>2023-11-01</td></tr></tbody></table></div>
+ <p>The verification periods and issuance dates fit CDOP. None of these dates tells us when the verification report was published. CAD Trust’s field guide marks the location ID as required on issuance, but the observer returned it empty.</p>
+ <details><summary>CAD Trust field checks</summary><p>We checked populated rows against v2.0.2 field definitions and the observer’s allowed values. A blank foreign key in a UK example means the related CAD Trust record has yet to be created.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Source or proposed value</th><th scope="col">Result</th></tr></thead><tbody><tr><td>project[0].projectRegistryName</td><td>Carbono</td><td>Fits</td></tr><tr><td>project[0].projectId</td><td>67</td><td>Fits</td></tr><tr><td>project[0].projectName</td><td>Proyecto REDD+ Zona Isana y Surubi</td><td>Fits</td></tr><tr><td>project[0].projectLink</td><td>https://www.ecoregistry.io/projects/67</td><td>Fits</td></tr><tr><td>project[0].projectDescription</td><td>Project Developer: HUMAN FOREST SAS</td><td>Fits</td></tr><tr><td>project[0].projectSector</td><td>Afforestation and reforestation</td><td>Fits</td></tr><tr><td>project[0].projectType</td><td>Agriculture, forestry and other land use (AFOLU)</td><td>Fits</td></tr><tr><td>project[0].projectStatus</td><td>Certified</td><td>Fits</td></tr><tr><td>project[0].projectStatusDate</td><td>2026-10-26</td><td>Fits</td></tr><tr><td>project[0].projectUnitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>verification[0].verificationId</td><td>VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018</td><td>Fits</td></tr><tr><td>verification[0].verificationStartDate</td><td>2018-01-01</td><td>Fits</td></tr><tr><td>verification[0].verificationEndDate</td><td>2018-12-31</td><td>Fits</td></tr><tr><td>verification[0].verificationBody</td><td>Versa Expertos en Certificación</td><td>Fits</td></tr><tr><td>verification[0].cadTrustProjectId</td><td>3fd1dc68-da80-4ddc-acbc-928b80d5ae94</td><td>Fits</td></tr><tr><td>issuance[0].issuanceId</td><td>ISS-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018</td><td>Fits</td></tr><tr><td>issuance[0].issuanceDate</td><td>2023-11-01</td><td>Fits</td></tr><tr><td>issuance[0].cadTrustVerificationId</td><td>e33e4672-eca2-4d3d-a9e4-3ac42f159771</td><td>Fits</td></tr><tr><td>issuance[0].cadTrustProjectMethodologyId</td><td>e9bd6026-1f18-4e46-a094-65fdc981fb21</td><td>Fits</td></tr><tr><td>issuance[0].cadTrustLocationId</td><td>—</td><td>Missing</td></tr><tr><td>methodology[0].methodologyCode</td><td>M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels</td><td>Fits</td></tr><tr><td>methodology[0].methodologyName</td><td>M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels</td><td>Fits</td></tr></tbody></table></div></details><details><summary>CDOP field checks</summary><p>Included values passed their individual checks. We held back values where the meaning is uncertain. Rejected values failed the target field’s own rules.</p><div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Value</th><th scope="col">CDOP field</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>projectName</td><td>Proyecto REDD+ Zona Isana y Surubi</td><td>project.project_name</td><td>Included</td><td></td></tr><tr><td>projectId</td><td>67</td><td>project_registry_history.registrations.0.registry_project_id</td><td>Included</td><td>The ID stays with its registry. We have no confirmed global CDOP ID.</td></tr><tr><td>projectRegistryName</td><td>Carbono</td><td>project_registry_history.registrations.0.registry_name</td><td>Rejected</td><td></td></tr><tr><td>projectLink</td><td>https://www.ecoregistry.io/projects/67</td><td>project_registry_history.registrations.0.registry_project_link</td><td>Included</td><td></td></tr><tr><td>projectStatus</td><td>Certified</td><td>project.status.0.project_status</td><td>Rejected</td><td>Keep the original wording. The status date is separate from registration.</td></tr><tr><td>projectDescription</td><td>Project Developer: HUMAN FOREST SAS</td><td>project.project_description</td><td>Held back</td><td>This text only names the developer.</td></tr><tr><td>verificationStartDate</td><td>2018-01-01</td><td>project.verification.0.verification_reporting_period_start</td><td>Included</td><td></td></tr><tr><td>verificationEndDate</td><td>2018-12-31</td><td>project.verification.0.verification_reporting_period_end</td><td>Included</td><td></td></tr><tr><td>cadTrustVerificationId</td><td>e33e4672-eca2-4d3d-a9e4-3ac42f159771</td><td>project.verification.0.verification_id</td><td>Held back</td><td>Confirm global identity before use.</td></tr><tr><td>issuanceDate</td><td>2023-11-01</td><td>issuance.issuance.0.date_of_issuance</td><td>Included</td><td></td></tr><tr><td>methodologyCode</td><td>M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels</td><td>methodology.details.methodology_code</td><td>Included</td><td></td></tr><tr><td>methodologyName</td><td>M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels</td><td>methodology.details.methodology_name</td><td>Rejected</td><td></td></tr><tr><td>projectSector[0]</td><td>Afforestation and reforestation</td><td>project.mitigation.0.project_sector</td><td>Rejected</td><td></td></tr><tr><td>projectType[0]</td><td>Agriculture, forestry and other land use (AFOLU)</td><td>project.mitigation.0.project_type</td><td>Rejected</td><td></td></tr></tbody></table></div></details><details><summary>Why the CDOP document is incomplete</summary><p>Each row below is a validation message for our partial document. Several messages can stem from one missing record.</p><div class="scroll"><table><thead><tr><th scope="col">Location</th><th scope="col">Validation message</th></tr></thead><tbody><tr><td>Document</td><td>must have required property 'additionality'</td></tr><tr><td>Document</td><td>must have required property 'agreement'</td></tr><tr><td>Document</td><td>must have required property 'cobenefits'</td></tr><tr><td>Document</td><td>must have required property 'crediting_program'</td></tr><tr><td>Document</td><td>must have required property 'estimations'</td></tr><tr><td>Document</td><td>must have required property 'geolocation_file'</td></tr><tr><td>Document</td><td>must have required property 'methodology_version'</td></tr><tr><td>Document</td><td>must have required property 'project_methodology_history'</td></tr><tr><td>Document</td><td>must have required property 'project_stakeholder'</td></tr><tr><td>Document</td><td>must have required property 'registry'</td></tr><tr><td>Document</td><td>must have required property 'unit'</td></tr><tr><td>Document</td><td>must have required property 'vintage'</td></tr><tr><td>Document</td><td>must have required property 'vvb'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_attestation'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_documentation'</td></tr><tr><td>/project</td><td>must have required property 'declaring_entity_name'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_attestation'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_documentation'</td></tr><tr><td>/project</td><td>must have required property 'project_description'</td></tr><tr><td>/project</td><td>must have required property 'project_governance_structure'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_applied_standard'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_claim_type'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_credential_issuer_id'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_date'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_description'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_id'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_quantity_uom'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verification_report_url'</td></tr><tr><td>/project/verification/0</td><td>must have required property 'verified_quantity'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'crediting_program_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'is_current'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registration_date'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registry_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registry_name'</td></tr><tr><td>/methodology/details</td><td>must have required property 'crediting_program'</td></tr></tbody></table></div></details><details><summary>Original evidence and proposed mappings</summary><h3>Observer records for this project</h3><pre>{
+  &quot;project&quot;: [
+    {
+      &quot;projectSector&quot;: [
+        &quot;Afforestation and reforestation&quot;
+      ],
+      &quot;projectType&quot;: [
+        &quot;Agriculture, forestry and other land use (AFOLU)&quot;
+      ],
+      &quot;cadTrustProjectId&quot;: &quot;3fd1dc68-da80-4ddc-acbc-928b80d5ae94&quot;,
+      &quot;orgUid&quot;: &quot;b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c&quot;,
+      &quot;projectRegistryName&quot;: &quot;Carbono&quot;,
+      &quot;projectId&quot;: &quot;67&quot;,
+      &quot;projectCreditingProgram&quot;: null,
+      &quot;projectName&quot;: &quot;Proyecto REDD+ Zona Isana y Surubi&quot;,
+      &quot;projectLink&quot;: &quot;https://www.ecoregistry.io/projects/67&quot;,
+      &quot;projectDescription&quot;: &quot;Project Developer: HUMAN FOREST SAS&quot;,
+      &quot;projectSubtype&quot;: null,
+      &quot;projectStatus&quot;: &quot;Certified&quot;,
+      &quot;projectStatusDate&quot;: &quot;2026-10-26&quot;,
+      &quot;projectUnitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;cadTrustReferenceProjectId&quot;: null,
+      &quot;cadTrustProgramId&quot;: null,
+      &quot;cadTrustValidationIds&quot;: [],
+      &quot;cadTrustVerificationIds&quot;: [
+        &quot;e33e4672-eca2-4d3d-a9e4-3ac42f159771&quot;
+      ],
+      &quot;createdAt&quot;: &quot;2026-11-09T06:36:34.447Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-11-09T06:36:34.447Z&quot;
+    }
+  ],
+  &quot;project-methodology&quot;: [
+    {
+      &quot;cadTrustProjectMethodologyId&quot;: &quot;e9bd6026-1f18-4e46-a094-65fdc981fb21&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;3fd1dc68-da80-4ddc-acbc-928b80d5ae94&quot;,
+      &quot;cadTrustMethodologyId&quot;: &quot;5dd0ea3b-2024-46b8-80c2-8afc1a8a8cd2&quot;,
+      &quot;projectMethodologyDate&quot;: null,
+      &quot;projectMethodologyDescription&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c&quot;,
+      &quot;createdAt&quot;: &quot;2026-11-09T06:36:04.478Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-11-09T06:36:04.478Z&quot;
+    }
+  ],
+  &quot;verification&quot;: [
+    {
+      &quot;cadTrustVerificationId&quot;: &quot;e33e4672-eca2-4d3d-a9e4-3ac42f159771&quot;,
+      &quot;verificationId&quot;: &quot;VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018&quot;,
+      &quot;verificationStartDate&quot;: &quot;2018-01-01&quot;,
+      &quot;verificationEndDate&quot;: &quot;2018-12-31&quot;,
+      &quot;verificationBody&quot;: &quot;Versa Expertos en Certificación&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;3fd1dc68-da80-4ddc-acbc-928b80d5ae94&quot;,
+      &quot;cadTrustValidationId&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c&quot;,
+      &quot;createdAt&quot;: &quot;2026-11-09T06:36:22.324Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-11-09T06:36:22.324Z&quot;
+    }
+  ],
+  &quot;location&quot;: [],
+  &quot;stakeholder-projects&quot;: [],
+  &quot;stakeholder&quot;: [],
+  &quot;validation&quot;: [],
+  &quot;methodology&quot;: [
+    {
+      &quot;cadTrustMethodologyId&quot;: &quot;5dd0ea3b-2024-46b8-80c2-8afc1a8a8cd2&quot;,
+      &quot;methodologyCode&quot;: &quot;M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels&quot;,
+      &quot;methodologyName&quot;: &quot;M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels&quot;,
+      &quot;methodologyVersion&quot;: null,
+      &quot;methodologyDate&quot;: null,
+      &quot;methodologyLink&quot;: null,
+      &quot;methodologyType&quot;: null,
+      &quot;orgUid&quot;: &quot;b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c&quot;,
+      &quot;createdAt&quot;: &quot;2026-11-09T06:36:29.716Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-11-09T06:36:29.717Z&quot;
+    }
+  ],
+  &quot;issuance&quot;: [
+    {
+      &quot;cadTrustIssuanceId&quot;: &quot;4aed2a00-25e2-4c71-af7b-be98905dd4d6&quot;,
+      &quot;issuanceId&quot;: &quot;ISS-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018&quot;,
+      &quot;issuanceDate&quot;: &quot;2023-11-01&quot;,
+      &quot;cadTrustVerificationId&quot;: &quot;e33e4672-eca2-4d3d-a9e4-3ac42f159771&quot;,
+      &quot;cadTrustProjectMethodologyId&quot;: &quot;e9bd6026-1f18-4e46-a094-65fdc981fb21&quot;,
+      &quot;cadTrustLocationId&quot;: null,
+      &quot;createdByOrgUid&quot;: &quot;b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c&quot;,
+      &quot;cadTrustProjectId&quot;: &quot;3fd1dc68-da80-4ddc-acbc-928b80d5ae94&quot;,
+      &quot;createdAt&quot;: &quot;2026-11-09T06:35:57.969Z&quot;,
+      &quot;updatedAt&quot;: &quot;2026-11-09T06:35:57.969Z&quot;
+    }
+  ],
+  &quot;unit&quot;: []
+}</pre><h3>Earlier dashboard figures</h3><pre>{
+  &quot;status&quot;: &quot;Approved&quot;,
+  &quot;statusUpdated&quot;: &quot;2024-07-28&quot;,
+  &quot;issued&quot;: 618507,
+  &quot;retired&quot;: 329767,
+  &quot;available&quot;: 288740,
+  &quot;dashboardRows&quot;: 54
+}</pre><h3>Partial CDOP document</h3><pre>{
+  &quot;project&quot;: {
+    &quot;project_name&quot;: &quot;Proyecto REDD+ Zona Isana y Surubi&quot;,
+    &quot;verification&quot;: [
+      {
+        &quot;verification_reporting_period_start&quot;: &quot;2018-01-01&quot;,
+        &quot;verification_reporting_period_end&quot;: &quot;2018-12-31&quot;
+      }
+    ]
+  },
+  &quot;project_registry_history&quot;: {
+    &quot;registrations&quot;: [
+      {
+        &quot;registry_project_id&quot;: &quot;67&quot;,
+        &quot;registry_project_link&quot;: &quot;https://www.ecoregistry.io/projects/67&quot;
+      }
+    ]
+  },
+  &quot;issuance&quot;: {
+    &quot;issuance&quot;: [
+      {
+        &quot;date_of_issuance&quot;: &quot;2023-11-01&quot;
+      }
+    ]
+  },
+  &quot;methodology&quot;: {
+    &quot;details&quot;: {
+      &quot;methodology_code&quot;: &quot;M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels&quot;
+    }
+  }
+}</pre></details></section>
+ <div id="uk"><h2>Could the UK projects use both formats?</h2>
+ <p>These are local trials using public records. Neither project was submitted to CAD Trust. A Pending Issuance Unit (PIU) represents an expected future benefit. CAD Trust’s unit types describe the climate activity, so a separate way to preserve the pending status is needed. Soil Association Certification Ltd was absent from the validation body list we retrieved. We left the status date blank where the registry did not show it.</p></div>
+ <section id="wcc"><small>UK registry trial · Woodland Carbon Code</small><h2>Airds of Parton NWC</h2>
+ <p><a href="https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190">UK Land Carbon Registry · 104000000029190</a> · Validated</p>
+ <p>Both systems recognise “Validated”. The registry gives a project start date, but that does not tell us when the project was validated.</p>
+ <div class="scroll"><table><thead><tr><th scope="col">What we checked</th><th scope="col">UK registry</th><th scope="col">CAD Trust v2</th><th scope="col">CDOP v3</th></tr></thead><tbody><tr><td>Project status</td><td>Validated</td><td>Accepted</td><td>Accepted</td></tr><tr><td>Project type</td><td>Mixed mainly no thin or clearfell</td><td>Needs an agreed category</td><td>Afforestation is broader</td></tr><tr><td>Validator</td><td>Soil Association Certification Ltd</td><td>Absent from the observer’s validation body list</td><td>Name accepted as text</td></tr><tr><td>Unit type</td><td>Pending Issuance Unit (PIU)</td><td>PIU is absent from the unit type list</td><td>PIU accepted</td></tr><tr><td>Vintage</td><td>2030 - 2040</td><td>Requires one year</td><td>Requires one date</td></tr><tr><td>Sample serial range</td><td>16,183,344 to 16,183,833</td><td>Serial and endpoints fit</td><td>Serial, endpoints and quantity fit</td></tr></tbody></table></div>
+ <p><strong>11,084 issued · 11,084 active PIUs · 0 active verified units · 0 retired</strong></p>
+ <p>The registry forecasts 8,867 claimable units and a buffer contribution of 2,217. It shows 2,217 active buffer units. Forecasts and current holdings are separate measures.</p>
+ <p>One sampled block contains 490 pending units. Its inclusive range agrees with the reported quantity.</p><code>WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG</code>
+ <details><summary>CAD Trust field checks</summary><p>We checked populated rows against v2.0.2 field definitions and the observer’s allowed values. A blank foreign key in a UK example means the related CAD Trust record has yet to be created.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Source or proposed value</th><th scope="col">Result</th></tr></thead><tbody><tr><td>project[0].projectRegistryName</td><td>UK Land Carbon Registry</td><td>Fits</td></tr><tr><td>project[0].projectId</td><td>104000000029190</td><td>Fits</td></tr><tr><td>project[0].projectCreditingProgram</td><td>Woodland Carbon Code</td><td>Fits</td></tr><tr><td>project[0].projectName</td><td>Airds of Parton NWC</td><td>Fits</td></tr><tr><td>project[0].projectLink</td><td>https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190</td><td>Fits</td></tr><tr><td>project[0].projectSector</td><td>—</td><td>Missing</td></tr><tr><td>project[0].projectType</td><td>Mixed mainly no thin or clearfell</td><td>Outside list</td></tr><tr><td>project[0].projectStatus</td><td>Validated</td><td>Fits</td></tr><tr><td>project[0].projectStatusDate</td><td>—</td><td>Missing</td></tr><tr><td>project[0].projectUnitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>validation[0].validationId</td><td>—</td><td>Missing</td></tr><tr><td>validation[0].validationType</td><td>—</td><td>Missing</td></tr><tr><td>validation[0].validationBody</td><td>Soil Association Certification Ltd</td><td>Outside list</td></tr><tr><td>validation[0].cadTrustProjectId</td><td>—</td><td>Missing</td></tr><tr><td>location[0].locationCountry</td><td>United Kingdom</td><td>Fits</td></tr><tr><td>location[0].locationRegion</td><td>Scotland</td><td>Fits</td></tr><tr><td>location[0].cadTrustProjectId</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitSerialId</td><td>WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG</td><td>Fits</td></tr><tr><td>unit[0].unitStartBlock</td><td>16183344</td><td>Fits</td></tr><tr><td>unit[0].unitEndBlock</td><td>16183833</td><td>Fits</td></tr><tr><td>unit[0].unitType</td><td>PIU</td><td>Outside list</td></tr><tr><td>unit[0].unitVintageYear</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitStatus</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitStatusReason</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitStatusDate</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[0].cadTrustIssuanceId</td><td>—</td><td>Missing</td></tr></tbody></table></div><h3>Possible broader categories</h3><p>These values pass the list checks. The programme would need to agree that they mean the same thing.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Possible value</th><th scope="col">Result</th></tr></thead><tbody><tr><td>project[0].projectSector</td><td>Afforestation and reforestation</td><td>Fits</td></tr><tr><td>project[0].projectType</td><td>Afforestation</td><td>Fits</td></tr><tr><td>project[0].projectStatus</td><td>Validated</td><td>Fits</td></tr></tbody></table></div></details><details><summary>CDOP field checks</summary><p>Included values passed their individual checks. We held back values where the meaning is uncertain. Rejected values failed the target field’s own rules.</p><div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Value</th><th scope="col">CDOP field</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>projectName</td><td>Airds of Parton NWC</td><td>project.project_name</td><td>Included</td><td></td></tr><tr><td>projectId</td><td>104000000029190</td><td>project_registry_history.registrations.0.registry_project_id</td><td>Included</td><td>The ID stays with its registry. We have no confirmed global CDOP ID.</td></tr><tr><td>projectRegistryName</td><td>UK Land Carbon Registry</td><td>project_registry_history.registrations.0.registry_name</td><td>Included</td><td></td></tr><tr><td>projectLink</td><td>https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190</td><td>project_registry_history.registrations.0.registry_project_link</td><td>Included</td><td></td></tr><tr><td>projectStatus</td><td>Validated</td><td>project.status.0.project_status</td><td>Included</td><td>Keep the original wording. The status date is separate from registration.</td></tr><tr><td>Programme</td><td>Woodland Carbon Code</td><td>standard.standard.0.standard_name</td><td>Included</td><td></td></tr><tr><td>Project type</td><td>Mixed mainly no thin or clearfell</td><td>project.mitigation.0.project_type</td><td>Rejected</td><td></td></tr><tr><td>Suggested classification</td><td>Afforestation</td><td>project.mitigation.0.project_type</td><td>Held back</td><td>Broader category for discussion.</td></tr><tr><td>Validator</td><td>Soil Association Certification Ltd</td><td>vvb.name</td><td>Included</td><td></td></tr><tr><td>PIU serial</td><td>104000000029190</td><td>unit.registry_project_id</td><td>Included</td><td></td></tr><tr><td>PIU serial</td><td>WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG</td><td>unit.reference.0.serial_number</td><td>Included</td><td></td></tr><tr><td>Unit type</td><td>PIU</td><td>unit.descriptor.0.type</td><td>Included</td><td></td></tr><tr><td>Registry forecast metric</td><td>tCO2e</td><td>unit.descriptor.0.metric</td><td>Included</td><td></td></tr><tr><td>PIU serial and count</td><td>16183344</td><td>unit.credit_block.0.block_start</td><td>Included</td><td></td></tr><tr><td>PIU serial and count</td><td>16183833</td><td>unit.credit_block.0.block_end</td><td>Included</td><td></td></tr><tr><td>PIU serial and count</td><td>490</td><td>unit.credit_block.0.quantity</td><td>Included</td><td></td></tr><tr><td>Vintage range</td><td>2030 - 2040</td><td>vintage.vintage</td><td>Rejected</td><td>This field takes a single date.</td></tr><tr><td>locationCountry</td><td>United Kingdom</td><td>project.location.0.country_name</td><td>Rejected</td><td></td></tr><tr><td>ISO country name</td><td>United Kingdom of Great Britain and Northern Ireland (the)</td><td>project.location.0.country_name</td><td>Included</td><td>CDOP uses the long name.</td></tr><tr><td>ISO or UN M49 lookup</td><td>GBR</td><td>project.location.0.country_code</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>Scotland</td><td>project.location.0.country_subdivision_name</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>GB-SCT</td><td>project.location.0.country_subdivision_code</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>Northern Europe</td><td>project.location.0.geographical_region_name</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>154</td><td>project.location.0.geographical_region_code</td><td>Included</td><td></td></tr></tbody></table></div></details><details><summary>Why the CDOP document is incomplete</summary><p>Each row below is a validation message for our partial document. Several messages can stem from one missing record.</p><div class="scroll"><table><thead><tr><th scope="col">Location</th><th scope="col">Validation message</th></tr></thead><tbody><tr><td>Document</td><td>must have required property 'additionality'</td></tr><tr><td>Document</td><td>must have required property 'agreement'</td></tr><tr><td>Document</td><td>must have required property 'cobenefits'</td></tr><tr><td>Document</td><td>must have required property 'crediting_program'</td></tr><tr><td>Document</td><td>must have required property 'estimations'</td></tr><tr><td>Document</td><td>must have required property 'geolocation_file'</td></tr><tr><td>Document</td><td>must have required property 'methodology'</td></tr><tr><td>Document</td><td>must have required property 'methodology_version'</td></tr><tr><td>Document</td><td>must have required property 'project_methodology_history'</td></tr><tr><td>Document</td><td>must have required property 'project_stakeholder'</td></tr><tr><td>Document</td><td>must have required property 'registry'</td></tr><tr><td>Document</td><td>must have required property 'vintage'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_attestation'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_documentation'</td></tr><tr><td>/project</td><td>must have required property 'declaring_entity_name'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_attestation'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_documentation'</td></tr><tr><td>/project</td><td>must have required property 'project_description'</td></tr><tr><td>/project</td><td>must have required property 'project_governance_structure'</td></tr><tr><td>/unit</td><td>must have required property 'owner_account_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'crediting_program_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'is_current'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registration_date'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registry_id'</td></tr><tr><td>/vvb</td><td>must have required property 'vvb_id'</td></tr><tr><td>/vvb</td><td>must have required property 'vvb_type'</td></tr></tbody></table></div></details><details><summary>Original evidence and proposed mappings</summary><h3>UK registry observations</h3><pre>{
+  &quot;code&quot;: &quot;wcc&quot;,
+  &quot;projectId&quot;: &quot;104000000029190&quot;,
+  &quot;name&quot;: &quot;Airds of Parton NWC&quot;,
+  &quot;standard&quot;: &quot;Woodland Carbon Code&quot;,
+  &quot;account&quot;: &quot;Scottish Woodlands Ltd&quot;,
+  &quot;status&quot;: &quot;Validated&quot;,
+  &quot;projectType&quot;: &quot;Mixed mainly no thin or clearfell&quot;,
+  &quot;location&quot;: &quot;Dumfries and Galloway, Castle Douglas,Scotland&quot;,
+  &quot;start&quot;: &quot;2025-05-16&quot;,
+  &quot;end&quot;: &quot;2090-05-15&quot;,
+  &quot;netAreaHa&quot;: 48.69,
+  &quot;issued&quot;: 11084,
+  &quot;activePIU&quot;: 11084,
+  &quot;activeVerified&quot;: 0,
+  &quot;retired&quot;: 0,
+  &quot;activeBuffer&quot;: 2217,
+  &quot;predictedBuffer&quot;: 2217,
+  &quot;predictedClaimable&quot;: 8867,
+  &quot;validator&quot;: &quot;Soil Association Certification Ltd&quot;,
+  &quot;sample&quot;: {
+    &quot;serial&quot;: &quot;WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG&quot;,
+    &quot;quantity&quot;: 490,
+    &quot;period&quot;: &quot;2030 - 2040&quot;,
+    &quot;type&quot;: &quot;PIU&quot;
+  },
+  &quot;block&quot;: {
+    &quot;block_start&quot;: 16183344,
+    &quot;block_end&quot;: 16183833,
+    &quot;quantity&quot;: 490
+  }
+}</pre><h3>Proposed CAD Trust fields</h3><pre>{
+  &quot;project&quot;: [
+    {
+      &quot;projectRegistryName&quot;: &quot;UK Land Carbon Registry&quot;,
+      &quot;projectId&quot;: &quot;104000000029190&quot;,
+      &quot;projectName&quot;: &quot;Airds of Parton NWC&quot;,
+      &quot;projectCreditingProgram&quot;: &quot;Woodland Carbon Code&quot;,
+      &quot;projectLink&quot;: &quot;https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190&quot;,
+      &quot;projectStatus&quot;: &quot;Validated&quot;,
+      &quot;projectUnitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;projectType&quot;: [
+        &quot;Mixed mainly no thin or clearfell&quot;
+      ]
+    }
+  ],
+  &quot;location&quot;: [
+    {
+      &quot;locationCountry&quot;: &quot;United Kingdom&quot;,
+      &quot;locationRegion&quot;: &quot;Scotland&quot;
+    }
+  ],
+  &quot;validation&quot;: [
+    {
+      &quot;validationBody&quot;: &quot;Soil Association Certification Ltd&quot;
+    }
+  ],
+  &quot;unit&quot;: [
+    {
+      &quot;unitSerialId&quot;: &quot;WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG&quot;,
+      &quot;unitStartBlock&quot;: &quot;16183344&quot;,
+      &quot;unitEndBlock&quot;: &quot;16183833&quot;,
+      &quot;unitCount&quot;: 490,
+      &quot;unitType&quot;: &quot;PIU&quot;,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;
+    }
+  ]
+}</pre><h3>Partial CDOP document</h3><pre>{
+  &quot;project&quot;: {
+    &quot;project_name&quot;: &quot;Airds of Parton NWC&quot;,
+    &quot;status&quot;: [
+      {
+        &quot;project_status&quot;: &quot;Validated&quot;
+      }
+    ],
+    &quot;location&quot;: [
+      {
+        &quot;country_name&quot;: &quot;United Kingdom of Great Britain and Northern Ireland (the)&quot;,
+        &quot;country_code&quot;: &quot;GBR&quot;,
+        &quot;country_subdivision_name&quot;: &quot;Scotland&quot;,
+        &quot;country_subdivision_code&quot;: &quot;GB-SCT&quot;,
+        &quot;geographical_region_name&quot;: &quot;Northern Europe&quot;,
+        &quot;geographical_region_code&quot;: &quot;154&quot;
+      }
+    ]
+  },
+  &quot;project_registry_history&quot;: {
+    &quot;registrations&quot;: [
+      {
+        &quot;registry_project_id&quot;: &quot;104000000029190&quot;,
+        &quot;registry_name&quot;: &quot;UK Land Carbon Registry&quot;,
+        &quot;registry_project_link&quot;: &quot;https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190&quot;
+      }
+    ]
+  },
+  &quot;standard&quot;: {
+    &quot;standard&quot;: [
+      {
+        &quot;standard_name&quot;: &quot;Woodland Carbon Code&quot;
+      }
+    ]
+  },
+  &quot;vvb&quot;: {
+    &quot;name&quot;: &quot;Soil Association Certification Ltd&quot;
+  },
+  &quot;unit&quot;: {
+    &quot;registry_project_id&quot;: &quot;104000000029190&quot;,
+    &quot;reference&quot;: [
+      {
+        &quot;serial_number&quot;: &quot;WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG&quot;
+      }
+    ],
+    &quot;descriptor&quot;: [
+      {
+        &quot;type&quot;: &quot;PIU&quot;,
+        &quot;metric&quot;: &quot;tCO2e&quot;
+      }
+    ],
+    &quot;credit_block&quot;: [
+      {
+        &quot;block_start&quot;: 16183344,
+        &quot;block_end&quot;: 16183833,
+        &quot;quantity&quot;: 490
+      }
+    ]
+  }
+}</pre></details></section><section id="pc"><small>UK registry trial · Peatland Code</small><h2>Sutherland Estate Phase 1</h2>
+ <p><a href="https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793">UK Land Carbon Registry · 104000000029793</a> · Restoration Validated</p>
+ <p>The registry distinguishes restoration validation from earlier validation. Both systems accept “Validated”, but using that label alone would lose the stage.</p>
+ <div class="scroll"><table><thead><tr><th scope="col">What we checked</th><th scope="col">UK registry</th><th scope="col">CAD Trust v2</th><th scope="col">CDOP v3</th></tr></thead><tbody><tr><td>Project status</td><td>Restoration Validated</td><td>No exact match</td><td>No exact match</td></tr><tr><td>Project type</td><td>Peatland Restoration</td><td>Needs an agreed category</td><td>Wetland Restoration is broader</td></tr><tr><td>Validator</td><td>Soil Association Certification Ltd</td><td>Absent from the observer’s validation body list</td><td>Name accepted as text</td></tr><tr><td>Unit type</td><td>Pending Issuance Unit (PIU)</td><td>PIU is absent from the unit type list</td><td>PIU accepted</td></tr><tr><td>Vintage</td><td>2025 - 2030</td><td>Requires one year</td><td>Requires one date</td></tr><tr><td>Sample serial range</td><td>4,053,489 to 4,055,498</td><td>Serial and endpoints fit</td><td>Serial, endpoints and quantity fit</td></tr></tbody></table></div>
+ <p><strong>37,835 issued · 32,161 active PIUs · 0 active verified units · 0 retired</strong></p>
+ <p>The registry forecasts 32,161 claimable units and a buffer contribution of 5,674. It shows 0 active buffer units. Forecasts and current holdings are separate measures.</p>
+ <p>One sampled block contains 2,010 pending units. Its inclusive range agrees with the reported quantity.</p><code>PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG</code>
+ <details><summary>CAD Trust field checks</summary><p>We checked populated rows against v2.0.2 field definitions and the observer’s allowed values. A blank foreign key in a UK example means the related CAD Trust record has yet to be created.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Source or proposed value</th><th scope="col">Result</th></tr></thead><tbody><tr><td>project[0].projectRegistryName</td><td>UK Land Carbon Registry</td><td>Fits</td></tr><tr><td>project[0].projectId</td><td>104000000029793</td><td>Fits</td></tr><tr><td>project[0].projectCreditingProgram</td><td>Peatland Code</td><td>Fits</td></tr><tr><td>project[0].projectName</td><td>Sutherland Estate Phase 1</td><td>Fits</td></tr><tr><td>project[0].projectLink</td><td>https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793</td><td>Fits</td></tr><tr><td>project[0].projectSector</td><td>—</td><td>Missing</td></tr><tr><td>project[0].projectType</td><td>Peatland Restoration</td><td>Outside list</td></tr><tr><td>project[0].projectStatus</td><td>Restoration Validated</td><td>Outside list</td></tr><tr><td>project[0].projectStatusDate</td><td>—</td><td>Missing</td></tr><tr><td>project[0].projectUnitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>validation[0].validationId</td><td>—</td><td>Missing</td></tr><tr><td>validation[0].validationType</td><td>—</td><td>Missing</td></tr><tr><td>validation[0].validationBody</td><td>Soil Association Certification Ltd</td><td>Outside list</td></tr><tr><td>validation[0].cadTrustProjectId</td><td>—</td><td>Missing</td></tr><tr><td>location[0].locationCountry</td><td>United Kingdom</td><td>Fits</td></tr><tr><td>location[0].locationRegion</td><td>Scotland</td><td>Fits</td></tr><tr><td>location[0].cadTrustProjectId</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitSerialId</td><td>PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG</td><td>Fits</td></tr><tr><td>unit[0].unitStartBlock</td><td>4053489</td><td>Fits</td></tr><tr><td>unit[0].unitEndBlock</td><td>4055498</td><td>Fits</td></tr><tr><td>unit[0].unitType</td><td>PIU</td><td>Outside list</td></tr><tr><td>unit[0].unitVintageYear</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitStatus</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitStatusReason</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitStatusDate</td><td>—</td><td>Missing</td></tr><tr><td>unit[0].unitMetric</td><td>tCO2e</td><td>Fits</td></tr><tr><td>unit[0].cadTrustIssuanceId</td><td>—</td><td>Missing</td></tr></tbody></table></div><h3>Possible broader categories</h3><p>These values pass the list checks. The programme would need to agree that they mean the same thing.</p><div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Possible value</th><th scope="col">Result</th></tr></thead><tbody><tr><td>project[0].projectSector</td><td>Others</td><td>Fits</td></tr><tr><td>project[0].projectType</td><td>Agriculture, forestry and other land use (AFOLU)</td><td>Fits</td></tr><tr><td>project[0].projectStatus</td><td>Validated</td><td>Fits</td></tr></tbody></table></div></details><details><summary>CDOP field checks</summary><p>Included values passed their individual checks. We held back values where the meaning is uncertain. Rejected values failed the target field’s own rules.</p><div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Value</th><th scope="col">CDOP field</th><th scope="col">Result</th><th scope="col">Reason</th></tr></thead><tbody><tr><td>projectName</td><td>Sutherland Estate Phase 1</td><td>project.project_name</td><td>Included</td><td></td></tr><tr><td>projectId</td><td>104000000029793</td><td>project_registry_history.registrations.0.registry_project_id</td><td>Included</td><td>The ID stays with its registry. We have no confirmed global CDOP ID.</td></tr><tr><td>projectRegistryName</td><td>UK Land Carbon Registry</td><td>project_registry_history.registrations.0.registry_name</td><td>Included</td><td></td></tr><tr><td>projectLink</td><td>https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793</td><td>project_registry_history.registrations.0.registry_project_link</td><td>Included</td><td></td></tr><tr><td>projectStatus</td><td>Restoration Validated</td><td>project.status.0.project_status</td><td>Rejected</td><td>Keep the original wording. The status date is separate from registration.</td></tr><tr><td>Programme</td><td>Peatland Code</td><td>standard.standard.0.standard_name</td><td>Included</td><td></td></tr><tr><td>Project type</td><td>Peatland Restoration</td><td>project.mitigation.0.project_type</td><td>Rejected</td><td></td></tr><tr><td>Suggested classification</td><td>Wetland Restoration</td><td>project.mitigation.0.project_type</td><td>Held back</td><td>Broader category for discussion.</td></tr><tr><td>Validator</td><td>Soil Association Certification Ltd</td><td>vvb.name</td><td>Included</td><td></td></tr><tr><td>PIU serial</td><td>104000000029793</td><td>unit.registry_project_id</td><td>Included</td><td></td></tr><tr><td>PIU serial</td><td>PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG</td><td>unit.reference.0.serial_number</td><td>Included</td><td></td></tr><tr><td>Unit type</td><td>PIU</td><td>unit.descriptor.0.type</td><td>Included</td><td></td></tr><tr><td>Registry forecast metric</td><td>tCO2e</td><td>unit.descriptor.0.metric</td><td>Included</td><td></td></tr><tr><td>PIU serial and count</td><td>4053489</td><td>unit.credit_block.0.block_start</td><td>Included</td><td></td></tr><tr><td>PIU serial and count</td><td>4055498</td><td>unit.credit_block.0.block_end</td><td>Included</td><td></td></tr><tr><td>PIU serial and count</td><td>2010</td><td>unit.credit_block.0.quantity</td><td>Included</td><td></td></tr><tr><td>Vintage range</td><td>2025 - 2030</td><td>vintage.vintage</td><td>Rejected</td><td>This field takes a single date.</td></tr><tr><td>locationCountry</td><td>United Kingdom</td><td>project.location.0.country_name</td><td>Rejected</td><td></td></tr><tr><td>ISO country name</td><td>United Kingdom of Great Britain and Northern Ireland (the)</td><td>project.location.0.country_name</td><td>Included</td><td>CDOP uses the long name.</td></tr><tr><td>ISO or UN M49 lookup</td><td>GBR</td><td>project.location.0.country_code</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>Scotland</td><td>project.location.0.country_subdivision_name</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>GB-SCT</td><td>project.location.0.country_subdivision_code</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>Northern Europe</td><td>project.location.0.geographical_region_name</td><td>Included</td><td></td></tr><tr><td>ISO or UN M49 lookup</td><td>154</td><td>project.location.0.geographical_region_code</td><td>Included</td><td></td></tr></tbody></table></div></details><details><summary>Why the CDOP document is incomplete</summary><p>Each row below is a validation message for our partial document. Several messages can stem from one missing record.</p><div class="scroll"><table><thead><tr><th scope="col">Location</th><th scope="col">Validation message</th></tr></thead><tbody><tr><td>Document</td><td>must have required property 'additionality'</td></tr><tr><td>Document</td><td>must have required property 'agreement'</td></tr><tr><td>Document</td><td>must have required property 'cobenefits'</td></tr><tr><td>Document</td><td>must have required property 'crediting_program'</td></tr><tr><td>Document</td><td>must have required property 'estimations'</td></tr><tr><td>Document</td><td>must have required property 'geolocation_file'</td></tr><tr><td>Document</td><td>must have required property 'methodology'</td></tr><tr><td>Document</td><td>must have required property 'methodology_version'</td></tr><tr><td>Document</td><td>must have required property 'project_methodology_history'</td></tr><tr><td>Document</td><td>must have required property 'project_stakeholder'</td></tr><tr><td>Document</td><td>must have required property 'registry'</td></tr><tr><td>Document</td><td>must have required property 'vintage'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_attestation'</td></tr><tr><td>/project</td><td>must have required property 'carbon_credit_ownership_documentation'</td></tr><tr><td>/project</td><td>must have required property 'declaring_entity_name'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_attestation'</td></tr><tr><td>/project</td><td>must have required property 'legal_compliance_documentation'</td></tr><tr><td>/project</td><td>must have required property 'project_description'</td></tr><tr><td>/project</td><td>must have required property 'project_governance_structure'</td></tr><tr><td>/unit</td><td>must have required property 'owner_account_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'crediting_program_id'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'is_current'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registration_date'</td></tr><tr><td>/project_registry_history/registrations/0</td><td>must have required property 'registry_id'</td></tr><tr><td>/vvb</td><td>must have required property 'vvb_id'</td></tr><tr><td>/vvb</td><td>must have required property 'vvb_type'</td></tr></tbody></table></div></details><details><summary>Original evidence and proposed mappings</summary><h3>UK registry observations</h3><pre>{
+  &quot;code&quot;: &quot;pc&quot;,
+  &quot;projectId&quot;: &quot;104000000029793&quot;,
+  &quot;name&quot;: &quot;Sutherland Estate Phase 1&quot;,
+  &quot;standard&quot;: &quot;Peatland Code&quot;,
+  &quot;account&quot;: &quot;Caledonian Climate Partners Limited&quot;,
+  &quot;status&quot;: &quot;Restoration Validated&quot;,
+  &quot;projectType&quot;: &quot;Peatland Restoration&quot;,
+  &quot;location&quot;: &quot;Highland, Golspie,KW10 6SE,Scotland&quot;,
+  &quot;start&quot;: &quot;2025-03-31&quot;,
+  &quot;end&quot;: &quot;2105-03-30&quot;,
+  &quot;netAreaHa&quot;: 185.43,
+  &quot;issued&quot;: 37835,
+  &quot;activePIU&quot;: 32161,
+  &quot;activeVerified&quot;: 0,
+  &quot;retired&quot;: 0,
+  &quot;activeBuffer&quot;: 0,
+  &quot;predictedBuffer&quot;: 5674,
+  &quot;predictedClaimable&quot;: 32161,
+  &quot;validator&quot;: &quot;Soil Association Certification Ltd&quot;,
+  &quot;sample&quot;: {
+    &quot;serial&quot;: &quot;PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG&quot;,
+    &quot;quantity&quot;: 2010,
+    &quot;period&quot;: &quot;2025 - 2030&quot;,
+    &quot;type&quot;: &quot;PIU&quot;
+  },
+  &quot;block&quot;: {
+    &quot;block_start&quot;: 4053489,
+    &quot;block_end&quot;: 4055498,
+    &quot;quantity&quot;: 2010
+  }
+}</pre><h3>Proposed CAD Trust fields</h3><pre>{
+  &quot;project&quot;: [
+    {
+      &quot;projectRegistryName&quot;: &quot;UK Land Carbon Registry&quot;,
+      &quot;projectId&quot;: &quot;104000000029793&quot;,
+      &quot;projectName&quot;: &quot;Sutherland Estate Phase 1&quot;,
+      &quot;projectCreditingProgram&quot;: &quot;Peatland Code&quot;,
+      &quot;projectLink&quot;: &quot;https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793&quot;,
+      &quot;projectStatus&quot;: &quot;Restoration Validated&quot;,
+      &quot;projectUnitMetric&quot;: &quot;tCO2e&quot;,
+      &quot;projectType&quot;: [
+        &quot;Peatland Restoration&quot;
+      ]
+    }
+  ],
+  &quot;location&quot;: [
+    {
+      &quot;locationCountry&quot;: &quot;United Kingdom&quot;,
+      &quot;locationRegion&quot;: &quot;Scotland&quot;
+    }
+  ],
+  &quot;validation&quot;: [
+    {
+      &quot;validationBody&quot;: &quot;Soil Association Certification Ltd&quot;
+    }
+  ],
+  &quot;unit&quot;: [
+    {
+      &quot;unitSerialId&quot;: &quot;PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG&quot;,
+      &quot;unitStartBlock&quot;: &quot;4053489&quot;,
+      &quot;unitEndBlock&quot;: &quot;4055498&quot;,
+      &quot;unitCount&quot;: 2010,
+      &quot;unitType&quot;: &quot;PIU&quot;,
+      &quot;unitMetric&quot;: &quot;tCO2e&quot;
+    }
+  ]
+}</pre><h3>Partial CDOP document</h3><pre>{
+  &quot;project&quot;: {
+    &quot;project_name&quot;: &quot;Sutherland Estate Phase 1&quot;,
+    &quot;location&quot;: [
+      {
+        &quot;country_name&quot;: &quot;United Kingdom of Great Britain and Northern Ireland (the)&quot;,
+        &quot;country_code&quot;: &quot;GBR&quot;,
+        &quot;country_subdivision_name&quot;: &quot;Scotland&quot;,
+        &quot;country_subdivision_code&quot;: &quot;GB-SCT&quot;,
+        &quot;geographical_region_name&quot;: &quot;Northern Europe&quot;,
+        &quot;geographical_region_code&quot;: &quot;154&quot;
+      }
+    ]
+  },
+  &quot;project_registry_history&quot;: {
+    &quot;registrations&quot;: [
+      {
+        &quot;registry_project_id&quot;: &quot;104000000029793&quot;,
+        &quot;registry_name&quot;: &quot;UK Land Carbon Registry&quot;,
+        &quot;registry_project_link&quot;: &quot;https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793&quot;
+      }
+    ]
+  },
+  &quot;standard&quot;: {
+    &quot;standard&quot;: [
+      {
+        &quot;standard_name&quot;: &quot;Peatland Code&quot;
+      }
+    ]
+  },
+  &quot;vvb&quot;: {
+    &quot;name&quot;: &quot;Soil Association Certification Ltd&quot;
+  },
+  &quot;unit&quot;: {
+    &quot;registry_project_id&quot;: &quot;104000000029793&quot;,
+    &quot;reference&quot;: [
+      {
+        &quot;serial_number&quot;: &quot;PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG&quot;
+      }
+    ],
+    &quot;descriptor&quot;: [
+      {
+        &quot;type&quot;: &quot;PIU&quot;,
+        &quot;metric&quot;: &quot;tCO2e&quot;
+      }
+    ],
+    &quot;credit_block&quot;: [
+      {
+        &quot;block_start&quot;: 4053489,
+        &quot;block_end&quot;: 4055498,
+        &quot;quantity&quot;: 2010
+      }
+    ]
+  }
+}</pre></details></section>
+ <section id="method"><h2>How we checked the records</h2>
+ <p>We read the <a href="https://observer.climateactiondata.org/api/v2/project?page=1&amp;limit=1000&amp;columns=cadTrustProjectId,projectId,projectRegistryName,projectName">public observer index</a> in nine pages. We followed project, verification and issuance IDs, and checked the issuing organisations’ unit records. The earlier <a href="https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html">dashboard comparison</a> remains separate.</p>
+ <p>The UK source includes the project overview, Projects report and one Issuances row per programme. We treated each sample as a pending block and preserved the range. We did not derive a verification, status date or registry entry date from it.</p>
+ <p>We used the <a href="https://raw.githubusercontent.com/Chia-Network/cadt/607a7f29c47e7e8e8346cd87810c44387d9d7907/docs/cadtrust-schema-v2.0.2.json">CAD Trust v2.0.2 field definitions</a> with the <a href="https://observer.climateactiondata.org/api/v2/governance/meta/pickList">observer’s allowed values</a> for local checks on required inputs, formats and categories for the rows shown. These checks cannot prove that a submission would be accepted. We did not create any registry records.</p>
+ <p>We checked individual values against the <a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/blob/v3.0.0/json_schema/Full_List.schema.json">CDOP Full List schema</a> and ran each partial document through Ajv with format checks. The public extracts lack, for example, required legal attestations and geolocation files. We kept local IDs separate from global identity.</p>
+ <details><summary>Registry labels returned by the observer</summary><div class="scroll"><table><thead><tr><th scope="col">Registry label</th><th scope="col">Project records</th></tr></thead><tbody><tr><td>Carbon Assets Tracking System (CATS)</td><td>27</td></tr><tr><td>COLCX</td><td>48</td></tr><tr><td>BioCarbon Standard</td><td>102</td></tr><tr><td>Carbono</td><td>78</td></tr><tr><td>Economía Circular</td><td>2</td></tr><tr><td>Switzerland National Registry</td><td>19</td></tr><tr><td>CDM UNFCCC</td><td>8,548</td></tr></tbody></table></div></details>
+ </section><footer>Independent comparison by Rethink Carbon · Registry information via CAD Trust and the UK Land Carbon Registry · <a href="#top">Back to top</a></footer></main></body></html>
