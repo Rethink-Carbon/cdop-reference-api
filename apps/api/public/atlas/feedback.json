@@ -10,6 +10,10 @@
     "Open": 10
   },
   "outstanding": 25,
+  "reviewGroups": {
+    "Bugs": "Suggested first checks for the technical team, subject to working group review.",
+    "Decisions": "Other outstanding items that need agreement about what to record or exchange."
+  },
   "method": "Status is the reviewer’s assessment. Accepted means valid under the pinned schema, including deliberately invalid business cases. Each variation starts with the indicated published example. See the script for the exact changes.",
   "findings": [
     {
@@ -130,6 +134,7 @@
     {
       "id": "CDOP-FB-005",
       "status": "Open",
+      "review": "Decisions",
       "title": "Required sections before issuance",
       "result": "Full List requires 16 sections. A record without units, vintage, agreement and additionality fails even when it has no issuance.",
       "action": "Agree which sections apply before issuance and how to represent projects without an agreement.",
@@ -322,6 +327,7 @@
     {
       "id": "CDOP-FB-010",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Global project identity",
       "result": "V3 distinguishes global project IDs from registry references. An empty global ID still passes, and the schema does not assign an issuing authority.",
       "action": "Agree who issues the ID, how to prevent duplicates and how a new registry preserves it.",
@@ -428,6 +434,7 @@
     {
       "id": "CDOP-FB-012",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Unit status and reasons",
       "result": "Deposited and Released are separate states. The old combined label fails. Pending Payment and Pending Transfer remain states and the reason is free text.",
       "action": "Agree how to represent holds, transfers and reasons across registries.",
@@ -467,6 +474,7 @@
     {
       "id": "CDOP-FB-013",
       "status": "Open",
+      "review": "Decisions",
       "title": "Project status and authorisation",
       "result": "The same 17 values still mix lifecycle, activity and authorisation. Registered and Inactive can both be current.",
       "action": "Agree which status dimensions can coexist and how to represent the registry’s own wording.",
@@ -536,6 +544,7 @@
     {
       "id": "CDOP-FB-015",
       "status": "Open",
+      "review": "Decisions",
       "title": "Who changed a status and when",
       "result": "The registry record has an update timestamp. Individual project, unit and audit status entries still lack the time, actor and order of each change.",
       "action": "Define an event history with effective dates, recorded times, responsible parties and ordering.",
@@ -595,6 +604,7 @@
     {
       "id": "CDOP-FB-016",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Matching records across arrays",
       "result": "Validation data now sits under each event. An extra vintage row or a second credit block without a second reference still passes.",
       "action": "Specify how vintage estimates, monitoring periods, serial ranges and retirements link to one another.",
@@ -660,6 +670,7 @@
     {
       "id": "CDOP-FB-017",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Project boundaries and location files",
       "result": "A project ID now links the location file to the project. The record describes the file and geometry type but provides no file URL, coordinates or content hash.",
       "action": "Agree how to retrieve and verify the boundary and distinguish file availability from lifecycle status.",
@@ -698,6 +709,7 @@
     {
       "id": "CDOP-FB-018",
       "status": "Partial",
+      "review": "Bugs",
       "title": "URL and timestamp formats",
       "result": "The registry update timestamp rejects invalid date-times. A verification report containing “not a URL” still passes. File creation times lack a format constraint.",
       "action": "Apply URI and time formats where intended and specify how validators should enforce them.",
@@ -733,6 +745,7 @@
     {
       "id": "CDOP-FB-019",
       "status": "Open",
+      "review": "Decisions",
       "title": "Private fields in public records",
       "result": "Omitting the private owner account ID fails Unit Description. The Full List has no account entity. Expected price is optional in JSON despite its mandatory annotation.",
       "action": "Define what a public export can omit or redact and how it should refer to an account.",
@@ -787,6 +800,7 @@
     {
       "id": "CDOP-FB-021",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Registry, programme and standard",
       "result": "The accreditation path now agrees across schemas and registration links to a programme ID. The schema accepts a Woodland Carbon Code programme paired with the VCS standard.",
       "action": "Publish the permitted combinations or specify where to check them.",
@@ -823,6 +837,7 @@
     {
       "id": "CDOP-FB-022",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Methodology identifiers and versions",
       "result": "V3 adds methodology codes, version records and history. The name list still has 498 fixed values and rejects a new method name.",
       "action": "Agree who maintains the list and how a registry can publish a new version or method.",
@@ -860,6 +875,7 @@
     {
       "id": "CDOP-FB-023",
       "status": "Open",
+      "review": "Decisions",
       "title": "Dates for buffer pool balances",
       "result": "The buffer pool still has four totals without a reporting date or an issuance reference.",
       "action": "Specify an as-of date or link each movement to a dated ledger entry.",
@@ -877,6 +893,7 @@
     {
       "id": "CDOP-FB-024",
       "status": "Open",
+      "review": "Decisions",
       "title": "Project risk data",
       "result": "A nested risk object fails while arbitrary text passes. The field still requires a string.",
       "action": "Define an object for structured risk data or specify how to validate the encoded text.",
@@ -966,6 +983,7 @@
     {
       "id": "CDOP-FB-026",
       "status": "Open",
+      "review": "Decisions",
       "title": "Misspelled and undeclared fields",
       "result": "Adding project_nmae alongside the correct name passes validation. This permissive behaviour can hide typos.",
       "action": "Decide whether to offer a strict mode and how to identify legitimate extensions.",
@@ -985,6 +1003,7 @@
     {
       "id": "CDOP-FB-027",
       "status": "Partial",
+      "review": "Decisions",
       "title": "API conventions",
       "result": "Registry history now has a last-updated timestamp for synchronisation. The release still lacks a common API contract for pagination, deletions and change feeds.",
       "action": "Decide which rules belong in a companion API specification and review the reference implementation’s proposal.",
@@ -1038,6 +1057,7 @@
     {
       "id": "CDOP-FB-029",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Accreditation and compliance",
       "result": "Unit accreditation and compliance can now appear independently. Missing accreditation expiry or potential compliance eligibility still fails when the corresponding record is present.",
       "action": "Agree how to record an accreditation without an expiry date and an unknown eligibility decision.",
@@ -1136,6 +1156,7 @@
     {
       "id": "CDOP-FB-031",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Project links in standalone records",
       "result": "Registry Metadata accepts both project IDs being absent. The standalone Validation and Verification schemas declare no project ID under project.",
       "action": "Define a reliable project link for standalone event records and require it when exchanged independently.",
@@ -1310,6 +1331,7 @@
     {
       "id": "CDOP-FB-033",
       "status": "Partial",
+      "review": "Bugs",
       "title": "Registration history",
       "result": "Dates and current flags exist. Empty registration lists, two current registrations and an exit before registration all pass.",
       "action": "Decide when concurrent registrations are valid. Define date checks and link each status change to its registration.",
@@ -1442,6 +1464,7 @@
     {
       "id": "CDOP-FB-035",
       "status": "Open",
+      "review": "Bugs",
       "title": "Audits in progress",
       "result": "A planned validation fails without its final date. A pending verification fails without a date, verified quantity and report URL.",
       "action": "Make outcomes depend on audit status and agree which fields remain mandatory while work is pending.",
@@ -1517,6 +1540,7 @@
     {
       "id": "CDOP-FB-036",
       "status": "Open",
+      "review": "Bugs",
       "title": "Contradictory validation statuses",
       "result": "Planned flag, stages and status all remain. A final report can be marked issued while the current status is Not started.",
       "action": "Choose one authoritative event status or enforce consistent combinations.",
@@ -1634,6 +1658,7 @@
     {
       "id": "CDOP-FB-038",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Accreditation scopes for land use",
       "result": "The optional VVB list includes broader forestry, wetland and engineered removal scopes. Specific REDD+, improved forest management, peatland restoration and biochar labels fail.",
       "action": "Confirm which broader scopes cover these activities and whether programme-specific accreditation codes are needed.",
@@ -1722,6 +1747,7 @@
     {
       "id": "CDOP-FB-039",
       "status": "Open",
+      "review": "Bugs",
       "title": "Verification credentials",
       "result": "V3 requires an issuer even without a digital proof or signature. A missing issuer fails but an empty string passes. This reverses the November draft improvement.",
       "action": "Require a meaningful issuer only when the relevant credential exists. Agree what to disclose when it is unknown.",
@@ -1759,6 +1785,7 @@
     {
       "id": "CDOP-FB-040",
       "status": "Partial",
+      "review": "Bugs",
       "title": "Verification quantities and periods",
       "result": "V3 defines uncertainty as a percentage and groups quantities by event. Negative quantities, 101% uncertainty, reversed periods, duplicate IDs and carbon removal in MWh all pass.",
       "action": "Agree bounds, unit and deduction rules, event uniqueness and date checks. Specify which controls run outside JSON Schema.",
@@ -1828,6 +1855,7 @@
     {
       "id": "CDOP-FB-041",
       "status": "Partial",
+      "review": "Bugs",
       "title": "Required fields and metadata",
       "result": "The missing annotations and original status flag mismatch are fixed. In the Full List, 16 distinct fields still disagree with their requiredness annotations. For example, additionality.project_id is marked optional but required in JSON.",
       "action": "Reconcile the 16 fields with the workbook and add a generator check for future releases.",
@@ -1963,6 +1991,7 @@
     {
       "id": "CDOP-FB-042",
       "status": "Partial",
+      "review": "Decisions",
       "title": "Evidence for additionality",
       "result": "An ID alone now fails. A regulatory claim without documentation and a financial benchmark without calculations both pass. A blank project ID passes too.",
       "action": "Set evidence requirements for each approach, require a usable ID and agree who assesses the evidence.",

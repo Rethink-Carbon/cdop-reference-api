@@ -192,13 +192,11 @@ pre {
   white-space: pre-wrap;
   font: 13px/1.5 monospace;
 }
-@media screen {
-  fieldset:has(#Outstanding:checked) + section .Resolved,
-  fieldset:has(#Open:checked) + section article:not(.Open),
-  fieldset:has(#Partial:checked) + section article:not(.Partial),
-  fieldset:has(#Resolved:checked) + section article:not(.Resolved) {
-    display: none;
-  }
+fieldset:has(#Outstanding:checked) + section .Resolved,
+fieldset:has(#Open:checked) + section article:not(.Open),
+fieldset:has(#Partial:checked) + section article:not(.Partial),
+fieldset:has(#Resolved:checked) + section article:not(.Resolved) {
+  display: none;
 }
 @media (max-width: 680px) {
   article {
@@ -235,5 +233,75 @@ pre {
   header > div:first-child,
   .key b {
     color: black;
+  }
+}
+.shortlist {
+  display: none;
+  background: #e6f1e5;
+  padding: 22px;
+  border-radius: 14px;
+  gap: 10px 24px;
+}
+.shortlist h2,
+.shortlist p {
+  margin: 0;
+  grid-column: 1/-1;
+}
+.shortlist a {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  font-size: 15px;
+  text-decoration: none;
+}
+.shortlist a:hover {
+  text-decoration: underline;
+}
+.shortlist b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+  color: #51675c;
+  font-size: 13px;
+}
+fieldset:has(#Bugs:checked) + section .shortlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 385px), 1fr));
+}
+fieldset:has(#Bugs:checked) + section article:not([data-review="Bugs"]),
+fieldset:has(#Decisions:checked) + section article:not([data-review="Decisions"]) {
+  display: none;
+}
+@media (min-width: 900px) {
+  label {
+    padding-inline: 10px;
+  }
+}
+main:has(#Bugs:checked) .lead,
+main:not(:has(#Bugs:checked)) .back {
+  display: none;
+}
+main:has(#Bugs:checked) header {
+  margin-bottom: 18px;
+}
+@media (max-width: 680px) {
+  main:has(#Bugs:checked) header p,
+  .shortlist p {
+    display: none;
+  }
+  .shortlist {
+    padding: 16px;
+  }
+  label {
+    font-size: 13px;
+    padding: 9px 7px;
+  }
+  fieldset {
+    gap: 6px;
+  }
+  input {
+    margin-right: 4px;
+  }
+  .meta {
+    flex-wrap: wrap;
   }
 }

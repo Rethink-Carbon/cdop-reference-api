@@ -1,10 +1,13 @@
 // The radio filters also work without JS. Keep a shared link in sync with the chosen view.
+if (location.protocol === "file:")
+  document.querySelector("#home").href = document.body.dataset.hostedDemo;
 const filters = Array.from(document.querySelectorAll('input[name="status"]'));
 function followLink() {
   const hash = location.hash.slice(1);
   const filter = filters.find((input) => input.id.toLowerCase() === hash);
   if (filter || !hash) {
     (filter ?? filters[0]).checked = true;
+    if (filter) window.scrollTo(0, 0);
     return;
   }
   const item = document.getElementById(hash);

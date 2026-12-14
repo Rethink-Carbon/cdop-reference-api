@@ -503,7 +503,7 @@ const html = (
   reviewPath,
 ) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAD Trust project data mapped to CDOP v3</title><link rel="icon" href="data:,">
 <style>${stylesheet}</style>
-<header><nav aria-label="Comparison"><a href="${reviewPath}#mapping">← V3 walkthrough</a><a href="#projects">Projects</a><a href="#baseline">ACI 1</a><a href="#map">Map</a><a href="#field-details">Fields</a><a href="#gaps">Gaps</a><a href="#json">JSON</a></nav></header>
+<header><nav aria-label="Comparison"><a href="${reviewPath}#mapping">← V3 walkthrough</a><a href="#projects">Projects</a><a href="#baseline">ACI 1</a><a href="#map">Map</a><a href="#field-details">Fields</a><a href="#gaps">Gaps</a><a href="#json">JSON</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
 <main><div class="eyebrow">Rethink Carbon · CAD Trust comparison</div>
 <h1>CAD Trust project records in CDOP v3</h1>
 ${extra.summary(reviewPath === "../review.html" ? "" : "../../../apps/api/public/atlas/cad-trust/")}

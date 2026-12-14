@@ -92,6 +92,15 @@ export function registerAtlasRoutes(app: OpenAPIHono<AppEnv>, deps: AppDeps): vo
       ].join("\n    ")
     : "";
 
+  app.get("/", async (c) => {
+    const html = await readFile(path.join(atlasRoot, "home.html"), "utf8");
+    return c.html(withAnalytics(html, deps.env), 200, {
+      "content-security-policy": analyticsCsp(atlasCsp(false), deps.env),
+      "referrer-policy": "no-referrer",
+      "cache-control": "no-cache",
+    });
+  });
+
   app.get("/atlas", (c) => c.redirect("/atlas/", 302));
   app.get("/atlas/", async (c) => {
     const html = await readFile(path.join(atlasRoot, "index.html"), "utf8");

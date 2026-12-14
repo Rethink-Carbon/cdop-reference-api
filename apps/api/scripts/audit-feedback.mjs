@@ -580,6 +580,17 @@ const register = read("SCHEMA-FEEDBACK.md");
 const sections = register.split(/^## CDOP-FB-/m).slice(1);
 assert.equal(sections.length, 42);
 assert.equal(Object.keys(evidence).length, sections.length);
+// Suggested review order, independent of the resolution status in the register.
+// Start with specific contradictions, inconsistent constraints and malformed values.
+const issues = new Map([
+  [35, "Pending audits require final results"],
+  [39, "An issuer is required even without a credential"],
+  [40, "Negative quantities and reversed periods pass"],
+  [41, "Rules and labels differ for 16 fields"],
+  [33, "An exit date can precede registration"],
+  [36, "The status can be “Not started” after a final report"],
+  [18, "The report link can be invalid"],
+]);
 const findings = sections.map((section, index) => {
   const [, id, status, title] = /^(\d{3}) · (Resolved|Open|Partial) · (.+)/.exec(section);
   assert.equal(+id, index + 1);
@@ -590,7 +601,8 @@ const findings = sections.map((section, index) => {
   assert.equal(Boolean(action), status !== "Resolved", id);
   const group = register.split("**" + status + " (")[1].split("\n**")[0];
   assert(group.includes("[" + id + " · " + title + "](#" + anchor + ")"), id);
-  return { id: "CDOP-FB-" + id, status, title, result, action, anchor, ...evidence[+id] };
+  const review = status === "Resolved" ? undefined : issues.has(+id) ? "Bugs" : "Decisions";
+  return { id: "CDOP-FB-" + id, status, review, title, result, action, anchor, ...evidence[+id] };
 });
 const counts = Object.fromEntries(
   ["Resolved", "Partial", "Open"].map((status) => [
@@ -599,6 +611,11 @@ const counts = Object.fromEntries(
   ]),
 );
 const outstanding = counts.Partial + counts.Open;
+const shortlist = [...issues].map(([id, label]) => {
+  const finding = findings[id - 1];
+  assert.equal(finding.review, "Bugs");
+  return { finding, label };
+});
 const variations = findings.reduce((sum, f) => sum + f.tests.length, 0);
 assert(
   register.includes(
@@ -617,6 +634,10 @@ const report = {
   variations,
   counts,
   outstanding,
+  reviewGroups: {
+    Bugs: "Suggested first checks for the technical team, subject to working group review.",
+    Decisions: "Other outstanding items that need agreement about what to record or exchange.",
+  },
   method:
     "Status is the reviewer’s assessment. Accepted means valid under the pinned schema, including deliberately invalid business cases. Each variation starts with the indicated published example. See the script for the exact changes.",
   findings,
@@ -629,26 +650,30 @@ const esc = (s) =>
     .replaceAll('"', "&quot;");
 const docs = "https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback";
 function card(f) {
-  return `<article class="${f.status}" id="${f.id}">
- <div class="meta"><a href="#${f.id}">${f.id}</a><span>${f.status}</span></div>
+  return `<article class="${f.status}" id="${f.id}" data-review="${f.review ?? ""}">
+ <div class="meta"><a href="#${f.id}">${f.id}</a><span>${f.status}</span>${f.review === "Bugs" ? '<a class="back" href="#bugs">↑ Issue list</a>' : ""}</div>
  <div><h2>${esc(f.title)}</h2><p>${esc(f.result)}</p>
 ${f.action ? `<p class="action"><b>Next step</b> &nbsp;${esc(f.action)}</p>` : ""}
  <details><summary>Evidence${f.tests.length ? " and test results" : ""}</summary>
 ${f.tests.length ? `<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul>${f.tests.map((t) => `<li><b>${t.accepted ? "Accepted" : "Rejected"}</b> · ${esc(t.label)} <small>(${esc(t.pod)})</small></li>`).join("")}</ul>` : ""}
- <pre>${esc(JSON.stringify(f.facts, null, 2))}</pre><a href="${docs}#${f.anchor}">Original feedback and earlier checks ↗</a></details>
+ <p><a href="${docs}#${f.anchor}">Original feedback and earlier checks ↗</a></p>
+ <details><summary>Schema details (JSON)</summary><pre>${esc(JSON.stringify(f.facts, null, 2))}</pre></details></details>
  </div></article>`;
 }
 const filters = {
   All: findings.length,
+  Bugs: shortlist.length,
+  Decisions: outstanding - shortlist.length,
   Outstanding: outstanding,
   Open: counts.Open,
   Partial: counts.Partial,
   Resolved: counts.Resolved,
 };
+const labels = { Bugs: "Validation issues", Decisions: "For discussion" };
 const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CDOP v3 feedback · Rethink Carbon</title><link rel="icon" href="data:,"><style>${read("apps/api/scripts/feedback.css")}</style><script src="feedback.js" defer></script></head>
-<body><main>
-<nav aria-label="Feedback"><a href="review.html#feedback">← Walkthrough</a><a href="${docs}">Full register ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
+<body id="top" data-hosted-demo="${new URL(docs).origin}"><main>
+<nav aria-label="Feedback"><a href="/" id="home">← CDOP home</a><a href="review.html#feedback">Walkthrough</a><a href="${docs}">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
 <header><div>RETHINK CARBON &nbsp; / &nbsp; 14 DECEMBER 2026</div>
 <h1>CDOP v3 feedback</h1>
 <p>${findings.length} items reviewed against <a href="https://github.com/${pin.repo}/releases/tag/${pin.ref}">${pin.ref}</a>. All 18 published examples passed. We also tested ${variations} variations and checked the field definitions.</p>
@@ -659,15 +684,21 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><met
   .map(([name, count]) => `<span class="${name}"><b>${count}</b> ${name.toLowerCase()}</span>`)
   .join("")}</div>
 </header>
-<p class="lead"><b>${outstanding} items still need work.</b> These include partial fixes and decisions for the working group. Start with <a href="#CDOP-FB-035">pending audits</a>, <a href="#CDOP-FB-010">global IDs</a> or <a href="#CDOP-FB-040">verification checks</a>.</p>
-<fieldset><legend>Filter by review status</legend>${Object.entries(filters)
+<p class="lead"><b>${outstanding} items still need work.</b> We suggest checking <a href="#bugs">${filters.Bugs} validation issues</a> first. The other <a href="#decisions">${filters.Decisions} need discussion</a>, including who issues global project IDs.</p>
+<fieldset><legend>Choose which findings to show</legend>${Object.entries(filters)
   .map(
     ([name, count]) =>
-      `<label><input type="radio" name="status" id="${name}" ${name === "All" ? "checked" : ""}>${name} · ${count}</label>`,
+      `<label><input type="radio" name="status" id="${name}" ${name === "All" ? "checked" : ""}>${labels[name] ?? name} · ${count}</label>`,
   )
   .join("")}</fieldset>
-<section aria-label="Findings">${findings.map(card).join("\n")}</section>
-<footer><a href="#">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>
+<section aria-label="Findings">
+<div class="shortlist">
+<h2>Validation issues to check first</h2>
+<p>Select an issue for the test results and suggested next step.</p>
+${shortlist.map(({ finding, label }) => `<a href="#${finding.id}"><b>${finding.id.slice(-3)}</b> ${esc(label)}</a>`).join("\n")}
+</div>
+${findings.map(card).join("\n")}</section>
+<footer><a href="#top">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>
 `;
 for (const [name, content] of Object.entries({
   "feedback.json": JSON.stringify(report, null, 2) + "\n",

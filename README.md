@@ -2,7 +2,7 @@
 
 Explore the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) with a working API, synthetic projects and four separate CAD Trust examples. Built by [Rethink Carbon](https://rethinkcarbon.co.uk) for community review. [MIT licence](LICENSE).
 
-**[Atlas](https://cdop.rethinkcarbon.co.uk/atlas/) · [CAD Trust comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html) · [API docs](https://cdop.rethinkcarbon.co.uk/docs/) · [Run locally](#quickstart) · [Contribute](CONTRIBUTING.md)**
+**[CDOP home](https://cdop.rethinkcarbon.co.uk/) · [Validation issues](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#bugs) · [Atlas](https://cdop.rethinkcarbon.co.uk/atlas/) · [CAD Trust comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html) · [API docs](https://cdop.rethinkcarbon.co.uk/docs/) · [Run locally](#quickstart) · [Contribute](CONTRIBUTING.md)**
 
 ## Status
 
