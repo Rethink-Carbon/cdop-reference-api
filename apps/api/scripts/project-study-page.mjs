@@ -1,3 +1,4 @@
+import { linksFor } from "./feedback-projects.mjs";
 const h = (v) =>
   String(v ?? "—")
     .replaceAll("&", "&amp;")
@@ -190,6 +191,12 @@ function article(c) {
  <h2>${h(p.name)}</h2><p class="question">${h(c.why)}</p>
  <p>${h(c.finding)}</p><div class="ask">${h(c.ask)}</div>
  ${c.context ? link(c.context, "UNFCCC project page ↗") : ""}
+ ${disclosure(
+   "Related feedback and project findings",
+   linksFor(c.key)
+     .map((x) => `<p>${link("../feedback.html#" + x.id, x.id)} · ${h(x.text)}</p>`)
+     .join(""),
+ )}
  ${core(p)}
  ${c.other ? disclosure("Compare the separate CDM 822 record", "<p>The title matches. We have no shared global ID. Both sets of events remain separate.</p>" + core(c.other)) : ""}
  <a class="back" href="#projects">↑ Project list</a></article>`;

@@ -196,6 +196,66 @@ describe("atlas", () => {
     ]);
   });
 
+  it("keeps project findings separate and links both reviews to their evidence", async () => {
+    const app = appWith();
+    const page = await (await app.request("/atlas/feedback.html")).text();
+    const projects = await (await app.request("/atlas/cad-trust/projects.html")).text();
+    const home = await (await app.request("/")).text();
+    expect(home).toContain('href="/atlas/feedback.html#projects"');
+    expect(page).toContain('href="#projects">Project findings · 4');
+    const report = (await (await app.request("/atlas/feedback.json")).json()) as {
+      variations: number;
+      projectReview: {
+        findings: {
+          id: string;
+          related: string[];
+          cases: string[];
+          tests: { accepted: boolean }[];
+        }[];
+        examplesByFinding: Record<string, { key: string; note: string }[]>;
+      };
+    };
+    expect(report.variations).toBe(65);
+    const { findings, examplesByFinding } = report.projectReview;
+    expect(findings.map((f) => f.id)).toEqual([
+      "CDOP-PF-001",
+      "CDOP-PF-002",
+      "CDOP-PF-003",
+      "CDOP-PF-004",
+    ]);
+    expect(findings.map((f) => f.tests.map((t) => t.accepted))).toEqual([
+      [true, true, true, true],
+      [true, true, true],
+      [false, true, true],
+      [true, true, false],
+    ]);
+    const getCard = (html: string, id: string) =>
+      html.split('id="' + id + '"')[1]?.split("</article>")[0] ?? "";
+    function checkLink(id: string, key: string) {
+      expect(getCard(page, id)).toContain('href="cad-trust/projects.html#' + key + '"');
+      expect(getCard(projects, key)).toContain('href="../feedback.html#' + id + '"');
+    }
+    for (const f of findings) {
+      const card = getCard(page, f.id);
+      expect(card.match(/scope="row"/g)).toHaveLength(3);
+      expect(card).toContain('<details class="technical">');
+      for (const id of f.related) {
+        expect(getCard(page, id)).toContain('href="#' + f.id + '"');
+        expect(card).toContain('href="#' + id + '"');
+      }
+      for (const key of f.cases) checkLink(f.id, key);
+    }
+    const used = new Set<string>();
+    for (const [id, entries] of Object.entries(examplesByFinding)) {
+      for (const { key, note } of entries) {
+        checkLink(id, key);
+        used.add(key);
+        expect(note.length).toBeGreaterThan(0);
+      }
+    }
+    expect(used.size).toBe(12);
+  });
+
   it("keeps the public project studies separate from the synthetic API", async () => {
     const app = appWith();
     const base = "/atlas/cad-trust/projects";

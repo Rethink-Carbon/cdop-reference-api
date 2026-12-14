@@ -4,6 +4,16 @@ if (location.protocol === "file:")
 const filters = Array.from(document.querySelectorAll('input[name="status"]'));
 function followLink() {
   const hash = location.hash.slice(1);
+  const projects =
+    hash === "projects" || Boolean(document.getElementById(hash)?.closest("#projects"));
+  for (const link of document.querySelectorAll(".switch a")) {
+    if ((link.hash === "#projects") === projects) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+  if (projects) {
+    if (hash === "projects") window.scrollTo(0, 0);
+    return;
+  }
   const filter = filters.find((input) => input.id.toLowerCase() === hash);
   if (filter || !hash) {
     (filter ?? filters[0]).checked = true;

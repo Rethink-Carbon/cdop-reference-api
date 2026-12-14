@@ -541,18 +541,94 @@ td span[aria-hidden],
     color: black;
   }
 }
+.switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin: 8px 0 0;
+  border-radius: 12px;
+  background: #082e26;
+}
+.switch a {
+  font-size: 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  padding: 9px 14px;
+}
+.switch a:hover {
+  text-decoration: underline;
+}
+.switch a:focus-visible {
+  outline-color: white;
+}
+main:not(:has(#projects:target, #projects article:target)) .switch a:first-child,
+main:has(#projects:target, #projects article:target) .switch a:last-child {
+  color: #103b32;
+  background: #cefa89;
+}
+main:not(:has(#projects:target, #projects article:target))
+  :is(#projects, .project-summary, .projects-top),
+main:has(#projects:target, #projects article:target)
+  :is(.original-summary, .lead, #list, #original, .original-top) {
+  display: none;
+}
+#projects .shortlist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 385px), 1fr));
+  margin-top: 18px;
+}
+.proposal {
+  --tone: #d9eee9;
+  --ink: #164d43;
+}
+.related {
+  margin: 18px 0;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: #f2f6f3;
+  font-size: 15px;
+}
+.related p,
+.proposal .case-links {
+  margin-top: 8px;
+  font-size: 15px;
+}
+.proposal .action {
+  margin-top: 19px;
+}
+@media (max-width: 520px) {
+  .switch {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .switch a {
+    flex: 1;
+    text-align: center;
+    padding: 8px 4px;
+    font-size: 13px;
+  }
+}
+
+/* Keep the collection switch visible when following a project review link. */
+#projects {
+  scroll-margin-top: 100vh;
+}
 </style><script src="feedback.js" defer></script></head>
 <body id="top" data-hosted-demo="https://cdop.rethinkcarbon.co.uk"><main>
 <nav aria-label="Feedback"><a href="/" id="home"><img src="rethink-logo-black.svg" width="101" height="20" alt="Rethink Carbon"><span>cdop.rethinkcarbon.co.uk</span></a><a href="review.html#feedback">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
 <header><div>RETHINK CARBON &nbsp; / &nbsp; 14 DECEMBER 2026</div>
 <h1>CDOP v3 feedback</h1>
-<p>42 items reviewed against <a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0">v3.0.0</a>. All 18 published examples passed. We also tested 65 variations and checked the field definitions.</p>
+<div class="switch" role="group" aria-label="Feedback collection"><a href="#all">Original review · 42</a><a href="#projects">Project findings · 4</a></div>
+<div class="original-summary"><p>42 items reviewed against <a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0">v3.0.0</a>. All 18 published examples passed. We also tested 65 variations and checked the field definitions.</p>
 <div class="bar" aria-hidden="true"><i class="Resolved" style="flex:17"></i><i class="Partial" style="flex:15"></i><i class="Open" style="flex:10"></i></div>
 <div class="key"><span class="Resolved"><b>17</b> resolved</span><span class="Partial"><b>15</b> partial</span><span class="Open"><b>10</b> open</span></div>
+</div>
+<p class="project-summary">Four questions from our <a href="cad-trust/projects.html">12 public project comparisons</a>. We’ve kept them separate from the original 42 items and their status counts.</p>
 </header>
 <p class="lead"><b>25 items still need work.</b> These include <a href="#bugs">7 validation issues</a> and <a href="#decisions">18 points for discussion</a>.</p>
 <fieldset id="list"><legend>Choose which findings to show</legend><label><input type="radio" name="status" id="All" checked>All · 42</label><label><input type="radio" name="status" id="Bugs" >Validation issues · 7</label><label><input type="radio" name="status" id="Decisions" >For discussion · 18</label><label><input type="radio" name="status" id="Outstanding" >Outstanding · 25</label><label><input type="radio" name="status" id="Open" >Open · 10</label><label><input type="radio" name="status" id="Partial" >Partial · 15</label><label><input type="radio" name="status" id="Resolved" >Resolved · 17</label></fieldset>
-<section aria-label="Findings">
+<section id="original" aria-label="Findings">
 <div class="shortlist">
 <h2>Validation issues by feedback number</h2>
 <p>Choose an issue to see an example and the results of our checks.</p>
@@ -624,6 +700,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A buyer could otherwise attach the auditor’s findings to the wrong review.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both records use the same name for the validation ID. The old field alone fails the check.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for the name of this field.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Validation identifier</h4><p>Both the Full List and Validation Metadata use validation_id. Replacing it with the old _id key fails.</p>
 
@@ -651,6 +728,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>An import can silently skip a value even when it looks perfectly clear to someone reading the file.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>All the field names we checked follow the same spelling pattern.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>None for the current release. The check covers new names when we rerun it.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Spaces in field names</h4><p>All property names across the 18 schemas pass the naming check. Both the duration and co-benefit tracking paths use underscores.</p>
 
@@ -678,6 +756,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Knowing there are 500 credits is different from knowing which 500 the buyer owns.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both documents now require the first number inside each range.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The field placement is resolved. This check alone cannot confirm the serials are genuine.</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#baudo">Cuenca Alto Baudo ↗</a> · The spelling of block_start is fixed. Preserving letters in a range is a separate question.</p>
+ <p>Project finding · <a href="#CDOP-PF-002">Does the quantity match the serial range?</a></p><p>Project finding · <a href="#CDOP-PF-004">How do we keep the letters in a serial range?</a></p>
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Credit block start</h4><p>Full List and Unit Description both require block_start inside each credit block. Neither declares the old joined key.</p>
 
@@ -714,6 +796,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>If the sample itself fails, a developer can spend hours looking for a fault in their own software.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Every v3 sample passed its checks. We also found a definition for every field used in those files.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The samples are fixed. We still need real project records to find gaps that tidy examples can hide.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Published examples</h4><p>All 18 published examples validate against their matching schemas. The field scan found no undeclared example paths.</p>
 
@@ -759,6 +842,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A registry may have to delay sharing a genuine project or be tempted to fill in details it cannot substantiate.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The issuance section can be left out. The full record still requires 16 other sections.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which sections apply at registration, which can wait, and how should a project say that no agreement applies?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#rice">Climate-smart rice cultivation ↗</a> · The project is listed and has a validation, but no issuance was linked.</p><p><a href="cad-trust/projects.html#lindero">Lindero solar and battery plant ↗</a> · The solar and storage project has a validation and no linked verification or units.</p>
+ <p>Project finding · <a href="#CDOP-PF-001">What should an issuance record tell us?</a></p><p>Project finding · <a href="#CDOP-PF-003">What if the registry only gives a vintage year?</a></p>
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Required sections before issuance</h4><p>Full List requires 16 sections. A record without units, vintage, agreement and additionality fails even when it has no issuance.</p>
 <p><b>For discussion</b> &nbsp;Agree which sections apply before issuance and how to represent projects without an agreement.</p>
@@ -804,6 +891,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Two spellings can split projects from one standard into separate groups in a report.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The list uses “Verified Carbon Standard (VCS)” and the earlier spelling fails.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>No further spelling change needed.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Verified Carbon Standard spelling</h4><p>The standard list contains Verified Carbon Standard (VCS) and rejects the old Verificed spelling.</p>
 
@@ -832,6 +920,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A form could show the wrong instructions or miss a privacy label.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Across 816 field entries, these three instructions use the expected words and spelling.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>This mix-up is resolved. Item 041 covers a different question about which fields are compulsory.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Annotation spelling and swapped values</h4><p>Across 816 field occurrences, mutability, visibility and pre-issuance flags use the expected lowercase values. The old column mix-up is gone. Requiredness still needs a separate check under 041.</p>
 
@@ -885,6 +974,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Inconsistent labels make it easy to miss projects when comparing totals across registries.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>CDOP now provides a list of project types in place of the old free-text activity field.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The naming issue is resolved. Whether a particular project is classified correctly still depends on the data supplied.</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#lindero">Lindero solar and battery plant ↗</a> · The registry uses a single industrial efficiency category for a plant with solar generation and storage.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Unrestricted activity type</h4><p>V3 removes the free-text activity_type field. The mitigation project type list has 112 values and rejects an unlisted type.</p>
 
@@ -912,6 +1005,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A funder can now group projects by stage without correcting spelling differences first.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The two lists agree and the misspelling fails the check.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for this spelling.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Financing stage spelling</h4><p>The financing and project stage lists now match. The schema rejects the old Feasability spelling.</p>
 
@@ -957,6 +1051,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Without a reliable link, someone combining the two registers could count the project twice or lose its earlier history.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 gives the project’s global ID and each registry’s local number separate places.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Who assigns the global ID, checks for duplicates and makes sure it follows the project when it moves?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#colorados">Loma Los Colorados ↗</a> · Two registries use different IDs for the same title. The title alone cannot establish a match.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Global project identity</h4><p>V3 distinguishes global project IDs from registry references. An empty global ID still passes, and the schema does not assign an issuing authority.</p>
 <p><b>For discussion</b> &nbsp;Agree who issues the ID, how to prevent duplicates and how a new registry preserves it.</p>
@@ -995,6 +1093,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Changing 007 to 7 can break a link or match a different reference.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 treats IDs as text. Estimates can refer directly to the review that supports them.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The format is resolved. A separate check would be needed to confirm the referenced review exists.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Integer identifiers</h4><p>All fields ending in _id now take strings. A numeric validation ID fails. Estimations explicitly reference the validation event.</p>
 
@@ -1072,6 +1171,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Two registries might report the same hold differently, making it hard to tell which credits can move.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Deposits and releases now have separate labels. The combined wording fails.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>How should registries describe a hold, a pending transfer and the reason for each? They can still write the reason in their own words.</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#cooking">Ethiopia Clean Cooking ↗</a> · The source marks rows as Held even when the balance is zero.</p><p><a href="cad-trust/projects.html#icraft">Uzbekistan iCRAFT ↗</a> · The registry gives retransfer as the reason for holdings. That is different from a retirement.</p>
+ <p>Project finding · <a href="#CDOP-PF-002">Does the quantity match the serial range?</a></p>
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Unit status and reasons</h4><p>Deposited and Released are separate states. The old combined label fails. Pending Payment and Pending Transfer remain states and the reason is free text.</p>
 <p><b>For discussion</b> &nbsp;Agree how to represent holds, transfers and reasons across registries.</p>
@@ -1112,6 +1215,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>One reader might treat a paused project as deregistered. Another might assume it is still operating.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 can hold both labels, but the original ambiguity remains.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which statuses can apply together? How should a registry record its own wording, activity and authorisation?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#pet">Circular PET ↗</a> · The source says Verified. No linked issuance supports the stronger label Verified and issuing.</p><p><a href="cad-trust/projects.html#bangkok">Bangkok Electric Bus Programme ↗</a> · The project is Listed and the units have a separate Article 6 authorisation label.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Project status and authorisation</h4><p>The same 17 values still mix lifecycle, activity and authorisation. Registered and Inactive can both be current.</p>
 <p><b>For discussion</b> &nbsp;Agree which status dimensions can coexist and how to represent the registry’s own wording.</p>
@@ -1157,6 +1264,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A buyer should be able to tell whether there are credits to buy or only a report confirming results.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The old “Verified” issuance status is gone. A batch can refer to its verification by ID.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The status issue is resolved. The link is optional, so a batch alone may not identify its report.</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#baudo">Cuenca Alto Baudo ↗</a> · Five issuances refer to one verification. The old status clash is resolved, but the link remains optional.</p>
+ <p>Project finding · <a href="#CDOP-PF-001">What should an issuance record tell us?</a></p>
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Verification and issuance status</h4><p>V3 removes issuance_status and adds a string reference to the verification event. This removes the conflicting Verified state. The link remains optional.</p>
 
@@ -1196,6 +1307,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>The June edit alone cannot tell the buyer what was true in April.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The last update time helps identify records that changed. The history of individual decisions is still missing.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>How should each change record who made it, when it applied and when it was entered?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#bangkok">Bangkok Electric Bus Programme ↗</a> · Both retirements have status dates in the source. CDOP unit status has no corresponding date.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Who changed a status and when</h4><p>The registry record has an update timestamp. Individual project, unit and audit status entries still lack the time, actor and order of each change.</p>
 <p><b>For discussion</b> &nbsp;Define an event history with effective dates, recorded times, responsible parties and ordering.</p>
@@ -1268,6 +1383,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Matching lists by position could assign an estimate to the wrong year or associate the wrong credits with a retirement.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Each validation now groups its own review details.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>How should estimates, monitoring periods, credit ranges and retirements point to one another, including when one reference covers several groups?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#baudo">Cuenca Alto Baudo ↗</a> · Nine unit rows span several vintages. Five record retirements.</p><p><a href="cad-trust/projects.html#sihwa">Sihwa Tidal Power Plant ↗</a> · Nineteen issuances need to stay linked to the right verification period.</p>
+ <p>Project finding · <a href="#CDOP-PF-001">What should an issuance record tell us?</a></p><p>Project finding · <a href="#CDOP-PF-002">Does the quantity match the serial range?</a></p><p>Project finding · <a href="#CDOP-PF-003">What if the registry only gives a vintage year?</a></p><p>Project finding · <a href="#CDOP-PF-004">How do we keep the letters in a serial range?</a></p>
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Matching records across arrays</h4><p>Validation data now sits under each event. An extra vintage row or a second credit block without a second reference still passes.</p>
 <p><b>For discussion</b> &nbsp;Specify how vintage estimates, monitoring periods, serial ranges and retirements link to one another.</p>
@@ -1334,6 +1453,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A filename alone won’t let the buyer draw a boundary or check for overlaps.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The location record now refers to the project and describes the file and shape type.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>How should someone retrieve and verify the file? How should the record distinguish a file being available from a project being active?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#sahbio">SAHBIO CARBONO ↗</a> · The point supplied for a Colombian project is east of Greenwich. A point also cannot identify a project boundary.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Project boundaries and location files</h4><p>A project ID now links the location file to the project. The record describes the file and geometry type but provides no file URL, coordinates or content hash.</p>
 <p><b>For discussion</b> &nbsp;Agree how to retrieve and verify the boundary and distinguish file availability from lifecycle status.</p>
@@ -1385,6 +1508,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>The buyer might only discover the problem when they try to open the report. A format check can catch a badly written address, but it can’t tell whether the report exists.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The registry’s last update time must follow a recognised date and time format. Our check caught “yesterday”.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Report links still accept plain text. File creation times lack a format rule too. Which formats should registries use and how should software check them?</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>URL and timestamp formats</h4><p>The registry update timestamp rejects invalid date-times. A verification report containing “not a URL” still passes. File creation times lack a format constraint.</p>
 <p><b>For discussion</b> &nbsp;Apply URI and time formats where intended and specify how validators should enforce them.</p>
@@ -1415,6 +1539,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A publisher needs to know how to protect private information without making the public file unusable.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>There are privacy labels, but they do not yet explain how to share a record with private details removed.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>What can a public file omit or conceal? Could it refer to an account without giving its private number?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#bangkok">Bangkok Electric Bus Programme ↗</a> · The public beneficiary names who the retirement was for. It cannot substitute for an owner account ID.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Private fields in public records</h4><p>Omitting the private owner account ID fails Unit Description. The Full List has no account entity. Expected price is optional in JSON despite its mandatory annotation.</p>
 <p><b>For discussion</b> &nbsp;Define what a public export can omit or redact and how it should refer to an account.</p>
@@ -1451,6 +1579,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>The registry can describe a voluntary project without inventing a number or adding a placeholder.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The list is optional and it may contain zero entries.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for projects with no market ID.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Compliance market IDs</h4><p>Full List accepts both an omitted compliance market list and an empty one. The minimum is zero.</p>
 
@@ -1478,6 +1607,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Someone could attribute credits to the wrong scheme even though every name is spelled correctly.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Registrations now link to a programme ID. The records describing accreditation use consistent field names.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which combinations are valid, and should CDOP or the registry check them?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#cooking">Ethiopia Clean Cooking ↗</a> · The registry says Carbon Assets Tracking System. The CDOP list says Carbon Assets Trading System.</p><p><a href="cad-trust/projects.html#sahbio">SAHBIO CARBONO ↗</a> · BioCarbon Standard fits the standard list but is not an exact registry label.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Registry, programme and standard</h4><p>The accreditation path now agrees across schemas and registration links to a programme ID. The schema accepts a Woodland Carbon Code programme paired with the VCS standard.</p>
 <p><b>For discussion</b> &nbsp;Publish the permitted combinations or specify where to check them.</p>
@@ -1521,6 +1654,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A registry could be ready to share an approved method before CDOP recognises its name.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 can carry method codes, dated versions and a history of which method a project used.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Who updates the list, and how can registries exchange a new method while they wait for the list to change?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#sahbio">SAHBIO CARBONO ↗</a> · The project cites two methodologies. Both links need to survive the exchange.</p><p><a href="cad-trust/projects.html#delta">Delta Blue Carbon ↗</a> · Verra names VM0033 and shows NA for its version.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Methodology identifiers and versions</h4><p>V3 adds methodology codes, version records and history. The name list still has 498 fixed values and rejects a new method name.</p>
 <p><b>For discussion</b> &nbsp;Agree who maintains the list and how a registry can publish a new version or method.</p>
@@ -1559,6 +1696,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A reviewer cannot tell from the totals alone when the extra 50 arrived or whether two files cover the same period.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 records four totals, including deposits and releases. The timing question remains open.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Should each set of totals carry a date, or should the record show each movement with its date and source?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#delta">Delta Blue Carbon ↗</a> · The registry shows a cumulative buffer contribution. It does not explain the difference between project totals.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Dates for buffer pool balances</h4><p>The buffer pool still has four totals without a reporting date or an issuance reference.</p>
 <p><b>For discussion</b> &nbsp;Specify an as-of date or link each movement to a dated ledger entry.</p>
@@ -1589,6 +1730,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A reviewer may have to read each entry manually before comparing risks.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>There is a place for risk information. It still only checks that the entry is text.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>How should registries organise and check the categories and scores inside a risk assessment?</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Project risk data</h4><p>A nested risk object fails while arbitrary text passes. The field still requires a string.</p>
 <p><b>For discussion</b> &nbsp;Define an object for structured risk data or specify how to validate the encoded text.</p>
@@ -1618,6 +1760,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>The buyer can now separate woodland and peatland credits without relying on a note or a made-up category.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both UK unit types pass. The previously combined credit types are now separate choices.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>No further change needed for these unit names.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>UK carbon units</h4><p>Unit Description accepts WCU and PCU. VER and CER are distinct values, as are A6.4 ER and MCU. The old combined VER, CER label fails.</p>
 
@@ -1663,6 +1806,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>The sender may think the correction went through while the buyer continues to see the old name.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The correct project name is required. Extra fields are still allowed, which can also help registries add local details.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Could a stricter check flag likely typos while allowing deliberate additions?</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Misspelled and undeclared fields</h4><p>Adding project_nmae alongside the correct name passes validation. This permissive behaviour can hide typos.</p>
 <p><b>For discussion</b> &nbsp;Decide whether to offer a strict mode and how to identify legitimate extensions.</p>
@@ -1689,6 +1833,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A service combining several registries could miss updates or keep showing records that have been removed.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 provides a time for the last change in the source registry.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which rules should the registries share for downloads and updates? Our demonstration API shows one possible approach.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>API conventions</h4><p>Registry history now has a last-updated timestamp for synchronisation. The release still lacks a common API contract for pagination, deletions and change feeds.</p>
 <p><b>For discussion</b> &nbsp;Decide which rules belong in a companion API specification and review the reference implementation’s proposal.</p>
@@ -1720,6 +1865,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>The reviewer can see which tool produced an estimate without guessing from the project name.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Both combinations passed the full project check. We tested the calculators as well as the programme names.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The naming issue is resolved. These checks do not assess the calculations themselves.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>UK programmes and calculators</h4><p>Both UK combinations pass Full List validation using the WCC Carbon Calculation Spreadsheet and Peatland Code Emissions Calculator entries. The earlier review had only confirmed the programme change.</p>
 
@@ -1757,6 +1903,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A registry could have to leave out useful information because it cannot give a date or a decision that doesn’t exist.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Accreditation and market eligibility can now be sent independently.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>How should a registry distinguish an approval that never expires from an expiry date it doesn’t know? How should it show an undecided application?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#bangkok">Bangkok Electric Bus Programme ↗</a> · The Swiss authorisation label and international transfer references need to follow the units.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Accreditation and compliance</h4><p>Unit accreditation and compliance can now appear independently. Missing accreditation expiry or potential compliance eligibility still fails when the corresponding record is present.</p>
 <p><b>For discussion</b> &nbsp;Agree how to record an accreditation without an expiry date and an unknown eligibility decision.</p>
@@ -1825,6 +1975,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A reference number is only useful if two systems can look it up and agree on its meaning.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>We found no conflicting field numbers across the 18 published documents.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>No current conflict. The same check can catch a reused number in a later release.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Field ID collisions</h4><p>The 18 schemas contain 408 distinct field IDs for 408 paths. No ID refers to two different paths in this release. Future allocation still needs a check.</p>
 
@@ -1853,6 +2004,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A review may have its own unique number and still leave the recipient unsure which project it covers.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The registry document now has places for project IDs, but neither is compulsory.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>What link should every separately shared document carry so that a recipient can find its project?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#sihwa">Sihwa Tidal Power Plant ↗</a> · The source links each verification to its project. The standalone CDOP verification document has no project ID.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Project links in standalone records</h4><p>Registry Metadata accepts both project IDs being absent. The standalone Validation and Verification schemas declare no project ID under project.</p>
 <p><b>For discussion</b> &nbsp;Define a reliable project link for standalone event records and require it when exchanged independently.</p>
@@ -1892,6 +2047,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A numeric ID can lose its leading zeros. Different names can also make one registry look like two.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Registrations now refer to registry and programme IDs as text and use matching name lists.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The naming and ID formats are resolved. Item 021 covers whether particular combinations belong together.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Registry and programme identifiers</h4><p>Registration uses string IDs and references the registry and programme. Their name lists agree across the relevant schemas. Unknown registry names and numeric IDs fail.</p>
 
@@ -2018,6 +2174,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A buyer tracing an older batch could be unsure which registry was responsible when the credits were issued.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 provides dates, a current marker and a last update time for the registry record.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>How should dates be checked? When can registrations overlap, and which registration does each status change belong to?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#colorados">Loma Los Colorados ↗</a> · The records have overlapping periods. Neither proves that the project transferred registries.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Registration history</h4><p>Dates and current flags exist. Empty registration lists, two current registrations and an exit before registration all pass.</p>
 <p><b>For discussion</b> &nbsp;Decide when concurrent registrations are valid. Define date checks and link each status change to its registration.</p>
@@ -2058,6 +2218,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A buyer can follow a specific review without assuming that the second date always goes with the second report.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>Each validation or verification needs its own ID and can carry its own dates, reviewer references, reports and status.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>The grouping issue is resolved. Item 040 explains why duplicate review IDs are a separate concern.</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#sihwa">Sihwa Tidal Power Plant ↗</a> · The initial validation and renewal have separate event records. A receiver needs to preserve both.</p>
+ <p>Project finding · <a href="#CDOP-PF-001">What should an issuance record tell us?</a></p>
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Validation and verification event records</h4><p>Each event groups its own dates, body references, reports and status. Removing either event ID fails. Issuances can reference a verification ID.</p>
 
@@ -2135,6 +2299,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>The registry might have to hide work in progress or enter placeholder results that somebody could mistake for real figures.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The status list recognises pending work. The rules still ask for the final results in those cases.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which details should be compulsory while a review is under way, and which should become compulsory only when it finishes?</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#rice">Climate-smart rice cultivation ↗</a> · The public record illustrates the stage before verification. It does not establish that an audit is pending.</p>
+
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Audits in progress</h4><p>A planned validation fails without its final date. A pending verification fails without a date, verified quantity and report URL.</p>
 <p><b>For discussion</b> &nbsp;Make outcomes depend on audit status and agree which fields remain mandatory while work is pending.</p>
@@ -2189,6 +2357,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>One dashboard could show the review as finished while another shows that work has yet to begin.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 records whether the review is planned, its stages and its current status. The conflict between them remains possible.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which field should a reader rely on? Could the checks flag combinations that contradict each other?</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Contradictory validation statuses</h4><p>Planned flag, stages and status all remain. A final report can be marked issued while the current status is Not started.</p>
 <p><b>For discussion</b> &nbsp;Choose one authoritative event status or enforce consistent combinations.</p>
@@ -2234,6 +2403,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A system can update one date or report link instead of creating a duplicate every time a different file arrives.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The details we checked now have consistent names, locations and numbers across documents.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>No duplicate remains among the fields reviewed. A deduction for one audit and a project’s total reserve are separate figures.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Duplicate fields across schemas</h4><p>The reviewed validation type, period, verification date and report now have consistent paths and IDs across their schemas. Only one validation type list remains. Event deductions and pool balances describe different facts.</p>
 
@@ -2327,6 +2497,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A project owner may need to ask the auditor for more evidence before deciding if their approval covers the work.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 offers broader forestry, wetland and engineered removal categories. The list is optional.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which activities do the broad categories cover? Would codes from the individual programmes express the approvals more precisely?</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Accreditation scopes for land use</h4><p>The optional VVB list includes broader forestry, wetland and engineered removal scopes. Specific REDD+, improved forest management, peatland restoration and biochar labels fail.</p>
 <p><b>For discussion</b> &nbsp;Confirm which broader scopes cover these activities and whether programme-specific accreditation codes are needed.</p>
@@ -2374,6 +2545,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>An honest omission fails, while an empty answer can give the impression that the record is complete.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>The published version still requires the issuer field. The earlier draft’s improvement didn’t carry through.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>When should an issuer ID be required? If there is a credential, how should a missing or unknown issuer be recorded?</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Verification credentials</h4><p>V3 requires an issuer even without a digital proof or signature. A missing issuer fails but an empty string passes. This reverses the November draft improvement.</p>
 <p><b>For discussion</b> &nbsp;Require a meaningful issuer only when the relevant credential exists. Agree what to disclose when it is unknown.</p>
@@ -2406,6 +2578,10 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A buyer or analyst could use an implausible quantity in a total. A repeated review number could also lead to double counting.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 groups figures with their verification and explains that uncertainty is a percentage.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which checks belong in CDOP and which should registries run? A duplicate review ID and a carbon removal measured in megawatt-hours also passed.</p></div></div>
+ <div class="related">
+ <strong>From the public projects</strong><p><a href="cad-trust/projects.html#kima">KIMA fertiliser plant ↗</a> · A period end does not establish a verified quantity. The source distinguishes N₂O from the reporting unit tCO₂e.</p><p><a href="cad-trust/projects.html#icraft">Uzbekistan iCRAFT ↗</a> · One verification spans two years. A vintage year cannot replace its start and end dates.</p>
+ <p>Project finding · <a href="#CDOP-PF-002">Does the quantity match the serial range?</a></p><p>Project finding · <a href="#CDOP-PF-003">What if the registry only gives a vintage year?</a></p>
+ </div>
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Verification quantities and periods</h4><p>V3 defines uncertainty as a percentage and groups quantities by event. Negative quantities, 101% uncertainty, reversed periods, duplicate IDs and carbon removal in MWh all pass.</p>
 <p><b>For discussion</b> &nbsp;Agree bounds, unit and deduction rules, event uniqueness and date checks. Specify which controls run outside JSON Schema.</p>
@@ -2458,6 +2634,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>Two developers can follow the same release and build forms that disagree about which boxes have to be filled in.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 restored missing instructions and fixed the original discrepancy about marking a status as current.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>Which rule is correct for each of the 16 fields? Could the labels and software checks be compared automatically before publication?</p></div></div>
+
  <details class="technical"><summary>Technical evidence and field definitions</summary>
  <h4>Required fields and metadata</h4><p>The missing annotations and original status flag mismatch are fixed. In the Full List, 16 distinct fields still disagree with their requiredness annotations. For example, additionality.project_id is marked optional but required in JSON.</p>
 <p><b>For discussion</b> &nbsp;Reconcile the 16 fields with the workbook and add a generator check for future releases.</p>
@@ -2606,6 +2783,7 @@ td span[aria-hidden],
  <h3>Why does it matter?</h3><p>A file can pass the data checks while a reviewer still lacks the evidence needed to assess the claim.</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>V3 asks for the approach, an explanation and a conclusion. A project ID on its own fails.</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>What evidence should accompany each approach, and who assesses it? A blank project ID also passed when the other required answers were present.</p></div></div>
+
  <details class="technical"><summary>Technical evidence and test results</summary>
  <h4>Evidence for additionality</h4><p>An ID alone now fails. A regulatory claim without documentation and a financial benchmark without calculations both pass. A blank project ID passes too.</p>
 <p><b>For discussion</b> &nbsp;Set evidence requirements for each approach, require a usable ID and agree who assesses the evidence.</p>
@@ -2628,4 +2806,339 @@ td span[aria-hidden],
   ]
 }</pre></details></details>
  </div></article></section>
-<footer><a href="#top">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>
+<section id="projects" aria-label="Project findings">
+<div class="shortlist"><h2>What we learnt from the projects</h2>
+<a href="#CDOP-PF-001"><b>001</b> What should an issuance record tell us?</a><a href="#CDOP-PF-002"><b>002</b> Does the quantity match the serial range?</a><a href="#CDOP-PF-003"><b>003</b> What if the registry only gives a vintage year?</a><a href="#CDOP-PF-004"><b>004</b> How do we keep the letters in a serial range?</a></div>
+<p class="guide">The tables compare our suggestions with CDOP v3.0.0. <strong>✓</strong> means the result matches the suggestion. <strong>!</strong> marks a difference. These are questions for the working group.</p>
+<article class="proposal" id="CDOP-PF-001">
+ <div class="meta"><a href="#CDOP-PF-001">CDOP-PF-001</a><span>For review</span><a class="back" href="#projects">↑ Four findings</a></div>
+ <div><h2 id="CDOP-PF-001-title">What should an issuance record tell us?</h2>
+ <h3>What did the projects show?</h3><p>Six of our project extracts passed the CDOP Issuances check with only the issue dates. We also tried an empty entry and an empty document. Both passed.</p>
+ <p class="case-links"><a href="cad-trust/projects.html#baudo">Cuenca Alto Baudo ↗</a> · <a href="cad-trust/projects.html#sihwa">Sihwa Tidal Power Plant ↗</a> · <a href="cad-trust/projects.html#bangkok">Bangkok Electric Bus Programme ↗</a> · <a href="cad-trust/projects.html#colorados">Loma Los Colorados ↗</a> · <a href="cad-trust/projects.html#cooking">Ethiopia Clean Cooking ↗</a> · <a href="cad-trust/projects.html#icraft">Uzbekistan iCRAFT ↗</a></p>
+ <table aria-labelledby="CDOP-PF-001-title"><thead><tr><th scope="col">What we tested</th><th scope="col">Our proposal</th><th scope="col">What v3 does</th></tr></thead><tbody><tr><th scope="row">Batch ID, date and quantity</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">Issue date alone</th><td>Reject as incomplete</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">An empty issuance entry</th><td>Reject as incomplete</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>A reader cannot tell which batch was issued or how many credits it contained. A missing record and a confirmed issuance need to be distinguishable.</p>
+ <div class="action"><h3>Question for the working group</h3><p>When a publisher reports an issuance, should it include the batch ID, issue date, volume and a link to the verification? A project before its first issuance could omit the section.</p></div>
+ <div class="related"><strong>Related items from the original review</strong>
+ <p><a href="#CDOP-FB-005">005 · Required sections before issuance</a> · Open</p><p><a href="#CDOP-FB-014">014 · Verification and issuance status</a> · Resolved</p><p><a href="#CDOP-FB-016">016 · Matching records across arrays</a> · Partial</p><p><a href="#CDOP-FB-034">034 · Validation and verification event records</a> · Resolved</p></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <p>We ran 4 controlled tests against the Issuances schema with format checks enabled. These inputs illustrate the rules. They are separate from the public project records.</p>
+ <ul><li><b>Accepted</b> · Batch ID, date and quantity</li><li><b>Accepted</b> · Issue date alone</li><li><b>Accepted</b> · An empty issuance entry</li><li><b>Accepted</b> · An empty document</li></ul>
+ <details><summary>Inputs and validation messages (JSON)</summary><pre>[
+  {
+    &quot;label&quot;: &quot;Batch ID, date and quantity&quot;,
+    &quot;expected&quot;: &quot;Accept&quot;,
+    &quot;pod&quot;: &quot;Issuances&quot;,
+    &quot;input&quot;: {
+      &quot;issuance&quot;: {
+        &quot;issuance&quot;: [
+          {
+            &quot;batch_identifier&quot;: &quot;example-1&quot;,
+            &quot;date_of_issuance&quot;: &quot;2024-01-01&quot;,
+            &quot;batch_issued_volume&quot;: 500
+          }
+        ]
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;Issue date alone&quot;,
+    &quot;expected&quot;: &quot;Reject as incomplete&quot;,
+    &quot;pod&quot;: &quot;Issuances&quot;,
+    &quot;input&quot;: {
+      &quot;issuance&quot;: {
+        &quot;issuance&quot;: [
+          {
+            &quot;date_of_issuance&quot;: &quot;2024-01-01&quot;
+          }
+        ]
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;An empty issuance entry&quot;,
+    &quot;expected&quot;: &quot;Reject as incomplete&quot;,
+    &quot;pod&quot;: &quot;Issuances&quot;,
+    &quot;input&quot;: {
+      &quot;issuance&quot;: {
+        &quot;issuance&quot;: [
+          {}
+        ]
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;An empty document&quot;,
+    &quot;expected&quot;: &quot;Reject as incomplete&quot;,
+    &quot;pod&quot;: &quot;Issuances&quot;,
+    &quot;input&quot;: {},
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  }
+]</pre></details></details>
+ </div></article><article class="proposal" id="CDOP-PF-002">
+ <div class="meta"><a href="#CDOP-PF-002">CDOP-PF-002</a><span>For review</span><a class="back" href="#projects">↑ Four findings</a></div>
+ <div><h2 id="CDOP-PF-002-title">Does the quantity match the serial range?</h2>
+ <h3>What did the projects show?</h3><p>Ethiopia’s cooking programme and Uzbekistan’s iCRAFT record 43 zero balances between them. In each one the end number is lower than the start. These could represent exhausted balances.</p>
+ <p class="case-links"><a href="cad-trust/projects.html#cooking">Ethiopia Clean Cooking ↗</a> · <a href="cad-trust/projects.html#icraft">Uzbekistan iCRAFT ↗</a></p>
+ <table aria-labelledby="CDOP-PF-002-title"><thead><tr><th scope="col">What we tested</th><th scope="col">Our proposal</th><th scope="col">What v3 does</th></tr></thead><tbody><tr><th scope="row">10 to 20 · 11 credits</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">10 to 20 · 700 credits</th><td>Reject</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr><tr><th scope="row">1 to 0 · zero credits</th><td>Reject as a live block</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>For consecutive credits numbered 10 to 20, there are 11 credits including both ends. CDOP also accepts a claim of 700. Counting an exhausted balance as a live block could misstate holdings.</p>
+ <div class="action"><h3>Question for the working group</h3><p>Should a live numeric block require the quantity to equal the last number minus the first plus one? How should a registry mark an exhausted balance?</p></div>
+ <div class="related"><strong>Related items from the original review</strong>
+ <p><a href="#CDOP-FB-003">003 · Credit block start</a> · Resolved</p><p><a href="#CDOP-FB-012">012 · Unit status and reasons</a> · Partial</p><p><a href="#CDOP-FB-016">016 · Matching records across arrays</a> · Partial</p><p><a href="#CDOP-FB-040">040 · Verification quantities and periods</a> · Partial</p></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <p>We ran 3 controlled tests against the Unit Description schema with format checks enabled. These inputs illustrate the rules. They are separate from the public project records.</p>
+ <ul><li><b>Accepted</b> · 10 to 20 · 11 credits</li><li><b>Accepted</b> · 10 to 20 · 700 credits</li><li><b>Accepted</b> · 1 to 0 · zero credits</li></ul>
+ <details><summary>Inputs and validation messages (JSON)</summary><pre>[
+  {
+    &quot;label&quot;: &quot;10 to 20 · 11 credits&quot;,
+    &quot;expected&quot;: &quot;Accept&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;,
+        &quot;credit_block&quot;: [
+          {
+            &quot;block_start&quot;: 10,
+            &quot;block_end&quot;: 20,
+            &quot;quantity&quot;: 11
+          }
+        ]
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-01-01&quot;
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;10 to 20 · 700 credits&quot;,
+    &quot;expected&quot;: &quot;Reject&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;,
+        &quot;credit_block&quot;: [
+          {
+            &quot;block_start&quot;: 10,
+            &quot;block_end&quot;: 20,
+            &quot;quantity&quot;: 700
+          }
+        ]
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-01-01&quot;
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;1 to 0 · zero credits&quot;,
+    &quot;expected&quot;: &quot;Reject as a live block&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;,
+        &quot;credit_block&quot;: [
+          {
+            &quot;block_start&quot;: 1,
+            &quot;block_end&quot;: 0,
+            &quot;quantity&quot;: 0
+          }
+        ]
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-01-01&quot;
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  }
+]</pre></details></details>
+ </div></article><article class="proposal" id="CDOP-PF-003">
+ <div class="meta"><a href="#CDOP-PF-003">CDOP-PF-003</a><span>For review</span><a class="back" href="#projects">↑ Four findings</a></div>
+ <div><h2 id="CDOP-PF-003-title">What if the registry only gives a vintage year?</h2>
+ <h3>What did the projects show?</h3><p>All 115 unit rows in our CAD Trust sample give a vintage year. CDOP requires a full date, including a month and day.</p>
+ <p class="case-links"><a href="cad-trust/projects.html#icraft">Uzbekistan iCRAFT ↗</a> · <a href="cad-trust/projects.html#sihwa">Sihwa Tidal Power Plant ↗</a></p>
+ <table aria-labelledby="CDOP-PF-003-title"><thead><tr><th scope="col">What we tested</th><th scope="col">Our proposal</th><th scope="col">What v3 does</th></tr></thead><tbody><tr><th scope="row">2022</th><td>Accept as a year</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr><tr><th scope="row">2022-01-01</th><td>Accept if supplied</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">2022-12-31</th><td>Accept if supplied</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>Two publishers could choose different dates for the same vintage. Neither date is supported by a year alone. The dates below are test inputs.</p>
+ <div class="action"><h3>Question for the working group</h3><p>Could CDOP accept a year, a full date or a period and preserve exactly how much the source tells us?</p></div>
+ <div class="related"><strong>Related items from the original review</strong>
+ <p><a href="#CDOP-FB-005">005 · Required sections before issuance</a> · Open</p><p><a href="#CDOP-FB-016">016 · Matching records across arrays</a> · Partial</p><p><a href="#CDOP-FB-040">040 · Verification quantities and periods</a> · Partial</p></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <p>We ran 3 controlled tests against the Unit Description schema with format checks enabled. These inputs illustrate the rules. They are separate from the public project records.</p>
+ <ul><li><b>Rejected</b> · 2022</li><li><b>Accepted</b> · 2022-01-01</li><li><b>Accepted</b> · 2022-12-31</li></ul>
+ <details><summary>Inputs and validation messages (JSON)</summary><pre>[
+  {
+    &quot;label&quot;: &quot;2022&quot;,
+    &quot;expected&quot;: &quot;Accept as a year&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022&quot;
+      }
+    },
+    &quot;accepted&quot;: false,
+    &quot;errors&quot;: [
+      [
+        &quot;/vintage/vintage&quot;,
+        &quot;format&quot;,
+        &quot;must match format \&quot;date\&quot;&quot;
+      ]
+    ]
+  },
+  {
+    &quot;label&quot;: &quot;2022-01-01&quot;,
+    &quot;expected&quot;: &quot;Accept if supplied&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-01-01&quot;
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;2022-12-31&quot;,
+    &quot;expected&quot;: &quot;Accept if supplied&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-12-31&quot;
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  }
+]</pre></details></details>
+ </div></article><article class="proposal" id="CDOP-PF-004">
+ <div class="meta"><a href="#CDOP-PF-004">CDOP-PF-004</a><span>For review</span><a class="back" href="#projects">↑ Four findings</a></div>
+ <div><h2 id="CDOP-PF-004-title">How do we keep the letters in a serial range?</h2>
+ <h3>What did the projects show?</h3><p>We found 21 unit records with text at the start and end of the range. Cuenca Alto Baudo accounts for nine and Carbono 217 in Chile for twelve.</p>
+ <p class="case-links"><a href="cad-trust/projects.html#baudo">Cuenca Alto Baudo ↗</a> · <a href="cad-trust/projects.html#colorados">Loma Los Colorados ↗</a></p>
+ <table aria-labelledby="CDOP-PF-004-title"><thead><tr><th scope="col">What we tested</th><th scope="col">Our proposal</th><th scope="col">What v3 does</th></tr></thead><tbody><tr><th scope="row">Serial number ABC-10</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">10 to 20 · 11 credits</th><td>Accept</td>
+<td class="match"><div><span aria-hidden="true">✓</span><span class="sr-only">As expected. </span>Accepted</div></td></tr><tr><th scope="row">ABC-10 to ABC-20</th><td>Preserve as text</td>
+<td class="gap"><div><span aria-hidden="true">!</span><span class="sr-only">Different from expected. </span>Rejected</div></td></tr></tbody></table>
+ <h3>Why does it matter?</h3><p>CDOP accepts a serial number as text but requires whole numbers for both ends of a block. Stripping the prefix can lose the registry or batch reference. The short codes below illustrate the difference.</p>
+ <div class="action"><h3>Question for the working group</h3><p>Can we preserve the original start and end identifiers alongside numeric positions where the registry defines them? A text label alone may not tell us how to count the credits.</p></div>
+ <div class="related"><strong>Related items from the original review</strong>
+ <p><a href="#CDOP-FB-003">003 · Credit block start</a> · Resolved</p><p><a href="#CDOP-FB-016">016 · Matching records across arrays</a> · Partial</p></div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <p>We ran 3 controlled tests against the Unit Description schema with format checks enabled. These inputs illustrate the rules. They are separate from the public project records.</p>
+ <ul><li><b>Accepted</b> · Serial number ABC-10</li><li><b>Accepted</b> · 10 to 20 · 11 credits</li><li><b>Rejected</b> · ABC-10 to ABC-20</li></ul>
+ <details><summary>Inputs and validation messages (JSON)</summary><pre>[
+  {
+    &quot;label&quot;: &quot;Serial number ABC-10&quot;,
+    &quot;expected&quot;: &quot;Accept&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;,
+        &quot;reference&quot;: [
+          {
+            &quot;serial_number&quot;: &quot;ABC-10&quot;
+          }
+        ]
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-01-01&quot;
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;10 to 20 · 11 credits&quot;,
+    &quot;expected&quot;: &quot;Accept&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;,
+        &quot;credit_block&quot;: [
+          {
+            &quot;block_start&quot;: 10,
+            &quot;block_end&quot;: 20,
+            &quot;quantity&quot;: 11
+          }
+        ]
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-01-01&quot;
+      }
+    },
+    &quot;accepted&quot;: true,
+    &quot;errors&quot;: []
+  },
+  {
+    &quot;label&quot;: &quot;ABC-10 to ABC-20&quot;,
+    &quot;expected&quot;: &quot;Preserve as text&quot;,
+    &quot;pod&quot;: &quot;Unit_Description&quot;,
+    &quot;input&quot;: {
+      &quot;unit&quot;: {
+        &quot;registry_project_id&quot;: &quot;example&quot;,
+        &quot;owner_account_id&quot;: &quot;example&quot;,
+        &quot;credit_block&quot;: [
+          {
+            &quot;block_start&quot;: &quot;ABC-10&quot;,
+            &quot;block_end&quot;: &quot;ABC-20&quot;,
+            &quot;quantity&quot;: 11
+          }
+        ]
+      },
+      &quot;vintage&quot;: {
+        &quot;vintage&quot;: &quot;2022-01-01&quot;
+      }
+    },
+    &quot;accepted&quot;: false,
+    &quot;errors&quot;: [
+      [
+        &quot;/unit/credit_block/0/block_end&quot;,
+        &quot;type&quot;,
+        &quot;must be integer&quot;
+      ],
+      [
+        &quot;/unit/credit_block/0/block_start&quot;,
+        &quot;type&quot;,
+        &quot;must be integer&quot;
+      ]
+    ]
+  }
+]</pre></details></details>
+ </div></article>
+<a href="#all">Return to the original 42 items ↑</a></section>
+<footer><a class="original-top" href="#top">Back to the top ↑</a><a class="projects-top" href="#projects">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>

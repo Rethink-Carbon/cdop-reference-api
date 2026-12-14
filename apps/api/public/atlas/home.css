@@ -340,3 +340,10 @@ footer {
     padding: 12px;
   }
 }
+.project-findings {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--lime);
+  font-size: 15px;
+  text-decoration: underline;
+}

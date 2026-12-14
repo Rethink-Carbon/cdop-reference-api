@@ -5,6 +5,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { projectExamples, feedbackId } from "./feedback-projects.mjs";
+import { projectReview } from "./project-findings.mjs";
 import { explanations } from "./feedback-examples.mjs";
 
 const root = new URL("../../../", import.meta.url);
@@ -642,6 +644,19 @@ assert(
   register.includes(`The ${outstanding} outstanding`) &&
     register.includes(`tested ${variations} variations`),
 );
+const study = JSON.parse(read("apps/api/public/atlas/cad-trust/projects.json"));
+assert.equal(study.version, pin.schema_version);
+const projects = new Map(study.projects.map((p) => [p.key, p.title]));
+const projectFindings = projectReview(study, validators);
+const examplesByFinding = Object.fromEntries(
+  Object.entries(projectExamples).map(([n, entries]) => {
+    assert.equal(findings[n - 1].id, feedbackId(n));
+    return [
+      feedbackId(n),
+      Object.entries(entries).map(([key, note]) => ({ key, title: projects.get(key), note })),
+    ];
+  }),
+);
 const report = {
   date: "2026-12-14",
   release: pin.ref,
@@ -657,6 +672,13 @@ const report = {
   method:
     "Status is the reviewer’s assessment. Accepted means valid under the pinned schema, including deliberately invalid business cases. Each variation starts with the indicated published example. See the script for the exact changes.",
   findings,
+  projectReview: {
+    date: study.date,
+    method:
+      "Separate suggestions based on 12 public projects. Tests use controlled inputs against CDOP v3. Expectations are proposals for discussion. No original assessment has changed.",
+    findings: projectFindings,
+    examplesByFinding,
+  },
 };
 const esc = (s) =>
   s
@@ -688,6 +710,50 @@ function exampleRow(f, row) {
   return `<tr><th scope="row">${esc(row.example)}</th><td>${esc(row.expected)}</td>
 <td class="${matches ? "match" : "gap"}"><div><span aria-hidden="true">${matches ? "✓" : "!"}</span><span class="sr-only">${matches ? "As expected" : "Different from expected"}. </span>${esc(actual)}</div></td></tr>`;
 }
+function projectLink(key) {
+  assert(projects.has(key), key);
+  return `<a href="cad-trust/projects.html#${key}">${esc(projects.get(key))} ↗</a>`;
+}
+function relatedExamples(f) {
+  const entries = examplesByFinding[f.id] ?? [];
+  const related = projectFindings.filter((t) => t.related.includes(f.id));
+  if (!entries.length && !related.length) return "";
+  return `<div class="related">
+ ${entries.length ? `<strong>From the public projects</strong>${entries.map((e) => `<p>${projectLink(e.key)} · ${esc(e.note)}</p>`).join("")}` : ""}
+ ${related.map((t) => `<p>Project finding · <a href="#${t.id}">${esc(t.title)}</a></p>`).join("")}
+ </div>`;
+}
+function projectCard(f) {
+  const examples = f.tests.slice(0, 3).map((t) =>
+    exampleRow(f, {
+      example: t.label,
+      expected: t.expected,
+      actual: t.accepted ? "Accepted" : "Rejected",
+      matches: t.accepted === !t.expected.startsWith("Reject"),
+    }),
+  );
+  return `<article class="proposal" id="${f.id}">
+ <div class="meta"><a href="#${f.id}">${f.id}</a><span>For review</span><a class="back" href="#projects">↑ Four findings</a></div>
+ <div><h2 id="${f.id}-title">${esc(f.title)}</h2>
+ <h3>What did the projects show?</h3><p>${esc(f.observation)}</p>
+ <p class="case-links">${f.cases.map(projectLink).join(" · ")}</p>
+ <table aria-labelledby="${f.id}-title"><thead><tr><th scope="col">What we tested</th><th scope="col">Our proposal</th><th scope="col">What v3 does</th></tr></thead><tbody>${examples.join("")}</tbody></table>
+ <h3>Why does it matter?</h3><p>${esc(f.impact)}</p>
+ <div class="action"><h3>Question for the working group</h3><p>${esc(f.question)}</p></div>
+ <div class="related"><strong>Related items from the original review</strong>
+ ${f.related
+   .map((id) => {
+     const original = findings.find((x) => x.id === id);
+     assert(original, id);
+     return `<p><a href="#${id}">${id.slice(-3)} · ${esc(original.title)}</a> · ${original.status}</p>`;
+   })
+   .join("")}</div>
+ <details class="technical"><summary>Technical evidence and test results</summary>
+ <p>We ran ${f.tests.length} controlled tests against the ${esc(f.tests[0].pod.replaceAll("_", " "))} schema with format checks enabled. These inputs illustrate the rules. They are separate from the public project records.</p>
+ <ul>${f.tests.map((t) => `<li><b>${t.accepted ? "Accepted" : "Rejected"}</b> · ${esc(t.label)}</li>`).join("")}</ul>
+ <details><summary>Inputs and validation messages (JSON)</summary><pre>${esc(JSON.stringify(f.tests, null, 2))}</pre></details></details>
+ </div></article>`;
+}
 function card(f) {
   const e = explanationFor(f);
   assert(e && e.title && e.problem && e.example && e.why && e.fixed && e.left, f.id);
@@ -707,6 +773,7 @@ function card(f) {
  <h3>Why does it matter?</h3><p>${esc(e.why)}</p>
  <div class="outcome"><div><h3>What’s already been fixed?</h3><p>${esc(e.fixed)}</p></div>
  <div class="action"><h3>What remains outstanding?</h3><p>${esc(e.left)}</p></div></div>
+ ${relatedExamples(f)}
  <details class="technical"><summary>Technical evidence${f.tests.length ? " and test results" : " and field definitions"}</summary>
  <h4>${esc(f.title)}</h4><p>${esc(f.result)}</p>
 ${f.action ? `<p><b>For discussion</b> &nbsp;${esc(f.action)}</p>` : ""}
@@ -736,13 +803,16 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><met
 <nav aria-label="Feedback"><a href="/" id="home"><img src="rethink-logo-black.svg" width="101" height="20" alt="Rethink Carbon"><span>cdop.rethinkcarbon.co.uk</span></a><a href="review.html#feedback">Walkthrough</a><a href="${docs}">Feedback history ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
 <header><div>RETHINK CARBON &nbsp; / &nbsp; 14 DECEMBER 2026</div>
 <h1>CDOP v3 feedback</h1>
-<p>${findings.length} items reviewed against <a href="https://github.com/${pin.repo}/releases/tag/${pin.ref}">${pin.ref}</a>. All 18 published examples passed. We also tested ${variations} variations and checked the field definitions.</p>
+<div class="switch" role="group" aria-label="Feedback collection"><a href="#all">Original review · ${findings.length}</a><a href="#projects">Project findings · ${projectFindings.length}</a></div>
+<div class="original-summary"><p>${findings.length} items reviewed against <a href="https://github.com/${pin.repo}/releases/tag/${pin.ref}">${pin.ref}</a>. All 18 published examples passed. We also tested ${variations} variations and checked the field definitions.</p>
 <div class="bar" aria-hidden="true">${Object.entries(counts)
   .map(([name, count]) => `<i class="${name}" style="flex:${count}"></i>`)
   .join("")}</div>
 <div class="key">${Object.entries(counts)
   .map(([name, count]) => `<span class="${name}"><b>${count}</b> ${name.toLowerCase()}</span>`)
   .join("")}</div>
+</div>
+<p class="project-summary">Four questions from our <a href="cad-trust/projects.html">12 public project comparisons</a>. We’ve kept them separate from the original 42 items and their status counts.</p>
 </header>
 <p class="lead"><b>${outstanding} items still need work.</b> These include <a href="#bugs">${filters.Bugs} validation issues</a> and <a href="#decisions">${filters.Decisions} points for discussion</a>.</p>
 <fieldset id="list"><legend>Choose which findings to show</legend>${Object.entries(filters)
@@ -751,7 +821,7 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><met
       `<label><input type="radio" name="status" id="${name}" ${name === "All" ? "checked" : ""}>${labels[name] ?? name} · ${count}</label>`,
   )
   .join("")}</fieldset>
-<section aria-label="Findings">
+<section id="original" aria-label="Findings">
 <div class="shortlist">
 <h2>Validation issues by feedback number</h2>
 <p>Choose an issue to see an example and the results of our checks.</p>
@@ -761,11 +831,17 @@ ${shortlist.map(({ finding, label }) => `<a href="#${finding.id}"><b>${finding.i
 <div>${findings.map((f) => `<a class="jump ${f.status}" href="#${f.id}" data-review="${f.review ?? ""}"><b>${f.id.slice(-3)}</b> ${esc(explanationFor(f).title)}</a>`).join("\n")}</div></details>
 <p class="guide">These are illustrative examples. We compare what we’d expect with the v3 rules and test results. <strong>✓</strong> means they agree. <strong>!</strong> shows where they differ.</p>
 ${findings.map(card).join("\n")}</section>
-<footer><a href="#top">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>
+<section id="projects" aria-label="Project findings">
+<div class="shortlist"><h2>What we learnt from the projects</h2>
+${projectFindings.map((f) => `<a href="#${f.id}"><b>${f.id.slice(-3)}</b> ${esc(f.title)}</a>`).join("")}</div>
+<p class="guide">The tables compare our suggestions with CDOP v3.0.0. <strong>✓</strong> means the result matches the suggestion. <strong>!</strong> marks a difference. These are questions for the working group.</p>
+${projectFindings.map(projectCard).join("")}
+<a href="#all">Return to the original 42 items ↑</a></section>
+<footer><a class="original-top" href="#top">Back to the top ↑</a><a class="projects-top" href="#projects">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>
 `;
 for (const [name, content] of Object.entries({
   "feedback.json": JSON.stringify(report, null, 2) + "\n",
-  "feedback.html": html,
+  "feedback.html": html.replace(/[ \t]+$/gm, ""),
 })) {
   const file = "apps/api/public/atlas/" + name;
   if (process.argv.includes("--check"))
