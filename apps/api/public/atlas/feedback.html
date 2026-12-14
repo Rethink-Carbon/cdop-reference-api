@@ -1,0 +1,1610 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDOP v3 feedback · Rethink Carbon</title><link rel="icon" href="data:,"><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f5f7f3;
+  color: #11372e;
+  font:
+    16px/1.5 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+main {
+  width: min(1020px, 92%);
+  margin: auto;
+}
+a {
+  color: #08654e;
+  text-underline-offset: 4px;
+  font-weight: 650;
+}
+nav,
+.key,
+fieldset {
+  display: flex;
+  gap: 12px 22px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+nav,
+footer {
+  padding: 22px 0;
+  font-size: 14px;
+}
+nav a:first-child {
+  margin-right: auto;
+}
+header {
+  background: #103b32;
+  color: white;
+  padding: clamp(20px, 4vw, 40px);
+  border-radius: 20px;
+}
+header > div:first-child {
+  color: #cefa89;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+}
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 10px 0;
+}
+h1 {
+  font-size: clamp(34px, 5vw, 52px);
+}
+header a {
+  color: inherit;
+}
+header p {
+  max-width: 72ch;
+  color: #e3f0e9;
+}
+.Resolved {
+  --tone: #cafa91;
+  --ink: #24512e;
+}
+.Partial {
+  --tone: #ffe1a2;
+  --ink: #70410d;
+}
+.Open {
+  --tone: #ffc5b5;
+  --ink: #832f1b;
+}
+.bar {
+  display: flex;
+  overflow: hidden;
+  height: 8px;
+  border-radius: 9px;
+  gap: 4px;
+  margin: 24px 0 12px;
+}
+i {
+  background: var(--tone);
+}
+.key b {
+  color: var(--tone);
+  font-size: 22px;
+}
+.key {
+  font-size: 15px;
+}
+.lead {
+  margin: 22px 6px;
+  max-width: 83ch;
+}
+fieldset {
+  gap: 8px;
+  margin: 0 0 18px;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+legend {
+  position: absolute;
+  clip-path: inset(100%);
+  height: 1px;
+  overflow: hidden;
+}
+label,
+summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+label {
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #dae5db;
+}
+input {
+  accent-color: #0b5847;
+  margin: 0 7px 0 0;
+}
+label:has(:checked) {
+  background: #dfefd7;
+  border-color: #56957c;
+}
+a:focus-visible,
+summary:focus-visible,
+label:has(:focus-visible) {
+  outline: 3px solid #448fc8;
+  outline-offset: 3px;
+}
+article {
+  scroll-margin-top: 20px;
+  border-radius: 14px;
+  border: 1px solid #d8e3dd;
+  background: white;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  gap: 14px;
+  padding: 24px;
+  margin: 12px 0;
+}
+article:target {
+  border-color: #26765d;
+  box-shadow: 0 0 0 2px #26765d;
+}
+.meta {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+.meta span {
+  background: var(--tone);
+  color: var(--ink);
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 650;
+}
+h2 {
+  font-size: 23px;
+  margin: 0;
+}
+article p {
+  margin: 10px 0;
+  color: #425d54;
+}
+.action {
+  padding-left: 12px;
+  border-left: 3px solid var(--tone);
+}
+.action b {
+  color: var(--ink);
+}
+summary {
+  color: #08654e;
+}
+pre {
+  background: #f2f6f3;
+  padding: 14px;
+  border-radius: 10px;
+  max-height: 360px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font: 13px/1.5 monospace;
+}
+@media screen {
+  fieldset:has(#Outstanding:checked) + section .Resolved,
+  fieldset:has(#Open:checked) + section article:not(.Open),
+  fieldset:has(#Partial:checked) + section article:not(.Partial),
+  fieldset:has(#Resolved:checked) + section article:not(.Resolved) {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  article {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+  .meta {
+    flex-direction: row;
+    align-items: center;
+  }
+  .key {
+    gap: 10px;
+    font-size: 13px;
+  }
+  .key b {
+    font-size: 18px;
+  }
+  nav {
+    gap: 9px 18px;
+  }
+}
+@media print {
+  article {
+    break-inside: avoid;
+  }
+  nav,
+  fieldset,
+  details,
+  footer {
+    display: none;
+  }
+  header,
+  header p,
+  header > div:first-child,
+  .key b {
+    color: black;
+  }
+}
+</style><script src="feedback.js" defer></script></head>
+<body><main>
+<nav aria-label="Feedback"><a href="review.html#feedback">← Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback">Full register ↗</a><a href="feedback.json" download>Download evidence (JSON)</a></nav>
+<header><div>RETHINK CARBON &nbsp; / &nbsp; 14 DECEMBER 2026</div>
+<h1>CDOP v3 feedback</h1>
+<p>42 items reviewed against <a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0">v3.0.0</a>. All 18 published examples passed. We also tested 60 variations and checked the field definitions.</p>
+<div class="bar" aria-hidden="true"><i class="Resolved" style="flex:17"></i><i class="Partial" style="flex:15"></i><i class="Open" style="flex:10"></i></div>
+<div class="key"><span class="Resolved"><b>17</b> resolved</span><span class="Partial"><b>15</b> partial</span><span class="Open"><b>10</b> open</span></div>
+</header>
+<p class="lead"><b>25 items still need work.</b> These include partial fixes and decisions for the working group. Start with <a href="#CDOP-FB-035">pending audits</a>, <a href="#CDOP-FB-010">global IDs</a> or <a href="#CDOP-FB-040">verification checks</a>.</p>
+<fieldset><legend>Filter by review status</legend><label><input type="radio" name="status" id="All" checked>All · 42</label><label><input type="radio" name="status" id="Outstanding" >Outstanding · 25</label><label><input type="radio" name="status" id="Open" >Open · 10</label><label><input type="radio" name="status" id="Partial" >Partial · 15</label><label><input type="radio" name="status" id="Resolved" >Resolved · 17</label></fieldset>
+<section aria-label="Findings"><article class="Resolved" id="CDOP-FB-001">
+ <div class="meta"><a href="#CDOP-FB-001">CDOP-FB-001</a><span>Resolved</span></div>
+ <div><h2>Validation identifier</h2><p>Both the Full List and Validation Metadata use validation_id. Replacing it with the old _id key fails.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Replace validation_id with _id <small>(Validation_Metadata)</small></li></ul>
+ <pre>{
+  &quot;validationID&quot;: &quot;project.validation[].validation_id&quot;,
+  &quot;malformed&quot;: 0
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-001-identifier-key-on-the-validation-record-historical">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-002">
+ <div class="meta"><a href="#CDOP-FB-002">CDOP-FB-002</a><span>Resolved</span></div>
+ <div><h2>Spaces in field names</h2><p>All property names across the 18 schemas pass the naming check. Both the duration and co-benefit tracking paths use underscores.</p>
+
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;invalidNames&quot;: [],
+  &quot;duration&quot;: &quot;project.crediting_period[].current_crediting_period_duration&quot;,
+  &quot;tracking&quot;: &quot;cobenefits.cobenefit_target[].overview_of_the_projects_approach_to_track_and_quantify&quot;
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-002-property-names-containing-spaces">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-003">
+ <div class="meta"><a href="#CDOP-FB-003">CDOP-FB-003</a><span>Resolved</span></div>
+ <div><h2>Credit block start</h2><p>Full List and Unit Description both require block_start inside each credit block. Neither declares the old joined key.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Remove nested block_start <small>(Full_List)</small></li><li><b>Rejected</b> · Remove nested block_start <small>(Unit_Description)</small></li></ul>
+ <pre>{
+  &quot;start&quot;: &quot;unit.credit_block[].block_start&quot;,
+  &quot;pods&quot;: [
+    &quot;Full_List&quot;,
+    &quot;Unit_Description&quot;
+  ],
+  &quot;required&quot;: [
+    &quot;block_end&quot;,
+    &quot;block_start&quot;,
+    &quot;quantity&quot;
+  ],
+  &quot;malformed&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-003-unitcredit_blockblock_start-is-mangled-and-required">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-004">
+ <div class="meta"><a href="#CDOP-FB-004">CDOP-FB-004</a><span>Resolved</span></div>
+ <div><h2>Published examples</h2><p>All 18 published examples validate against their matching schemas. The field scan found no undeclared example paths.</p>
+
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;validated&quot;: [
+    &quot;Additionality&quot;,
+    &quot;Co_Benefits&quot;,
+    &quot;Crediting_Period&quot;,
+    &quot;Disclosures&quot;,
+    &quot;Durability_Permanence&quot;,
+    &quot;Estimations&quot;,
+    &quot;Full_List&quot;,
+    &quot;Issuances&quot;,
+    &quot;Labels_Certifications&quot;,
+    &quot;Location_Details&quot;,
+    &quot;Methodology_Metadata&quot;,
+    &quot;Project_Approach_Details&quot;,
+    &quot;Project_Finance&quot;,
+    &quot;Registry_Metadata&quot;,
+    &quot;Unit_Description&quot;,
+    &quot;VVB&quot;,
+    &quot;Validation_Metadata&quot;,
+    &quot;Verification_Metadata&quot;
+  ],
+  &quot;unknownExamplePaths&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-004-published-examples-do-not-validate-against-the-published-schemas">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-005">
+ <div class="meta"><a href="#CDOP-FB-005">CDOP-FB-005</a><span>Open</span></div>
+ <div><h2>Required sections before issuance</h2><p>Full List requires 16 sections. A record without units, vintage, agreement and additionality fails even when it has no issuance.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree which sections apply before issuance and how to represent projects without an agreement.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Omit unit, vintage, agreement and additionality before issuance <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;required&quot;: [
+    &quot;additionality&quot;,
+    &quot;agreement&quot;,
+    &quot;cobenefits&quot;,
+    &quot;crediting_program&quot;,
+    &quot;estimations&quot;,
+    &quot;geolocation_file&quot;,
+    &quot;methodology&quot;,
+    &quot;methodology_version&quot;,
+    &quot;project&quot;,
+    &quot;project_methodology_history&quot;,
+    &quot;project_registry_history&quot;,
+    &quot;project_stakeholder&quot;,
+    &quot;registry&quot;,
+    &quot;unit&quot;,
+    &quot;vintage&quot;,
+    &quot;vvb&quot;
+  ],
+  &quot;unit&quot;: &quot;object&quot;,
+  &quot;vintage&quot;: &quot;object&quot;
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-005-mechanically-derived-full_listrequired-overconstrains-project-documents">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-006">
+ <div class="meta"><a href="#CDOP-FB-006">CDOP-FB-006</a><span>Resolved</span></div>
+ <div><h2>Verified Carbon Standard spelling</h2><p>The standard list contains Verified Carbon Standard (VCS) and rejects the old Verificed spelling.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use legacy Verificed spelling <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;VCS&quot;: [
+    &quot;Verified Carbon Standard (VCS)&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-006-enum-typo-verificed-carbon-standard-vcs">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-007">
+ <div class="meta"><a href="#CDOP-FB-007">CDOP-FB-007</a><span>Resolved</span></div>
+ <div><h2>Annotation spelling and swapped values</h2><p>Across 816 field occurrences, mutability, visibility and pre-issuance flags use the expected lowercase values. The old column mix-up is gone. Requiredness still needs a separate check under 041.</p>
+
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;occurrences&quot;: 816,
+  &quot;mutability&quot;: [
+    &quot;immutable&quot;,
+    &quot;mutable&quot;
+  ],
+  &quot;visibility&quot;: [
+    &quot;private&quot;,
+    &quot;public&quot;
+  ],
+  &quot;preIssuance&quot;: [
+    &quot;no&quot;,
+    &quot;yes&quot;
+  ],
+  &quot;sources&quot;: [
+    &quot;carbon crediting program&quot;,
+    &quot;carbon insurance&quot;,
+    &quot;crediting program&quot;,
+    &quot;demand-side integrity standards&quot;,
+    &quot;financial agreement counterparty&quot;,
+    &quot;market regulators&quot;,
+    &quot;project developer&quot;,
+    &quot;project developer / verification body / registry&quot;,
+    &quot;project developer, registry&quot;,
+    &quot;project developer, standard&quot;,
+    &quot;project stakeholder&quot;,
+    &quot;registry&quot;,
+    &quot;validation and verification body (VVB)/ certification bodies/ third party auditors&quot;
+  ],
+  &quot;optionalAnnotation&quot;: 0
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-007-x-cdop--annotation-values-are-inconsistent">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-008">
+ <div class="meta"><a href="#CDOP-FB-008">CDOP-FB-008</a><span>Resolved</span></div>
+ <div><h2>Unrestricted activity type</h2><p>V3 removes the free-text activity_type field. The mitigation project type list has 112 values and rejects an unlisted type.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Supply a project type outside the list <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;activity&quot;: [],
+  &quot;projectTypeCount&quot;: 112
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-008-projectactivity_type-has-no-enumeration">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-009">
+ <div class="meta"><a href="#CDOP-FB-009">CDOP-FB-009</a><span>Resolved</span></div>
+ <div><h2>Financing stage spelling</h2><p>The financing and project stage lists now match. The schema rejects the old Feasability spelling.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use obsolete Feasability <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;stages&quot;: [
+    &quot;Origination&quot;,
+    &quot;Pre-feasibility&quot;,
+    &quot;Feasibility&quot;,
+    &quot;Project design drafting&quot;,
+    &quot;Project design finalization&quot;,
+    &quot;Listed&quot;,
+    &quot;Validation&quot;,
+    &quot;Validated&quot;,
+    &quot;Registered&quot;,
+    &quot;Approved&quot;,
+    &quot;Authorized&quot;,
+    &quot;Verified and issuing&quot;,
+    &quot;Completed&quot;,
+    &quot;Withdrawn&quot;,
+    &quot;De-registered&quot;,
+    &quot;Inactive&quot;,
+    &quot;Rejected&quot;
+  ],
+  &quot;sameAsProject&quot;: true
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-009-agreementproject_financing_stage-typos-and-duplication">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-010">
+ <div class="meta"><a href="#CDOP-FB-010">CDOP-FB-010</a><span>Partial</span></div>
+ <div><h2>Global project identity</h2><p>V3 distinguishes global project IDs from registry references. An empty global ID still passes, and the schema does not assign an issuing authority.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree who issues the ID, how to prevent duplicates and how a new registry preserves it.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Empty global project ID <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;global&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;The globally unique identifier for the project.&quot;
+  },
+  &quot;local&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;Identifier assigned to the project by this registry (e.g. \&quot;VCS-1234\&quot;). Unique within the registry identified by registry_id.&quot;
+  },
+  &quot;batch&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;Global unique identifier for the batch of credits issued&quot;
+  },
+  &quot;obsolete&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-010-three-overlapping-project-identifiers-and-an-unspecified-urn">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-011">
+ <div class="meta"><a href="#CDOP-FB-011">CDOP-FB-011</a><span>Resolved</span></div>
+ <div><h2>Integer identifiers</h2><p>All fields ending in _id now take strings. A numeric validation ID fails. Estimations explicitly reference the validation event.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use an integer validation ID <small>(Validation_Metadata)</small></li></ul>
+ <pre>{
+  &quot;identifiers&quot;: [
+    &quot;additionality.project_id&quot;,
+    &quot;agreement.project_id&quot;,
+    &quot;cobenefits.cobenefit_impact.indicator_id&quot;,
+    &quot;cobenefits.cobenefit_target.indicator_id&quot;,
+    &quot;cobenefits.project_id&quot;,
+    &quot;crediting_program.crediting_program.crediting_program_id&quot;,
+    &quot;crediting_program.project_id&quot;,
+    &quot;estimations.estimation_id&quot;,
+    &quot;estimations.estimation_project_id&quot;,
+    &quot;estimations.validation_id&quot;,
+    &quot;facility.project_id&quot;,
+    &quot;geolocation_file.project_id&quot;,
+    &quot;issuance.issuance.verification_id&quot;,
+    &quot;issuance.project_id&quot;,
+    &quot;methodology.methodology_id&quot;,
+    &quot;methodology.project_id&quot;,
+    &quot;methodology_version.methodology_id&quot;,
+    &quot;methodology_version.methodology_version_id&quot;,
+    &quot;methodology_version.project_id&quot;,
+    &quot;project.compliance_market_id&quot;,
+    &quot;project.project_id&quot;,
+    &quot;project.validation.validation_id&quot;,
+    &quot;project.validation.validation_vvb_id&quot;,
+    &quot;project.verification.verification_credential_issuer_id&quot;,
+    &quot;project.verification.verification_id&quot;,
+    &quot;project.verification.verification_vvb_id&quot;,
+    &quot;project_methodology_history.methodology_id&quot;,
+    &quot;project_methodology_history.methodology_version_id&quot;,
+    &quot;project_methodology_history.project_id&quot;,
+    &quot;project_methodology_history.project_methodology_history_id&quot;,
+    &quot;project_registry_history.project_id&quot;,
+    &quot;project_registry_history.registrations.crediting_program_id&quot;,
+    &quot;project_registry_history.registrations.registry_account_id&quot;,
+    &quot;project_registry_history.registrations.registry_id&quot;,
+    &quot;project_registry_history.registrations.registry_project_id&quot;,
+    &quot;project_stakeholder.project_id&quot;,
+    &quot;registry.project_id&quot;,
+    &quot;registry.registry_id&quot;,
+    &quot;standard.project_id&quot;,
+    &quot;unit.accreditation.unit_level_accreditation_id&quot;,
+    &quot;unit.owner_account_id&quot;,
+    &quot;unit.project_id&quot;,
+    &quot;unit.registry_project_id&quot;,
+    &quot;vvb.vvb_id&quot;
+  ],
+  &quot;nonString&quot;: [],
+  &quot;validationLink&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;Identification number of the validation event.&quot;,
+    &quot;reference&quot;: &quot;project.validation[].validation_id&quot;
+  }
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-011-integer-identifiers">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-012">
+ <div class="meta"><a href="#CDOP-FB-012">CDOP-FB-012</a><span>Partial</span></div>
+ <div><h2>Unit status and reasons</h2><p>Deposited and Released are separate states. The old combined label fails. Pending Payment and Pending Transfer remain states and the reason is free text.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree how to represent holds, transfers and reasons across registries.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Use old combined buffer state <small>(Unit_Description)</small></li></ul>
+ <pre>{
+  &quot;states&quot;: [
+    &quot;Retired&quot;,
+    &quot;Active&quot;,
+    &quot;Cancelled&quot;,
+    &quot;On Hold&quot;,
+    &quot;Pending Transfer&quot;,
+    &quot;Pending Payment&quot;,
+    &quot;Deposited&quot;,
+    &quot;Released&quot;
+  ],
+  &quot;reason&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;The reason for updating the unit status&quot;
+  },
+  &quot;eventLog&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-012-three-unit-status-vocabularies">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-013">
+ <div class="meta"><a href="#CDOP-FB-013">CDOP-FB-013</a><span>Open</span></div>
+ <div><h2>Project status and authorisation</h2><p>The same 17 values still mix lifecycle, activity and authorisation. Registered and Inactive can both be current.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree which status dimensions can coexist and how to represent the registry’s own wording.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Mark both Registered and Inactive as current <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;statuses&quot;: [
+    &quot;Origination&quot;,
+    &quot;Pre-feasibility&quot;,
+    &quot;Feasibility&quot;,
+    &quot;Project design drafting&quot;,
+    &quot;Project design finalization&quot;,
+    &quot;Listed&quot;,
+    &quot;Validation&quot;,
+    &quot;Validated&quot;,
+    &quot;Registered&quot;,
+    &quot;Approved&quot;,
+    &quot;Authorized&quot;,
+    &quot;Verified and issuing&quot;,
+    &quot;Completed&quot;,
+    &quot;Withdrawn&quot;,
+    &quot;De-registered&quot;,
+    &quot;Inactive&quot;,
+    &quot;Rejected&quot;
+  ],
+  &quot;separate&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-013-project_status-conflates-funnel-stages-authorisation-and-activity">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-014">
+ <div class="meta"><a href="#CDOP-FB-014">CDOP-FB-014</a><span>Resolved</span></div>
+ <div><h2>Verification and issuance status</h2><p>V3 removes issuance_status and adds a string reference to the verification event. This removes the conflicting Verified state. The link remains optional.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Omit verification link on first batch <small>(Issuances)</small></li></ul>
+ <pre>{
+  &quot;issuanceFields&quot;: [
+    &quot;batch_identifier&quot;,
+    &quot;issuance_url&quot;,
+    &quot;date_of_issuance&quot;,
+    &quot;batch_issued_volume&quot;,
+    &quot;cumulative_issued_volume&quot;,
+    &quot;verification_id&quot;
+  ],
+  &quot;link&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;A globally unique identifier for the specific verification event or claim.&quot;,
+    &quot;reference&quot;: &quot;project.verification[].verification_id&quot;
+  },
+  &quot;required&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-014-issuance_status-mixes-a-precondition-with-process-states">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-015">
+ <div class="meta"><a href="#CDOP-FB-015">CDOP-FB-015</a><span>Open</span></div>
+ <div><h2>Who changed a status and when</h2><p>The registry record has an update timestamp. Individual project, unit and audit status entries still lack the time, actor and order of each change.</p>
+<p class="action"><b>Next step</b> &nbsp;Define an event history with effective dates, recorded times, responsible parties and ordering.</p>
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;histories&quot;: {
+    &quot;project.status&quot;: [
+      &quot;project_status&quot;,
+      &quot;project_status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;project.validation.status&quot;: [
+      &quot;validation_status&quot;,
+      &quot;validation_status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;project.verification.status&quot;: [
+      &quot;verification_audit_checkpoint_status&quot;,
+      &quot;verification_audit_checkpoint_status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;unit.status&quot;: [
+      &quot;status&quot;,
+      &quot;status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;estimations.status&quot;: [
+      &quot;estimation_status&quot;,
+      &quot;estimated_status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;project_registry_history.status&quot;: [
+      &quot;registration_status&quot;,
+      &quot;status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;additionality.status&quot;: [
+      &quot;project_status&quot;,
+      &quot;project_status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;methodology_version.status&quot;: [
+      &quot;methodology_version_use_status&quot;,
+      &quot;methodology_version_use_status_reason&quot;,
+      &quot;is_current&quot;
+    ],
+    &quot;project_methodology_history.status&quot;: [
+      &quot;use_status&quot;,
+      &quot;use_status_reason&quot;,
+      &quot;is_current&quot;
+    ]
+  },
+  &quot;watermark&quot;: &quot;date-time&quot;
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-015-status-records-carry-no-timestamp-actor-or-sequence">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-016">
+ <div class="meta"><a href="#CDOP-FB-016">CDOP-FB-016</a><span>Partial</span></div>
+ <div><h2>Matching records across arrays</h2><p>Validation data now sits under each event. An extra vintage row or a second credit block without a second reference still passes.</p>
+<p class="action"><b>Next step</b> &nbsp;Specify how vintage estimates, monitoring periods, serial ranges and retirements link to one another.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Duplicate only the first vintage row <small>(Estimations)</small></li><li><b>Accepted</b> · Add a second credit block without a second reference <small>(Unit_Description)</small></li></ul>
+ <pre>{
+  &quot;estimationArrays&quot;: [
+    &quot;estimations.status&quot;,
+    &quot;estimations.mitigation&quot;,
+    &quot;estimations.estimation_event&quot;,
+    &quot;estimations.vintage_mitigation&quot;,
+    &quot;estimations.monitoring&quot;,
+    &quot;estimations.estimated_issuance_date&quot;
+  ],
+  &quot;unitArrays&quot;: [
+    &quot;descriptor&quot;,
+    &quot;retirement&quot;,
+    &quot;reference&quot;,
+    &quot;status&quot;,
+    &quot;credit_block&quot;,
+    &quot;accreditation&quot;,
+    &quot;compliance&quot;
+  ],
+  &quot;validation&quot;: [
+    &quot;current_crediting_period_end_date&quot;,
+    &quot;current_crediting_period_number&quot;,
+    &quot;current_crediting_period_start_date&quot;,
+    &quot;date_previous_validation&quot;,
+    &quot;date_validation_expiration&quot;,
+    &quot;date_validation_planned&quot;,
+    &quot;date_validation_requested&quot;,
+    &quot;lca&quot;,
+    &quot;validation_id&quot;,
+    &quot;validation_vvb_id&quot;,
+    &quot;validation_date&quot;,
+    &quot;validation_type&quot;,
+    &quot;validation_is_planned&quot;,
+    &quot;validation_period_end_date&quot;,
+    &quot;validation_period_start_date&quot;,
+    &quot;validation_report_link&quot;,
+    &quot;validation_report_summary&quot;,
+    &quot;validation_report_version&quot;,
+    &quot;validation_stage_description&quot;,
+    &quot;validation_stage_document_link&quot;,
+    &quot;validation_stages&quot;,
+    &quot;status&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-016-parallel-arrays-without-keys-scalars-beside-arrays">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-017">
+ <div class="meta"><a href="#CDOP-FB-017">CDOP-FB-017</a><span>Partial</span></div>
+ <div><h2>Project boundaries and location files</h2><p>A project ID now links the location file to the project. The record describes the file and geometry type but provides no file URL, coordinates or content hash.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree how to retrieve and verify the boundary and distinguish file availability from lifecycle status.</p>
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;location&quot;: [
+    &quot;file_name&quot;,
+    &quot;file_format&quot;,
+    &quot;validity_start_date&quot;,
+    &quot;validity_end_date&quot;,
+    &quot;file_status&quot;,
+    &quot;file_created_on&quot;,
+    &quot;file_edited_on&quot;,
+    &quot;file_deleted_on&quot;,
+    &quot;area_type&quot;,
+    &quot;geometry_type&quot;
+  ],
+  &quot;project&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;The globally unique identifier for the project. Join key to the Project entity&quot;,
+    &quot;reference&quot;: &quot;project.project_id&quot;
+  },
+  &quot;statuses&quot;: [
+    &quot;ACTIVE&quot;,
+    &quot;ARCHIVED&quot;,
+    &quot;ACQUIRED&quot;,
+    &quot;CANCELLED&quot;,
+    &quot;FAILED&quot;,
+    &quot;PLANNED&quot;,
+    &quot;POTENTIAL&quot;,
+    &quot;REJECTED&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-017-geolocation_file-has-no-link-geometry-or-project-reference">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-018">
+ <div class="meta"><a href="#CDOP-FB-018">CDOP-FB-018</a><span>Partial</span></div>
+ <div><h2>URL and timestamp formats</h2><p>The registry update timestamp rejects invalid date-times. A verification report containing “not a URL” still passes. File creation times lack a format constraint.</p>
+<p class="action"><b>Next step</b> &nbsp;Apply URI and time formats where intended and specify how validators should enforce them.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Supply a non-URL report <small>(Verification_Metadata)</small></li><li><b>Rejected</b> · Use a malformed update timestamp <small>(Registry_Metadata)</small></li></ul>
+ <pre>{
+  &quot;formats&quot;: [
+    &quot;date&quot;,
+    &quot;date-time&quot;
+  ],
+  &quot;timestampFormat&quot;: null
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-018-only-format-date-is-used">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-019">
+ <div class="meta"><a href="#CDOP-FB-019">CDOP-FB-019</a><span>Open</span></div>
+ <div><h2>Private fields in public records</h2><p>Omitting the private owner account ID fails Unit Description. The Full List has no account entity. Expected price is optional in JSON despite its mandatory annotation.</p>
+<p class="action"><b>Next step</b> &nbsp;Define what a public export can omit or redact and how it should refer to an account.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Omit private owner account <small>(Unit_Description)</small></li></ul>
+ <pre>{
+  &quot;requiredPrivate&quot;: [
+    &quot;project.location.country_subdivision_code&quot;,
+    &quot;project.location.country_subdivision_name&quot;,
+    &quot;project.funding.project_total_funding_required&quot;,
+    &quot;project.funding.project_total_funding_secured&quot;,
+    &quot;unit.owner_account_id&quot;,
+    &quot;agreement.funding_details.funding_source_category&quot;,
+    &quot;agreement.funding_details.is_current&quot;
+  ],
+  &quot;accountEntity&quot;: false,
+  &quot;priceRequired&quot;: false
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-019-required-and-private-no-account-entity">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-020">
+ <div class="meta"><a href="#CDOP-FB-020">CDOP-FB-020</a><span>Resolved</span></div>
+ <div><h2>Compliance market IDs</h2><p>Full List accepts both an omitted compliance market list and an empty one. The minimum is zero.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Empty compliance list <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;required&quot;: false,
+  &quot;minItems&quot;: 0
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-020-compliance_market_id-required-with-minitems-1">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-021">
+ <div class="meta"><a href="#CDOP-FB-021">CDOP-FB-021</a><span>Partial</span></div>
+ <div><h2>Registry, programme and standard</h2><p>The accreditation path now agrees across schemas and registration links to a programme ID. The schema accepts a Woodland Carbon Code programme paired with the VCS standard.</p>
+<p class="action"><b>Next step</b> &nbsp;Publish the permitted combinations or specify where to check them.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Pair the Woodland Carbon Code programme with the VCS standard <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;accreditation&quot;: [
+    &quot;Full_List&quot;,
+    &quot;Labels_Certifications&quot;
+  ],
+  &quot;standard&quot;: [
+    &quot;project_id&quot;,
+    &quot;standard&quot;,
+    &quot;version&quot;,
+    &quot;carbon_standard_level_accreditation&quot;
+  ],
+  &quot;registryProgramLink&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;Identifier of the crediting program under which the project is / was registered on this registry. crediting_program.crediting_program[].crediting_program_id&quot;,
+    &quot;reference&quot;: &quot;crediting_program.crediting_program[].crediting_program_id&quot;
+  },
+  &quot;programs&quot;: 44,
+  &quot;standards&quot;: 19,
+  &quot;registries&quot;: 35
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-021-three-overlapping-standard-concepts">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-022">
+ <div class="meta"><a href="#CDOP-FB-022">CDOP-FB-022</a><span>Partial</span></div>
+ <div><h2>Methodology identifiers and versions</h2><p>V3 adds methodology codes, version records and history. The name list still has 498 fixed values and rejects a new method name.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree who maintains the list and how a registry can publish a new version or method.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Supply a new methodology name <small>(Methodology_Metadata)</small></li></ul>
+ <pre>{
+  &quot;fields&quot;: [
+    &quot;methodology_name&quot;,
+    &quot;crediting_program&quot;,
+    &quot;methodology_code&quot;
+  ],
+  &quot;version&quot;: [
+    &quot;version_label&quot;,
+    &quot;version_publication_date&quot;,
+    &quot;version_effective_date&quot;,
+    &quot;version_retirement_date&quot;,
+    &quot;version_document_url&quot;
+  ],
+  &quot;enumLength&quot;: 498
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-022-methodology-is-a-496-value-enum-with-embedded-prefixes">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-023">
+ <div class="meta"><a href="#CDOP-FB-023">CDOP-FB-023</a><span>Open</span></div>
+ <div><h2>Dates for buffer pool balances</h2><p>The buffer pool still has four totals without a reporting date or an issuance reference.</p>
+<p class="action"><b>Next step</b> &nbsp;Specify an as-of date or link each movement to a dated ledger entry.</p>
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;fields&quot;: [
+    &quot;buffer_pool_deposits&quot;,
+    &quot;buffer_pool_release&quot;,
+    &quot;buffer_pool_reversal_coverage&quot;,
+    &quot;buffer_pool_reversal_non_coverage&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-023-buffer_pool-totals-without-dates">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-024">
+ <div class="meta"><a href="#CDOP-FB-024">CDOP-FB-024</a><span>Open</span></div>
+ <div><h2>Project risk data</h2><p>A nested risk object fails while arbitrary text passes. The field still requires a string.</p>
+<p class="action"><b>Next step</b> &nbsp;Define an object for structured risk data or specify how to validate the encoded text.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Supply a nested risk object <small>(Full_List)</small></li><li><b>Accepted</b> · Supply unstructured text <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;risk&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;A nested tree structure to provide a flexible way to store risk data in machine readable format for v1.0 in a way that does not require the large task of normalising all risk documentation across all registries and methodologies into a single schema. Implemented as a JSON format dictionary and stored as a string, this structure can be used to further nest data into sub-categories to support experimentation with structuring, before constraining the fields and types in a full risk schema in later versions. v1.0 recommends (but does not require) the keys: \&quot;natural risks\&quot;, \&quot;political risks\&quot;, \&quot;business risks\&quot;, \&quot;legal risks\&quot; and \&quot;performance risks\&quot;&quot;
+  }
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-024-project_risk-is-json-in-a-string">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-025">
+ <div class="meta"><a href="#CDOP-FB-025">CDOP-FB-025</a><span>Resolved</span></div>
+ <div><h2>UK carbon units</h2><p>Unit Description accepts WCU and PCU. VER and CER are distinct values, as are A6.4 ER and MCU. The old combined VER, CER label fails.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Use WCU <small>(Unit_Description)</small></li><li><b>Accepted</b> · Use PCU <small>(Unit_Description)</small></li><li><b>Rejected</b> · Use VER, CER <small>(Unit_Description)</small></li></ul>
+ <pre>{
+  &quot;types&quot;: [
+    &quot;ERT&quot;,
+    &quot;TREES Credit&quot;,
+    &quot;VCC&quot;,
+    &quot;CRT&quot;,
+    &quot;CER&quot;,
+    &quot;CFC&quot;,
+    &quot;ACC&quot;,
+    &quot;Isometric credit&quot;,
+    &quot;JCM&quot;,
+    &quot;PVC&quot;,
+    &quot;CORC&quot;,
+    &quot;VCU&quot;,
+    &quot;PIU&quot;,
+    &quot;VER&quot;,
+    &quot;A6.4 ER&quot;,
+    &quot;MCU&quot;,
+    &quot;WCU&quot;,
+    &quot;PCU&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-025-unitdescriptortype-lacks-wcu-and-pcu-ver-cer-is-two-values">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-026">
+ <div class="meta"><a href="#CDOP-FB-026">CDOP-FB-026</a><span>Open</span></div>
+ <div><h2>Misspelled and undeclared fields</h2><p>Adding project_nmae alongside the correct name passes validation. This permissive behaviour can hide typos.</p>
+<p class="action"><b>Next step</b> &nbsp;Decide whether to offer a strict mode and how to identify legitimate extensions.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Add misspelled project_nmae alongside the required name <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;openObjects&quot;: 71
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-026-additionalproperties-true-everywhere">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-027">
+ <div class="meta"><a href="#CDOP-FB-027">CDOP-FB-027</a><span>Partial</span></div>
+ <div><h2>API conventions</h2><p>Registry history now has a last-updated timestamp for synchronisation. The release still lacks a common API contract for pagination, deletions and change feeds.</p>
+<p class="action"><b>Next step</b> &nbsp;Decide which rules belong in a companion API specification and review the reference implementation’s proposal.</p>
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;transportFields&quot;: [
+    &quot;project_registry_history.last_updated_at&quot;
+  ],
+  &quot;registryTimestamp&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;Timestamp of the last modification of the source registry record for this project (not of the CDOP payload). Intended to be usable as a synchronisation watermark for incremental (delta) exports.&quot;
+  }
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-027-no-api-conventions">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-028">
+ <div class="meta"><a href="#CDOP-FB-028">CDOP-FB-028</a><span>Resolved</span></div>
+ <div><h2>UK programmes and calculators</h2><p>Both UK combinations pass Full List validation using the WCC Carbon Calculation Spreadsheet and Peatland Code Emissions Calculator entries. The earlier review had only confirmed the programme change.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Woodland Carbon Code and calculator <small>(Full_List)</small></li><li><b>Accepted</b> · IUCN UK Peatland Programme and calculator <small>(Full_List)</small></li></ul>
+ <pre>{
+  &quot;standards&quot;: [
+    &quot;Peatland Code&quot;,
+    &quot;Woodland Carbon Code&quot;
+  ],
+  &quot;programs&quot;: [
+    &quot;IUCN UK Peatland Programme&quot;,
+    &quot;Woodland Carbon Code&quot;
+  ],
+  &quot;methods&quot;: [
+    &quot;WCC - Carbon Calculation Spreadsheet&quot;,
+    &quot;Peatland Code - Emissions Calculator&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-028-the-uk-codes-are-missing-from-the-program-and-methodology-enums">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-029">
+ <div class="meta"><a href="#CDOP-FB-029">CDOP-FB-029</a><span>Partial</span></div>
+ <div><h2>Accreditation and compliance</h2><p>Unit accreditation and compliance can now appear independently. Missing accreditation expiry or potential compliance eligibility still fails when the corresponding record is present.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree how to record an accreditation without an expiry date and an unknown eligibility decision.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Omit unit compliance <small>(Labels_Certifications)</small></li><li><b>Accepted</b> · Omit unit accreditation <small>(Labels_Certifications)</small></li><li><b>Rejected</b> · Omit expiry and potential eligibility <small>(Labels_Certifications)</small></li></ul>
+ <pre>{
+  &quot;accreditation&quot;: [
+    &quot;unit_level_accreditation_expiry_date&quot;,
+    &quot;unit_level_accreditation_id&quot;,
+    &quot;unit_level_accreditation_start_date&quot;,
+    &quot;unit_level_accreditation_website&quot;
+  ],
+  &quot;compliance&quot;: [
+    &quot;unit_level_compliance_approval_date&quot;,
+    &quot;unit_level_compliance_eligibility&quot;,
+    &quot;unit_level_compliance_potential_eligibility&quot;
+  ],
+  &quot;corsia&quot;: {
+    &quot;project.compliance.project_level_compliance_eligibility&quot;: [
+      &quot;CORSIA First Phase scope (2024-2026)&quot;,
+      &quot;CORSIA Second Phase scope (2027-2029)&quot;,
+      &quot;CORSIA Second Phase scope (2030-2032)&quot;,
+      &quot;CORSIA Second Phase scope (2033-2035)&quot;
+    ],
+    &quot;project.compliance.project_level_compliance_potential_eligibility&quot;: [
+      &quot;CORSIA First Phase scope (2024-2026)&quot;,
+      &quot;CORSIA Second Phase scope (2027-2029)&quot;,
+      &quot;CORSIA Second Phase scope (2030-2032)&quot;,
+      &quot;CORSIA Second Phase scope (2033-2035)&quot;
+    ],
+    &quot;standard.carbon_standard_level_accreditation&quot;: [
+      &quot;CORSIA First Phase approved (2024-2026)&quot;,
+      &quot;CORSIA Second Phase approved (2027-2029)&quot;,
+      &quot;CORSIA Second Phase approved (2030-2032)&quot;,
+      &quot;CORSIA Second Phase approved (2033-2035)&quot;
+    ],
+    &quot;unit.compliance.unit_level_compliance_eligibility&quot;: [
+      &quot;CORSIA First Phase scope (2024-2026)&quot;,
+      &quot;CORSIA Second Phase scope (2027-2029)&quot;,
+      &quot;CORSIA Second Phase scope (2030-2032)&quot;,
+      &quot;CORSIA Second Phase scope (2033-2035)&quot;
+    ],
+    &quot;unit.compliance.unit_level_compliance_potential_eligibility&quot;: [
+      &quot;CORSIA First Phase scope (2024-2026)&quot;,
+      &quot;CORSIA Second Phase scope (2027-2029)&quot;,
+      &quot;CORSIA Second Phase scope (2030-2032)&quot;,
+      &quot;CORSIA Second Phase scope (2033-2035)&quot;
+    ]
+  }
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-029-unit_level-requires-an-accreditation-and-a-compliance-eligibility-on-every-entry">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-030">
+ <div class="meta"><a href="#CDOP-FB-030">CDOP-FB-030</a><span>Resolved</span></div>
+ <div><h2>Field ID collisions</h2><p>The 18 schemas contain 408 distinct field IDs for 408 paths. No ID refers to two different paths in this release. Future allocation still needs a check.</p>
+
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;distinctIDs&quot;: 408,
+  &quot;distinctPaths&quot;: 408,
+  &quot;collisions&quot;: [],
+  &quot;wrongPaths&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-030-draft-field-ids-collide-with-other-draft-and-published-fields">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-031">
+ <div class="meta"><a href="#CDOP-FB-031">CDOP-FB-031</a><span>Partial</span></div>
+ <div><h2>Project links in standalone records</h2><p>Registry Metadata accepts both project IDs being absent. The standalone Validation and Verification schemas declare no project ID under project.</p>
+<p class="action"><b>Next step</b> &nbsp;Define a reliable project link for standalone event records and require it when exchanged independently.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Remove history project ID <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Remove both project IDs <small>(Registry_Metadata)</small></li></ul>
+ <pre>{
+  &quot;projectKeys&quot;: {
+    &quot;Registry_Metadata&quot;: [
+      [
+        &quot;project_registry_history.project_id&quot;,
+        false
+      ],
+      [
+        &quot;registry.project_id&quot;,
+        false
+      ]
+    ],
+    &quot;Validation_Metadata&quot;: [],
+    &quot;Verification_Metadata&quot;: []
+  }
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-031-no-project-identifier-in-registry-metadata-or-validation-metadata">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-032">
+ <div class="meta"><a href="#CDOP-FB-032">CDOP-FB-032</a><span>Resolved</span></div>
+ <div><h2>Registry and programme identifiers</h2><p>Registration uses string IDs and references the registry and programme. Their name lists agree across the relevant schemas. Unknown registry names and numeric IDs fail.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Unknown registration name <small>(Registry_Metadata)</small></li><li><b>Rejected</b> · Integer registry ID <small>(Registry_Metadata)</small></li></ul>
+ <pre>{
+  &quot;ids&quot;: [
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Identifier of the registry on which the project is / was registered, taken from the CDOP registry list. References registry.registry_id. Unique across CDOP.&quot;,
+      &quot;reference&quot;: &quot;registry.registry_id&quot;
+    },
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Identifier of the crediting program under which the project is / was registered on this registry. crediting_program.crediting_program[].crediting_program_id&quot;,
+      &quot;reference&quot;: &quot;crediting_program.crediting_program[].crediting_program_id&quot;
+    },
+    {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;description&quot;: &quot;Unique identifier of the registry organisation / system in the CDOP registry list.&quot;
+    }
+  ],
+  &quot;sameRegistryList&quot;: true,
+  &quot;sameProgramList&quot;: true,
+  &quot;registryNames&quot;: [
+    &quot;American Carbon Registry (ACR)&quot;,
+    &quot;ART Registry&quot;,
+    &quot;Biocarbon Registry (BCR)&quot;,
+    &quot;Carbon Assets Trading System (CATS)&quot;,
+    &quot;CDM Registry&quot;,
+    &quot;Chile National Registry&quot;,
+    &quot;Climate Action Reserve (CAR)&quot;,
+    &quot;Costa Rica National Registry&quot;,
+    &quot;Covalent Registry&quot;,
+    &quot;Cultivo&quot;,
+    &quot;EcoRegistry&quot;,
+    &quot;Equitable Earth&quot;,
+    &quot;Global Carbon Council (GCC)&quot;,
+    &quot;Global Carbon Market Utility (GCMU)&quot;,
+    &quot;Gold Standard&quot;,
+    &quot;Isometric&quot;,
+    &quot;Joint Crediting Mechanism&quot;,
+    &quot;Mexico National Registry&quot;,
+    &quot;MoorFutures&quot;,
+    &quot;Natural Forest Standard (NFS) Registry&quot;,
+    &quot;Open Carbon Protocol&quot;,
+    &quot;Open Earth Foundation&quot;,
+    &quot;PACM Registry&quot;,
+    &quot;Pakistan National Registry&quot;,
+    &quot;Plan Vivo&quot;,
+    &quot;Puro Standard and Registry&quot;,
+    &quot;Registry of China Certified Emission Reduction Trading System&quot;,
+    &quot;Riverse&quot;,
+    &quot;Royal Kingdom of Bhutan&quot;,
+    &quot;Singapore National Registry&quot;,
+    &quot;Sweden National Registry&quot;,
+    &quot;Switzerland National Registry&quot;,
+    &quot;UK Land Carbon Registry&quot;,
+    &quot;UNFCCC International Registry&quot;,
+    &quot;Verra&quot;
+  ],
+  &quot;programNames&quot;: [
+    &quot;American Carbon Registry (ACR)&quot;,
+    &quot;ACORN&quot;,
+    &quot;Architecture for REDD+ Transactions (ART)&quot;,
+    &quot;Asia Carbon Institute&quot;,
+    &quot;Biocarbon Registry (BCR)&quot;,
+    &quot;Carbon Assets Trading System (CATS)&quot;,
+    &quot;Carbon Standards International&quot;,
+    &quot;CDM&quot;,
+    &quot;Cercarbono&quot;,
+    &quot;Chile National Registry&quot;,
+    &quot;China Certified Emission Reduction Trading System (CCER)&quot;,
+    &quot;City Forest Credits&quot;,
+    &quot;Climate Action Reserve (CAR)&quot;,
+    &quot;Costa Rica National Registry&quot;,
+    &quot;Covalent&quot;,
+    &quot;Credible Carbon&quot;,
+    &quot;Cultivo&quot;,
+    &quot;ECO Natural Forest Standard&quot;,
+    &quot;EcoRegistry&quot;,
+    &quot;Ecosystem Restoration Standard&quot;,
+    &quot;Global Carbon Council&quot;,
+    &quot;Gold Standard&quot;,
+    &quot;Inclusive Carbon Standard&quot;,
+    &quot;International Carbon Registry&quot;,
+    &quot;Isometric&quot;,
+    &quot;IUCN UK Peatland Programme&quot;,
+    &quot;Joint Crediting Mechanism&quot;,
+    &quot;Mexico National Registry&quot;,
+    &quot;MoorFutures&quot;,
+    &quot;Open Earth Foundation&quot;,
+    &quot;PACM&quot;,
+    &quot;Pakistan National Registry&quot;,
+    &quot;Plan Vivo&quot;,
+    &quot;Puro.earth&quot;,
+    &quot;Riverse&quot;,
+    &quot;Royal Kingdom of Bhutan&quot;,
+    &quot;RUN Carbon Crediting Program&quot;,
+    &quot;Singapore National Registry&quot;,
+    &quot;SOCIAL CARBON Registry&quot;,
+    &quot;Sweden National Registry&quot;,
+    &quot;Switzerland National Registry&quot;,
+    &quot;Trusted Carbon&quot;,
+    &quot;Verra&quot;,
+    &quot;Woodland Carbon Code&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-032-integer-registry-and-program-ids-and-free-text-names-where-round-1-has-enums">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-033">
+ <div class="meta"><a href="#CDOP-FB-033">CDOP-FB-033</a><span>Partial</span></div>
+ <div><h2>Registration history</h2><p>Dates and current flags exist. Empty registration lists, two current registrations and an exit before registration all pass.</p>
+<p class="action"><b>Next step</b> &nbsp;Decide when concurrent registrations are valid. Define date checks and link each status change to its registration.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Empty registrations <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Two current registrations <small>(Registry_Metadata)</small></li><li><b>Accepted</b> · Exit before registration <small>(Registry_Metadata)</small></li></ul>
+ <pre>{
+  &quot;registration&quot;: [
+    &quot;crediting_program_id&quot;,
+    &quot;is_current&quot;,
+    &quot;registration_date&quot;,
+    &quot;registry_id&quot;,
+    &quot;registry_name&quot;,
+    &quot;registry_project_id&quot;,
+    &quot;registry_project_link&quot;
+  ],
+  &quot;status&quot;: [
+    &quot;registration_status&quot;,
+    &quot;status_reason&quot;,
+    &quot;is_current&quot;
+  ],
+  &quot;lastUpdatedFormat&quot;: &quot;date-time&quot;
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-033-registry-history-arrays-and-dates-are-underspecified">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-034">
+ <div class="meta"><a href="#CDOP-FB-034">CDOP-FB-034</a><span>Resolved</span></div>
+ <div><h2>Validation and verification event records</h2><p>Each event groups its own dates, body references, reports and status. Removing either event ID fails. Issuances can reference a verification ID.</p>
+
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Remove validation event ID <small>(Validation_Metadata)</small></li><li><b>Rejected</b> · Remove verification event ID <small>(Verification_Metadata)</small></li></ul>
+ <pre>{
+  &quot;validation&quot;: [
+    &quot;current_crediting_period_end_date&quot;,
+    &quot;current_crediting_period_number&quot;,
+    &quot;current_crediting_period_start_date&quot;,
+    &quot;date_previous_validation&quot;,
+    &quot;date_validation_expiration&quot;,
+    &quot;date_validation_planned&quot;,
+    &quot;date_validation_requested&quot;,
+    &quot;lca&quot;,
+    &quot;validation_id&quot;,
+    &quot;validation_vvb_id&quot;,
+    &quot;validation_date&quot;,
+    &quot;validation_type&quot;,
+    &quot;validation_is_planned&quot;,
+    &quot;validation_period_end_date&quot;,
+    &quot;validation_period_start_date&quot;,
+    &quot;validation_report_link&quot;,
+    &quot;validation_report_summary&quot;,
+    &quot;validation_report_version&quot;,
+    &quot;validation_stage_description&quot;,
+    &quot;validation_stage_document_link&quot;,
+    &quot;validation_stages&quot;,
+    &quot;status&quot;
+  ],
+  &quot;verification&quot;: [
+    &quot;verification_id&quot;,
+    &quot;verification_vvb_id&quot;,
+    &quot;verification_claim_type&quot;,
+    &quot;verification_description&quot;,
+    &quot;verification_reporting_period_start&quot;,
+    &quot;verification_reporting_period_end&quot;,
+    &quot;verification_date&quot;,
+    &quot;verified_quantity&quot;,
+    &quot;verification_quantity_uom&quot;,
+    &quot;verification_applied_standard&quot;,
+    &quot;verification_applied_methodology_protocol&quot;,
+    &quot;verification_report_url&quot;,
+    &quot;verification_credential_issuer_id&quot;,
+    &quot;verification_cryptographic_proof_type&quot;,
+    &quot;verification_digital_signature_payload&quot;,
+    &quot;verification_leakage_risk_mitigation&quot;,
+    &quot;verification_leakage_risk_mitigation_strategy&quot;,
+    &quot;verification_leakage_deduction_quantity&quot;,
+    &quot;verification_uncertainty_deduction_margin&quot;,
+    &quot;verification_buffer_pool_deduction_quantity&quot;,
+    &quot;status&quot;
+  ],
+  &quot;issuanceLink&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;A globally unique identifier for the specific verification event or claim.&quot;,
+    &quot;reference&quot;: &quot;project.verification[].verification_id&quot;
+  }
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-034-sibling-arrays-with-no-key-to-their-validation-or-verification-event">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-035">
+ <div class="meta"><a href="#CDOP-FB-035">CDOP-FB-035</a><span>Open</span></div>
+ <div><h2>Audits in progress</h2><p>A planned validation fails without its final date. A pending verification fails without a date, verified quantity and report URL.</p>
+<p class="action"><b>Next step</b> &nbsp;Make outcomes depend on audit status and agree which fields remain mandatory while work is pending.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Planned validation without final date <small>(Validation_Metadata)</small></li><li><b>Rejected</b> · Pending audit without final date, quantity or report <small>(Verification_Metadata)</small></li></ul>
+ <pre>{
+  &quot;validation&quot;: [
+    &quot;current_crediting_period_end_date&quot;,
+    &quot;current_crediting_period_number&quot;,
+    &quot;current_crediting_period_start_date&quot;,
+    &quot;date_validation_expiration&quot;,
+    &quot;date_validation_planned&quot;,
+    &quot;date_validation_requested&quot;,
+    &quot;validation_date&quot;,
+    &quot;validation_id&quot;,
+    &quot;validation_is_planned&quot;,
+    &quot;validation_period_end_date&quot;,
+    &quot;validation_period_start_date&quot;,
+    &quot;validation_stages&quot;,
+    &quot;validation_type&quot;
+  ],
+  &quot;verification&quot;: [
+    &quot;verification_applied_standard&quot;,
+    &quot;verification_claim_type&quot;,
+    &quot;verification_credential_issuer_id&quot;,
+    &quot;verification_date&quot;,
+    &quot;verification_description&quot;,
+    &quot;verification_id&quot;,
+    &quot;verification_quantity_uom&quot;,
+    &quot;verification_report_url&quot;,
+    &quot;verification_reporting_period_end&quot;,
+    &quot;verification_reporting_period_start&quot;,
+    &quot;verified_quantity&quot;
+  ],
+  &quot;teamRequired&quot;: false
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-035-required-values-that-registries-do-not-publish-or-that-do-not-exist-yet">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-036">
+ <div class="meta"><a href="#CDOP-FB-036">CDOP-FB-036</a><span>Open</span></div>
+ <div><h2>Contradictory validation statuses</h2><p>Planned flag, stages and status all remain. A final report can be marked issued while the current status is Not started.</p>
+<p class="action"><b>Next step</b> &nbsp;Choose one authoritative event status or enforce consistent combinations.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Final report issued but status Not started <small>(Validation_Metadata)</small></li></ul>
+ <pre>{
+  &quot;planned&quot;: {
+    &quot;type&quot;: &quot;boolean&quot;,
+    &quot;description&quot;: &quot;Indicate whether the valiation event is planned.&quot;
+  },
+  &quot;stages&quot;: [
+    &quot;Desk review&quot;,
+    &quot;On-site audits and interviews&quot;,
+    &quot;Public comment period&quot;,
+    &quot;Resolution of findings&quot;,
+    &quot;Final validation report issued&quot;
+  ],
+  &quot;statuses&quot;: [
+    &quot;Desk review&quot;,
+    &quot;On-site audits and interviews&quot;,
+    &quot;Public comment period&quot;,
+    &quot;Resolution of findings&quot;,
+    &quot;Final validation report issued&quot;,
+    &quot;Completed&quot;,
+    &quot;Not started&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-036-validation-status-modelled-three-ways">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Resolved" id="CDOP-FB-037">
+ <div class="meta"><a href="#CDOP-FB-037">CDOP-FB-037</a><span>Resolved</span></div>
+ <div><h2>Duplicate fields across schemas</h2><p>The reviewed validation type, period, verification date and report now have consistent paths and IDs across their schemas. Only one validation type list remains. Event deductions and pool balances describe different facts.</p>
+
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;concepts&quot;: [
+    {
+      &quot;path&quot;: &quot;project.buffer_pool.buffer_pool_deposits&quot;,
+      &quot;id&quot;: 177,
+      &quot;pods&quot;: [
+        &quot;Durability_Permanence&quot;,
+        &quot;Full_List&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;project.validation.current_crediting_period_end_date&quot;,
+      &quot;id&quot;: 262,
+      &quot;pods&quot;: [
+        &quot;Full_List&quot;,
+        &quot;Validation_Metadata&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;project.validation.current_crediting_period_number&quot;,
+      &quot;id&quot;: 263,
+      &quot;pods&quot;: [
+        &quot;Full_List&quot;,
+        &quot;Validation_Metadata&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;project.validation.current_crediting_period_start_date&quot;,
+      &quot;id&quot;: 264,
+      &quot;pods&quot;: [
+        &quot;Full_List&quot;,
+        &quot;Validation_Metadata&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;project.validation.validation_type&quot;,
+      &quot;id&quot;: 279,
+      &quot;pods&quot;: [
+        &quot;Full_List&quot;,
+        &quot;Validation_Metadata&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;project.verification.verification_date&quot;,
+      &quot;id&quot;: 298,
+      &quot;pods&quot;: [
+        &quot;Full_List&quot;,
+        &quot;Verification_Metadata&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;project.verification.verification_report_url&quot;,
+      &quot;id&quot;: 303,
+      &quot;pods&quot;: [
+        &quot;Full_List&quot;,
+        &quot;Verification_Metadata&quot;
+      ]
+    },
+    {
+      &quot;path&quot;: &quot;project.verification.verification_buffer_pool_deduction_quantity&quot;,
+      &quot;id&quot;: 311,
+      &quot;pods&quot;: [
+        &quot;Full_List&quot;,
+        &quot;Verification_Metadata&quot;
+      ]
+    }
+  ],
+  &quot;validationTypes&quot;: [
+    &quot;Project validation, Program validation&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-037-round-2-restates-round-1-fields-under-new-ids-names-and-vocabularies">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-038">
+ <div class="meta"><a href="#CDOP-FB-038">CDOP-FB-038</a><span>Partial</span></div>
+ <div><h2>Accreditation scopes for land use</h2><p>The optional VVB list includes broader forestry, wetland and engineered removal scopes. Specific REDD+, improved forest management, peatland restoration and biochar labels fail.</p>
+<p class="action"><b>Next step</b> &nbsp;Confirm which broader scopes cover these activities and whether programme-specific accreditation codes are needed.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · REDD+ <small>(VVB)</small></li><li><b>Rejected</b> · Improved forest management <small>(VVB)</small></li><li><b>Rejected</b> · Peatland restoration <small>(VVB)</small></li><li><b>Rejected</b> · Biochar <small>(VVB)</small></li><li><b>Accepted</b> · Other engineered removals <small>(VVB)</small></li></ul>
+ <pre>{
+  &quot;scopes&quot;: [
+    &quot;Energy industries (renewable - / non-renewable sources)&quot;,
+    &quot;Energy distribution&quot;,
+    &quot;Energy demand&quot;,
+    &quot;Manufacturing industries&quot;,
+    &quot;Chemical industries&quot;,
+    &quot;Construction&quot;,
+    &quot;Transport&quot;,
+    &quot;Mining/Mineral production&quot;,
+    &quot;Metal production&quot;,
+    &quot;Fugitive emissions from fuels (solid, oil and gas)&quot;,
+    &quot;Fugitive emissions from industrial gases (halocarbons and sulphur hexafluoride)&quot;,
+    &quot;Solvents use&quot;,
+    &quot;Waste handling and disposal&quot;,
+    &quot;Forestry and other land use (forests, wetlands, and grasslands)&quot;,
+    &quot;Agriculture&quot;,
+    &quot;Energy Supply&quot;,
+    &quot;Geological carbon storage&quot;,
+    &quot;Other engineered removals&quot;,
+    &quot;Oceans and marine resources&quot;
+  ],
+  &quot;required&quot;: false
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-038-the-sectoral-scope-list-is-the-cdm-list-no-scope-for-redd-ifm-wetlands-peat-or-biochar">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Open" id="CDOP-FB-039">
+ <div class="meta"><a href="#CDOP-FB-039">CDOP-FB-039</a><span>Open</span></div>
+ <div><h2>Verification credentials</h2><p>V3 requires an issuer even without a digital proof or signature. A missing issuer fails but an empty string passes. This reverses the November draft improvement.</p>
+<p class="action"><b>Next step</b> &nbsp;Require a meaningful issuer only when the relevant credential exists. Agree what to disclose when it is unknown.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Omit all credential fields <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Use blank credential issuer <small>(Verification_Metadata)</small></li></ul>
+ <pre>{
+  &quot;issuer&quot;: {
+    &quot;type&quot;: &quot;string&quot;,
+    &quot;description&quot;: &quot;The decentralized identifier (DID) of the entity issuing the digital verification token.&quot;
+  },
+  &quot;credentialRequirements&quot;: [
+    &quot;verification_credential_issuer_id&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-039-a-decentralised-identifier-is-required-on-every-verification">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-040">
+ <div class="meta"><a href="#CDOP-FB-040">CDOP-FB-040</a><span>Partial</span></div>
+ <div><h2>Verification quantities and periods</h2><p>V3 defines uncertainty as a percentage and groups quantities by event. Negative quantities, 101% uncertainty, reversed periods, duplicate IDs and carbon removal in MWh all pass.</p>
+<p class="action"><b>Next step</b> &nbsp;Agree bounds, unit and deduction rules, event uniqueness and date checks. Specify which controls run outside JSON Schema.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Accepted</b> · Negative quantity <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Uncertainty of 101 percent <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · End before start <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Carbon removal in MWh <small>(Verification_Metadata)</small></li><li><b>Accepted</b> · Duplicate verification ID <small>(Verification_Metadata)</small></li></ul>
+ <pre>{
+  &quot;units&quot;: [
+    &quot;tCO2e (Metric tonnes of CO2 equivalent)&quot;,
+    &quot;kgCO2e (Kilograms of CO2 equivalent)&quot;,
+    &quot;MWh (Megawatt-hours)&quot;,
+    &quot;m3_biogas (Cubic meters of biogas)&quot;,
+    &quot;ha (Hectares)&quot;,
+    &quot;kg_plastic (Kilograms of plastic recovered)&quot;
+  ],
+  &quot;deductions&quot;: [
+    {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;description&quot;: &quot;Volume deducted for this specific reporting period to account for leakage.&quot;
+    },
+    {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;description&quot;: &quot;Percentage deduction applied for this specific reporting period for uncertainty.&quot;
+    },
+    {
+      &quot;type&quot;: &quot;number&quot;,
+      &quot;description&quot;: &quot;Volume deducted for this specific reporting period and contributed to the buffer pool.&quot;
+    }
+  ],
+  &quot;period&quot;: [
+    &quot;verification_reporting_period_end&quot;,
+    &quot;verification_reporting_period_start&quot;
+  ],
+  &quot;cumulative&quot;: []
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-040-verified-quantity-unit-uncertainty-basis-and-period-are-ambiguous">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-041">
+ <div class="meta"><a href="#CDOP-FB-041">CDOP-FB-041</a><span>Partial</span></div>
+ <div><h2>Required fields and metadata</h2><p>The missing annotations and original status flag mismatch are fixed. In the Full List, 16 distinct fields still disagree with their requiredness annotations. For example, additionality.project_id is marked optional but required in JSON.</p>
+<p class="action"><b>Next step</b> &nbsp;Reconcile the 16 fields with the workbook and add a generator check for future releases.</p>
+ <details><summary>Evidence</summary>
+
+ <pre>{
+  &quot;missingAnnotations&quot;: [],
+  &quot;currentFlags&quot;: [
+    [
+      &quot;methodology_version.status.is_current&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;project_methodology_history.status.is_current&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;project_registry_history.status.is_current&quot;,
+      &quot;0..1&quot;,
+      false
+    ],
+    [
+      &quot;project.validation.status.is_current&quot;,
+      &quot;0..1&quot;,
+      false
+    ],
+    [
+      &quot;project.verification.status.is_current&quot;,
+      &quot;0..1&quot;,
+      false
+    ]
+  ],
+  &quot;contradictions&quot;: [
+    [
+      &quot;project.costs_and_revenue.expected_initial_costs&quot;,
+      &quot;1..1&quot;,
+      false
+    ],
+    [
+      &quot;project.costs_and_revenue.expected_annual_costs&quot;,
+      &quot;1..1&quot;,
+      false
+    ],
+    [
+      &quot;project.costs_and_revenue.expected_annual_revenue&quot;,
+      &quot;1..1&quot;,
+      false
+    ],
+    [
+      &quot;project.funding.project_total_funding_required&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;project.funding.project_total_funding_secured&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;unit.expected_carbon_credit_price&quot;,
+      &quot;1..1&quot;,
+      false
+    ],
+    [
+      &quot;unit.accreditation.unit_level_accreditation&quot;,
+      &quot;1..1&quot;,
+      false
+    ],
+    [
+      &quot;agreement.agreement_type&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;agreement.insurance.agreement_insurance_policy_exists&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;agreement.funding_details.is_current&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;additionality.project_id&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;additionality.general_additionality_approaches_used_explanation&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;methodology.details.methodology_name&quot;,
+      &quot;1..1&quot;,
+      false
+    ],
+    [
+      &quot;methodology.methodology_id&quot;,
+      &quot;1..1&quot;,
+      false
+    ],
+    [
+      &quot;methodology_version.status.is_current&quot;,
+      &quot;0..1&quot;,
+      true
+    ],
+    [
+      &quot;project_methodology_history.status.is_current&quot;,
+      &quot;0..1&quot;,
+      true
+    ]
+  ],
+  &quot;affectedPods&quot;: [
+    &quot;Additionality&quot;,
+    &quot;Full_List&quot;,
+    &quot;Labels_Certifications&quot;,
+    &quot;Methodology_Metadata&quot;,
+    &quot;Project_Finance&quot;
+  ],
+  &quot;checkpointLabels&quot;: [
+    &quot;Pass (Fully compliant with zero reserves)&quot;,
+    &quot;Pass with reservations (Approved, but with Forward Action Requests / FARs)&quot;,
+    &quot;Requires corrective action (On hold pending CAR resolution)&quot;,
+    &quot;Fail (Non-compliant / verification rejected)&quot;,
+    &quot;Pending review (Audit currently in progress)&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-041-round-2-drops-annotations-round-1-carries-and-one-cardinality-contradicts-required">Original feedback and earlier checks ↗</a></details>
+ </div></article>
+<article class="Partial" id="CDOP-FB-042">
+ <div class="meta"><a href="#CDOP-FB-042">CDOP-FB-042</a><span>Partial</span></div>
+ <div><h2>Evidence for additionality</h2><p>An ID alone now fails. A regulatory claim without documentation and a financial benchmark without calculations both pass. A blank project ID passes too.</p>
+<p class="action"><b>Next step</b> &nbsp;Set evidence requirements for each approach, require a usable ID and agree who assesses the evidence.</p>
+ <details><summary>Evidence and test results</summary>
+<p>Accepted means the schema allowed the change, even when the data was inconsistent.</p><ul><li><b>Rejected</b> · Only project ID <small>(Additionality)</small></li><li><b>Accepted</b> · Empty project ID <small>(Additionality)</small></li><li><b>Accepted</b> · Regulatory claim without supporting documentation <small>(Additionality)</small></li><li><b>Accepted</b> · Financial benchmark without calculations <small>(Additionality)</small></li><li><b>Rejected</b> · String in place of boolean <small>(Additionality)</small></li></ul>
+ <pre>{
+  &quot;required&quot;: [
+    &quot;general_additionality_approaches_used&quot;,
+    &quot;general_additionality_approaches_used_explanation&quot;,
+    &quot;general_additionality_conclusion&quot;,
+    &quot;project_id&quot;
+  ],
+  &quot;approaches&quot;: [
+    &quot;Financial additionality&quot;,
+    &quot;Common Practice&quot;,
+    &quot;Barrier Analysis&quot;,
+    &quot;Performance-based approach&quot;,
+    &quot;Regulatory analysis&quot;
+  ]
+}</pre><a href="https://cdop.rethinkcarbon.co.uk/docs/guides/schema-feedback#cdop-fb-042-additionality-validation-does-not-establish-assessment-completeness">Original feedback and earlier checks ↗</a></details>
+ </div></article></section>
+<footer><a href="#">Back to the top ↑</a> · <a href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/apps/api/scripts/audit-feedback.mjs">Review script ↗</a></footer></main></body></html>

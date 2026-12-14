@@ -177,48 +177,45 @@
       </section>
 
       <section id="feedback">
-        <span class="label">Migration recheck · 7 December 2026</span>
-        <h1>CDOP v3 schema changes</h1>
+        <span class="label">CDOP v3.0.0 · 14 December 2026</span>
+        <h1>Schema feedback</h1>
         <p class="intro">
-          We checked these issues in December. The register also includes earlier feedback, and we
-          still need to review all 42 entries against v3.
+          We reviewed all 42 items. All 18 published examples pass, but 25 issues still need work or
+          a decision.
         </p>
         <div class="columns">
           <article>
-            <span class="label">Adopted · 025, 028, 034</span>
-            <h2>Registry &amp; units</h2>
+            <span class="label">Examples · 025, 028, 034</span>
+            <h2>17 resolved</h2>
             <p>
-              v3 includes the Woodland Carbon Code and separate WCU and PCU unit types. Verification
-              events now sit under the project and link to issuances by ID.
+              Both UK calculator methods and the WCU and PCU unit types now validate. Audit events
+              group their own dates, reports and IDs.
             </p>
           </article>
           <article>
-            <span class="label">Open · 035, 039, 042</span>
-            <h2>Missing evidence</h2>
+            <span class="label">Examples · 010, 033, 040</span>
+            <h2>15 partial</h2>
             <p>
-              How do we record a pending audit when the date, quantity and report URL are unknown?
-              How should a source represent an unknown credential issuer or missing additionality
-              assessment?
+              V3 separates global and local IDs. Who assigns the global ID? The schema still accepts
+              reversed registration dates and negative verified quantities.
             </p>
           </article>
           <article>
-            <span class="label">Open · 010, 031, 032</span>
-            <h2>Project history</h2>
+            <span class="label">Examples · 015, 035, 039</span>
+            <h2>10 open</h2>
             <p>
-              v3 separates global and registry IDs. Who issues the global ID? Should two current
-              registrations be allowed? Where should a status change carry its date and author?
+              Pending audits still require final results. The credential issuer is mandatory. Status
+              changes still lack dates and the name of whoever made the change.
             </p>
           </article>
         </div>
         <p class="ask">
-          On 8 December the demo added labelled sample values. Use <code>examples=0</code> to see
-          the original gaps.
+          Could we start with the information a registry can supply while an audit is still in
+          progress?
         </p>
         <div class="links">
-          <a
-            href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/SCHEMA-FEEDBACK.md#migration-recheck-7-december"
-            >Migration recheck ↗</a
-          ><a href="/atlas/examples.html#additionality">Additionality example ↗</a>
+          <a href="feedback.html">Review all 42 findings →</a
+          ><a href="/docs/guides/schema-feedback">Full register ↗</a>
         </div>
       </section>
 

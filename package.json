@@ -33,6 +33,8 @@
     "release": "commit-and-tag-version",
     "proposals:export": "pnpm --filter @cdop/api exec tsx scripts/export-proposals.ts",
     "proposals:check": "pnpm --filter @cdop/api exec tsx scripts/export-proposals.ts --check",
+    "feedback:review": "node apps/api/scripts/audit-feedback.mjs",
+    "feedback:check": "node apps/api/scripts/audit-feedback.mjs --check",
     "cdop:v3:review": "node apps/api/scripts/review-v3.mjs",
     "cdop:v3:check": "node apps/api/scripts/review-v3.mjs --check",
     "cad-trust:export": "pnpm --filter @cdop/api exec tsx scripts/export-cad-trust.ts",
