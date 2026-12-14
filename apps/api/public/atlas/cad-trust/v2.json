@@ -1,0 +1,3264 @@
+{
+  "date": "2026-12-14",
+  "observer": "https://observer.climateactiondata.org/api/v2/",
+  "schema": "https://raw.githubusercontent.com/Chia-Network/cadt/607a7f29c47e7e8e8346cd87810c44387d9d7907/docs/cadtrust-schema-v2.0.2.json",
+  "registries": {
+    "Carbon Assets Tracking System (CATS)": 27,
+    "COLCX": 48,
+    "BioCarbon Standard": 102,
+    "Carbono": 78,
+    "Economía Circular": 2,
+    "Switzerland National Registry": 19,
+    "CDM UNFCCC": 8548
+  },
+  "count": 8824,
+  "results": [
+    {
+      "id": "aci",
+      "search": {
+        "dashboardId": "466051c2-f798-43be-b764-daae030fb32c",
+        "registryId": "1",
+        "title": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+        "candidates": [
+          {
+            "cadTrustProjectId": "ddc9c765-37b3-483b-b39d-e9d75fde2acf",
+            "projectId": "1",
+            "projectRegistryName": "CDM UNFCCC",
+            "projectName": "Project for GHG emission reduction by thermal oxidation of HFC 23 in Gujarat, India."
+          }
+        ]
+      }
+    },
+    {
+      "id": "verra-1582",
+      "search": {
+        "dashboardId": "000fcf27-f95c-4c4b-9811-ae19361dcb07",
+        "registryId": "1582",
+        "title": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+        "candidates": [
+          {
+            "cadTrustProjectId": "fb6fbd72-8e98-4e0b-b3d6-b6bb4567886e",
+            "projectId": "1582",
+            "projectRegistryName": "CDM UNFCCC",
+            "projectName": "Pontianak - GHG emission reduction through improved MSW management  LFG Capture, Flaring and Electricity Generation"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cercarbono-67",
+      "search": {
+        "dashboardId": "94ee745e-1543-4ba5-88b5-76151ccf0440",
+        "registryId": "67",
+        "title": "Proyecto REDD+ Zona Isana y Surubi",
+        "candidates": [
+          {
+            "cadTrustProjectId": "3fd1dc68-da80-4ddc-acbc-928b80d5ae94",
+            "projectId": "67",
+            "projectRegistryName": "Carbono",
+            "projectName": "Proyecto REDD+ Zona Isana y Surubi"
+          }
+        ]
+      },
+      "records": {
+        "project": [
+          {
+            "projectSector": [
+              "Afforestation and reforestation"
+            ],
+            "projectType": [
+              "Agriculture, forestry and other land use (AFOLU)"
+            ],
+            "cadTrustProjectId": "3fd1dc68-da80-4ddc-acbc-928b80d5ae94",
+            "orgUid": "b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c",
+            "projectRegistryName": "Carbono",
+            "projectId": "67",
+            "projectCreditingProgram": null,
+            "projectName": "Proyecto REDD+ Zona Isana y Surubi",
+            "projectLink": "https://www.ecoregistry.io/projects/67",
+            "projectDescription": "Project Developer: HUMAN FOREST SAS",
+            "projectSubtype": null,
+            "projectStatus": "Certified",
+            "projectStatusDate": "2026-10-26",
+            "projectUnitMetric": "tCO2e",
+            "cadTrustReferenceProjectId": null,
+            "cadTrustProgramId": null,
+            "cadTrustValidationIds": [],
+            "cadTrustVerificationIds": [
+              "e33e4672-eca2-4d3d-a9e4-3ac42f159771"
+            ],
+            "createdAt": "2026-11-09T06:36:34.447Z",
+            "updatedAt": "2026-11-09T06:36:34.447Z"
+          }
+        ],
+        "project-methodology": [
+          {
+            "cadTrustProjectMethodologyId": "e9bd6026-1f18-4e46-a094-65fdc981fb21",
+            "cadTrustProjectId": "3fd1dc68-da80-4ddc-acbc-928b80d5ae94",
+            "cadTrustMethodologyId": "5dd0ea3b-2024-46b8-80c2-8afc1a8a8cd2",
+            "projectMethodologyDate": null,
+            "projectMethodologyDescription": null,
+            "createdByOrgUid": "b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c",
+            "createdAt": "2026-11-09T06:36:04.478Z",
+            "updatedAt": "2026-11-09T06:36:04.478Z"
+          }
+        ],
+        "verification": [
+          {
+            "cadTrustVerificationId": "e33e4672-eca2-4d3d-a9e4-3ac42f159771",
+            "verificationId": "VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018",
+            "verificationStartDate": "2018-01-01",
+            "verificationEndDate": "2018-12-31",
+            "verificationBody": "Versa Expertos en Certificación",
+            "cadTrustProjectId": "3fd1dc68-da80-4ddc-acbc-928b80d5ae94",
+            "cadTrustValidationId": null,
+            "createdByOrgUid": "b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c",
+            "createdAt": "2026-11-09T06:36:22.324Z",
+            "updatedAt": "2026-11-09T06:36:22.324Z"
+          }
+        ],
+        "location": [],
+        "stakeholder-projects": [],
+        "stakeholder": [],
+        "validation": [],
+        "methodology": [
+          {
+            "cadTrustMethodologyId": "5dd0ea3b-2024-46b8-80c2-8afc1a8a8cd2",
+            "methodologyCode": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+            "methodologyName": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+            "methodologyVersion": null,
+            "methodologyDate": null,
+            "methodologyLink": null,
+            "methodologyType": null,
+            "orgUid": "b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c",
+            "createdAt": "2026-11-09T06:36:29.716Z",
+            "updatedAt": "2026-11-09T06:36:29.717Z"
+          }
+        ],
+        "issuance": [
+          {
+            "cadTrustIssuanceId": "4aed2a00-25e2-4c71-af7b-be98905dd4d6",
+            "issuanceId": "ISS-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018",
+            "issuanceDate": "2023-11-01",
+            "cadTrustVerificationId": "e33e4672-eca2-4d3d-a9e4-3ac42f159771",
+            "cadTrustProjectMethodologyId": "e9bd6026-1f18-4e46-a094-65fdc981fb21",
+            "cadTrustLocationId": null,
+            "createdByOrgUid": "b7aac9698918185d912ceabeabf97b4734cc00982356369bd0f91ca62a2e6d6c",
+            "cadTrustProjectId": "3fd1dc68-da80-4ddc-acbc-928b80d5ae94",
+            "createdAt": "2026-11-09T06:35:57.969Z",
+            "updatedAt": "2026-11-09T06:35:57.969Z"
+          }
+        ],
+        "unit": []
+      },
+      "previous": {
+        "status": "Approved",
+        "statusUpdated": "2024-07-28",
+        "issued": 618507,
+        "retired": 329767,
+        "available": 288740,
+        "dashboardRows": 54
+      },
+      "cad": [
+        {
+          "field": "project[0].projectRegistryName",
+          "value": "Carbono",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectId",
+          "value": "67",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectName",
+          "value": "Proyecto REDD+ Zona Isana y Surubi",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectLink",
+          "value": "https://www.ecoregistry.io/projects/67",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectDescription",
+          "value": "Project Developer: HUMAN FOREST SAS",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectSector",
+          "value": [
+            "Afforestation and reforestation"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectType",
+          "value": [
+            "Agriculture, forestry and other land use (AFOLU)"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectStatus",
+          "value": "Certified",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectStatusDate",
+          "value": "2026-10-26",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectUnitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationId",
+          "value": "VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationStartDate",
+          "value": "2018-01-01",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationEndDate",
+          "value": "2018-12-31",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationBody",
+          "value": "Versa Expertos en Certificación",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].cadTrustProjectId",
+          "value": "3fd1dc68-da80-4ddc-acbc-928b80d5ae94",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].issuanceId",
+          "value": "ISS-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].issuanceDate",
+          "value": "2023-11-01",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].cadTrustVerificationId",
+          "value": "e33e4672-eca2-4d3d-a9e4-3ac42f159771",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].cadTrustProjectMethodologyId",
+          "value": "e9bd6026-1f18-4e46-a094-65fdc981fb21",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].cadTrustLocationId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "methodology[0].methodologyCode",
+          "value": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+          "result": "Fits"
+        },
+        {
+          "field": "methodology[0].methodologyName",
+          "value": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+          "result": "Fits"
+        }
+      ],
+      "cdop": {
+        "fragment": {
+          "project": {
+            "project_name": "Proyecto REDD+ Zona Isana y Surubi",
+            "verification": [
+              {
+                "verification_reporting_period_start": "2018-01-01",
+                "verification_reporting_period_end": "2018-12-31"
+              }
+            ]
+          },
+          "project_registry_history": {
+            "registrations": [
+              {
+                "registry_project_id": "67",
+                "registry_project_link": "https://www.ecoregistry.io/projects/67"
+              }
+            ]
+          },
+          "issuance": {
+            "issuance": [
+              {
+                "date_of_issuance": "2023-11-01"
+              }
+            ]
+          },
+          "methodology": {
+            "details": {
+              "methodology_code": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels"
+            }
+          }
+        },
+        "checks": [
+          {
+            "source": "projectName",
+            "target": "project.project_name",
+            "value": "Proyecto REDD+ Zona Isana y Surubi",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectId",
+            "target": "project_registry_history.registrations.0.registry_project_id",
+            "value": "67",
+            "result": "Included",
+            "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+          },
+          {
+            "source": "projectRegistryName",
+            "target": "project_registry_history.registrations.0.registry_name",
+            "value": "Carbono",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "projectLink",
+            "target": "project_registry_history.registrations.0.registry_project_link",
+            "value": "https://www.ecoregistry.io/projects/67",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectStatus",
+            "target": "project.status.0.project_status",
+            "value": "Certified",
+            "result": "Rejected",
+            "note": "Keep the original wording. The status date is separate from registration."
+          },
+          {
+            "source": "projectDescription",
+            "target": "project.project_description",
+            "value": "Project Developer: HUMAN FOREST SAS",
+            "result": "Held back",
+            "note": "This text only names the developer."
+          },
+          {
+            "source": "verificationStartDate",
+            "target": "project.verification.0.verification_reporting_period_start",
+            "value": "2018-01-01",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "verificationEndDate",
+            "target": "project.verification.0.verification_reporting_period_end",
+            "value": "2018-12-31",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "cadTrustVerificationId",
+            "target": "project.verification.0.verification_id",
+            "value": "e33e4672-eca2-4d3d-a9e4-3ac42f159771",
+            "result": "Held back",
+            "note": "Confirm global identity before use."
+          },
+          {
+            "source": "issuanceDate",
+            "target": "issuance.issuance.0.date_of_issuance",
+            "value": "2023-11-01",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "methodologyCode",
+            "target": "methodology.details.methodology_code",
+            "value": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "methodologyName",
+            "target": "methodology.details.methodology_name",
+            "value": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "projectSector[0]",
+            "target": "project.mitigation.0.project_sector",
+            "value": "Afforestation and reforestation",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "projectType[0]",
+            "target": "project.mitigation.0.project_type",
+            "value": "Agriculture, forestry and other land use (AFOLU)",
+            "result": "Rejected",
+            "note": ""
+          }
+        ],
+        "valid": false,
+        "errors": [
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'additionality'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'agreement'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'cobenefits'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'estimations'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'geolocation_file'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'methodology_version'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_methodology_history'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_stakeholder'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'registry'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'unit'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'vintage'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'vvb'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'declaring_entity_name'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_description'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_governance_structure'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_applied_standard'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_claim_type'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_credential_issuer_id'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_date'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_description'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_id'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_quantity_uom'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_report_url'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verified_quantity'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'is_current'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registration_date'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registry_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registry_name'"
+          },
+          {
+            "path": "/methodology/details",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "cats-p160339",
+      "search": {
+        "dashboardId": "6fb04349-7f4e-424c-97ac-94dd56b6cf0a",
+        "registryId": "P160339",
+        "title": "Ghana Cocoa Forest REDD+ Program",
+        "candidates": [
+          {
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "projectId": "P160339",
+            "projectRegistryName": "Carbon Assets Tracking System (CATS)",
+            "projectName": "Ghana Cocoa Forest REDD+ Program"
+          }
+        ]
+      },
+      "records": {
+        "project": [
+          {
+            "projectSector": [
+              "Agriculture"
+            ],
+            "projectType": [
+              "Any combination of the above"
+            ],
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "projectRegistryName": "Carbon Assets Tracking System (CATS)",
+            "projectId": "P160339",
+            "projectCreditingProgram": null,
+            "projectName": "Ghana Cocoa Forest REDD+ Program",
+            "projectLink": "https://catsweb.worldbank.org/",
+            "projectDescription": null,
+            "projectSubtype": null,
+            "projectStatus": "Registered",
+            "projectStatusDate": "2019-06-11",
+            "projectUnitMetric": "tCO2e",
+            "cadTrustReferenceProjectId": null,
+            "cadTrustProgramId": null,
+            "cadTrustValidationIds": [],
+            "cadTrustVerificationIds": [
+              "146ea701-7804-413b-82b9-f95ca0c4c794",
+              "277b3523-3fe1-4d3c-adf0-815f8f6a302e"
+            ],
+            "createdAt": "2026-12-01T17:37:36.064Z",
+            "updatedAt": "2026-12-01T17:37:36.064Z"
+          }
+        ],
+        "project-methodology": [
+          {
+            "cadTrustProjectMethodologyId": "df9e9b56-c06b-44b2-8f6e-ff6292dc7e72",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "cadTrustMethodologyId": "77ab27f0-532c-490b-9b00-881c5a119961",
+            "projectMethodologyDate": null,
+            "projectMethodologyDescription": null,
+            "createdByOrgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "createdAt": "2026-12-01T17:37:35.276Z",
+            "updatedAt": "2026-12-01T17:37:35.276Z"
+          }
+        ],
+        "verification": [
+          {
+            "cadTrustVerificationId": "146ea701-7804-413b-82b9-f95ca0c4c794",
+            "verificationId": "VER00010",
+            "verificationStartDate": "2020-01-01",
+            "verificationEndDate": "2021-12-31",
+            "verificationBody": "SCS Global Services",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "cadTrustValidationId": null,
+            "createdByOrgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "createdAt": "2026-12-01T17:58:48.085Z",
+            "updatedAt": "2026-12-01T17:58:48.085Z"
+          },
+          {
+            "cadTrustVerificationId": "277b3523-3fe1-4d3c-adf0-815f8f6a302e",
+            "verificationId": "VER00003",
+            "verificationStartDate": "2019-06-11",
+            "verificationEndDate": "2019-12-31",
+            "verificationBody": "SCS Global Services",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "cadTrustValidationId": null,
+            "createdByOrgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "createdAt": "2026-12-01T17:59:23.159Z",
+            "updatedAt": "2026-12-01T17:59:23.159Z"
+          }
+        ],
+        "location": [
+          {
+            "cadTrustLocationId": "1df75f8c-d3c6-4080-bcef-ccc7bfc49c90",
+            "locationCountry": "Ghana",
+            "locationRegion": null,
+            "locationGis": null,
+            "locationMapType": null,
+            "locationMapFileLink": null,
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdByOrgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "createdAt": "2026-12-01T17:37:36.067Z",
+            "updatedAt": "2026-12-01T17:37:36.067Z"
+          }
+        ],
+        "stakeholder-projects": [
+          {
+            "cadTrustStakeholderProjectId": "093b9f97-a1fc-4e96-9efd-d2eed6195954",
+            "cadTrustStakeholderId": "9f532d80-7283-45a8-8ca8-cf8aae87e7ba",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdByOrgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "createdAt": "2026-12-01T17:37:35.224Z",
+            "updatedAt": "2026-12-01T17:37:35.224Z"
+          }
+        ],
+        "stakeholder": [
+          {
+            "cadTrustStakeholderId": "9f532d80-7283-45a8-8ca8-cf8aae87e7ba",
+            "stakeholderName": "Forestry Commission ",
+            "stakeholderType": "Owner",
+            "stakeholderLink": null,
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "createdAt": "2026-12-01T17:37:35.969Z",
+            "updatedAt": "2026-12-01T17:37:35.969Z"
+          }
+        ],
+        "validation": [],
+        "methodology": [
+          {
+            "cadTrustMethodologyId": "77ab27f0-532c-490b-9b00-881c5a119961",
+            "methodologyCode": "01-FCPF",
+            "methodologyName": "FCPF Carbon Fund Methodological Framework",
+            "methodologyVersion": null,
+            "methodologyDate": null,
+            "methodologyLink": null,
+            "methodologyType": null,
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "createdAt": "2026-12-01T17:37:02.560Z",
+            "updatedAt": "2026-12-01T17:37:02.560Z"
+          }
+        ],
+        "issuance": [
+          {
+            "cadTrustIssuanceId": "63ef22ea-de58-4748-8c32-0c780330412d",
+            "issuanceId": "ISS00011",
+            "issuanceDate": "2024-04-23",
+            "cadTrustVerificationId": "146ea701-7804-413b-82b9-f95ca0c4c794",
+            "cadTrustProjectMethodologyId": "df9e9b56-c06b-44b2-8f6e-ff6292dc7e72",
+            "cadTrustLocationId": null,
+            "createdByOrgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T17:58:48.137Z",
+            "updatedAt": "2026-12-01T17:58:48.137Z"
+          },
+          {
+            "cadTrustIssuanceId": "7983f5f1-86e1-4eef-935a-9b666ecd5a5a",
+            "issuanceId": "ISS00003",
+            "issuanceDate": "2022-10-17",
+            "cadTrustVerificationId": "277b3523-3fe1-4d3c-adf0-815f8f6a302e",
+            "cadTrustProjectMethodologyId": "df9e9b56-c06b-44b2-8f6e-ff6292dc7e72",
+            "cadTrustLocationId": null,
+            "createdByOrgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T17:59:23.107Z",
+            "updatedAt": "2026-12-01T17:59:23.107Z"
+          }
+        ],
+        "unit": [
+          {
+            "cadTrustUnitId": "5dd3e06a-3a7b-4b99-8ad0-c54629d5a78b",
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "unitSerialId": "000000002110",
+            "unitStartBlock": "46586",
+            "unitEndBlock": "52145",
+            "unitCount": 5560,
+            "unitType": "Not Determined",
+            "unitVintageYear": 2019,
+            "unitStatus": "Held",
+            "unitStatusReason": "Retirement",
+            "unitStatusDate": "2026-11-28",
+            "unitRetirementDetail": null,
+            "unitRetirementBeneficiary": null,
+            "unitRetirementBeneficiaryId": null,
+            "unitLink": null,
+            "unitMetric": "tCO2e",
+            "unitItmosReferenceId": null,
+            "marketplace": null,
+            "marketplaceLink": null,
+            "marketplaceIdentifier": null,
+            "cadTrustIssuanceId": "7983f5f1-86e1-4eef-935a-9b666ecd5a5a",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T19:10:50.507Z",
+            "updatedAt": "2026-12-01T19:10:50.507Z"
+          },
+          {
+            "cadTrustUnitId": "3b64335e-8c48-4a89-ab67-02a6483bcfdc",
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "unitSerialId": "000000002114",
+            "unitStartBlock": "3359840",
+            "unitEndBlock": "3379161",
+            "unitCount": 19322,
+            "unitType": "Not Determined",
+            "unitVintageYear": 2021,
+            "unitStatus": "Held",
+            "unitStatusReason": "2020-2021,Retirement",
+            "unitStatusDate": "2026-11-28",
+            "unitRetirementDetail": null,
+            "unitRetirementBeneficiary": null,
+            "unitRetirementBeneficiaryId": null,
+            "unitLink": null,
+            "unitMetric": "tCO2e",
+            "unitItmosReferenceId": null,
+            "marketplace": null,
+            "marketplaceLink": null,
+            "marketplaceIdentifier": null,
+            "cadTrustIssuanceId": "63ef22ea-de58-4748-8c32-0c780330412d",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T19:10:30.468Z",
+            "updatedAt": "2026-12-01T19:10:30.468Z"
+          },
+          {
+            "cadTrustUnitId": "d88ff857-2b21-4417-ad51-aeadccf8adb5",
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "unitSerialId": "000000002122",
+            "unitStartBlock": "46586",
+            "unitEndBlock": "46585",
+            "unitCount": 0,
+            "unitType": "Not Determined",
+            "unitVintageYear": 2019,
+            "unitStatus": "Held",
+            "unitStatusReason": "Forward",
+            "unitStatusDate": "2026-11-28",
+            "unitRetirementDetail": null,
+            "unitRetirementBeneficiary": null,
+            "unitRetirementBeneficiaryId": null,
+            "unitLink": null,
+            "unitMetric": "tCO2e",
+            "unitItmosReferenceId": null,
+            "marketplace": null,
+            "marketplaceLink": null,
+            "marketplaceIdentifier": null,
+            "cadTrustIssuanceId": "7983f5f1-86e1-4eef-935a-9b666ecd5a5a",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T19:09:50.515Z",
+            "updatedAt": "2026-12-01T19:09:50.515Z"
+          },
+          {
+            "cadTrustUnitId": "77fe9ae6-83bb-47cd-8253-4fcb636efdd7",
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "unitSerialId": "000000002126",
+            "unitStartBlock": "3359840",
+            "unitEndBlock": "3359839",
+            "unitCount": 0,
+            "unitType": "Not Determined",
+            "unitVintageYear": 2021,
+            "unitStatus": "Held",
+            "unitStatusReason": "2020-2021,Forward",
+            "unitStatusDate": "2026-11-28",
+            "unitRetirementDetail": null,
+            "unitRetirementBeneficiary": null,
+            "unitRetirementBeneficiaryId": null,
+            "unitLink": null,
+            "unitMetric": "tCO2e",
+            "unitItmosReferenceId": null,
+            "marketplace": null,
+            "marketplaceLink": null,
+            "marketplaceIdentifier": null,
+            "cadTrustIssuanceId": "63ef22ea-de58-4748-8c32-0c780330412d",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T19:09:30.482Z",
+            "updatedAt": "2026-12-01T19:09:30.482Z"
+          },
+          {
+            "cadTrustUnitId": "ad1465b8-aa8a-4e43-970e-868ca896157e",
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "unitSerialId": "000000000089",
+            "unitStartBlock": "1",
+            "unitEndBlock": "0",
+            "unitCount": 0,
+            "unitType": "Not Determined",
+            "unitVintageYear": 2019,
+            "unitStatus": "Held",
+            "unitStatusReason": "Issuance",
+            "unitStatusDate": "2026-11-27",
+            "unitRetirementDetail": null,
+            "unitRetirementBeneficiary": null,
+            "unitRetirementBeneficiaryId": null,
+            "unitLink": null,
+            "unitMetric": "tCO2e",
+            "unitItmosReferenceId": null,
+            "marketplace": null,
+            "marketplaceLink": null,
+            "marketplaceIdentifier": null,
+            "cadTrustIssuanceId": "7983f5f1-86e1-4eef-935a-9b666ecd5a5a",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T17:59:23.211Z",
+            "updatedAt": "2026-12-01T17:59:23.211Z"
+          },
+          {
+            "cadTrustUnitId": "73adac0b-ec41-4c54-ad30-07c05b297c9d",
+            "orgUid": "404168e79cdf316be7d526b0422fffb5d241b43b372f013a49c2c969626afba6",
+            "unitSerialId": "000000000479",
+            "unitStartBlock": "1",
+            "unitEndBlock": "0",
+            "unitCount": 0,
+            "unitType": "Not Determined",
+            "unitVintageYear": 2021,
+            "unitStatus": "Held",
+            "unitStatusReason": "Issuance",
+            "unitStatusDate": "2026-11-27",
+            "unitRetirementDetail": null,
+            "unitRetirementBeneficiary": null,
+            "unitRetirementBeneficiaryId": null,
+            "unitLink": null,
+            "unitMetric": "tCO2e",
+            "unitItmosReferenceId": null,
+            "marketplace": null,
+            "marketplaceLink": null,
+            "marketplaceIdentifier": null,
+            "cadTrustIssuanceId": "63ef22ea-de58-4748-8c32-0c780330412d",
+            "cadTrustProjectId": "c3037b12-6968-4912-9b71-7f658f23d72e",
+            "createdAt": "2026-12-01T17:58:48.084Z",
+            "updatedAt": "2026-12-01T17:58:48.084Z"
+          }
+        ]
+      },
+      "previous": {
+        "status": "Registered",
+        "statusUpdated": "2019-06-11",
+        "issued": 5702785,
+        "retired": 24882,
+        "available": 5677903,
+        "dashboardRows": 2
+      },
+      "cad": [
+        {
+          "field": "project[0].projectRegistryName",
+          "value": "Carbon Assets Tracking System (CATS)",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectId",
+          "value": "P160339",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectName",
+          "value": "Ghana Cocoa Forest REDD+ Program",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectLink",
+          "value": "https://catsweb.worldbank.org/",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectSector",
+          "value": [
+            "Agriculture"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectType",
+          "value": [
+            "Any combination of the above"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectStatus",
+          "value": "Registered",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectStatusDate",
+          "value": "2019-06-11",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectUnitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "location[0].locationCountry",
+          "value": "Ghana",
+          "result": "Fits"
+        },
+        {
+          "field": "location[0].cadTrustProjectId",
+          "value": "c3037b12-6968-4912-9b71-7f658f23d72e",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationId",
+          "value": "VER00010",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationStartDate",
+          "value": "2020-01-01",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationEndDate",
+          "value": "2021-12-31",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].verificationBody",
+          "value": "SCS Global Services",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[0].cadTrustProjectId",
+          "value": "c3037b12-6968-4912-9b71-7f658f23d72e",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[1].verificationId",
+          "value": "VER00003",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[1].verificationStartDate",
+          "value": "2019-06-11",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[1].verificationEndDate",
+          "value": "2019-12-31",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[1].verificationBody",
+          "value": "SCS Global Services",
+          "result": "Fits"
+        },
+        {
+          "field": "verification[1].cadTrustProjectId",
+          "value": "c3037b12-6968-4912-9b71-7f658f23d72e",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].issuanceId",
+          "value": "ISS00011",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].issuanceDate",
+          "value": "2024-04-23",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].cadTrustVerificationId",
+          "value": "146ea701-7804-413b-82b9-f95ca0c4c794",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].cadTrustProjectMethodologyId",
+          "value": "df9e9b56-c06b-44b2-8f6e-ff6292dc7e72",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[0].cadTrustLocationId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "issuance[1].issuanceId",
+          "value": "ISS00003",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[1].issuanceDate",
+          "value": "2022-10-17",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[1].cadTrustVerificationId",
+          "value": "277b3523-3fe1-4d3c-adf0-815f8f6a302e",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[1].cadTrustProjectMethodologyId",
+          "value": "df9e9b56-c06b-44b2-8f6e-ff6292dc7e72",
+          "result": "Fits"
+        },
+        {
+          "field": "issuance[1].cadTrustLocationId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitSerialId",
+          "value": "000000002110",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitStartBlock",
+          "value": "46586",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitEndBlock",
+          "value": "52145",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitType",
+          "value": "Not Determined",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitVintageYear",
+          "value": 2019,
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitStatus",
+          "value": "Held",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitStatusReason",
+          "value": "Retirement",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitStatusDate",
+          "value": "2026-11-28",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].cadTrustIssuanceId",
+          "value": "7983f5f1-86e1-4eef-935a-9b666ecd5a5a",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitSerialId",
+          "value": "000000002114",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitStartBlock",
+          "value": "3359840",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitEndBlock",
+          "value": "3379161",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitType",
+          "value": "Not Determined",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitVintageYear",
+          "value": 2021,
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitStatus",
+          "value": "Held",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitStatusReason",
+          "value": "2020-2021,Retirement",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitStatusDate",
+          "value": "2026-11-28",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[1].cadTrustIssuanceId",
+          "value": "63ef22ea-de58-4748-8c32-0c780330412d",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitSerialId",
+          "value": "000000002122",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitStartBlock",
+          "value": "46586",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitEndBlock",
+          "value": "46585",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitType",
+          "value": "Not Determined",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitVintageYear",
+          "value": 2019,
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitStatus",
+          "value": "Held",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitStatusReason",
+          "value": "Forward",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitStatusDate",
+          "value": "2026-11-28",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[2].cadTrustIssuanceId",
+          "value": "7983f5f1-86e1-4eef-935a-9b666ecd5a5a",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitSerialId",
+          "value": "000000002126",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitStartBlock",
+          "value": "3359840",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitEndBlock",
+          "value": "3359839",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitType",
+          "value": "Not Determined",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitVintageYear",
+          "value": 2021,
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitStatus",
+          "value": "Held",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitStatusReason",
+          "value": "2020-2021,Forward",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitStatusDate",
+          "value": "2026-11-28",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[3].cadTrustIssuanceId",
+          "value": "63ef22ea-de58-4748-8c32-0c780330412d",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitSerialId",
+          "value": "000000000089",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitStartBlock",
+          "value": "1",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitEndBlock",
+          "value": "0",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitType",
+          "value": "Not Determined",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitVintageYear",
+          "value": 2019,
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitStatus",
+          "value": "Held",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitStatusReason",
+          "value": "Issuance",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitStatusDate",
+          "value": "2026-11-27",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[4].cadTrustIssuanceId",
+          "value": "7983f5f1-86e1-4eef-935a-9b666ecd5a5a",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitSerialId",
+          "value": "000000000479",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitStartBlock",
+          "value": "1",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitEndBlock",
+          "value": "0",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitType",
+          "value": "Not Determined",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitVintageYear",
+          "value": 2021,
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitStatus",
+          "value": "Held",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitStatusReason",
+          "value": "Issuance",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitStatusDate",
+          "value": "2026-11-27",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[5].cadTrustIssuanceId",
+          "value": "63ef22ea-de58-4748-8c32-0c780330412d",
+          "result": "Fits"
+        },
+        {
+          "field": "methodology[0].methodologyCode",
+          "value": "01-FCPF",
+          "result": "Fits"
+        },
+        {
+          "field": "methodology[0].methodologyName",
+          "value": "FCPF Carbon Fund Methodological Framework",
+          "result": "Fits"
+        }
+      ],
+      "cdop": {
+        "fragment": {
+          "project": {
+            "project_name": "Ghana Cocoa Forest REDD+ Program",
+            "status": [
+              {
+                "project_status": "Registered"
+              }
+            ],
+            "verification": [
+              {
+                "verification_reporting_period_start": "2020-01-01",
+                "verification_reporting_period_end": "2021-12-31"
+              },
+              {
+                "verification_reporting_period_start": "2019-06-11",
+                "verification_reporting_period_end": "2019-12-31"
+              }
+            ],
+            "mitigation": [
+              {
+                "project_type": "Any combination of the above"
+              }
+            ],
+            "location": [
+              {
+                "country_name": "Ghana",
+                "country_code": "GHA",
+                "geographical_region_name": "Western Africa",
+                "geographical_region_code": "011"
+              }
+            ]
+          },
+          "project_registry_history": {
+            "registrations": [
+              {
+                "registry_project_id": "P160339"
+              }
+            ]
+          },
+          "issuance": {
+            "issuance": [
+              {
+                "date_of_issuance": "2024-04-23"
+              },
+              {
+                "date_of_issuance": "2022-10-17"
+              }
+            ]
+          },
+          "methodology": {
+            "details": {
+              "methodology_code": "01-FCPF"
+            }
+          },
+          "unit": {
+            "registry_project_id": "P160339",
+            "reference": [
+              {
+                "serial_number": "000000002110"
+              },
+              {
+                "serial_number": "000000002114"
+              }
+            ],
+            "credit_block": [
+              {
+                "block_start": 46586,
+                "block_end": 52145,
+                "quantity": 5560
+              },
+              {
+                "block_start": 3359840,
+                "block_end": 3379161,
+                "quantity": 19322
+              }
+            ]
+          }
+        },
+        "checks": [
+          {
+            "source": "projectName",
+            "target": "project.project_name",
+            "value": "Ghana Cocoa Forest REDD+ Program",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectId",
+            "target": "project_registry_history.registrations.0.registry_project_id",
+            "value": "P160339",
+            "result": "Included",
+            "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+          },
+          {
+            "source": "projectRegistryName",
+            "target": "project_registry_history.registrations.0.registry_name",
+            "value": "Carbon Assets Tracking System (CATS)",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "projectLink",
+            "target": "project_registry_history.registrations.0.registry_project_link",
+            "value": "https://catsweb.worldbank.org/",
+            "result": "Held back",
+            "note": "The CATS address opens the registry homepage."
+          },
+          {
+            "source": "projectStatus",
+            "target": "project.status.0.project_status",
+            "value": "Registered",
+            "result": "Included",
+            "note": "Keep the original wording. The status date is separate from registration."
+          },
+          {
+            "source": "verificationStartDate",
+            "target": "project.verification.0.verification_reporting_period_start",
+            "value": "2020-01-01",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "verificationEndDate",
+            "target": "project.verification.0.verification_reporting_period_end",
+            "value": "2021-12-31",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "cadTrustVerificationId",
+            "target": "project.verification.0.verification_id",
+            "value": "146ea701-7804-413b-82b9-f95ca0c4c794",
+            "result": "Held back",
+            "note": "Confirm global identity before use."
+          },
+          {
+            "source": "verificationStartDate",
+            "target": "project.verification.1.verification_reporting_period_start",
+            "value": "2019-06-11",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "verificationEndDate",
+            "target": "project.verification.1.verification_reporting_period_end",
+            "value": "2019-12-31",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "cadTrustVerificationId",
+            "target": "project.verification.1.verification_id",
+            "value": "277b3523-3fe1-4d3c-adf0-815f8f6a302e",
+            "result": "Held back",
+            "note": "Confirm global identity before use."
+          },
+          {
+            "source": "issuanceDate",
+            "target": "issuance.issuance.0.date_of_issuance",
+            "value": "2024-04-23",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "issuanceDate",
+            "target": "issuance.issuance.1.date_of_issuance",
+            "value": "2022-10-17",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "methodologyCode",
+            "target": "methodology.details.methodology_code",
+            "value": "01-FCPF",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "methodologyName",
+            "target": "methodology.details.methodology_name",
+            "value": "FCPF Carbon Fund Methodological Framework",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "projectSector[0]",
+            "target": "project.mitigation.0.project_sector",
+            "value": "Agriculture",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "projectType[0]",
+            "target": "project.mitigation.0.project_type",
+            "value": "Any combination of the above",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectId",
+            "target": "unit.registry_project_id",
+            "value": "P160339",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unitSerialId",
+            "target": "unit.reference.0.serial_number",
+            "value": "000000002110",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unit[0]",
+            "target": "unit.credit_block.0.block_start",
+            "value": 46586,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unit[0]",
+            "target": "unit.credit_block.0.block_end",
+            "value": 52145,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unit[0]",
+            "target": "unit.credit_block.0.quantity",
+            "value": 5560,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unitStatus",
+            "target": "unit.status.0.status",
+            "value": "Held",
+            "result": "Rejected",
+            "note": "Do not infer retirement from the reason."
+          },
+          {
+            "source": "unitSerialId",
+            "target": "unit.reference.1.serial_number",
+            "value": "000000002114",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unit[1]",
+            "target": "unit.credit_block.1.block_start",
+            "value": 3359840,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unit[1]",
+            "target": "unit.credit_block.1.block_end",
+            "value": 3379161,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unit[1]",
+            "target": "unit.credit_block.1.quantity",
+            "value": 19322,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "unitStatus",
+            "target": "unit.status.1.status",
+            "value": "Held",
+            "result": "Rejected",
+            "note": "Do not infer retirement from the reason."
+          },
+          {
+            "source": "unitSerialId",
+            "target": "unit.reference.2.serial_number",
+            "value": "000000002122",
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[2]",
+            "target": "unit.credit_block.2.block_start",
+            "value": 46586,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[2]",
+            "target": "unit.credit_block.2.block_end",
+            "value": 46585,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[2]",
+            "target": "unit.credit_block.2.quantity",
+            "value": 0,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unitStatus",
+            "target": "unit.status.2.status",
+            "value": "Held",
+            "result": "Rejected",
+            "note": "Do not infer retirement from the reason."
+          },
+          {
+            "source": "unitSerialId",
+            "target": "unit.reference.3.serial_number",
+            "value": "000000002126",
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[3]",
+            "target": "unit.credit_block.3.block_start",
+            "value": 3359840,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[3]",
+            "target": "unit.credit_block.3.block_end",
+            "value": 3359839,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[3]",
+            "target": "unit.credit_block.3.quantity",
+            "value": 0,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unitStatus",
+            "target": "unit.status.3.status",
+            "value": "Held",
+            "result": "Rejected",
+            "note": "Do not infer retirement from the reason."
+          },
+          {
+            "source": "unitSerialId",
+            "target": "unit.reference.4.serial_number",
+            "value": "000000000089",
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[4]",
+            "target": "unit.credit_block.4.block_start",
+            "value": 1,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[4]",
+            "target": "unit.credit_block.4.block_end",
+            "value": 0,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[4]",
+            "target": "unit.credit_block.4.quantity",
+            "value": 0,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unitStatus",
+            "target": "unit.status.4.status",
+            "value": "Held",
+            "result": "Rejected",
+            "note": "Do not infer retirement from the reason."
+          },
+          {
+            "source": "unitSerialId",
+            "target": "unit.reference.5.serial_number",
+            "value": "000000000479",
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[5]",
+            "target": "unit.credit_block.5.block_start",
+            "value": 1,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[5]",
+            "target": "unit.credit_block.5.block_end",
+            "value": 0,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unit[5]",
+            "target": "unit.credit_block.5.quantity",
+            "value": 0,
+            "result": "Held back",
+            "note": "Zero count and reversed range. Kept in evidence only."
+          },
+          {
+            "source": "unitStatus",
+            "target": "unit.status.5.status",
+            "value": "Held",
+            "result": "Rejected",
+            "note": "Do not infer retirement from the reason."
+          },
+          {
+            "source": "locationCountry",
+            "target": "project.location.0.country_name",
+            "value": "Ghana",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.country_code",
+            "value": "GHA",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.geographical_region_name",
+            "value": "Western Africa",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.geographical_region_code",
+            "value": "011",
+            "result": "Included",
+            "note": ""
+          }
+        ],
+        "valid": false,
+        "errors": [
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'additionality'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'agreement'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'cobenefits'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'estimations'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'geolocation_file'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'methodology_version'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_methodology_history'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_stakeholder'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'registry'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'vintage'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'vvb'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'declaring_entity_name'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_description'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_governance_structure'"
+          },
+          {
+            "path": "/project/location/0",
+            "rule": "required",
+            "detail": "must have required property 'country_subdivision_code'"
+          },
+          {
+            "path": "/project/location/0",
+            "rule": "required",
+            "detail": "must have required property 'country_subdivision_name'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_applied_standard'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_claim_type'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_credential_issuer_id'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_date'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_description'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_id'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_quantity_uom'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verification_report_url'"
+          },
+          {
+            "path": "/project/verification/0",
+            "rule": "required",
+            "detail": "must have required property 'verified_quantity'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_applied_standard'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_claim_type'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_credential_issuer_id'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_date'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_description'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_id'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_quantity_uom'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verification_report_url'"
+          },
+          {
+            "path": "/project/verification/1",
+            "rule": "required",
+            "detail": "must have required property 'verified_quantity'"
+          },
+          {
+            "path": "/unit",
+            "rule": "required",
+            "detail": "must have required property 'owner_account_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'is_current'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registration_date'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registry_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registry_name'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registry_project_link'"
+          },
+          {
+            "path": "/methodology/details",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "wcc",
+      "local": {
+        "code": "wcc",
+        "projectId": "104000000029190",
+        "name": "Airds of Parton NWC",
+        "standard": "Woodland Carbon Code",
+        "account": "Scottish Woodlands Ltd",
+        "status": "Validated",
+        "projectType": "Mixed mainly no thin or clearfell",
+        "location": "Dumfries and Galloway, Castle Douglas,Scotland",
+        "start": "2025-05-16",
+        "end": "2090-05-15",
+        "netAreaHa": 48.69,
+        "issued": 11084,
+        "activePIU": 11084,
+        "activeVerified": 0,
+        "retired": 0,
+        "activeBuffer": 2217,
+        "predictedBuffer": 2217,
+        "predictedClaimable": 8867,
+        "validator": "Soil Association Certification Ltd",
+        "sample": {
+          "serial": "WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG",
+          "quantity": 490,
+          "period": "2030 - 2040",
+          "type": "PIU"
+        },
+        "block": {
+          "block_start": 16183344,
+          "block_end": 16183833,
+          "quantity": 490
+        }
+      },
+      "proposed": {
+        "project": [
+          {
+            "projectRegistryName": "UK Land Carbon Registry",
+            "projectId": "104000000029190",
+            "projectName": "Airds of Parton NWC",
+            "projectCreditingProgram": "Woodland Carbon Code",
+            "projectLink": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190",
+            "projectStatus": "Validated",
+            "projectUnitMetric": "tCO2e",
+            "projectType": [
+              "Mixed mainly no thin or clearfell"
+            ]
+          }
+        ],
+        "location": [
+          {
+            "locationCountry": "United Kingdom",
+            "locationRegion": "Scotland"
+          }
+        ],
+        "validation": [
+          {
+            "validationBody": "Soil Association Certification Ltd"
+          }
+        ],
+        "unit": [
+          {
+            "unitSerialId": "WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG",
+            "unitStartBlock": "16183344",
+            "unitEndBlock": "16183833",
+            "unitCount": 490,
+            "unitType": "PIU",
+            "unitMetric": "tCO2e"
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "field": "project[0].projectSector",
+          "value": [
+            "Afforestation and reforestation"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectType",
+          "value": [
+            "Afforestation"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectStatus",
+          "value": "Validated",
+          "result": "Fits"
+        }
+      ],
+      "cad": [
+        {
+          "field": "project[0].projectRegistryName",
+          "value": "UK Land Carbon Registry",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectId",
+          "value": "104000000029190",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectCreditingProgram",
+          "value": "Woodland Carbon Code",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectName",
+          "value": "Airds of Parton NWC",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectLink",
+          "value": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectSector",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "project[0].projectType",
+          "value": [
+            "Mixed mainly no thin or clearfell"
+          ],
+          "result": "Outside list"
+        },
+        {
+          "field": "project[0].projectStatus",
+          "value": "Validated",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectStatusDate",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "project[0].projectUnitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "validation[0].validationId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "validation[0].validationType",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "validation[0].validationBody",
+          "value": "Soil Association Certification Ltd",
+          "result": "Outside list"
+        },
+        {
+          "field": "validation[0].cadTrustProjectId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "location[0].locationCountry",
+          "value": "United Kingdom",
+          "result": "Fits"
+        },
+        {
+          "field": "location[0].locationRegion",
+          "value": "Scotland",
+          "result": "Fits"
+        },
+        {
+          "field": "location[0].cadTrustProjectId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitSerialId",
+          "value": "WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitStartBlock",
+          "value": "16183344",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitEndBlock",
+          "value": "16183833",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitType",
+          "value": "PIU",
+          "result": "Outside list"
+        },
+        {
+          "field": "unit[0].unitVintageYear",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitStatus",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitStatusReason",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitStatusDate",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].cadTrustIssuanceId",
+          "value": null,
+          "result": "Missing"
+        }
+      ],
+      "cdop": {
+        "fragment": {
+          "project": {
+            "project_name": "Airds of Parton NWC",
+            "status": [
+              {
+                "project_status": "Validated"
+              }
+            ],
+            "location": [
+              {
+                "country_name": "United Kingdom of Great Britain and Northern Ireland (the)",
+                "country_code": "GBR",
+                "country_subdivision_name": "Scotland",
+                "country_subdivision_code": "GB-SCT",
+                "geographical_region_name": "Northern Europe",
+                "geographical_region_code": "154"
+              }
+            ]
+          },
+          "project_registry_history": {
+            "registrations": [
+              {
+                "registry_project_id": "104000000029190",
+                "registry_name": "UK Land Carbon Registry",
+                "registry_project_link": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190"
+              }
+            ]
+          },
+          "standard": {
+            "standard": [
+              {
+                "standard_name": "Woodland Carbon Code"
+              }
+            ]
+          },
+          "vvb": {
+            "name": "Soil Association Certification Ltd"
+          },
+          "unit": {
+            "registry_project_id": "104000000029190",
+            "reference": [
+              {
+                "serial_number": "WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG"
+              }
+            ],
+            "descriptor": [
+              {
+                "type": "PIU",
+                "metric": "tCO2e"
+              }
+            ],
+            "credit_block": [
+              {
+                "block_start": 16183344,
+                "block_end": 16183833,
+                "quantity": 490
+              }
+            ]
+          }
+        },
+        "checks": [
+          {
+            "source": "projectName",
+            "target": "project.project_name",
+            "value": "Airds of Parton NWC",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectId",
+            "target": "project_registry_history.registrations.0.registry_project_id",
+            "value": "104000000029190",
+            "result": "Included",
+            "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+          },
+          {
+            "source": "projectRegistryName",
+            "target": "project_registry_history.registrations.0.registry_name",
+            "value": "UK Land Carbon Registry",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectLink",
+            "target": "project_registry_history.registrations.0.registry_project_link",
+            "value": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectStatus",
+            "target": "project.status.0.project_status",
+            "value": "Validated",
+            "result": "Included",
+            "note": "Keep the original wording. The status date is separate from registration."
+          },
+          {
+            "source": "Programme",
+            "target": "standard.standard.0.standard_name",
+            "value": "Woodland Carbon Code",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Project type",
+            "target": "project.mitigation.0.project_type",
+            "value": "Mixed mainly no thin or clearfell",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "Suggested classification",
+            "target": "project.mitigation.0.project_type",
+            "value": "Afforestation",
+            "result": "Held back",
+            "note": "Broader category for discussion."
+          },
+          {
+            "source": "Validator",
+            "target": "vvb.name",
+            "value": "Soil Association Certification Ltd",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial",
+            "target": "unit.registry_project_id",
+            "value": "104000000029190",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial",
+            "target": "unit.reference.0.serial_number",
+            "value": "WCC-PIU-GB-104000000029190-16052030-15052040-16183344-16183833-SPG",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Unit type",
+            "target": "unit.descriptor.0.type",
+            "value": "PIU",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Registry forecast metric",
+            "target": "unit.descriptor.0.metric",
+            "value": "tCO2e",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial and count",
+            "target": "unit.credit_block.0.block_start",
+            "value": 16183344,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial and count",
+            "target": "unit.credit_block.0.block_end",
+            "value": 16183833,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial and count",
+            "target": "unit.credit_block.0.quantity",
+            "value": 490,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Vintage range",
+            "target": "vintage.vintage",
+            "value": "2030 - 2040",
+            "result": "Rejected",
+            "note": "This field takes a single date."
+          },
+          {
+            "source": "locationCountry",
+            "target": "project.location.0.country_name",
+            "value": "United Kingdom",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "ISO country name",
+            "target": "project.location.0.country_name",
+            "value": "United Kingdom of Great Britain and Northern Ireland (the)",
+            "result": "Included",
+            "note": "CDOP uses the long name."
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.country_code",
+            "value": "GBR",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.country_subdivision_name",
+            "value": "Scotland",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.country_subdivision_code",
+            "value": "GB-SCT",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.geographical_region_name",
+            "value": "Northern Europe",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.geographical_region_code",
+            "value": "154",
+            "result": "Included",
+            "note": ""
+          }
+        ],
+        "valid": false,
+        "errors": [
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'additionality'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'agreement'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'cobenefits'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'estimations'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'geolocation_file'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'methodology'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'methodology_version'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_methodology_history'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_stakeholder'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'registry'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'vintage'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'declaring_entity_name'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_description'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_governance_structure'"
+          },
+          {
+            "path": "/unit",
+            "rule": "required",
+            "detail": "must have required property 'owner_account_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'is_current'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registration_date'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registry_id'"
+          },
+          {
+            "path": "/vvb",
+            "rule": "required",
+            "detail": "must have required property 'vvb_id'"
+          },
+          {
+            "path": "/vvb",
+            "rule": "required",
+            "detail": "must have required property 'vvb_type'"
+          }
+        ]
+      }
+    },
+    {
+      "id": "pc",
+      "local": {
+        "code": "pc",
+        "projectId": "104000000029793",
+        "name": "Sutherland Estate Phase 1",
+        "standard": "Peatland Code",
+        "account": "Caledonian Climate Partners Limited",
+        "status": "Restoration Validated",
+        "projectType": "Peatland Restoration",
+        "location": "Highland, Golspie,KW10 6SE,Scotland",
+        "start": "2025-03-31",
+        "end": "2105-03-30",
+        "netAreaHa": 185.43,
+        "issued": 37835,
+        "activePIU": 32161,
+        "activeVerified": 0,
+        "retired": 0,
+        "activeBuffer": 0,
+        "predictedBuffer": 5674,
+        "predictedClaimable": 32161,
+        "validator": "Soil Association Certification Ltd",
+        "sample": {
+          "serial": "PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG",
+          "quantity": 2010,
+          "period": "2025 - 2030",
+          "type": "PIU"
+        },
+        "block": {
+          "block_start": 4053489,
+          "block_end": 4055498,
+          "quantity": 2010
+        }
+      },
+      "proposed": {
+        "project": [
+          {
+            "projectRegistryName": "UK Land Carbon Registry",
+            "projectId": "104000000029793",
+            "projectName": "Sutherland Estate Phase 1",
+            "projectCreditingProgram": "Peatland Code",
+            "projectLink": "https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793",
+            "projectStatus": "Restoration Validated",
+            "projectUnitMetric": "tCO2e",
+            "projectType": [
+              "Peatland Restoration"
+            ]
+          }
+        ],
+        "location": [
+          {
+            "locationCountry": "United Kingdom",
+            "locationRegion": "Scotland"
+          }
+        ],
+        "validation": [
+          {
+            "validationBody": "Soil Association Certification Ltd"
+          }
+        ],
+        "unit": [
+          {
+            "unitSerialId": "PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG",
+            "unitStartBlock": "4053489",
+            "unitEndBlock": "4055498",
+            "unitCount": 2010,
+            "unitType": "PIU",
+            "unitMetric": "tCO2e"
+          }
+        ]
+      },
+      "alternatives": [
+        {
+          "field": "project[0].projectSector",
+          "value": [
+            "Others"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectType",
+          "value": [
+            "Agriculture, forestry and other land use (AFOLU)"
+          ],
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectStatus",
+          "value": "Validated",
+          "result": "Fits"
+        }
+      ],
+      "cad": [
+        {
+          "field": "project[0].projectRegistryName",
+          "value": "UK Land Carbon Registry",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectId",
+          "value": "104000000029793",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectCreditingProgram",
+          "value": "Peatland Code",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectName",
+          "value": "Sutherland Estate Phase 1",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectLink",
+          "value": "https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793",
+          "result": "Fits"
+        },
+        {
+          "field": "project[0].projectSector",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "project[0].projectType",
+          "value": [
+            "Peatland Restoration"
+          ],
+          "result": "Outside list"
+        },
+        {
+          "field": "project[0].projectStatus",
+          "value": "Restoration Validated",
+          "result": "Outside list"
+        },
+        {
+          "field": "project[0].projectStatusDate",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "project[0].projectUnitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "validation[0].validationId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "validation[0].validationType",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "validation[0].validationBody",
+          "value": "Soil Association Certification Ltd",
+          "result": "Outside list"
+        },
+        {
+          "field": "validation[0].cadTrustProjectId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "location[0].locationCountry",
+          "value": "United Kingdom",
+          "result": "Fits"
+        },
+        {
+          "field": "location[0].locationRegion",
+          "value": "Scotland",
+          "result": "Fits"
+        },
+        {
+          "field": "location[0].cadTrustProjectId",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitSerialId",
+          "value": "PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitStartBlock",
+          "value": "4053489",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitEndBlock",
+          "value": "4055498",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].unitType",
+          "value": "PIU",
+          "result": "Outside list"
+        },
+        {
+          "field": "unit[0].unitVintageYear",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitStatus",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitStatusReason",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitStatusDate",
+          "value": null,
+          "result": "Missing"
+        },
+        {
+          "field": "unit[0].unitMetric",
+          "value": "tCO2e",
+          "result": "Fits"
+        },
+        {
+          "field": "unit[0].cadTrustIssuanceId",
+          "value": null,
+          "result": "Missing"
+        }
+      ],
+      "cdop": {
+        "fragment": {
+          "project": {
+            "project_name": "Sutherland Estate Phase 1",
+            "location": [
+              {
+                "country_name": "United Kingdom of Great Britain and Northern Ireland (the)",
+                "country_code": "GBR",
+                "country_subdivision_name": "Scotland",
+                "country_subdivision_code": "GB-SCT",
+                "geographical_region_name": "Northern Europe",
+                "geographical_region_code": "154"
+              }
+            ]
+          },
+          "project_registry_history": {
+            "registrations": [
+              {
+                "registry_project_id": "104000000029793",
+                "registry_name": "UK Land Carbon Registry",
+                "registry_project_link": "https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793"
+              }
+            ]
+          },
+          "standard": {
+            "standard": [
+              {
+                "standard_name": "Peatland Code"
+              }
+            ]
+          },
+          "vvb": {
+            "name": "Soil Association Certification Ltd"
+          },
+          "unit": {
+            "registry_project_id": "104000000029793",
+            "reference": [
+              {
+                "serial_number": "PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG"
+              }
+            ],
+            "descriptor": [
+              {
+                "type": "PIU",
+                "metric": "tCO2e"
+              }
+            ],
+            "credit_block": [
+              {
+                "block_start": 4053489,
+                "block_end": 4055498,
+                "quantity": 2010
+              }
+            ]
+          }
+        },
+        "checks": [
+          {
+            "source": "projectName",
+            "target": "project.project_name",
+            "value": "Sutherland Estate Phase 1",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectId",
+            "target": "project_registry_history.registrations.0.registry_project_id",
+            "value": "104000000029793",
+            "result": "Included",
+            "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+          },
+          {
+            "source": "projectRegistryName",
+            "target": "project_registry_history.registrations.0.registry_name",
+            "value": "UK Land Carbon Registry",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectLink",
+            "target": "project_registry_history.registrations.0.registry_project_link",
+            "value": "https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "projectStatus",
+            "target": "project.status.0.project_status",
+            "value": "Restoration Validated",
+            "result": "Rejected",
+            "note": "Keep the original wording. The status date is separate from registration."
+          },
+          {
+            "source": "Programme",
+            "target": "standard.standard.0.standard_name",
+            "value": "Peatland Code",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Project type",
+            "target": "project.mitigation.0.project_type",
+            "value": "Peatland Restoration",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "Suggested classification",
+            "target": "project.mitigation.0.project_type",
+            "value": "Wetland Restoration",
+            "result": "Held back",
+            "note": "Broader category for discussion."
+          },
+          {
+            "source": "Validator",
+            "target": "vvb.name",
+            "value": "Soil Association Certification Ltd",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial",
+            "target": "unit.registry_project_id",
+            "value": "104000000029793",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial",
+            "target": "unit.reference.0.serial_number",
+            "value": "PC-PIU-GB-104000000029793-31032025-30032030-4053489-4055498-SPG",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Unit type",
+            "target": "unit.descriptor.0.type",
+            "value": "PIU",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Registry forecast metric",
+            "target": "unit.descriptor.0.metric",
+            "value": "tCO2e",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial and count",
+            "target": "unit.credit_block.0.block_start",
+            "value": 4053489,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial and count",
+            "target": "unit.credit_block.0.block_end",
+            "value": 4055498,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "PIU serial and count",
+            "target": "unit.credit_block.0.quantity",
+            "value": 2010,
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Vintage range",
+            "target": "vintage.vintage",
+            "value": "2025 - 2030",
+            "result": "Rejected",
+            "note": "This field takes a single date."
+          },
+          {
+            "source": "locationCountry",
+            "target": "project.location.0.country_name",
+            "value": "United Kingdom",
+            "result": "Rejected",
+            "note": ""
+          },
+          {
+            "source": "ISO country name",
+            "target": "project.location.0.country_name",
+            "value": "United Kingdom of Great Britain and Northern Ireland (the)",
+            "result": "Included",
+            "note": "CDOP uses the long name."
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.country_code",
+            "value": "GBR",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.country_subdivision_name",
+            "value": "Scotland",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.country_subdivision_code",
+            "value": "GB-SCT",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.geographical_region_name",
+            "value": "Northern Europe",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "ISO or UN M49 lookup",
+            "target": "project.location.0.geographical_region_code",
+            "value": "154",
+            "result": "Included",
+            "note": ""
+          }
+        ],
+        "valid": false,
+        "errors": [
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'additionality'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'agreement'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'cobenefits'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'estimations'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'geolocation_file'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'methodology'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'methodology_version'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_methodology_history'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'project_stakeholder'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'registry'"
+          },
+          {
+            "path": "",
+            "rule": "required",
+            "detail": "must have required property 'vintage'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'carbon_credit_ownership_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'declaring_entity_name'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_attestation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'legal_compliance_documentation'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_description'"
+          },
+          {
+            "path": "/project",
+            "rule": "required",
+            "detail": "must have required property 'project_governance_structure'"
+          },
+          {
+            "path": "/unit",
+            "rule": "required",
+            "detail": "must have required property 'owner_account_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'crediting_program_id'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'is_current'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registration_date'"
+          },
+          {
+            "path": "/project_registry_history/registrations/0",
+            "rule": "required",
+            "detail": "must have required property 'registry_id'"
+          },
+          {
+            "path": "/vvb",
+            "rule": "required",
+            "detail": "must have required property 'vvb_id'"
+          },
+          {
+            "path": "/vvb",
+            "rule": "required",
+            "detail": "must have required property 'vvb_type'"
+          }
+        ]
+      }
+    }
+  ]
+}

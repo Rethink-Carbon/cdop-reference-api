@@ -196,6 +196,56 @@ describe("atlas", () => {
     ]);
   });
 
+  it("keeps the public project studies separate from the synthetic API", async () => {
+    const app = appWith();
+    const base = "/atlas/cad-trust/projects";
+    for (const page of [
+      "/",
+      "/atlas/",
+      "/atlas/cad-trust/comparison.html",
+      "/atlas/cad-trust/v2.html",
+    ]) {
+      expect(await (await app.request(page)).text()).toContain("projects.html");
+    }
+    const html = await (await app.request(base + ".html")).text();
+    expect(html.match(/<article id=/g)).toHaveLength(12);
+    expect(html).toContain('id="compare"');
+    for (const asset of [".css", ".js", ".json"]) {
+      expect((await app.request(base + asset)).status).toBe(200);
+    }
+    const report = (await (await app.request(base + ".json")).json()) as {
+      projects: {
+        key: string;
+        primary: {
+          id: string;
+          publicSource: string;
+          contracts: Record<string, { state: string }>;
+          fragment: { project: Record<string, unknown> };
+        };
+        other?: { id: string };
+      }[];
+    };
+    expect(report.projects).toHaveLength(12);
+    for (const c of report.projects) {
+      expect(html).toContain('href="#' + c.key + '"');
+      expect(Object.keys(c.primary.contracts)).toHaveLength(18);
+      expect(c.primary.contracts.Full_List?.state).toBe("Incomplete");
+      expect(c.primary.fragment.project.project_id).toBeUndefined();
+    }
+    expect(
+      report.projects.filter((c) =>
+        c.primary.publicSource.startsWith("https://observer.climateactiondata.org/api/v2/project/"),
+      ),
+    ).toHaveLength(11);
+    expect(report.projects.find((c) => c.key === "delta")?.primary.publicSource).toContain(
+      "registry.verra.org",
+    );
+    expect(report.projects.find((c) => c.key === "colorados")?.other?.id).toBe("822");
+    expect(report.projects.find((c) => c.key === "pet")?.primary.contracts.Issuances?.state).toBe(
+      "No data",
+    );
+  });
+
   it("serves the real CAD Trust comparison and matching downloads without database access", async () => {
     const app = appWith();
     const root = await app.request("/atlas/");
