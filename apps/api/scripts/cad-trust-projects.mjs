@@ -7,31 +7,29 @@ const review = {
   "verra-1582": {
     registry: "Verra",
     method: "CDM - ACM0002",
-    topic: "Who the credits were retired for",
+    topic: "Who were the credits retired for?",
     registryNote:
       "The registry name matches the CDOP list. Its registry ID still needs confirmation.",
-    methodNote:
-      "ACM0002 has a candidate in CDOP. Confirm the programme and version before using the prefixed code.",
+    methodNote: "CDOP lists “CDM - ACM0002”. The programme and version still need confirmation.",
   },
   "cercarbono-67": {
     registry: "Cercarbono",
     method: "CCB - M/LU-REDD+",
-    topic: "Verification report dates",
+    topic: "Why do the report dates differ?",
     question:
-      "The date on the project page matches the end of the verification period. The issuance page gives a later date. When did the verifier publish the report?",
+      "The project page gives 31 December 2020, the last day of the period under review. The issuance page gives 21 September 2023. We need the report itself to confirm when the verifier published it.",
     registryNote:
-      "Cercarbono appears in the programme list. The project link points to EcoRegistry. Confirm the roles before assigning a registry.",
-    methodNote:
-      "The code is the prefix of the displayed methodology. Confirm its version and identifier.",
+      "CDOP lists Cercarbono as a programme. The project link opens EcoRegistry. Which organisation runs the registry for this project?",
+    methodNote: "The method name begins with this code. We still need the method’s ID and version.",
   },
   "cats-p160339": {
     registry: "CATS",
     method: null,
-    topic: "The registry name in CDOP",
+    topic: "Which registry name should we use?",
     question:
       "CAD Trust calls it the Carbon Assets Tracking System. CDOP v3 calls it the Carbon Assets Trading System. Do they refer to the same registry? If so, which ID should we use?",
     registryNote:
-      "The labels differ by Tracking and Trading. Preserve the dashboard spelling pending confirmation.",
+      "CAD Trust says “Tracking” and CDOP says “Trading”. We need to confirm whether both names mean the same registry.",
     methodNote: "The dashboard label does not establish a CDOP methodology name or version.",
   },
 };
@@ -74,7 +72,7 @@ function mapProject(p, createMapping, validate) {
   copy(
     "registryId",
     "project_registry_history.registrations.0.registry_project_id",
-    "Local to this registry. Global project_id remains unknown.",
+    "This ID belongs to the registry. We still need a global project ID.",
   );
   copy(
     "developer",
@@ -86,7 +84,7 @@ function mapProject(p, createMapping, validate) {
     "country",
     "project.location.0.country_code",
     "Normalised",
-    "ISO alpha-3 lookup from the country name.",
+    "We looked up the three-letter country code using the country name.",
     p.iso3,
     true,
   );
@@ -94,7 +92,7 @@ function mapProject(p, createMapping, validate) {
     "status",
     "project.status.0.project_status",
     proposed,
-    "Same label in both vocabularies. Confirm its meaning with the registry.",
+    "Both systems use the same word. We need to confirm that they mean the same thing.",
     p.status,
     true,
   );
@@ -128,21 +126,26 @@ function mapProject(p, createMapping, validate) {
       key,
       null,
       kept,
-      "Validation and verification are separate events. A complete validation event was not established.",
+      "Validation checks the project design. The dashboard lacks enough detail to describe that review in full.",
     );
   row(
     "issued",
     "issuance.issuance.0.cumulative_issued_volume",
     proposed,
-    "This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology.",
+    "This total covers the whole project. To know the total at the time of this batch, we need to know when each batch was issued.",
   );
   for (const key of ["retired", "available"])
-    row(key, null, kept, "Project total only. Individual credit blocks require serial ranges.");
+    row(
+      key,
+      null,
+      kept,
+      "The project total alone cannot identify individual credits. We need the serial numbers for each group.",
+    );
   row(
     "sample.quantity",
     "issuance.issuance.0.batch_issued_volume",
     proposed,
-    "Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID.",
+    "We treated one issuance as one batch in this example. We still need to confirm how the registry groups credits and identifies each batch.",
     s.quantity,
     true,
   );
@@ -177,7 +180,7 @@ function mapProject(p, createMapping, validate) {
       "sample.period" + key,
       "project.verification.0.verification_reporting_period_" + key.toLowerCase(),
       proposed,
-      "Displayed verification period for the sample. The event ID, report and verified quantity are still missing.",
+      "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.",
       s["period" + key],
       true,
     );
@@ -185,7 +188,7 @@ function mapProject(p, createMapping, validate) {
     "sample.verifier",
     null,
     kept,
-    "A displayed name cannot supply a verification body ID or credential issuer.",
+    "We need an ID for the verifier and details of who issued any credentials.",
   );
   assert(rows.every((r) => !r.emitted || r.fieldValid));
   assert.equal(validate(fragment), false);
@@ -215,18 +218,18 @@ export function buildProjectComparisons({
   });
   const totalRows = sum(projects.map((p) => p.issuanceRows.length));
   const summary = (prefix) => `<section id="projects" aria-label="Project comparison">
- <p>Choose a project to see which fields we could use in CDOP. Three projects have issued credits. The Asia Carbon Institute record only shows the registration.</p>
+ <p>We compared four public project records with CDOP v3. The three projects below have issued credits. The <a href="#baseline">Asia Carbon Institute project</a> shows what we can learn from a registration alone.</p>
  <div class="projects">${projects
    .map(
      (p) => `<a class="project" href="${prefix}${p.slug}.html">
- <span class="eyebrow">${review[p.slug].registry} · ${esc(p.registryId)} · ${esc(p.country)}</span>
+ <span class="eyebrow">${review[p.slug].registry} project ${esc(p.registryId)} in ${esc(p.country)}</span>
  <strong>${esc(p.shortName)} →</strong>
  <span class="stats">${stats(p)}</span>
  <span class="topic">${review[p.slug].topic}</span></a>`,
    )
    .join("")}</div>
- <p class="evidence">Checked ${date} · ${totalRows} issuance rows reconcile with the issued and available totals across the three projects. Each example follows one issuance to its retirement entries. Figures are in tCO2e.</p>
- <a href="#baseline">${esc(source.standard)} ${esc(source.id)} registration ↓</a></section>`;
+ <p class="evidence">The figures above cover each whole project. On ${date} we added up ${totalRows} batches of credits across the three projects. The issued and available totals matched the dashboard for each project. Each project page follows one batch in detail.</p>
+ <a href="#baseline">See the registration for ${esc(source.standard)} project ${esc(source.id)} ↓</a></section>`;
   const files = {};
   for (const p of projects) {
     const s = p.sample,
@@ -255,29 +258,34 @@ export function buildProjectComparisons({
     files[p.slug + ".html"] =
       `<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.shortName)} · CAD Trust to CDOP v3</title><link rel="icon" href="data:,"><style>${stylesheet}</style>
-<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a>${registryTrace ? '<a href="#serials">Retirements</a><a href="#uk-reports">WCC &amp; PC</a>' : ""}<a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
-<main><div class="eyebrow">${r.registry} · ${esc(p.registryId)} · ${esc(p.country)} · ${esc(p.status)}</div>
+<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Credit batch</a>${registryTrace ? '<a href="#serials">Retirements</a><a href="#uk-reports">UK comparison</a>' : ""}<a href="#field-details">Project details</a><a href="#json">Data file</a><a href="../review.html#mapping">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
+<main><div class="eyebrow">${r.registry} project ${esc(p.registryId)} in ${esc(p.country)} · ${esc(p.status)}</div>
 <h1>${esc(p.shortName)}</h1>
 <p>${esc(p.name)} · <a href="${esc(p.projectUrl)}">CAD Trust project ↗</a></p>
-<div class="notice"><div class="stats">${stats(p)}</div>Project totals in tCO2e · ${checks.issuanceRowCount} issuance rows · Observed ${date}</div>
-<h2 id="issuance">Credits from the ${s.vintage} vintage</h2>
-<div class="cards"><section class="card"><h3>${number(s.quantity)} issued</h3>
-<p>${checks.retirementRowCount > 1 ? s.retirements.map(number).join(" + ") + " = " : ""}<b>${number(checks.sampleRetired)} retired</b> ${checks.retirementRowCount === 1 ? "in one entry" : "across " + checks.retirementRowCount + " entries"}.</p>
-<p>${number(checks.sampleRetired)} retired + ${number(s.available)} available = ${number(s.quantity)} issued.</p>
-<a href="${esc(s.issuanceUrl)}">CAD Trust issuance ↗</a></section>
-<section class="card"><h3>Verification evidence</h3>
-<p>${s.periodStart} to ${s.periodEnd}<br>${esc(s.verifier ?? "CAD Trust does not name the verifier")}</p>
-<p>Report date on project page · ${s.tableReportDate}<br>Report date on issuance page · ${s.detailReportDate ?? "Missing"}</p></section></div>
+<div class="notice"><div class="stats">${stats(p)}</div>These totals cover all ${checks.issuanceRowCount} batches shown on ${date}. Each credit represents one tonne of carbon dioxide equivalent (tCO2e).</div>
+<h2 id="issuance">What happened to this batch of ${number(s.quantity)} credits?</h2>
+<div class="cards"><section class="card"><h3>Credits from ${s.vintage}</h3>
+<p><b>${number(checks.sampleRetired)} credits were retired</b> ${checks.retirementRowCount === 1 ? "in one entry" : "across " + checks.retirementRowCount + " entries"}. The dashboard shows ${number(s.available)} still available.</p>
+<p>Retired credits have been taken out of circulation and cannot be used again.</p>
+<a href="${esc(s.issuanceUrl)}">View this batch on CAD Trust ↗</a></section>
+<section class="card"><h3>What period did the verifier check?</h3>
+<p>${readableDate(s.periodStart)} to ${readableDate(s.periodEnd)}<br>${esc(s.verifier ?? "CAD Trust does not name the verifier")}</p>
+<p><b>Report date on the project page</b><br>${readableDate(s.tableReportDate)}<br><b>Report date on the issuance page</b><br>${readableDate(s.detailReportDate)}</p></section></div>
 ${registryTrace ? renderSerials(registryTrace, publicReports, esc, number) : `<p class="evidence">${r.question}</p>`}
-<h2 id="field-details">Proposed CDOP v3 mapping</h2>
-<p>${count} values pass individual field checks. <b>Full List validation fails</b> on missing fields. Proposed matches need review. The partial CDOP record only uses dashboard data. Global IDs and serial numbers remain blank.</p>
+<h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
+<p>We used ${count} values from the dashboard in our example. Each passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.${registryTrace ? " The serial numbers above came separately from Verra." : ""}</p>
 ${renderFields(result.rows)}
-<h2 id="json">Partial CDOP document</h2><a href="${reportFile}" download>Download observations, checks and mapping (JSON)</a>
+<h2 id="json">What the CDOP example contains</h2><a href="${reportFile}" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>${esc(JSON.stringify(result.fragment, null, 2))}</pre>
-<details><summary>Full List validation errors (${result.errors.length})</summary><pre>${esc(JSON.stringify(result.errors, null, 2))}</pre></details>
-<footer>We used the CAD Trust dashboard${registryTrace ? " and the Verra Registry" : ""}. We still need to check the mapping against a full CAD Trust API response. The demo API uses separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>`;
+<details><summary>What’s missing from the full CDOP record? (${result.errors.length} errors)</summary><pre>${esc(JSON.stringify(result.errors, null, 2))}</pre></details>
+<footer>We used the CAD Trust dashboard${registryTrace ? " and the Verra Registry" : ""}. We still need the full record from the CAD Trust API to check these matches. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>`;
   }
   return { summary, files };
+}
+function readableDate(value) {
+  return value
+    ? new Date(value).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" })
+    : "No date shown";
 }
 function stats(p) {
   return ["issued", "retired", "available"]

@@ -6,7 +6,7 @@
 
 **17 resolved · 15 partial · 10 open**. The 25 outstanding items include design decisions and API proposals as well as validation gaps. These are Rethink Carbon’s assessments for the working group. Only the working group can confirm its decisions.
 
-**Where to start.** We suggest reviewing [seven validation issues](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#bugs) first. The [other 18 outstanding items](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#decisions) need agreement about what to record or exchange. Both lists include open and partly resolved items.
+The outstanding items fall into two groups, [seven validation issues](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#bugs) and [18 points for discussion](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html#decisions). Both lists include open and partly resolved items.
 
 [Filter the 42 findings](https://cdop.rethinkcarbon.co.uk/atlas/feedback.html) · [Download the evidence](https://cdop.rethinkcarbon.co.uk/atlas/feedback.json) · [Published release](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/releases/tag/v3.0.0)
 

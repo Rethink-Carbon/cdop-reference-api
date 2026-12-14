@@ -84,6 +84,9 @@ legend {
   border-radius: 16px;
   padding: 20px 24px;
 }
+.notice a {
+  color: inherit;
+}
 .notice strong {
   color: #cefa89;
 }
@@ -187,6 +190,22 @@ summary {
   cursor: pointer;
   font-weight: 700;
 }
+.scroll details {
+  margin-top: 8px;
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 14px;
+  color: #476059;
+}
+.scroll summary {
+  color: #08654e;
+  font-weight: 600;
+}
+.scroll details code {
+  display: block;
+  margin: 3px 0;
+}
 .scroll {
   overflow: auto;
   max-height: 65vh;
@@ -230,7 +249,7 @@ footer {
     width: 100%;
   }
   html {
-    scroll-padding-top: 110px;
+    scroll-padding-top: 140px;
   }
   .cards,
   .json {
@@ -426,27 +445,27 @@ footer {
   }
 }
 </style>
-<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a><a href="#serials">Retirements</a><a href="#uk-reports">WCC &amp; PC</a><a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
-<main><div class="eyebrow">Verra · 1582 · India · Registered</div>
+<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Credit batch</a><a href="#serials">Retirements</a><a href="#uk-reports">UK comparison</a><a href="#field-details">Project details</a><a href="#json">Data file</a><a href="../review.html#mapping">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
+<main><div class="eyebrow">Verra project 1582 in India · Registered</div>
 <h1>Hero wind</h1>
 <p>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03) · <a href="https://data.climateactiondata.org/project?id=000fcf27-f95c-4c4b-9811-ae19361dcb07&amp;searchFlow=project">CAD Trust project ↗</a></p>
-<div class="notice"><div class="stats"><span><b>1,224,168</b>issued</span><span><b>667,013</b>retired</span><span><b>557,155</b>available</span></div>Project totals in tCO2e · 20 issuance rows · Observed 14 December 2026</div>
-<h2 id="issuance">Credits from the 2022 vintage</h2>
-<div class="cards"><section class="card"><h3>106,967 issued</h3>
-<p>2,140 + 12,140 + 24,338 + 11,382 + 1,629 + 10,000 = <b>61,629 retired</b> across 6 entries.</p>
-<p>61,629 retired + 45,338 available = 106,967 issued.</p>
-<a href="https://data.climateactiondata.org/issuance?id=1562cdb8-25ba-4b67-b32f-eb77061c2dfd">CAD Trust issuance ↗</a></section>
-<section class="card"><h3>Verification evidence</h3>
-<p>2022-01-01 to 2022-06-30<br>CAD Trust does not name the verifier</p>
-<p>Report date on project page · 2022-06-30<br>Report date on issuance page · Missing</p></section></div>
+<div class="notice"><div class="stats"><span><b>1,224,168</b>issued</span><span><b>667,013</b>retired</span><span><b>557,155</b>available</span></div>These totals cover all 20 batches shown on 14 December 2026. Each credit represents one tonne of carbon dioxide equivalent (tCO2e).</div>
+<h2 id="issuance">What happened to this batch of 106,967 credits?</h2>
+<div class="cards"><section class="card"><h3>Credits from 2022</h3>
+<p><b>61,629 credits were retired</b> across 6 entries. The dashboard shows 45,338 still available.</p>
+<p>Retired credits have been taken out of circulation and cannot be used again.</p>
+<a href="https://data.climateactiondata.org/issuance?id=1562cdb8-25ba-4b67-b32f-eb77061c2dfd">View this batch on CAD Trust ↗</a></section>
+<section class="card"><h3>What period did the verifier check?</h3>
+<p>1 January 2022 to 30 June 2022<br>CAD Trust does not name the verifier</p>
+<p><b>Report date on the project page</b><br>30 June 2022<br><b>Report date on the issuance page</b><br>No date shown</p></section></div>
 <section id="serials">
   <h2>Who were the credits retired for?</h2>
-  <div class="evidence stats"><span><b>CO2 Advisor</b>60,000 VCUs · 5 entries</span><span><b>Sunshine Coast Airport</b>1,629 VCUs · 1 entry</span></div>
-  <p>Verra names CO2 Advisor and gives two order references. The entries name no further client. Sunshine Coast Airport’s entry says the credits were retired for the ACI Carbon Accreditation Scheme.</p>
-  <p>Verra issued 106,967 credits on 5 Jul 2023 for January to June 2022.</p><p><b>Original serial range</b><br><code>15411-691620083-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></p>
-  <p>Each of the six quantities occurs once in this issuance. We used it to match the CAD Trust row to Verra. CAD Trust displays a dash for each retirement note. The dates, names, reasons and serials below come from Verra.</p>
+  <div class="evidence stats"><span><b>CO2 Advisor</b>60,000 credits in 5 entries</span><span><b>Sunshine Coast Airport</b>1,629 credits in 1 entry</span></div>
+  <p>Five entries name CO2 Advisor and give two order references. Verra names no further client. The other entry names Sunshine Coast Airport. Verra gives the reason as “Environmental Benefit” and mentions the “ACI Carbon Accreditation Scheme” in the details.</p>
+  <p>Verra issued 106,967 credits on 5 Jul 2023 for January to June 2022. Verra calls each credit a Verified Carbon Unit (VCU).</p><p><b>Original serial range</b><br><code>15411-691620083-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></p>
+  <p>We matched the six retirements by quantity. Each amount appears only once in this batch. CAD Trust shows a dash for each note and no shared retirement ID, so we used Verra for the dates, names, reasons and serial numbers.</p>
   <table class="serials" aria-label="Retirements in CAD Trust order">
-  <thead><tr><th scope="col">Credits and date</th><th scope="col">Beneficial owner</th><th scope="col">Retirement reason, details and serial range</th></tr></thead>
+  <thead><tr><th scope="col">Credits and date</th><th scope="col">Who the retirement was for</th><th scope="col">Retirement reason, details and serial range</th></tr></thead>
   <tbody><tr>
     <td><b>2,140 VCUs</b><br>7 Aug 2025</td>
     <td><b>CO2 Advisor</b></td>
@@ -473,40 +492,137 @@ footer {
     <td>Retirement for Person or Organization<small>CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo</small><code>15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></td>
     </tr></tbody></table>
   <p>For CO2 Advisor, Verra repeats the order reference in both the owner and reason details fields. We show it once per row. The <a href="verra-1582.json" download>JSON download</a> includes both fields in full.</p>
-  <p>The six retirements and four active holdings cover the full issuance with no gaps or overlaps. The dashboard shows no shared retirement ID.</p>
-  <div class="evidence"><b>What does CAD Trust store for the airport?</b>
-  <p>The <a href="https://climateactiondata.org/wp-content/uploads/2025/10/CAD-Trust-Version-2.0-Technical-Report.pdf#page=38">CAD Trust v2 data model</a> has separate fields for Unit Retirement Beneficiary, Unit Retirement Detail and Unit Status Reason. We need the API response to see which values came through for this project.</p>
-  <p>Could we check the 1,629-credit block together? Look for Sunshine Coast Airport, the accreditation scheme and the reason “Environmental Benefit”. Which ID links this block to the original issuance?</p></div>
+  <p>Every serial number in this batch appears exactly once, either in the six retirements or in the four groups of credits still active.</p>
+  <div class="evidence"><b>Does the CAD Trust API name Sunshine Coast Airport?</b>
+  <p>We need the API record for the 1,629 credits to check whether it names the airport, the scheme and the reason “Environmental Benefit”. Which ID links these credits to the batch Verra issued?</p>
+  <p>The <a href="https://climateactiondata.org/wp-content/uploads/2025/10/CAD-Trust-Version-2.0-Technical-Report.pdf#page=38">CAD Trust v2 specification</a> calls those fields Unit Retirement Beneficiary, Unit Retirement Detail and Unit Status Reason.</p></div>
   <details><summary>Serial numbers for the 45,338 active credits</summary><table class="serials" aria-label="Active holdings">
   <thead><tr><th scope="col">Credits</th><th scope="col">Status</th><th scope="col">Verra serial range</th></tr></thead>
   <tbody><tr><td><b>25,000 VCUs</b></td><td>Active</td><td><code>15411-691646050-691671049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></td></tr><tr><td><b>173 VCUs</b></td><td>Active</td><td><code>15411-691694572-691694744-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></td></tr><tr><td><b>6,338 VCUs</b></td><td>Active</td><td><code>15411-691694745-691701082-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></td></tr><tr><td><b>13,827 VCUs</b></td><td>Active</td><td><code>15411-691713223-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></td></tr></tbody></table></details>
   <p>To check the figures, open the <a href="https://registry.verra.org/verra/public/program/VCS">Verra Registry ↗</a>. In Issuances, Retirements or Holdings, filter by project ID 1582 and vintage 2022. Look for serials starting with <b>15411-</b>. The separate 72,856 credits for July to December start with <b>19562-</b> and are excluded here.</p>
-  <small>Registry records checked on 14 Dec 2026. Project totals above come from CAD Trust.</small></section>
+  <small>We checked the Verra records on 14 Dec 2026. Project totals above come from CAD Trust.</small></section>
   <section id="uk-reports">
-  <h2>How Verra compares with WCC and Peatland Code</h2>
-  <p><a href="https://verra.org/program-notice/verra-launches-new-registry-enabling-integrated-and-efficient-user-experience/">Verra</a> and the <a href="https://www.woodlandcarboncode.org.uk/about-registry">UK Land Carbon Registry</a> both use S&amp;P Global technology. We compared the default public columns on 2026-12-14. They tell us what each programme publishes. They cannot confirm whether the underlying tables or APIs are identical.</p>
-  <p><b>Issuances and Holdings</b> share these columns across all three programmes &mdash; Project Name, Vintage, Serial Number, Verifier, Units, Unit Type. A common import could start with those fields. Keep the programme and the full serial with each row. Check each programme’s serial format before splitting a range.</p>
+  <h2>How do Verra’s reports compare with the UK reports?</h2>
+  <p><a href="https://verra.org/program-notice/verra-launches-new-registry-enabling-integrated-and-efficient-user-experience/">Verra</a> and the <a href="https://www.woodlandcarboncode.org.uk/about-registry">UK Land Carbon Registry</a> both use S&amp;P Global technology. The Woodland Carbon Code and Peatland Code share the UK registry. We compared the columns in their public reports on 14 December 2026. We can see the published columns, but we can’t tell if the databases or APIs behind them are the same.</p>
+  <p>Six columns appear in both the <b>Issuances</b> and <b>Holdings</b> reports for all three programmes. They are Project Name, Vintage, Serial Number, Verifier, Units, Unit Type. We could import those columns together, keeping the programme name and full serial number alongside each entry. The way each programme writes a serial range still needs checking.</p>
   <div class="cards">
-  <section class="card"><h3><a href="https://registry.verra.org/verra/public/program/VCS">Verra VCS ↗</a></h3>
+  <section class="card"><h3><a href="https://registry.verra.org/verra/public/program/VCS">Verra’s Verified Carbon Standard ↗</a></h3>
   <p>Issuances and Holdings also show Project ID and Issuance Date. Holdings adds Status.</p>
-  <p>The retirement report uses Retirement QTY and separates Beneficial Owner, Retirement Reason and Retirement Reason Details.</p></section>
+  <p>The retirement report shows how many credits were retired, who they were retired for and why. Verra calls these columns Retirement QTY, Beneficial Owner, Retirement Reason and Retirement Reason Details.</p></section>
   <section class="card"><h3><a href="https://registry.spglobal.com/uklandcarbonregistry/public/wcc">Woodland Carbon Code ↗</a> and <a href="https://registry.spglobal.com/uklandcarbonregistry/public/pc">Peatland Code ↗</a></h3>
   <p>Both UK programmes show the same default columns. Issuances and Holdings include Account Name, Project Type, Class and Measurement.</p>
-  <p>The retirement report uses Units, Retiree and Comments. The <a href="https://www.spglobal.com/content/dam/spglobal/corporate/en/documents/general/UK_Land_Registry_User_Guide.pdf#page=105">UK guide</a> distinguishes retiring credits yourself from retiring them for someone else. Check which role Retiree represents before assigning a beneficiary.</p></section>
+  <p>The UK retirement report uses Units, Retiree and Comments. The <a href="https://www.spglobal.com/content/dam/spglobal/corporate/en/documents/general/UK_Land_Registry_User_Guide.pdf#page=105">UK guide</a> distinguishes retiring credits yourself from retiring them for someone else. Does “Retiree” mean the person who carried out the retirement or the person it was for?</p></section>
   </div>
-  <p class="evidence"><b>What should CDOP keep?</b> We suggest using <code>unit.retirement[].retirement_beneficiary</code> for a confirmed beneficiary and <code>retirement_detail</code> for the explanation. Could <code>unit.status[].status_reason</code> carry the reason for retirement? The JSON download keeps the three original fields separate.</p>
-  </section>
-<h2 id="field-details">Proposed CDOP v3 mapping</h2>
-<p>11 values pass individual field checks. <b>Full List validation fails</b> on missing fields. Proposed matches need review. The partial CDOP record only uses dashboard data. Global IDs and serial numbers remain blank.</p>
-<fieldset><legend>Filter mapping decisions</legend>
-<label><input type="radio" name="filter" checked>All rows (24)</label>
-<label><input type="radio" name="filter" id="included">In JSON (11)</label>
-<label><input type="radio" name="filter" id="proposed">Needs checking (6)</label>
-<label><input type="radio" name="filter" id="excluded">Outside JSON (13)</label>
+  <p class="evidence"><b>How could CDOP keep those details separate?</b> We could record who the retirement was for and the explanation in the retirement record. We still need to agree where to put the reason. The download keeps all three Verra fields separate.</p>
+  <details><summary>Possible CDOP field names</summary><p>The beneficiary could go in <code>unit.retirement[].retirement_beneficiary</code> and the explanation in <code>retirement_detail</code>. Could <code>unit.status[].status_reason</code> hold the reason for retirement?</p></details></section>
+<h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
+<p>We used 11 values from the dashboard in our example. Each passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank. The serial numbers above came separately from Verra.</p>
+<p>Some possible matches are in our example and others are left out. Open “Field names” to see the technical names in each system.</p>
+<fieldset><legend>Show rows</legend>
+<label><input type="radio" name="filter" checked>All (24)</label>
+<label><input type="radio" name="filter" id="included">Used in our example (11)</label>
+<label><input type="radio" name="filter" id="proposed">Possible matches (6)</label>
+<label><input type="radio" name="filter" id="excluded">Left out (13)</label>
 </fieldset>
-<div class="scroll" tabindex="0" role="region" aria-label="Mapping decisions"><table><thead><tr><th>Decision</th><th>CAD Trust: saved value</th><th>CDOP v3: target and value</th><th>What this means</th></tr></thead><tbody><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>name</code><br>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)</td><td><code>project.project_name</code><br>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)<small>CDOP field check: passes; see the mapping note</small></td><td>Name shown on the dashboard.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>registryId</code><br>1582</td><td><code>project_registry_history.registrations.0.registry_project_id</code><br>1582<small>CDOP field check: passes; see the mapping note</small></td><td>Local to this registry. Global project_id remains unknown.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>developer</code><br>Hero Future Energies Private Limited</td><td><code>project_stakeholder.project_developer_name</code><br>Hero Future Energies Private Limited<small>CDOP field check: passes; see the mapping note</small></td><td>Organisation name as displayed.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>country</code><br>India</td><td><code>project.location.0.country_name</code><br>India<small>CDOP field check: passes; see the mapping note</small></td><td>Dashboard country.</td></tr><tr class="included"><td><span class="tag yes">Normalised</span><small>Included in CDOP JSON</small></td><td><code>country</code><br>India</td><td><code>project.location.0.country_code</code><br>IND<small>CDOP field check: passes; see the mapping note</small></td><td>ISO alpha-3 lookup from the country name.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>status</code><br>Registered</td><td><code>project.status.0.project_status</code><br>Registered<small>CDOP field check: passes; see the mapping note</small></td><td>Same label in both vocabularies. Confirm its meaning with the registry.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>statusUpdated</code><br>2023-04-26</td><td>Not included in CDOP</td><td>The status update does not establish the registration date.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>registry</code><br>Verra</td><td><code>registry.registry_name</code><br>Verra<small>CDOP field check: passes; see the mapping note</small></td><td>The registry name matches the CDOP list. Its registry ID still needs confirmation.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>link</code><br>https://registry.verra.org/app/projectDetail/VCS/1582</td><td><code>project_registry_history.registrations.0.registry_project_link</code><br>https://registry.verra.org/app/projectDetail/VCS/1582<small>CDOP field check: passes; see the mapping note</small></td><td>Project-specific registry link.</td></tr><tr class="excluded proposed"><td><span class="tag ">Proposed equivalence</span><small>Not included</small></td><td><code>methodology</code><br>ACM0002</td><td><code>methodology.details.methodology_name</code><br>CDM - ACM0002<small>CDOP field check: passes; see the mapping note</small></td><td>ACM0002 has a candidate in CDOP. Confirm the programme and version before using the prefixed code.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>validationBody</code><br>Carbon Check (Pty) Ltd</td><td>Not included in CDOP</td><td>Validation and verification are separate events. A complete validation event was not established.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>validationDate</code><br>null</td><td>Not included in CDOP</td><td>Validation and verification are separate events. A complete validation event was not established.</td></tr><tr class="excluded proposed"><td><span class="tag ">Proposed equivalence</span><small>Not included</small></td><td><code>issued</code><br>1224168</td><td><code>issuance.issuance.0.cumulative_issued_volume</code><br>1224168<small>CDOP field check: passes; see the mapping note</small></td><td>This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>retired</code><br>667013</td><td>Not included in CDOP</td><td>Project total only. Individual credit blocks require serial ranges.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>available</code><br>557155</td><td>Not included in CDOP</td><td>Project total only. Individual credit blocks require serial ranges.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.quantity</code><br>106967</td><td><code>issuance.issuance.0.batch_issued_volume</code><br>106967<small>CDOP field check: passes; see the mapping note</small></td><td>Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID.</td></tr><tr class="excluded"><td><span class="tag ">Missing detail</span><small>Not included</small></td><td><code>sample.vintage</code><br>2022</td><td><code>vintage.vintage</code><br>2022<small>CDOP field check: fails; not included</small></td><td>CDOP asks for a full date. The dashboard gives only a year.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.available</code><br>45338</td><td>Not included in CDOP</td><td>Available balance on the CAD Trust dashboard. The dashboard gives a quantity only.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.retirements</code><br>[2140,12140,24338,11382,1629,10000]</td><td>Not included in CDOP</td><td>The dashboard lists the quantities retired. We keep serial numbers from other sources separate.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.tableReportDate</code><br>2022-06-30</td><td>Not included in CDOP</td><td>Kept separately. Neither date establishes a verification decision or when the credits were issued.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.detailReportDate</code><br>null</td><td>Not included in CDOP</td><td>Kept separately. Neither date establishes a verification decision or when the credits were issued.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.periodStart</code><br>2022-01-01</td><td><code>project.verification.0.verification_reporting_period_start</code><br>2022-01-01<small>CDOP field check: passes; see the mapping note</small></td><td>Displayed verification period for the sample. The event ID, report and verified quantity are still missing.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.periodEnd</code><br>2022-06-30</td><td><code>project.verification.0.verification_reporting_period_end</code><br>2022-06-30<small>CDOP field check: passes; see the mapping note</small></td><td>Displayed verification period for the sample. The event ID, report and verified quantity are still missing.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.verifier</code><br>null</td><td>Not included in CDOP</td><td>A displayed name cannot supply a verification body ID or credential issuer.</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Project details compared"><table><thead><tr><th>Our assessment</th><th>What CAD Trust shows</th><th>Where it could go in CDOP</th><th>Why</th></tr></thead><tbody><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Project name</b><br>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)</td>
+<td><b>Project name</b><br>Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)<small>Passes this field’s check</small></td>
+<td>Name shown on the dashboard.<details><summary>Field names</summary>CAD Trust<br><code>name</code><br>CDOP<br><code>project.project_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Project ID in the registry</b><br>1582</td>
+<td><b>Project ID in the registry</b><br>1582<small>Passes this field’s check</small></td>
+<td>This ID belongs to the registry. We still need a global project ID.<details><summary>Field names</summary>CAD Trust<br><code>registryId</code><br>CDOP<br><code>project_registry_history.registrations.0.registry_project_id</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Developer</b><br>Hero Future Energies Private Limited</td>
+<td><b>Developer</b><br>Hero Future Energies Private Limited<small>Passes this field’s check</small></td>
+<td>Organisation name as displayed.<details><summary>Field names</summary>CAD Trust<br><code>developer</code><br>CDOP<br><code>project_stakeholder.project_developer_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Country</b><br>India</td>
+<td><b>Country</b><br>India<small>Passes this field’s check</small></td>
+<td>Dashboard country.<details><summary>Field names</summary>CAD Trust<br><code>country</code><br>CDOP<br><code>project.location.0.country_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
+<td><b>Country</b><br>India</td>
+<td><b>Country code</b><br>IND<small>Passes this field’s check</small></td>
+<td>We looked up the three-letter country code using the country name.<details><summary>Field names</summary>CAD Trust<br><code>country</code><br>CDOP<br><code>project.location.0.country_code</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>Project status</b><br>Registered</td>
+<td><b>Project status</b><br>Registered<small>Passes this field’s check</small></td>
+<td>Both systems use the same word. We need to confirm that they mean the same thing.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Status last updated</b><br>2023-04-26</td>
+<td>No value added</td>
+<td>The status update does not establish the registration date.<details><summary>Field names</summary>CAD Trust<br><code>statusUpdated</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Registry</b><br>Verra</td>
+<td><b>Registry name</b><br>Verra<small>Passes this field’s check</small></td>
+<td>The registry name matches the CDOP list. Its registry ID still needs confirmation.<details><summary>Field names</summary>CAD Trust<br><code>registry</code><br>CDOP<br><code>registry.registry_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Registry link</b><br>https://registry.verra.org/app/projectDetail/VCS/1582</td>
+<td><b>Link for this registration</b><br>https://registry.verra.org/app/projectDetail/VCS/1582<small>Passes this field’s check</small></td>
+<td>Project-specific registry link.<details><summary>Field names</summary>CAD Trust<br><code>link</code><br>CDOP<br><code>project_registry_history.registrations.0.registry_project_link</code></details></td></tr><tr class="excluded proposed">
+<td><span class="tag ">Possible match</span><small>Left out</small></td>
+<td><b>Methodology</b><br>ACM0002</td>
+<td><b>Methodology</b><br>CDM - ACM0002<small>Passes this field’s check</small></td>
+<td>CDOP lists “CDM - ACM0002”. The programme and version still need confirmation.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Validation organisation</b><br>Carbon Check (Pty) Ltd</td>
+<td>No value added</td>
+<td>Validation checks the project design. The dashboard lacks enough detail to describe that review in full.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Validation date</b><br>Not supplied</td>
+<td>No value added</td>
+<td>Validation checks the project design. The dashboard lacks enough detail to describe that review in full.<details><summary>Field names</summary>CAD Trust<br><code>validationDate</code></details></td></tr><tr class="excluded proposed">
+<td><span class="tag ">Possible match</span><small>Left out</small></td>
+<td><b>Total issued</b><br>1,224,168</td>
+<td><b>Total issued up to this batch</b><br>1,224,168<small>Passes this field’s check</small></td>
+<td>This total covers the whole project. To know the total at the time of this batch, we need to know when each batch was issued.<details><summary>Field names</summary>CAD Trust<br><code>issued</code><br>CDOP<br><code>issuance.issuance.0.cumulative_issued_volume</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Total retired</b><br>667,013</td>
+<td>No value added</td>
+<td>The project total alone cannot identify individual credits. We need the serial numbers for each group.<details><summary>Field names</summary>CAD Trust<br><code>retired</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Total available</b><br>557,155</td>
+<td>No value added</td>
+<td>The project total alone cannot identify individual credits. We need the serial numbers for each group.<details><summary>Field names</summary>CAD Trust<br><code>available</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>Credits in this batch</b><br>106,967</td>
+<td><b>Credits issued in this batch</b><br>106,967<small>Passes this field’s check</small></td>
+<td>We treated one issuance as one batch in this example. We still need to confirm how the registry groups credits and identifies each batch.<details><summary>Field names</summary>CAD Trust<br><code>sample.quantity</code><br>CDOP<br><code>issuance.issuance.0.batch_issued_volume</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">More detail needed</span><small>Left out</small></td>
+<td><b>Vintage year</b><br>2,022</td>
+<td><b>Vintage date</b><br>2022<small>Fails this field’s check</small></td>
+<td>CDOP asks for a full date. The dashboard gives only a year.<details><summary>Field names</summary>CAD Trust<br><code>sample.vintage</code><br>CDOP<br><code>vintage.vintage</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Still available in this batch</b><br>45,338</td>
+<td>No value added</td>
+<td>Available balance on the CAD Trust dashboard. The dashboard gives a quantity only.<details><summary>Field names</summary>CAD Trust<br><code>sample.available</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Quantities retired from this batch</b><br>2,140, 12,140, 24,338, 11,382, 1,629, 10,000</td>
+<td>No value added</td>
+<td>The dashboard lists the quantities retired. We keep serial numbers from other sources separate.<details><summary>Field names</summary>CAD Trust<br><code>sample.retirements</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Report date on project page</b><br>2022-06-30</td>
+<td>No value added</td>
+<td>Kept separately. Neither date establishes a verification decision or when the credits were issued.<details><summary>Field names</summary>CAD Trust<br><code>sample.tableReportDate</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Report date on issuance page</b><br>Not supplied</td>
+<td>No value added</td>
+<td>Kept separately. Neither date establishes a verification decision or when the credits were issued.<details><summary>Field names</summary>CAD Trust<br><code>sample.detailReportDate</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>Start of verification period</b><br>2022-01-01</td>
+<td><b>Start of verification period</b><br>2022-01-01<small>Passes this field’s check</small></td>
+<td>The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>End of verification period</b><br>2022-06-30</td>
+<td><b>End of verification period</b><br>2022-06-30<small>Passes this field’s check</small></td>
+<td>The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Verifier</b><br>Not supplied</td>
+<td>No value added</td>
+<td>We need an ID for the verifier and details of who issued any credentials.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code></details></td></tr></tbody></table></div>
 
-<h2 id="json">Partial CDOP document</h2><a href="verra-1582.json" download>Download observations, checks and mapping (JSON)</a>
+<h2 id="json">What the CDOP example contains</h2><a href="verra-1582.json" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>{
   &quot;project&quot;: {
     &quot;project_name&quot;: &quot;Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)&quot;,
@@ -551,7 +667,7 @@ footer {
     ]
   }
 }</pre>
-<details><summary>Full List validation errors (38)</summary><pre>[
+<details><summary>What’s missing from the full CDOP record? (38 errors)</summary><pre>[
   {
     &quot;instancePath&quot;: &quot;&quot;,
     &quot;schemaPath&quot;: &quot;#/required&quot;,
@@ -895,4 +1011,4 @@ footer {
     &quot;message&quot;: &quot;must have required property &#39;registry_id&#39;&quot;
   }
 ]</pre></details>
-<footer>We used the CAD Trust dashboard and the Verra Registry. We still need to check the mapping against a full CAD Trust API response. The demo API uses separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>
+<footer>We used the CAD Trust dashboard and the Verra Registry. We still need the full record from the CAD Trust API to check these matches. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>

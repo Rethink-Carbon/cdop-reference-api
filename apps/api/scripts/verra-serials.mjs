@@ -99,19 +99,19 @@ function renderReports(reports, esc) {
     ),
   );
   return `<section id="uk-reports">
-  <h2>How Verra compares with WCC and Peatland Code</h2>
-  <p><a href="https://verra.org/program-notice/verra-launches-new-registry-enabling-integrated-and-efficient-user-experience/">Verra</a> and the <a href="https://www.woodlandcarboncode.org.uk/about-registry">UK Land Carbon Registry</a> both use S&amp;P Global technology. We compared the default public columns on ${esc(reports.observedOn)}. They tell us what each programme publishes. They cannot confirm whether the underlying tables or APIs are identical.</p>
-  <p><b>Issuances and Holdings</b> share these columns across all three programmes &mdash; ${esc(shared.join(", "))}. A common import could start with those fields. Keep the programme and the full serial with each row. Check each programme’s serial format before splitting a range.</p>
+  <h2>How do Verra’s reports compare with the UK reports?</h2>
+  <p><a href="https://verra.org/program-notice/verra-launches-new-registry-enabling-integrated-and-efficient-user-experience/">Verra</a> and the <a href="https://www.woodlandcarboncode.org.uk/about-registry">UK Land Carbon Registry</a> both use S&amp;P Global technology. The Woodland Carbon Code and Peatland Code share the UK registry. We compared the columns in their public reports on ${esc(new Date(reports.observedOn).toLocaleDateString("en-GB", { dateStyle: "long", timeZone: "UTC" }))}. We can see the published columns, but we can’t tell if the databases or APIs behind them are the same.</p>
+  <p>Six columns appear in both the <b>Issuances</b> and <b>Holdings</b> reports for all three programmes. They are ${esc(shared.join(", "))}. We could import those columns together, keeping the programme name and full serial number alongside each entry. The way each programme writes a serial range still needs checking.</p>
   <div class="cards">
-  <section class="card"><h3><a href="${esc(VCS.url)}">Verra VCS ↗</a></h3>
+  <section class="card"><h3><a href="${esc(VCS.url)}">Verra’s Verified Carbon Standard ↗</a></h3>
   <p>Issuances and Holdings also show Project ID and Issuance Date. Holdings adds Status.</p>
-  <p>The retirement report uses Retirement QTY and separates Beneficial Owner, Retirement Reason and Retirement Reason Details.</p></section>
+  <p>The retirement report shows how many credits were retired, who they were retired for and why. Verra calls these columns Retirement QTY, Beneficial Owner, Retirement Reason and Retirement Reason Details.</p></section>
   <section class="card"><h3><a href="${esc(WCC.url)}">Woodland Carbon Code ↗</a> and <a href="${esc(PC.url)}">Peatland Code ↗</a></h3>
   <p>Both UK programmes show the same default columns. Issuances and Holdings include Account Name, Project Type, Class and Measurement.</p>
-  <p>The retirement report uses Units, Retiree and Comments. The <a href="https://www.spglobal.com/content/dam/spglobal/corporate/en/documents/general/UK_Land_Registry_User_Guide.pdf#page=105">UK guide</a> distinguishes retiring credits yourself from retiring them for someone else. Check which role Retiree represents before assigning a beneficiary.</p></section>
+  <p>The UK retirement report uses Units, Retiree and Comments. The <a href="https://www.spglobal.com/content/dam/spglobal/corporate/en/documents/general/UK_Land_Registry_User_Guide.pdf#page=105">UK guide</a> distinguishes retiring credits yourself from retiring them for someone else. Does “Retiree” mean the person who carried out the retirement or the person it was for?</p></section>
   </div>
-  <p class="evidence"><b>What should CDOP keep?</b> We suggest using <code>unit.retirement[].retirement_beneficiary</code> for a confirmed beneficiary and <code>retirement_detail</code> for the explanation. Could <code>unit.status[].status_reason</code> carry the reason for retirement? The JSON download keeps the three original fields separate.</p>
-  </section>`;
+  <p class="evidence"><b>How could CDOP keep those details separate?</b> We could record who the retirement was for and the explanation in the retirement record. We still need to agree where to put the reason. The download keeps all three Verra fields separate.</p>
+  <details><summary>Possible CDOP field names</summary><p>The beneficiary could go in <code>unit.retirement[].retirement_beneficiary</code> and the explanation in <code>retirement_detail</code>. Could <code>unit.status[].status_reason</code> hold the reason for retirement?</p></details></section>`;
 }
 
 export function renderSerials(trace, reports, esc, number) {
@@ -138,20 +138,20 @@ export function renderSerials(trace, reports, esc, number) {
   const [other] = trace.otherIssuances;
   return `<section id="serials">
   <h2>Who were the credits retired for?</h2>
-  <div class="evidence stats">${trace.ownerTotals.map((owner) => `<span><b>${esc(owner.name)}</b>${number(owner.credits)} VCUs · ${owner.entries} ${owner.entries === 1 ? "entry" : "entries"}</span>`).join("")}</div>
-  <p>Verra names CO2 Advisor and gives two order references. The entries name no further client. Sunshine Coast Airport’s entry says the credits were retired for the ACI Carbon Accreditation Scheme.</p>
-  <p>Verra issued ${number(issue.quantity)} credits on ${date(issue.date)} for January to June 2022.</p><p><b>Original serial range</b><br><code>${esc(issue.serial)}</code></p>
-  <p>Each of the six quantities occurs once in this issuance. We used it to match the CAD Trust row to Verra. CAD Trust displays a dash for each retirement note. The dates, names, reasons and serials below come from Verra.</p>
+  <div class="evidence stats">${trace.ownerTotals.map((owner) => `<span><b>${esc(owner.name)}</b>${number(owner.credits)} credits in ${owner.entries} ${owner.entries === 1 ? "entry" : "entries"}</span>`).join("")}</div>
+  <p>Five entries name CO2 Advisor and give two order references. Verra names no further client. The other entry names Sunshine Coast Airport. Verra gives the reason as “Environmental Benefit” and mentions the “ACI Carbon Accreditation Scheme” in the details.</p>
+  <p>Verra issued ${number(issue.quantity)} credits on ${date(issue.date)} for January to June 2022. Verra calls each credit a Verified Carbon Unit (VCU).</p><p><b>Original serial range</b><br><code>${esc(issue.serial)}</code></p>
+  <p>We matched the six retirements by quantity. Each amount appears only once in this batch. CAD Trust shows a dash for each note and no shared retirement ID, so we used Verra for the dates, names, reasons and serial numbers.</p>
   <table class="serials" aria-label="Retirements in CAD Trust order">
-  <thead><tr><th scope="col">Credits and date</th><th scope="col">Beneficial owner</th><th scope="col">Retirement reason, details and serial range</th></tr></thead>
+  <thead><tr><th scope="col">Credits and date</th><th scope="col">Who the retirement was for</th><th scope="col">Retirement reason, details and serial range</th></tr></thead>
   <tbody>${retirements}</tbody></table>
   <p>For CO2 Advisor, Verra repeats the order reference in both the owner and reason details fields. We show it once per row. The <a href="verra-1582.json" download>JSON download</a> includes both fields in full.</p>
-  <p>The six retirements and four active holdings cover the full issuance with no gaps or overlaps. The dashboard shows no shared retirement ID.</p>
-  <div class="evidence"><b>What does CAD Trust store for the airport?</b>
-  <p>The <a href="https://climateactiondata.org/wp-content/uploads/2025/10/CAD-Trust-Version-2.0-Technical-Report.pdf#page=38">CAD Trust v2 data model</a> has separate fields for Unit Retirement Beneficiary, Unit Retirement Detail and Unit Status Reason. We need the API response to see which values came through for this project.</p>
-  <p>Could we check the 1,629-credit block together? Look for Sunshine Coast Airport, the accreditation scheme and the reason “Environmental Benefit”. Which ID links this block to the original issuance?</p></div>
+  <p>Every serial number in this batch appears exactly once, either in the six retirements or in the four groups of credits still active.</p>
+  <div class="evidence"><b>Does the CAD Trust API name Sunshine Coast Airport?</b>
+  <p>We need the API record for the 1,629 credits to check whether it names the airport, the scheme and the reason “Environmental Benefit”. Which ID links these credits to the batch Verra issued?</p>
+  <p>The <a href="https://climateactiondata.org/wp-content/uploads/2025/10/CAD-Trust-Version-2.0-Technical-Report.pdf#page=38">CAD Trust v2 specification</a> calls those fields Unit Retirement Beneficiary, Unit Retirement Detail and Unit Status Reason.</p></div>
   <details><summary>Serial numbers for the ${number(trace.checks.activeCredits)} active credits</summary>${holdings}</details>
   <p>To check the figures, open the <a href="${esc(trace.url)}">Verra Registry ↗</a>. In Issuances, Retirements or Holdings, filter by project ID 1582 and vintage 2022. Look for serials starting with <b>${issue.prefix}-</b>. The separate ${number(other.quantity)} credits for July to December start with <b>${other.prefix}-</b> and are excluded here.</p>
-  <small>Registry records checked on ${date(trace.observedOn)}. Project totals above come from CAD Trust.</small></section>
+  <small>We checked the Verra records on ${date(trace.observedOn)}. Project totals above come from CAD Trust.</small></section>
   ${renderReports(reports, esc)}`;
 }

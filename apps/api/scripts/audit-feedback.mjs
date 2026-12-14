@@ -580,16 +580,15 @@ const register = read("SCHEMA-FEEDBACK.md");
 const sections = register.split(/^## CDOP-FB-/m).slice(1);
 assert.equal(sections.length, 42);
 assert.equal(Object.keys(evidence).length, sections.length);
-// Suggested review order, independent of the resolution status in the register.
-// Start with specific contradictions, inconsistent constraints and malformed values.
+// Group validation issues separately from status. Display them in register order.
 const issues = new Map([
+  [18, "The report link can be invalid"],
+  [33, "An exit date can precede registration"],
   [35, "Pending audits require final results"],
+  [36, "The status can be “Not started” after a final report"],
   [39, "An issuer is required even without a credential"],
   [40, "Negative quantities and reversed periods pass"],
   [41, "Rules and labels differ for 16 fields"],
-  [33, "An exit date can precede registration"],
-  [36, "The status can be “Not started” after a final report"],
-  [18, "The report link can be invalid"],
 ]);
 const findings = sections.map((section, index) => {
   const [, id, status, title] = /^(\d{3}) · (Resolved|Open|Partial) · (.+)/.exec(section);
@@ -635,7 +634,7 @@ const report = {
   counts,
   outstanding,
   reviewGroups: {
-    Bugs: "Suggested first checks for the technical team, subject to working group review.",
+    Bugs: "Validation issues identified in the v3 review.",
     Decisions: "Other outstanding items that need agreement about what to record or exchange.",
   },
   method:
@@ -684,7 +683,7 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><met
   .map(([name, count]) => `<span class="${name}"><b>${count}</b> ${name.toLowerCase()}</span>`)
   .join("")}</div>
 </header>
-<p class="lead"><b>${outstanding} items still need work.</b> We suggest checking <a href="#bugs">${filters.Bugs} validation issues</a> first. The other <a href="#decisions">${filters.Decisions} need discussion</a>, including who issues global project IDs.</p>
+<p class="lead"><b>${outstanding} items still need work.</b> These include <a href="#bugs">${filters.Bugs} validation issues</a> and <a href="#decisions">${filters.Decisions} points for discussion</a>.</p>
 <fieldset><legend>Choose which findings to show</legend>${Object.entries(filters)
   .map(
     ([name, count]) =>
@@ -693,7 +692,7 @@ const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><met
   .join("")}</fieldset>
 <section aria-label="Findings">
 <div class="shortlist">
-<h2>Validation issues to check first</h2>
+<h2>Validation issues by feedback number</h2>
 <p>Select an issue for the test results and suggested next step.</p>
 ${shortlist.map(({ finding, label }) => `<a href="#${finding.id}"><b>${finding.id.slice(-3)}</b> ${esc(label)}</a>`).join("\n")}
 </div>

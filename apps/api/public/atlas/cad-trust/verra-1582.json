@@ -484,7 +484,7 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "Local to this registry. Global project_id remains unknown."
+      "note": "This ID belongs to the registry. We still need a global project ID."
     },
     {
       "sourceField": "developer",
@@ -514,7 +514,7 @@
       "decision": "Normalised",
       "emitted": true,
       "fieldValid": true,
-      "note": "ISO alpha-3 lookup from the country name."
+      "note": "We looked up the three-letter country code using the country name."
     },
     {
       "sourceField": "status",
@@ -524,7 +524,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Same label in both vocabularies. Confirm its meaning with the registry."
+      "note": "Both systems use the same word. We need to confirm that they mean the same thing."
     },
     {
       "sourceField": "statusUpdated",
@@ -564,7 +564,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "ACM0002 has a candidate in CDOP. Confirm the programme and version before using the prefixed code."
+      "note": "CDOP lists “CDM - ACM0002”. The programme and version still need confirmation."
     },
     {
       "sourceField": "validationBody",
@@ -574,7 +574,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Validation and verification are separate events. A complete validation event was not established."
+      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
     },
     {
       "sourceField": "validationDate",
@@ -584,7 +584,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Validation and verification are separate events. A complete validation event was not established."
+      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
     },
     {
       "sourceField": "issued",
@@ -594,7 +594,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology."
+      "note": "This total covers the whole project. To know the total at the time of this batch, we need to know when each batch was issued."
     },
     {
       "sourceField": "retired",
@@ -604,7 +604,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Project total only. Individual credit blocks require serial ranges."
+      "note": "The project total alone cannot identify individual credits. We need the serial numbers for each group."
     },
     {
       "sourceField": "available",
@@ -614,7 +614,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Project total only. Individual credit blocks require serial ranges."
+      "note": "The project total alone cannot identify individual credits. We need the serial numbers for each group."
     },
     {
       "sourceField": "sample.quantity",
@@ -624,7 +624,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID."
+      "note": "We treated one issuance as one batch in this example. We still need to confirm how the registry groups credits and identifies each batch."
     },
     {
       "sourceField": "sample.vintage",
@@ -691,7 +691,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
     },
     {
       "sourceField": "sample.periodEnd",
@@ -701,7 +701,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Displayed verification period for the sample. The event ID, report and verified quantity are still missing."
+      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
     },
     {
       "sourceField": "sample.verifier",
@@ -711,7 +711,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "A displayed name cannot supply a verification body ID or credential issuer."
+      "note": "We need an ID for the verifier and details of who issued any credentials."
     }
   ],
   "fragment": {
