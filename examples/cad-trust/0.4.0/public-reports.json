@@ -1,0 +1,151 @@
+{
+  "observedOn": "2026-12-14",
+  "scope": "Default visible columns in the public reports. API schemas and underlying storage were not compared.",
+  "programmes": {
+    "VCS": {
+      "url": "https://registry.verra.org/verra/public/program/VCS",
+      "columns": {
+        "Issuances": [
+          "Issuance Date",
+          "Project ID",
+          "Project Name",
+          "Sectoral Scope",
+          "Methodology",
+          "Additional Certifications/Labels",
+          "Sustainable Development Contributions",
+          "Vintage",
+          "Serial Number",
+          "Units",
+          "Unit Type",
+          "Verifier",
+          "Region",
+          "Country",
+          "State/Province"
+        ],
+        "Holdings": [
+          "Issuance Date",
+          "Project ID",
+          "Project Name",
+          "Sectoral Scope",
+          "Methodology",
+          "Additional Certifications/Labels",
+          "Sustainable Development Contributions",
+          "Region",
+          "Country",
+          "State/Province",
+          "Vintage",
+          "Serial Number",
+          "Units",
+          "Unit Type",
+          "Verifier",
+          "Status"
+        ],
+        "Retirements": [
+          "Retirement Date",
+          "Project ID",
+          "Project Name",
+          "Sectoral Scope",
+          "Methodology",
+          "Additional Certifications/Labels",
+          "Sustainable Development Contributions",
+          "Vintage",
+          "Serial Number",
+          "Retirement QTY",
+          "Unit Type",
+          "Region",
+          "Country",
+          "State/Province",
+          "Beneficial Owner",
+          "Retirement Reason",
+          "Retirement Reason Details"
+        ]
+      }
+    },
+    "WCC": {
+      "url": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc",
+      "columns": {
+        "Issuances": [
+          "Account Name",
+          "Project Name",
+          "Project Type",
+          "Vintage",
+          "Serial Number",
+          "Verifier",
+          "Units",
+          "Unit Type",
+          "Class",
+          "Measurement"
+        ],
+        "Holdings": [
+          "Account Name",
+          "Project Name",
+          "Project Type",
+          "Vintage",
+          "Serial Number",
+          "Verifier",
+          "Units",
+          "Unit Type",
+          "Class",
+          "Measurement"
+        ],
+        "Retirements": [
+          "Account Name",
+          "Project Name",
+          "Project Type",
+          "Vintage",
+          "Serial Number",
+          "Units",
+          "Unit Type",
+          "Class",
+          "Measurement",
+          "Retirement Date",
+          "Retiree",
+          "Comments"
+        ]
+      }
+    },
+    "PC": {
+      "url": "https://registry.spglobal.com/uklandcarbonregistry/public/pc",
+      "columns": {
+        "Issuances": [
+          "Account Name",
+          "Project Name",
+          "Project Type",
+          "Vintage",
+          "Serial Number",
+          "Verifier",
+          "Units",
+          "Unit Type",
+          "Class",
+          "Measurement"
+        ],
+        "Holdings": [
+          "Account Name",
+          "Project Name",
+          "Project Type",
+          "Vintage",
+          "Serial Number",
+          "Verifier",
+          "Units",
+          "Unit Type",
+          "Class",
+          "Measurement"
+        ],
+        "Retirements": [
+          "Account Name",
+          "Project Name",
+          "Project Type",
+          "Vintage",
+          "Serial Number",
+          "Units",
+          "Unit Type",
+          "Class",
+          "Measurement",
+          "Retirement Date",
+          "Retiree",
+          "Comments"
+        ]
+      }
+    }
+  }
+}
