@@ -66,7 +66,7 @@ row(
   "name",
   "project.project_name",
   "Copied",
-  "Exact source title, even though it begins “Methodology”.",
+  "The project title begins with “Methodology” on the dashboard.",
   source.name,
   true,
 );
@@ -74,7 +74,7 @@ row(
   "id",
   "project_registry_history.registrations.0.registry_project_id",
   "Copied",
-  "Registry-local ID only; never use it as the global project ID.",
+  "This number identifies the project within this registry. We still need a global ID.",
   source.id,
   true,
 );
@@ -97,7 +97,7 @@ row(
   "statusDate",
   null,
   "Retained outside CDOP",
-  "Source status timestamp. CDOP project status has no equivalent timestamp field. It is not a registration date or source last-modified time.",
+  "This date belongs to the project status. CDOP has no date field for that status. The registration date is still unknown.",
 );
 row(
   "developer",
@@ -127,7 +127,7 @@ row(
   "location.region",
   "project.location.0.country_subdivision_name",
   "Copied",
-  "State name; do not confuse it with CDOP’s M49 geographical region.",
+  "Andhra Pradesh is a state in India. CDOP has a separate field for wider geographical regions.",
   source.location.region,
   true,
 );
@@ -135,7 +135,7 @@ row(
   "link",
   "project_registry_history.registrations.0.registry_project_link",
   "Copied",
-  "Exact project-page URL. Not a registry homepage.",
+  "This link opens the project page in the registry.",
   source.link,
   true,
 );
@@ -143,7 +143,7 @@ row(
   "link",
   "project.current_registry_project_link",
   "Copied",
-  "Same source project-page URL.",
+  "CDOP also keeps a link to the project’s current registry page.",
   source.link,
   true,
 );
@@ -179,19 +179,14 @@ row(
   "D35 - Electricity, gas, steam and air conditioning supply",
   false,
 );
-row(
-  "description",
-  null,
-  "Missing source value",
-  "No description was supplied. We have left it blank rather than writing one from the title.",
-);
+row("description", null, "Missing source value", "The dashboard gives a title but no description.");
 row("type", null, "Missing source value", "The source says NULL, so the project type is missing.");
 row("tags", null, "Missing source value", "No tags were supplied.");
 row(
   "coveredByNdc",
   null,
   "Unresolved meaning",
-  "Unknown is not false, and does not establish Article 6 authorisation or a corresponding adjustment.",
+  "“Unknown” leaves the question open. It tells us nothing about Article 6 authorisation or whether the country has adjusted its carbon accounts.",
 );
 row(
   "location.geoCoordinates",
@@ -234,7 +229,7 @@ row(
   "units.unitMetric",
   null,
   "Retained outside CDOP",
-  "tCO2e is the dashboard unit label. No unit/verification record exists to attach it to.",
+  "The dashboard gives the unit of measurement but no credit or verification record to attach it to.",
 );
 for (const key of ["issuances", "documents", "watchlists"])
   row(
@@ -290,36 +285,36 @@ assert(
 );
 const gaps = [
   [
-    "Global project identity",
-    "We need an agreed global project ID to link the CDOP records. We cannot assume either ID in the source is suitable.",
+    "Which ID stays with the project?",
+    "The registry and CAD Trust each give the project an ID. We still need to confirm which ID, if either, would follow the project to a new registry.",
   ],
   [
-    "Registry and program",
-    "We need the registry and crediting program IDs, and confirmation that the source standard refers to the crediting program. Asia Carbon Institute also needs to be added to the CDOP registry list.",
+    "Which registry and programme apply?",
+    "CDOP lists Asia Carbon Institute as a programme. Its registry list omits that name. We need the two IDs and confirmation of what CAD Trust means by “standard”.",
   ],
   [
-    "Dates and history",
-    "We need the registration date and history, and confirmation of what Registered means in the source. The date we saved the record and the status date do not tell us when the project was registered.",
+    "When did the project register?",
+    "The dashboard shows when the status changed. We still need the registration date, earlier registrations and the registry’s definition of “Registered”.",
   ],
   [
-    "Project and methodology",
-    "We need a project description, the activity and mitigation type, and the methodology ID, name, version and history.",
+    "Which method did the project use?",
+    "The record says “Other”. We need the method’s name, ID and version history, plus a description of the activity and how it reduces or removes emissions.",
   ],
   [
     "Project boundary",
     "We need a file showing the project boundary, where it came from and when it applies. The supplied coordinates only give us a point.",
   ],
   [
-    "Assessment and audit evidence",
-    "We need the additionality assessment and any validation or verification records, including the organisations involved and their reports.",
+    "What did the auditors check?",
+    "We need the assessment of whether the project would have gone ahead without carbon finance. We also need any validation and verification reports and the names of the organisations involved.",
   ],
   [
-    "Credits and finance",
-    "We need any estimates, credit issuances, unit blocks, vintages, co-benefits and agreements that apply. Empty lists and zero counts do not give us enough information to create these records.",
+    "Which credit and financial records apply?",
+    "The dashboard shows zero credits. We still need to establish which estimates, agreements and other benefits apply at registration, and when credit serial numbers and vintage years become available.",
   ],
   [
-    "CAD Trust API version",
-    "The record came from the dashboard’s /api/v1 endpoint. We still need to check it against the CAD Trust v2 API before treating this as a full comparison of the standards.",
+    "What does the current API return?",
+    "We used the dashboard’s /api/v1 record. The CAD Trust v2 API may supply more detail. We have yet to check its response for this project.",
   ],
 ];
 const report = {
@@ -372,7 +367,7 @@ const visualRows = [
     "id",
     "project_registry_history.registrations.0.registry_project_id",
     "Registry project ID",
-    "Registry-local ID",
+    "Project ID in the registry",
     "Copied",
     "mapped",
   ],
@@ -388,7 +383,7 @@ const visualRows = [
     "standard",
     "crediting_program.crediting_program.0.crediting_program_name",
     "Standard",
-    "Crediting program",
+    "Crediting programme",
     "Needs checking",
     "proposed",
   ],
@@ -423,9 +418,9 @@ const svgText = (lines, x, y, size = 18, fill = "#17373b") =>
 const mapSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1515" role="img" aria-labelledby="map-title map-desc" font-family="Arial, sans-serif">
 <title id="map-title">CAD Trust project fields mapped to CDOP v3</title><desc id="map-desc">Green arrows show copied or reformatted values. Amber dashed arrows show matches we need to check. Red lines show where information is missing or cannot be mapped. The registry ID is not the global project ID. The mapping uses data saved on 24 November 2026 and is incomplete.</desc>
 <rect width="1200" height="1515" rx="16" fill="#f2f6f5"/>
-<text x="30" y="42" font-size="18" font-weight="bold" fill="#176b68">Where the project fields fit</text>
+<text x="30" y="42" font-size="18" font-weight="bold" fill="#176b68">How eight project details compare</text>
 <text x="30" y="85" font-size="28" font-weight="bold" fill="#17373b">CAD Trust</text><text x="750" y="85" font-size="28" font-weight="bold" fill="#17373b">CDOP v3</text>
-<text x="30" y="111" font-size="16" fill="#516368">Saved on 24 November 2026</text><text x="750" y="111" font-size="16" fill="#516368">Our mapping so far</text>
+<text x="30" y="111" font-size="16" fill="#516368">Saved on 24 November 2026</text><text x="750" y="111" font-size="16" fill="#516368">Our proposed matches</text>
 ${visualRows
   .map(([field, target, leftLabel, rightLabel, action, state], i) => {
     const row = rows.find((r) => r.sourceField === field && r.target === target);
@@ -442,22 +437,22 @@ ${visualRows
       state === "blocked"
         ? field === "standard"
           ? "Asia Carbon Institute is not in the registry list"
-          : "A point is not a boundary polygon"
+          : "We need the outline of the project area"
         : field === "location.country"
           ? `${source.location.country} → ${row.targetValue}`
           : fmt(row.targetValue);
     const footnote =
       state === "mapped"
         ? field === "id"
-          ? "Copied; global project ID still missing"
-          : "Included in the CDOP JSON"
+          ? "This ID only applies in the registry"
+          : "Used in our CDOP example"
         : state === "proposed"
           ? row.emitted
-            ? "Included for review; check what Registered means"
-            : "Not included; program ID is missing"
+            ? "We used “Registered” pending confirmation"
+            : "We still need the programme ID"
           : field === "standard"
-            ? "Not included; CDOP needs to add this registry"
-            : "Point saved separately; boundary is missing";
+            ? "CDOP does not list this registry"
+            : "We saved the point separately";
     return `<g><rect x="30" y="${y}" width="420" height="134" rx="10" fill="white" stroke="#cbdad6"/>
 ${svgText([leftLabel.toUpperCase()], 48, y + 24, 13, "#516368")}${svgText(wrap(leftValue, 46), 48, y + 48, 17)}
 <line x1="468" y1="${mid}" x2="726" y2="${mid}" stroke="${color}" stroke-width="3" ${state === "mapped" ? "" : 'stroke-dasharray="7 6"'}/>
@@ -469,19 +464,124 @@ ${svgText([rightLabel.toUpperCase()], 768, y + 24, 13, color)}${svgText(wrap(rig
   .join("")}
 <rect x="30" y="1338" width="1140" height="140" rx="10" fill="#fff" stroke="#a13838" stroke-dasharray="6 5"/>
 <text x="50" y="1368" font-size="19" font-weight="bold" fill="#a13838">Still needed for a complete CDOP record</text>
-${svgText(["Global project ID · registry and program IDs · actual registration date", "Methodology and version · project boundary · assessment and audit evidence", "The CAD Trust warehouse ID and registry ID 1 do not establish a global CDOP ID."], 50, 1399, 18)}
+${svgText(["Global project ID · registry and program IDs · actual registration date", "Methodology and version · project boundary · assessment and audit evidence", "We need to know which ID would follow the project if it changed registries."], 50, 1399, 18)}
 </svg>`;
 
+// Keep the published field names available without requiring readers to decode JSON paths.
+const labels = {
+  name: "Project name",
+  id: "Project ID in the registry",
+  registryId: "Project ID in the registry",
+  warehouseProjectId: "CAD Trust record ID",
+  status: "Project status",
+  statusDate: "Status date",
+  statusUpdated: "Status last updated",
+  developer: "Developer",
+  country: "Country",
+  "location.country": "Country",
+  "location.region": "State or region",
+  "location.geoCoordinates": "Location",
+  link: "Registry link",
+  standard: "Standard",
+  registry: "Registry",
+  methodology: "Methodology",
+  sector: "Sector",
+  description: "Project description",
+  type: "Project type",
+  tags: "Tags",
+  coveredByNdc: "Covered by the national climate target",
+  coBenefits: "Other benefits",
+  "validation.body": "Validation organisation",
+  "validation.date": "Validation date",
+  "validation.verifications": "Verification records",
+  validationBody: "Validation organisation",
+  validationDate: "Validation date",
+  "units.estimated": "Estimated credits",
+  "units.issued": "Credits issued",
+  "units.retired": "Credits retired",
+  "units.available": "Credits available",
+  "units.unitMetric": "Unit of measurement",
+  issuances: "Batches of credits issued",
+  documents: "Documents",
+  watchlists: "Watchlists",
+  issued: "Total issued",
+  retired: "Total retired",
+  available: "Total available",
+  "sample.quantity": "Credits in this batch",
+  "sample.vintage": "Vintage year",
+  "sample.available": "Still available in this batch",
+  "sample.retirements": "Quantities retired from this batch",
+  "sample.tableReportDate": "Report date on project page",
+  "sample.detailReportDate": "Report date on issuance page",
+  "sample.periodStart": "Start of verification period",
+  "sample.periodEnd": "End of verification period",
+  "sample.verifier": "Verifier",
+};
+const destinations = {
+  project_name: "Project name",
+  registry_project_id: "Project ID in the registry",
+  project_status: "Project status",
+  project_developer_name: "Developer",
+  country_name: "Country",
+  country_code: "Country code",
+  country_subdivision_name: "State or region",
+  registry_project_link: "Link for this registration",
+  current_registry_project_link: "Current project link",
+  crediting_program_name: "Crediting programme",
+  registry_name: "Registry name",
+  methodology_name: "Methodology",
+  project_sector: "Project sector",
+  cumulative_issued_volume: "Total issued up to this batch",
+  batch_issued_volume: "Credits issued in this batch",
+  vintage: "Vintage date",
+  verification_reporting_period_start: "Start of verification period",
+  verification_reporting_period_end: "End of verification period",
+};
+const decisions = {
+  Copied: "Copied",
+  Normalised: "Reformatted",
+  "Retained outside CDOP": "Kept separately",
+  "Proposed equivalence": "Possible match",
+  "Blocked by vocabulary": "Name not listed",
+  "Missing detail": "More detail needed",
+  "Missing source value": "Blank in CAD Trust",
+  "Unresolved meaning": "Meaning unclear",
+  "No records supplied": "No entries",
+};
+function displayValue(value) {
+  if (value === null || value === "NULL") return "Not supplied";
+  if (Array.isArray(value)) return value.length ? value.map(displayValue).join(", ") : "No entries";
+  if (typeof value === "number") return value.toLocaleString("en-GB");
+  return esc(fmt(value));
+}
+function fieldRow(r) {
+  const possible = r.decision === "Proposed equivalence";
+  const destination = r.target && destinations[r.target.split(".").at(-1)];
+  assert(
+    labels[r.sourceField] && decisions[r.decision] && (!r.target || destination),
+    r.sourceField,
+  );
+  const sourceValue =
+    r.sourceField === "location.geoCoordinates"
+      ? `${coords.latitude}, ${coords.longitude}`
+      : displayValue(r.sourceValue);
+  return `<tr class="${r.emitted ? "included" : "excluded"}${possible ? " proposed" : ""}">
+<td><span class="tag ${r.emitted ? "yes" : ""}">${decisions[r.decision]}</span><small>${r.emitted ? "Used in our example" : "Left out"}</small></td>
+<td><b>${labels[r.sourceField]}</b><br>${sourceValue}</td>
+<td>${r.target ? `<b>${destination}</b><br>${displayValue(r.targetValue)}<small>${r.fieldValid ? "Passes this field’s check" : "Fails this field’s check"}</small>` : "No value added"}</td>
+<td>${esc(r.note)}<details><summary>Field names</summary>CAD Trust<br><code>${esc(r.sourceField)}</code>${r.target ? `<br>CDOP<br><code>${esc(r.target)}</code>` : ""}</details></td></tr>`;
+}
 function renderFields(rows) {
   const included = rows.filter((r) => r.emitted).length;
   const proposed = rows.filter((r) => r.decision === "Proposed equivalence").length;
-  return `<fieldset><legend>Filter mapping decisions</legend>
-<label><input type="radio" name="filter" checked>All rows (${rows.length})</label>
-<label><input type="radio" name="filter" id="included">In JSON (${included})</label>
-<label><input type="radio" name="filter" id="proposed">Needs checking (${proposed})</label>
-<label><input type="radio" name="filter" id="excluded">Outside JSON (${rows.length - included})</label>
+  return `<p>Some possible matches are in our example and others are left out. Open “Field names” to see the technical names in each system.</p>
+<fieldset><legend>Show rows</legend>
+<label><input type="radio" name="filter" checked>All (${rows.length})</label>
+<label><input type="radio" name="filter" id="included">Used in our example (${included})</label>
+<label><input type="radio" name="filter" id="proposed">Possible matches (${proposed})</label>
+<label><input type="radio" name="filter" id="excluded">Left out (${rows.length - included})</label>
 </fieldset>
-<div class="scroll" tabindex="0" role="region" aria-label="Mapping decisions"><table><thead><tr><th>Decision</th><th>CAD Trust: saved value</th><th>CDOP v3: target and value</th><th>What this means</th></tr></thead><tbody>${rows.map((r) => `<tr class="${r.emitted ? "included" : "excluded"}${r.decision === "Proposed equivalence" ? " proposed" : ""}"><td><span class="tag ${r.emitted ? "yes" : ""}">${esc(r.decision)}</span><small>${r.emitted ? "Included in CDOP JSON" : "Not included"}</small></td><td><code>${esc(r.sourceField)}</code><br>${esc(fmt(r.sourceValue))}</td><td>${r.target ? `<code>${esc(r.target)}</code><br>${esc(fmt(r.targetValue))}<small>CDOP field check: ${r.fieldValid ? "passes; see the mapping note" : "fails; not included"}</small>` : "Not included in CDOP"}</td><td>${esc(r.note)}</td></tr>`).join("")}</tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Project details compared"><table><thead><tr><th>Our assessment</th><th>What CAD Trust shows</th><th>Where it could go in CDOP</th><th>Why</th></tr></thead><tbody>${rows.map(fieldRow).join("")}</tbody></table></div>
 `;
 }
 const included = rows.filter((r) => r.emitted).length;
@@ -503,21 +603,22 @@ const html = (
   reviewPath,
 ) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAD Trust project data mapped to CDOP v3</title><link rel="icon" href="data:,">
 <style>${stylesheet}</style>
-<header><nav aria-label="Comparison"><a href="${reviewPath}#mapping">← V3 walkthrough</a><a href="#projects">Projects</a><a href="#baseline">ACI 1</a><a href="#map">Map</a><a href="#field-details">Fields</a><a href="#gaps">Gaps</a><a href="#json">JSON</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
+<header><nav aria-label="Comparison"><a href="${reviewPath}#mapping">← V3 walkthrough</a><a href="#projects">Projects</a><a href="#baseline">Asia Carbon Institute</a><a href="#map">Diagram</a><a href="#field-details">Project details</a><a href="#gaps">What’s missing</a><a href="#json">Data files</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
 <main><div class="eyebrow">Rethink Carbon · CAD Trust comparison</div>
-<h1>CAD Trust project records in CDOP v3</h1>
+<h1>How do CAD Trust projects fit CDOP v3?</h1>
 ${extra.summary(reviewPath === "../review.html" ? "" : "../../../apps/api/public/atlas/cad-trust/")}
-<h2 id="baseline">Asia Carbon Institute · Project 1</h2>
-<p><strong>${esc(source.name)}</strong><br>Registry project ID ${esc(source.id)} · ${esc(source.standard)} · ${esc(source.location.country)}</p>
-<div class="notice"><strong>${leaves(source).length} source fields · ${included} mapped values · Full List validation fails</strong><br>We used a real CAD Trust dashboard record saved on 24 November 2026. We’ve proposed how the fields could fit CDOP. The registry has not published this mapping. The snapshot does not update automatically.</div>
-<h2 id="map">Where each field goes in CDOP</h2><p>The arrows show where each CAD Trust value goes in CDOP. Dashed arrows show matches we need to check. Lines without an arrow show where we could not make a match.</p><div class="map-key"><span>🟢 Copied or reformatted</span><span>🟠 Needs checking</span><span>🔴 Cannot map yet</span></div><div class="map-scroll" role="region" tabindex="0" aria-label="Visual map of eight fields"><img class="visual-map" src="mapping.svg" alt="Visual mapping of eight key fields from CAD Trust to CDOP v3. Project name, developer, country and local registry ID map across. Status and program need confirmation. The registry name is not in the CDOP list, and the project boundary is missing." width="1200" height="1515"></div><p><a href="mapping.svg" download>Download the visual map (SVG)</a> · <a href="#field-details">See every field and its exact CDOP path</a></p>
-<div class="cards"><section class="card"><h2>Saved CAD Trust record</h2><p>We saved this record from the dashboard’s /api/v1 endpoint. All ${leaves(source).length} fields are shown below, including those with no data.</p><a href="https://data.climateactiondata.org/project?id=${source.warehouseProjectId}">Source project page</a></section><section class="card"><h2>Our CDOP v3 mapping</h2><p>We mapped ${included} values and marked the saved status as current at the time it was captured. These values pass the individual CDOP field checks. <strong>Full List validation fails</strong> because required information is missing.</p><a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/${pin.commit}/json_schema">CDOP v3 schemas used for this check</a></section></div>
-<nav aria-label="Download comparison data"><a href="cad-trust-source.json" download>CAD Trust source JSON</a> <a href="cdop-fragment.json" download>CDOP v3 JSON</a> <a href="mapping-report.json" download>Full mapping report</a> <a href="source-location.geojson" download>Location point</a></nav><section id="field-details"><h2>ACI 1 · All ${leaves(source).length} source fields</h2>
-<p>A source field can have several targets. Each row shows one decision. The proposed matches overlap with the other filters.</p><p>The CDOP JSON includes the values marked <strong>Copied</strong> or <strong>Normalised</strong>. Normalised means we changed the format, such as looking up a country code. A <strong>Proposed equivalence</strong> is a match that still needs checking. Of those proposed matches, only Registered is included in the JSON. The table also shows values we could not map and fields with no data.</p>${renderFields(rows)}
-<p><code>project.status[0].is_current = true</code> comes from the status in the saved record. It describes the status on 24 November 2026, which may have changed since then.</p>
-</section><h2 id="gaps">Information missing from the ACI record</h2><div class="cards">${gaps.map(([title, body]) => `<section class="card"><strong>${esc(title)}</strong><p>${esc(body)}</p></section>`).join("")}</div>
-<h2 id="json">Compare the JSON files</h2><div class="json"><section><h3>Saved CAD Trust record</h3><pre>${esc(JSON.stringify(source, null, 2))}</pre></section><section><h3>Proposed CDOP v3 record</h3><pre>${esc(JSON.stringify(fragment, null, 2))}</pre></section></div>
-<details><summary>Full List validation errors (${validation.errors.length})</summary><p>The published Full List schema requires the fields listed here. We still need to check which sections apply to this project and get the missing information before this record can pass validation.</p><pre>${esc(JSON.stringify(validation, null, 2))}</pre></details><p>The coordinates are saved separately as a GeoJSON point. They do not describe the project boundary. The source file and mapping report contain all the original fields.</p><footer>Source SHA-256: <code>${old.sourceSha256}</code><br>CDOP commit: <code>${pin.commit}</code><br>Mapping prepared 7 December 2026 · Wording updated 14 December 2026. We have not filled in a global ID, registration date, validation result or credit block where the source did not provide one.</footer></main></html>`;
+<h2 id="baseline">Asia Carbon Institute project 1 in India</h2>
+<p><strong>${esc(source.name)}</strong><br>${esc(source.developer)}, ${esc(source.location.region)}, ${esc(source.location.country)}</p>
+<div class="notice"><strong>We could use ${included} values in CDOP, including the project name, developer and location.</strong><br>The saved record lacks details needed to complete CDOP, including a global project ID and the registration date. <a href="#gaps">See what’s missing</a>.</div>
+<h2 id="map">What can we tell from the project record?</h2><p>For example, the country name gives us the country code. A point on the map tells us where the project is, but we still need its boundary. The diagram shows eight examples.</p><div class="map-key"><span>🟢 Copied or reformatted</span><span>🟠 Needs checking</span><span>🔴 Cannot map yet</span></div><div class="map-scroll" role="region" tabindex="0" aria-label="Visual map of eight fields"><img class="visual-map" src="mapping.svg" alt="Visual mapping of eight key fields from CAD Trust to CDOP v3. Project name, developer, country and local registry ID map across. Status and program need confirmation. The registry name is not in the CDOP list, and the project boundary is missing." width="1200" height="1515"></div><p><a href="mapping.svg" download>Download the diagram (SVG)</a> · <a href="#field-details">Compare all ${leaves(source).length} fields</a></p>
+<div class="cards"><section class="card"><h2>Where the data came from</h2><p>We saved this project from the CAD Trust dashboard on 24 November 2026. The figures here reflect that date. The live record may have changed.</p><a href="https://data.climateactiondata.org/project?id=${source.warehouseProjectId}">Open the project on CAD Trust ↗</a></section><section class="card"><h2>Why the full record fails</h2><p>Each value we used passes its own check. The complete CDOP record, called the “Full List”, needs more information than the dashboard provides. We chose how to match the fields. The registry has not published this mapping.</p><a href="https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol/tree/${pin.commit}/json_schema">See the CDOP v3 rules ↗</a></section></div>
+<nav aria-label="Download comparison data"><a href="cad-trust-source.json" download>CAD Trust record (JSON)</a> <a href="cdop-fragment.json" download>Our CDOP example (JSON)</a> <a href="mapping-report.json" download>Comparison report (JSON)</a> <a href="source-location.geojson" download>Project location (GeoJSON)</a></nav><section id="field-details"><h2>Which project details can we transfer from CAD Trust to CDOP?</h2>
+<p>We checked all ${leaves(source).length} fields in the Asia Carbon Institute record, including blank ones. There are ${rows.length} rows below because one field can fill more than one place in CDOP. For example, “India” gives us both the country name and the code “IND”.</p>
+<p>We used “Registered” in the example. We still need to confirm that both systems mean the same thing by it.</p>${renderFields(rows)}
+<p>We marked the project’s status as current on 24 November 2026, the date we saved the record.</p>
+</section><h2 id="gaps">What else do we need for this project?</h2><div class="cards">${gaps.map(([title, body]) => `<section class="card"><strong>${esc(title)}</strong><p>${esc(body)}</p></section>`).join("")}</div>
+<h2 id="json">Compare the original data with our CDOP example</h2><div class="json"><section><h3>Saved CAD Trust record</h3><pre>${esc(JSON.stringify(source, null, 2))}</pre></section><section><h3>Our partial CDOP v3 record</h3><pre>${esc(JSON.stringify(fragment, null, 2))}</pre></section></div>
+<details><summary>Why the record failed (${validation.errors.length} checks)</summary><p>CDOP requires the information listed below. Some of it may only become available once a project has issued credits.</p><pre>${esc(JSON.stringify(validation, null, 2))}</pre></details><p>The coordinates are saved separately as a GeoJSON point. They do not describe the project boundary. The source file and mapping report contain all the original fields.</p><footer><details><summary>Source file and schema versions</summary>File checksum (SHA-256) <code>${old.sourceSha256}</code><br>CDOP revision <code>${pin.commit}</code><br>We compared the data on 7 December 2026 and updated the wording on 14 December 2026. We have not filled in a global ID, registration date, validation result or credit block where the source did not provide one.</details></footer></main></html>`;
 const dir = "examples/cad-trust/0.3.0/";
 const outputs = {
   "mapping.svg": mapSvg,

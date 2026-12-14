@@ -168,7 +168,12 @@ describe("atlas", () => {
     expect(page.headers.get("content-security-policy")).toBe(atlasCsp(false));
     const html = await page.text();
     expect(html).toContain("The registry has not published this mapping");
-    expect(html).toContain("Full List validation fails");
+    expect(html).toContain("needs more information than the dashboard provides");
+    expect(html).toContain("a global project ID and the registration date");
+    expect(html).toContain("Which project details can we transfer from CAD Trust to CDOP?");
+    expect(html).toContain("29 fields in the Asia Carbon Institute record");
+    expect(html).toContain("32 rows below");
+    expect(html.match(/<summary>Field names<\/summary>/g)).toHaveLength(32);
     expect(html).not.toContain("<script");
     expect(html).toContain("../review.html#mapping");
     expect(html).toContain('id="field-details"');
@@ -203,6 +208,9 @@ describe("atlas", () => {
       expect(detail).toContain(`href="${slug}.json"`);
       expect(detail).toContain("https://data.climateactiondata.org/issuance?id=");
       expect(detail).not.toContain("<script");
+      expect(detail).toContain("Which project details can we transfer from CAD Trust to CDOP?");
+      expect(detail).toContain("What happened to this batch");
+      expect(detail).toContain("What period did the verifier check?");
       const report = await app.request(`/atlas/cad-trust/${slug}.json`);
       expect(await report.json()).toMatchObject({
         observations: { registryId: id },

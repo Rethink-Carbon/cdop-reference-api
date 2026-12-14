@@ -11,7 +11,7 @@
   },
   "outstanding": 25,
   "reviewGroups": {
-    "Bugs": "Suggested first checks for the technical team, subject to working group review.",
+    "Bugs": "Validation issues identified in the v3 review.",
     "Decisions": "Other outstanding items that need agreement about what to record or exchange."
   },
   "method": "Status is the reviewer’s assessment. Accepted means valid under the pinned schema, including deliberately invalid business cases. Each variation starts with the indicated published example. See the script for the exact changes.",

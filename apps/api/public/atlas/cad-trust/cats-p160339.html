@@ -84,6 +84,9 @@ legend {
   border-radius: 16px;
   padding: 20px 24px;
 }
+.notice a {
+  color: inherit;
+}
 .notice strong {
   color: #cefa89;
 }
@@ -187,6 +190,22 @@ summary {
   cursor: pointer;
   font-weight: 700;
 }
+.scroll details {
+  margin-top: 8px;
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 14px;
+  color: #476059;
+}
+.scroll summary {
+  color: #08654e;
+  font-weight: 600;
+}
+.scroll details code {
+  display: block;
+  margin: 3px 0;
+}
 .scroll {
   overflow: auto;
   max-height: 65vh;
@@ -230,7 +249,7 @@ footer {
     width: 100%;
   }
   html {
-    scroll-padding-top: 110px;
+    scroll-padding-top: 140px;
   }
   .cards,
   .json {
@@ -426,31 +445,128 @@ footer {
   }
 }
 </style>
-<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Issuance</a><a href="#field-details">Fields</a><a href="#json">JSON</a><a href="../review.html#mapping">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
-<main><div class="eyebrow">CATS · P160339 · Ghana · Registered</div>
+<header><nav aria-label="Project review"><a href="comparison.html#projects">← All projects</a><a href="#issuance">Credit batch</a><a href="#field-details">Project details</a><a href="#json">Data file</a><a href="../review.html#mapping">Walkthrough</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
+<main><div class="eyebrow">CATS project P160339 in Ghana · Registered</div>
 <h1>Ghana Cocoa Forest</h1>
 <p>Ghana Cocoa Forest REDD+ Program · <a href="https://data.climateactiondata.org/project?id=6fb04349-7f4e-424c-97ac-94dd56b6cf0a&amp;searchFlow=project">CAD Trust project ↗</a></p>
-<div class="notice"><div class="stats"><span><b>5,702,785</b>issued</span><span><b>24,882</b>retired</span><span><b>5,677,903</b>available</span></div>Project totals in tCO2e · 2 issuance rows · Observed 14 December 2026</div>
-<h2 id="issuance">Credits from the 2021 vintage</h2>
-<div class="cards"><section class="card"><h3>4,413,741 issued</h3>
-<p><b>19,322 retired</b> in one entry.</p>
-<p>19,322 retired + 4,394,419 available = 4,413,741 issued.</p>
-<a href="https://data.climateactiondata.org/issuance?id=8460cb58-e55a-4638-a0bb-119a418a2a68">CAD Trust issuance ↗</a></section>
-<section class="card"><h3>Verification evidence</h3>
-<p>2020-01-01 to 2021-12-31<br>SCS Global Services</p>
-<p>Report date on project page · 2021-12-31<br>Report date on issuance page · Missing</p></section></div>
+<div class="notice"><div class="stats"><span><b>5,702,785</b>issued</span><span><b>24,882</b>retired</span><span><b>5,677,903</b>available</span></div>These totals cover all 2 batches shown on 14 December 2026. Each credit represents one tonne of carbon dioxide equivalent (tCO2e).</div>
+<h2 id="issuance">What happened to this batch of 4,413,741 credits?</h2>
+<div class="cards"><section class="card"><h3>Credits from 2021</h3>
+<p><b>19,322 credits were retired</b> in one entry. The dashboard shows 4,394,419 still available.</p>
+<p>Retired credits have been taken out of circulation and cannot be used again.</p>
+<a href="https://data.climateactiondata.org/issuance?id=8460cb58-e55a-4638-a0bb-119a418a2a68">View this batch on CAD Trust ↗</a></section>
+<section class="card"><h3>What period did the verifier check?</h3>
+<p>1 January 2020 to 31 December 2021<br>SCS Global Services</p>
+<p><b>Report date on the project page</b><br>31 December 2021<br><b>Report date on the issuance page</b><br>No date shown</p></section></div>
 <p class="evidence">CAD Trust calls it the Carbon Assets Tracking System. CDOP v3 calls it the Carbon Assets Trading System. Do they refer to the same registry? If so, which ID should we use?</p>
-<h2 id="field-details">Proposed CDOP v3 mapping</h2>
-<p>9 values pass individual field checks. <b>Full List validation fails</b> on missing fields. Proposed matches need review. The partial CDOP record only uses dashboard data. Global IDs and serial numbers remain blank.</p>
-<fieldset><legend>Filter mapping decisions</legend>
-<label><input type="radio" name="filter" checked>All rows (24)</label>
-<label><input type="radio" name="filter" id="included">In JSON (9)</label>
-<label><input type="radio" name="filter" id="proposed">Needs checking (5)</label>
-<label><input type="radio" name="filter" id="excluded">Outside JSON (15)</label>
+<h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
+<p>We used 9 values from the dashboard in our example. Each passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.</p>
+<p>Some possible matches are in our example and others are left out. Open “Field names” to see the technical names in each system.</p>
+<fieldset><legend>Show rows</legend>
+<label><input type="radio" name="filter" checked>All (24)</label>
+<label><input type="radio" name="filter" id="included">Used in our example (9)</label>
+<label><input type="radio" name="filter" id="proposed">Possible matches (5)</label>
+<label><input type="radio" name="filter" id="excluded">Left out (15)</label>
 </fieldset>
-<div class="scroll" tabindex="0" role="region" aria-label="Mapping decisions"><table><thead><tr><th>Decision</th><th>CAD Trust: saved value</th><th>CDOP v3: target and value</th><th>What this means</th></tr></thead><tbody><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>name</code><br>Ghana Cocoa Forest REDD+ Program</td><td><code>project.project_name</code><br>Ghana Cocoa Forest REDD+ Program<small>CDOP field check: passes; see the mapping note</small></td><td>Name shown on the dashboard.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>registryId</code><br>P160339</td><td><code>project_registry_history.registrations.0.registry_project_id</code><br>P160339<small>CDOP field check: passes; see the mapping note</small></td><td>Local to this registry. Global project_id remains unknown.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>developer</code><br>Forestry Commission</td><td><code>project_stakeholder.project_developer_name</code><br>Forestry Commission<small>CDOP field check: passes; see the mapping note</small></td><td>Organisation name as displayed.</td></tr><tr class="included"><td><span class="tag yes">Copied</span><small>Included in CDOP JSON</small></td><td><code>country</code><br>Ghana</td><td><code>project.location.0.country_name</code><br>Ghana<small>CDOP field check: passes; see the mapping note</small></td><td>Dashboard country.</td></tr><tr class="included"><td><span class="tag yes">Normalised</span><small>Included in CDOP JSON</small></td><td><code>country</code><br>Ghana</td><td><code>project.location.0.country_code</code><br>GHA<small>CDOP field check: passes; see the mapping note</small></td><td>ISO alpha-3 lookup from the country name.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>status</code><br>Registered</td><td><code>project.status.0.project_status</code><br>Registered<small>CDOP field check: passes; see the mapping note</small></td><td>Same label in both vocabularies. Confirm its meaning with the registry.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>statusUpdated</code><br>2019-06-11</td><td>Not included in CDOP</td><td>The status update does not establish the registration date.</td></tr><tr class="excluded"><td><span class="tag ">Blocked by vocabulary</span><small>Not included</small></td><td><code>registry</code><br>Carbon Assets Tracking System (CATS)</td><td><code>registry.registry_name</code><br>Carbon Assets Tracking System (CATS)<small>CDOP field check: fails; not included</small></td><td>The labels differ by Tracking and Trading. Preserve the dashboard spelling pending confirmation.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>link</code><br>https://cats.worldbank.org/</td><td>Not included in CDOP</td><td>This link opens a registry homepage.</td></tr><tr class="excluded"><td><span class="tag ">Missing detail</span><small>Not included</small></td><td><code>methodology</code><br>CATS - FCPF</td><td><code>methodology.details.methodology_name</code><br>CATS - FCPF<small>CDOP field check: fails; not included</small></td><td>The dashboard label does not establish a CDOP methodology name or version.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>validationBody</code><br>null</td><td>Not included in CDOP</td><td>Validation and verification are separate events. A complete validation event was not established.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>validationDate</code><br>null</td><td>Not included in CDOP</td><td>Validation and verification are separate events. A complete validation event was not established.</td></tr><tr class="excluded proposed"><td><span class="tag ">Proposed equivalence</span><small>Not included</small></td><td><code>issued</code><br>5702785</td><td><code>issuance.issuance.0.cumulative_issued_volume</code><br>5702785<small>CDOP field check: passes; see the mapping note</small></td><td>This is a project total at capture. We cannot attach it to a particular batch without an issuance chronology.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>retired</code><br>24882</td><td>Not included in CDOP</td><td>Project total only. Individual credit blocks require serial ranges.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>available</code><br>5677903</td><td>Not included in CDOP</td><td>Project total only. Individual credit blocks require serial ranges.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.quantity</code><br>4413741</td><td><code>issuance.issuance.0.batch_issued_volume</code><br>4413741<small>CDOP field check: passes; see the mapping note</small></td><td>Illustrates one dashboard issuance as a batch. Confirm the batch definition and ID.</td></tr><tr class="excluded"><td><span class="tag ">Missing detail</span><small>Not included</small></td><td><code>sample.vintage</code><br>2021</td><td><code>vintage.vintage</code><br>2021<small>CDOP field check: fails; not included</small></td><td>CDOP asks for a full date. The dashboard gives only a year.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.available</code><br>4394419</td><td>Not included in CDOP</td><td>Available balance on the CAD Trust dashboard. The dashboard gives a quantity only.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.retirements</code><br>[19322]</td><td>Not included in CDOP</td><td>The dashboard lists the quantities retired. We keep serial numbers from other sources separate.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.tableReportDate</code><br>2021-12-31</td><td>Not included in CDOP</td><td>Kept separately. Neither date establishes a verification decision or when the credits were issued.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.detailReportDate</code><br>null</td><td>Not included in CDOP</td><td>Kept separately. Neither date establishes a verification decision or when the credits were issued.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.periodStart</code><br>2020-01-01</td><td><code>project.verification.0.verification_reporting_period_start</code><br>2020-01-01<small>CDOP field check: passes; see the mapping note</small></td><td>Displayed verification period for the sample. The event ID, report and verified quantity are still missing.</td></tr><tr class="included proposed"><td><span class="tag yes">Proposed equivalence</span><small>Included in CDOP JSON</small></td><td><code>sample.periodEnd</code><br>2021-12-31</td><td><code>project.verification.0.verification_reporting_period_end</code><br>2021-12-31<small>CDOP field check: passes; see the mapping note</small></td><td>Displayed verification period for the sample. The event ID, report and verified quantity are still missing.</td></tr><tr class="excluded"><td><span class="tag ">Retained outside CDOP</span><small>Not included</small></td><td><code>sample.verifier</code><br>SCS Global Services</td><td>Not included in CDOP</td><td>A displayed name cannot supply a verification body ID or credential issuer.</td></tr></tbody></table></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Project details compared"><table><thead><tr><th>Our assessment</th><th>What CAD Trust shows</th><th>Where it could go in CDOP</th><th>Why</th></tr></thead><tbody><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Project name</b><br>Ghana Cocoa Forest REDD+ Program</td>
+<td><b>Project name</b><br>Ghana Cocoa Forest REDD+ Program<small>Passes this field’s check</small></td>
+<td>Name shown on the dashboard.<details><summary>Field names</summary>CAD Trust<br><code>name</code><br>CDOP<br><code>project.project_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Project ID in the registry</b><br>P160339</td>
+<td><b>Project ID in the registry</b><br>P160339<small>Passes this field’s check</small></td>
+<td>This ID belongs to the registry. We still need a global project ID.<details><summary>Field names</summary>CAD Trust<br><code>registryId</code><br>CDOP<br><code>project_registry_history.registrations.0.registry_project_id</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Developer</b><br>Forestry Commission</td>
+<td><b>Developer</b><br>Forestry Commission<small>Passes this field’s check</small></td>
+<td>Organisation name as displayed.<details><summary>Field names</summary>CAD Trust<br><code>developer</code><br>CDOP<br><code>project_stakeholder.project_developer_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Country</b><br>Ghana</td>
+<td><b>Country</b><br>Ghana<small>Passes this field’s check</small></td>
+<td>Dashboard country.<details><summary>Field names</summary>CAD Trust<br><code>country</code><br>CDOP<br><code>project.location.0.country_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
+<td><b>Country</b><br>Ghana</td>
+<td><b>Country code</b><br>GHA<small>Passes this field’s check</small></td>
+<td>We looked up the three-letter country code using the country name.<details><summary>Field names</summary>CAD Trust<br><code>country</code><br>CDOP<br><code>project.location.0.country_code</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>Project status</b><br>Registered</td>
+<td><b>Project status</b><br>Registered<small>Passes this field’s check</small></td>
+<td>Both systems use the same word. We need to confirm that they mean the same thing.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Status last updated</b><br>2019-06-11</td>
+<td>No value added</td>
+<td>The status update does not establish the registration date.<details><summary>Field names</summary>CAD Trust<br><code>statusUpdated</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Name not listed</span><small>Left out</small></td>
+<td><b>Registry</b><br>Carbon Assets Tracking System (CATS)</td>
+<td><b>Registry name</b><br>Carbon Assets Tracking System (CATS)<small>Fails this field’s check</small></td>
+<td>CAD Trust says “Tracking” and CDOP says “Trading”. We need to confirm whether both names mean the same registry.<details><summary>Field names</summary>CAD Trust<br><code>registry</code><br>CDOP<br><code>registry.registry_name</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Registry link</b><br>https://cats.worldbank.org/</td>
+<td>No value added</td>
+<td>This link opens a registry homepage.<details><summary>Field names</summary>CAD Trust<br><code>link</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">More detail needed</span><small>Left out</small></td>
+<td><b>Methodology</b><br>CATS - FCPF</td>
+<td><b>Methodology</b><br>CATS - FCPF<small>Fails this field’s check</small></td>
+<td>The dashboard label does not establish a CDOP methodology name or version.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Validation organisation</b><br>Not supplied</td>
+<td>No value added</td>
+<td>Validation checks the project design. The dashboard lacks enough detail to describe that review in full.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Validation date</b><br>Not supplied</td>
+<td>No value added</td>
+<td>Validation checks the project design. The dashboard lacks enough detail to describe that review in full.<details><summary>Field names</summary>CAD Trust<br><code>validationDate</code></details></td></tr><tr class="excluded proposed">
+<td><span class="tag ">Possible match</span><small>Left out</small></td>
+<td><b>Total issued</b><br>5,702,785</td>
+<td><b>Total issued up to this batch</b><br>5,702,785<small>Passes this field’s check</small></td>
+<td>This total covers the whole project. To know the total at the time of this batch, we need to know when each batch was issued.<details><summary>Field names</summary>CAD Trust<br><code>issued</code><br>CDOP<br><code>issuance.issuance.0.cumulative_issued_volume</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Total retired</b><br>24,882</td>
+<td>No value added</td>
+<td>The project total alone cannot identify individual credits. We need the serial numbers for each group.<details><summary>Field names</summary>CAD Trust<br><code>retired</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Total available</b><br>5,677,903</td>
+<td>No value added</td>
+<td>The project total alone cannot identify individual credits. We need the serial numbers for each group.<details><summary>Field names</summary>CAD Trust<br><code>available</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>Credits in this batch</b><br>4,413,741</td>
+<td><b>Credits issued in this batch</b><br>4,413,741<small>Passes this field’s check</small></td>
+<td>We treated one issuance as one batch in this example. We still need to confirm how the registry groups credits and identifies each batch.<details><summary>Field names</summary>CAD Trust<br><code>sample.quantity</code><br>CDOP<br><code>issuance.issuance.0.batch_issued_volume</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">More detail needed</span><small>Left out</small></td>
+<td><b>Vintage year</b><br>2,021</td>
+<td><b>Vintage date</b><br>2021<small>Fails this field’s check</small></td>
+<td>CDOP asks for a full date. The dashboard gives only a year.<details><summary>Field names</summary>CAD Trust<br><code>sample.vintage</code><br>CDOP<br><code>vintage.vintage</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Still available in this batch</b><br>4,394,419</td>
+<td>No value added</td>
+<td>Available balance on the CAD Trust dashboard. The dashboard gives a quantity only.<details><summary>Field names</summary>CAD Trust<br><code>sample.available</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Quantities retired from this batch</b><br>19,322</td>
+<td>No value added</td>
+<td>The dashboard lists the quantities retired. We keep serial numbers from other sources separate.<details><summary>Field names</summary>CAD Trust<br><code>sample.retirements</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Report date on project page</b><br>2021-12-31</td>
+<td>No value added</td>
+<td>Kept separately. Neither date establishes a verification decision or when the credits were issued.<details><summary>Field names</summary>CAD Trust<br><code>sample.tableReportDate</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Report date on issuance page</b><br>Not supplied</td>
+<td>No value added</td>
+<td>Kept separately. Neither date establishes a verification decision or when the credits were issued.<details><summary>Field names</summary>CAD Trust<br><code>sample.detailReportDate</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>Start of verification period</b><br>2020-01-01</td>
+<td><b>Start of verification period</b><br>2020-01-01<small>Passes this field’s check</small></td>
+<td>The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="included proposed">
+<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td><b>End of verification period</b><br>2021-12-31</td>
+<td><b>End of verification period</b><br>2021-12-31<small>Passes this field’s check</small></td>
+<td>The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Verifier</b><br>SCS Global Services</td>
+<td>No value added</td>
+<td>We need an ID for the verifier and details of who issued any credentials.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code></details></td></tr></tbody></table></div>
 
-<h2 id="json">Partial CDOP document</h2><a href="cats-p160339.json" download>Download observations, checks and mapping (JSON)</a>
+<h2 id="json">What the CDOP example contains</h2><a href="cats-p160339.json" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>{
   &quot;project&quot;: {
     &quot;project_name&quot;: &quot;Ghana Cocoa Forest REDD+ Program&quot;,
@@ -491,7 +607,7 @@ footer {
     ]
   }
 }</pre>
-<details><summary>Full List validation errors (39)</summary><pre>[
+<details><summary>What’s missing from the full CDOP record? (39 errors)</summary><pre>[
   {
     &quot;instancePath&quot;: &quot;&quot;,
     &quot;schemaPath&quot;: &quot;#/required&quot;,
@@ -844,4 +960,4 @@ footer {
     &quot;message&quot;: &quot;must have required property &#39;registry_project_link&#39;&quot;
   }
 ]</pre></details>
-<footer>We used the CAD Trust dashboard. We still need to check the mapping against a full CAD Trust API response. The demo API uses separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>
+<footer>We used the CAD Trust dashboard. We still need the full record from the CAD Trust API to check these matches. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>

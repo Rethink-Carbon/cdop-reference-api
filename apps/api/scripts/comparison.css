@@ -83,6 +83,9 @@ legend {
   border-radius: 16px;
   padding: 20px 24px;
 }
+.notice a {
+  color: inherit;
+}
 .notice strong {
   color: #cefa89;
 }
@@ -186,6 +189,22 @@ summary {
   cursor: pointer;
   font-weight: 700;
 }
+.scroll details {
+  margin-top: 8px;
+  background: transparent;
+  padding: 0;
+  border: none;
+  font-size: 14px;
+  color: #476059;
+}
+.scroll summary {
+  color: #08654e;
+  font-weight: 600;
+}
+.scroll details code {
+  display: block;
+  margin: 3px 0;
+}
 .scroll {
   overflow: auto;
   max-height: 65vh;
@@ -229,7 +248,7 @@ footer {
     width: 100%;
   }
   html {
-    scroll-padding-top: 110px;
+    scroll-padding-top: 140px;
   }
   .cards,
   .json {

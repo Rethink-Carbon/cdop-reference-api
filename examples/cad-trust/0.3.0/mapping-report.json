@@ -16,7 +16,7 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "Exact source title, even though it begins “Methodology”."
+      "note": "The project title begins with “Methodology” on the dashboard."
     },
     {
       "sourceField": "id",
@@ -26,7 +26,7 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "Registry-local ID only; never use it as the global project ID."
+      "note": "This number identifies the project within this registry. We still need a global ID."
     },
     {
       "sourceField": "warehouseProjectId",
@@ -56,7 +56,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "Source status timestamp. CDOP project status has no equivalent timestamp field. It is not a registration date or source last-modified time."
+      "note": "This date belongs to the project status. CDOP has no date field for that status. The registration date is still unknown."
     },
     {
       "sourceField": "developer",
@@ -96,7 +96,7 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "State name; do not confuse it with CDOP’s M49 geographical region."
+      "note": "Andhra Pradesh is a state in India. CDOP has a separate field for wider geographical regions."
     },
     {
       "sourceField": "link",
@@ -106,7 +106,7 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "Exact project-page URL. Not a registry homepage."
+      "note": "This link opens the project page in the registry."
     },
     {
       "sourceField": "link",
@@ -116,7 +116,7 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "Same source project-page URL."
+      "note": "CDOP also keeps a link to the project’s current registry page."
     },
     {
       "sourceField": "standard",
@@ -166,7 +166,7 @@
       "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "No description was supplied. We have left it blank rather than writing one from the title."
+      "note": "The dashboard gives a title but no description."
     },
     {
       "sourceField": "type",
@@ -196,7 +196,7 @@
       "decision": "Unresolved meaning",
       "emitted": false,
       "fieldValid": null,
-      "note": "Unknown is not false, and does not establish Article 6 authorisation or a corresponding adjustment."
+      "note": "“Unknown” leaves the question open. It tells us nothing about Article 6 authorisation or whether the country has adjusted its carbon accounts."
     },
     {
       "sourceField": "location.geoCoordinates",
@@ -296,7 +296,7 @@
       "decision": "Retained outside CDOP",
       "emitted": false,
       "fieldValid": null,
-      "note": "tCO2e is the dashboard unit label. No unit/verification record exists to attach it to."
+      "note": "The dashboard gives the unit of measurement but no credit or verification record to attach it to."
     },
     {
       "sourceField": "issuances",
@@ -338,36 +338,36 @@
   ],
   "missingInformation": [
     [
-      "Global project identity",
-      "We need an agreed global project ID to link the CDOP records. We cannot assume either ID in the source is suitable."
+      "Which ID stays with the project?",
+      "The registry and CAD Trust each give the project an ID. We still need to confirm which ID, if either, would follow the project to a new registry."
     ],
     [
-      "Registry and program",
-      "We need the registry and crediting program IDs, and confirmation that the source standard refers to the crediting program. Asia Carbon Institute also needs to be added to the CDOP registry list."
+      "Which registry and programme apply?",
+      "CDOP lists Asia Carbon Institute as a programme. Its registry list omits that name. We need the two IDs and confirmation of what CAD Trust means by “standard”."
     ],
     [
-      "Dates and history",
-      "We need the registration date and history, and confirmation of what Registered means in the source. The date we saved the record and the status date do not tell us when the project was registered."
+      "When did the project register?",
+      "The dashboard shows when the status changed. We still need the registration date, earlier registrations and the registry’s definition of “Registered”."
     ],
     [
-      "Project and methodology",
-      "We need a project description, the activity and mitigation type, and the methodology ID, name, version and history."
+      "Which method did the project use?",
+      "The record says “Other”. We need the method’s name, ID and version history, plus a description of the activity and how it reduces or removes emissions."
     ],
     [
       "Project boundary",
       "We need a file showing the project boundary, where it came from and when it applies. The supplied coordinates only give us a point."
     ],
     [
-      "Assessment and audit evidence",
-      "We need the additionality assessment and any validation or verification records, including the organisations involved and their reports."
+      "What did the auditors check?",
+      "We need the assessment of whether the project would have gone ahead without carbon finance. We also need any validation and verification reports and the names of the organisations involved."
     ],
     [
-      "Credits and finance",
-      "We need any estimates, credit issuances, unit blocks, vintages, co-benefits and agreements that apply. Empty lists and zero counts do not give us enough information to create these records."
+      "Which credit and financial records apply?",
+      "The dashboard shows zero credits. We still need to establish which estimates, agreements and other benefits apply at registration, and when credit serial numbers and vintage years become available."
     ],
     [
-      "CAD Trust API version",
-      "The record came from the dashboard’s /api/v1 endpoint. We still need to check it against the CAD Trust v2 API before treating this as a full comparison of the standards."
+      "What does the current API return?",
+      "We used the dashboard’s /api/v1 record. The CAD Trust v2 API may supply more detail. We have yet to check its response for this project."
     ]
   ],
   "validation": {
