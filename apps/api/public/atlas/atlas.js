@@ -954,18 +954,26 @@ function overview(ctx) {
 
   return h(
     "div",
-    {},
-
-    h(
-      "p",
-      { class: "sub" },
-      "Explore carbon projects by standard, stage and location. Select a map marker or browse the project list to see its history, units and documents.",
-    ),
+    { class: "overview" },
     h(
       "div",
-      { class: "overview-actions" },
-      h("a", { class: "primary-link", href: linkTo("/projects") }, "Browse projects →"),
-      h("a", { href: linkTo("/accounts") }, "Explore accounts →"),
+      { class: "overview-heading" },
+      h(
+        "div",
+        {},
+        h("h1", {}, "Project overview"),
+        h(
+          "p",
+          { class: "sub" },
+          "Open a project to explore its history, credits and CDOP documents.",
+        ),
+      ),
+      h(
+        "div",
+        { class: "overview-actions" },
+        h("a", { class: "primary-link", href: linkTo("/projects") }, "Browse projects →"),
+        h("a", { href: linkTo("/accounts") }, "Explore accounts →"),
+      ),
     ),
     kpis,
     stageChart,
@@ -2103,3 +2111,15 @@ async function boot() {
 }
 
 void boot();
+
+// Dismiss the resource menu when returning to the explorer.
+const resourceMenu = document.querySelector(".toplinks details");
+document.addEventListener("click", (event) => {
+  if (!resourceMenu.contains(event.target)) resourceMenu.open = false;
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && resourceMenu.open) {
+    resourceMenu.open = false;
+    resourceMenu.querySelector("summary").focus();
+  }
+});

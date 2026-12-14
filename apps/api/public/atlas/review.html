@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CDOP v3 walkthrough · Rethink Carbon</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="review.css" />
+    <script defer src="review.js"></script>
+  </head>
+  <body data-hosted-demo="https://cdop.rethinkcarbon.co.uk">
+    <header>
+      <div class="bar">
+        <a class="home" href="#overview"
+          ><img src="rethink-logo-black.svg" width="101" height="20" alt="Rethink Carbon" />
+          <span>CDOP reference API</span></a
+        >
+        <nav aria-label="Resources">
+          <a href="/atlas/">Atlas</a><a href="/docs/">API docs</a
+          ><a href="https://github.com/Rethink-Carbon/cdop-reference-api">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <nav class="steps" aria-label="Walkthrough">
+        <a href="#overview">Overview</a><a href="#mapping">CAD Trust</a
+        ><a href="#transfer">Registry transfer</a><a href="#feedback">Schema feedback</a
+        ><a href="#next">Next test</a>
+      </nav>
+      <section id="overview">
+        <div class="hero">
+          <div>
+            <span class="label">Carbon Data Open Protocol &nbsp; / &nbsp; December 2026</span>
+            <h1>CDOP v3 in practice</h1>
+            <p>
+              All 18 published examples pass validation. What happens when we try a real project
+              from CAD Trust?
+            </p>
+            <a class="button" href="#mapping">Compare the record →</a>
+          </div>
+          <svg viewBox="0 0 400 320" aria-hidden="true">
+            <defs>
+              <g id="meridians" fill="none" stroke="currentColor">
+                <circle r="134" />
+                <ellipse rx="128" ry="134" />
+                <ellipse rx="111" ry="134" />
+                <ellipse rx="83" ry="134" />
+                <ellipse rx="46" ry="134" />
+                <path d="M0 -134V134" />
+              </g>
+              <g id="pin">
+                <circle r="14" fill="#cff887" fill-opacity=".2" />
+                <circle r="5" fill="#d8ffa1" />
+              </g>
+            </defs>
+            <g transform="translate(204 160) rotate(23)" opacity=".55">
+              <use href="#meridians" />
+              <use href="#meridians" transform="rotate(90)" />
+            </g>
+            <g fill="none" stroke="#baf29e">
+              <ellipse
+                cx="204"
+                cy="160"
+                rx="194"
+                ry="63"
+                transform="rotate(-29 204 160)"
+                stroke-dasharray="3 5"
+              />
+              <path d="M34 254Q32 180 200 104T374 66Q376 140 208 216T34 254" opacity=".6" />
+            </g>
+            <use href="#pin" x="200" y="104" />
+            <use href="#pin" x="208" y="216" />
+            <use href="#pin" x="374" y="66" />
+          </svg>
+        </div>
+        <div class="columns overview">
+          <article>
+            <span class="label">Reference API</span>
+            <h2>18 schemas</h2>
+            <p>
+              17 categories plus the Full List. The API keeps its <code>/v2</code> address and
+              serves v3.0.0 documents.
+            </p>
+            <a href="/docs/api">Explore the API ↗</a>
+          </article>
+          <article>
+            <span class="label">Synthetic demo</span>
+            <h2>370 projects</h2>
+            <p>
+              Seven standards. The demo labels sample data added to fill gaps in project records.
+            </p>
+            <a href="/atlas/">Browse Atlas ↗</a>
+          </article>
+          <article>
+            <span class="label">Public snapshot</span>
+            <h2>1 real project</h2>
+            <p>
+              A separate dashboard record tests how far we can get using only the published
+              information.
+            </p>
+            <a href="#mapping">See what maps →</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="mapping">
+        <span class="label">Saved dashboard record · 24 November 2026 · /api/v1</span>
+        <h1>From CAD Trust to CDOP</h1>
+        <p class="intro">
+          Asia Carbon Institute · Andhra Pradesh, India. We reviewed 29 source fields. Nine mapped
+          values pass individual field checks. The Full List remains incomplete.
+        </p>
+        <div class="matrix">
+          <div class="head">
+            <span>CAD Trust</span><span>CDOP v3</span><span>Mapping decision</span>
+          </div>
+          <div>
+            <span>Registry ID <b>1</b></span
+            ><span><code>registry_project_id</code></span
+            ><span>Keep the ID with its registry.</span>
+          </div>
+          <div>
+            <span>Warehouse ID <b>466051c2…</b></span
+            ><span><code>project_id</code> left blank</span
+            ><span>Retain the tracking ID with the source.</span>
+          </div>
+          <div>
+            <span>Status <b>Registered</b></span
+            ><span><code>project_status</code> = Registered</span
+            ><span>Check whether both systems mean the same thing.</span>
+          </div>
+          <div>
+            <span>Status date <b>7 Oct 2024</b></span
+            ><span>Kept with the source</span><span>The registration date is still unknown.</span>
+          </div>
+        </div>
+        <p class="ask">
+          Where can we find the full record, registry and programme IDs, and audit evidence?
+        </p>
+        <div class="links">
+          <a href="cad-trust/comparison.html#field-details">Compare all 29 fields ↗</a
+          ><a href="cad-trust/cdop-fragment.json">Mapped JSON ↗</a
+          ><a href="cad-trust/cad-trust-source.json">Original JSON ↗</a>
+        </div>
+      </section>
+
+      <section id="transfer">
+        <span class="label">Hypothetical transfer · Rethink proposal 0.1.0</span>
+        <h1>What follows a project?</h1>
+        <p class="intro">
+          A separate synthetic project moves to a fictional registry. The local reference changes.
+          The proposed global ID stays with the project.
+        </p>
+        <div class="identity">
+          <strong>Assam Watershed Restoration Project</strong>
+          <code>urn:uuid:c7f999c3-41b7-57d3-abe0-377d13b64a64</code>
+        </div>
+        <div class="pair">
+          <article>
+            <span class="label">Before · Verra registry ID</span>
+            <h2>2014</h2>
+          </article>
+          <span aria-hidden="true">→</span>
+          <article>
+            <span class="label">After · Fictional registry ID</span>
+            <h2>TRANSFER-001</h2>
+          </article>
+        </div>
+        <p class="ask">
+          Who assigns the global ID, and how can a receiving registry verify the link?
+        </p>
+        <p>
+          Keep warehouse IDs for tracking. To test continuity, follow one issuance and its credit
+          serials back to the original project after the move.
+        </p>
+        <a href="/atlas/examples.html#registry-transfer">Inspect the transfer history ↗</a>
+      </section>
+
+      <section id="feedback">
+        <span class="label">Migration recheck · 7 December 2026</span>
+        <h1>What changed in v3?</h1>
+        <p class="intro">
+          Use the December findings first. The 42 entries in the register include historical notes.
+          A full v3 review of every entry is still outstanding.
+        </p>
+        <div class="columns">
+          <article>
+            <span class="label">Adopted · 025, 028, 034</span>
+            <h2>Registry &amp; units</h2>
+            <p>
+              v3 includes the Woodland Carbon Code and separate WCU and PCU unit types. Verification
+              events now sit under the project and link to issuances by ID.
+            </p>
+          </article>
+          <article>
+            <span class="label">Open · 035, 039, 042</span>
+            <h2>Missing evidence</h2>
+            <p>
+              What should a pending audit report before it has a date, quantity or report URL? How
+              should a source represent an unknown credential issuer or missing additionality
+              assessment?
+            </p>
+          </article>
+          <article>
+            <span class="label">Open · 010, 031, 032</span>
+            <h2>Project history</h2>
+            <p>
+              v3 separates global and registry IDs. Who issues the global ID? Should two current
+              registrations be allowed? Where should a status change carry its date and author?
+            </p>
+          </article>
+        </div>
+        <p class="ask">
+          On 8 December the demo added labelled sample values. Use <code>examples=0</code> to see
+          the original gaps.
+        </p>
+        <div class="links">
+          <a
+            href="https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/SCHEMA-FEEDBACK.md#migration-recheck-7-december"
+            >Migration recheck ↗</a
+          ><a href="/atlas/examples.html#additionality">Additionality example ↗</a>
+        </div>
+      </section>
+
+      <section id="next">
+        <span class="label">Proposed roles · Joint working group</span>
+        <h1>Agree the next test</h1>
+        <p class="intro">
+          Can we trace an issued credit back to the same project after a registry change?
+        </p>
+        <div class="actions">
+          <article>
+            <h2>CAD Trust</h2>
+            <p>
+              Confirm the API version, full project response and status definitions. Suggest a
+              second public record with issuance, verification and retirement data.
+            </p>
+          </article>
+          <article>
+            <h2>CDOP</h2>
+            <p>
+              Choose the first rules to review for identity, status dates and missing evidence.
+              Identify who can confirm the registry list and programme identifiers.
+            </p>
+          </article>
+          <article>
+            <h2>Rethink Carbon</h2>
+            <p>
+              Rerun the mapping on both records, trace one credit through the mock transfer and
+              publish the remaining gaps for review.
+            </p>
+          </article>
+        </div>
+        <p class="ask">
+          Who will provide each input, by when, and who will review the result in January?
+        </p>
+        <a href="#mapping">Return to the source record →</a>
+      </section>
+      <footer hidden>
+        <a id="previous">← Back</a><span id="position"></span><a class="button" id="forward"></a>
+      </footer>
+    </main>
+  </body>
+</html>

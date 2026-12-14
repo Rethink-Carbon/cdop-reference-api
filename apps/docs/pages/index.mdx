@@ -1,16 +1,24 @@
 # CDOP reference API
 
-A reference implementation of an API for the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) (CDOP), the open, multi-stakeholder schema that standardises data about carbon crediting projects and carbon credits. Built and run by [Rethink Carbon](https://rethinkcarbon.co.uk).
+[Rethink Carbon](https://rethinkcarbon.co.uk) serves all 18 [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) v3.0.0 documents. The API retains its <code>/v2</code> address. Atlas uses synthetic data. The CAD Trust comparison uses a separate public snapshot.
 
-It serves HAL + HAL-FORMS hypermedia over the CDOP v2 entity model, schema-pure CDOP documents per pod, and an MCP server. All data on the hosted demo is synthetic.
+## Review the work
 
-## Start here
+- <a href="/atlas/review.html">**Take the five-step walkthrough**</a> to see what works and which
+  questions need agreement.
+- <a href="/atlas/cad-trust/comparison.html">Compare CAD Trust and CDOP</a> using one real record
+  and all 29 source fields.
+- <a href="/atlas/examples.html#registry-transfer">Follow a hypothetical registry transfer</a> and
+  see which identifiers change.
+- [Read the December findings](./guides/schema-feedback#migration-recheck-7-december) before using the historical register.
+
+## Build with the API
 
 - **[HATEOAS tour](./guides/hateoas-tour)**: walk the API from its root by following links, the way a client should.
 - **[API reference](/api)**: every route, with the CDOP schemas embedded verbatim and a playground that calls this API.
 - **[CDOP API profile](./guides/api-profile)**: the conventions this API proposes for any CDOP implementation.
-- **[TWG proposal 0.1.0](./guides/twg-proposal)**: worked identity and lifecycle changes beside the published v2.1.0 documents.
-- **[Additionality draft review](./guides/additionality-review)**: the latest standard-track proposal, worked example and distinction between schema validity and an assessment.
+- **[TWG proposal 0.1.0](./guides/twg-proposal)**: historical identity and lifecycle proposal based on v2.1.0.
+- **[Additionality draft review](./guides/additionality-review)**: the earlier proposal, worked example and distinction between schema validity and an assessment.
 - **[Projection map](./guides/projection)**: how the entity model fills each CDOP document.
 - **[MCP server](./guides/mcp)**: connect an AI assistant to the same data; the [endpoint and install steps](/api/mcp) are in the reference.
 - **[Schema feedback register](./guides/schema-feedback)**: every conflict found between the published CDOP schema and a working implementation.

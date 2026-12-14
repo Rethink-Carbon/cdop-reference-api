@@ -34,11 +34,15 @@ header {
   align-items: center;
   flex-wrap: wrap;
   gap: 16px;
+  font-size: 14px;
+  font-weight: 600;
   padding: 20px max(24px, calc((100vw - 1120px) / 2));
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
 .brand {
+  display: flex;
+  align-items: center;
   font-size: 27px;
   font-weight: 800;
   text-decoration: none;

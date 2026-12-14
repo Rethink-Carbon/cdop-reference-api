@@ -1,22 +1,33 @@
 # CDOP reference API
 
-A reference implementation of an API for the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) (CDOP) schema v3.0.0.
+Explore the [Carbon Data Open Protocol](https://github.com/Carbon-Data-Open-Protocol/Carbon-Data-Open-Protocol) with a working API, synthetic projects and a separate, real CAD Trust example. Built by [Rethink Carbon](https://rethinkcarbon.co.uk) for community review. [MIT licence](LICENSE).
 
-It serves the CDOP documents over a hypermedia REST API (HAL + HAL-FORMS). It publishes an OpenAPI 3.1 description that embeds the CDOP JSON Schemas verbatim. It exposes the same data to AI agents over MCP and streams changes as CloudEvents. It ships with a synthetic multi-registry dataset and a lifecycle simulator. Every place where the schema could not be implemented as published is logged in [SCHEMA-FEEDBACK.md](SCHEMA-FEEDBACK.md).
-
-Maintained by [Rethink Carbon](https://rethinkcarbon.co.uk). MIT licence.
-
-> **7 December update:** upstream CDOP v3.0.0 is released. This branch implements the pinned v3.0.0 contract; deployment is a separate step. See the [v3 review and December actions](docs/reviews/v3-2026-12-07.md), including the corrected CAD Trust v3 fragment. Run `pnpm cdop:v3:check` to reproduce the offline review.
-
-## Why this exists
-
-CDOP is a member-driven data standard for carbon credit projects, authored in Excel and converted to JSON Schema 2020-12. The reference implementation now vendors the v3.0.0 release (4 December 2026): 18 schemas and 18 validating examples. The API, change model and worked proposals in this repository help test how those documents behave in practice.
-
-In September 2026 the CDOP Technical Working Group confirmed it wanted a reference implementation of an API. Rethink Carbon committed to deliver one. The commitment covers a working API with an OpenAPI description and synthetic data for every current schema document. It also covers an exploration of hypermedia navigation, and a written record of every gap, ambiguity or decision that could affect schema development. This repository is that deliverable. Rethink Carbon also uses the protocol itself.
+**[Atlas](https://cdop.rethinkcarbon.co.uk/atlas/) · [CAD Trust comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html) · [API docs](https://cdop.rethinkcarbon.co.uk/docs/) · [Run locally](#quickstart) · [Contribute](CONTRIBUTING.md)**
 
 ## Status
 
-The published schema baseline is v3.0.0. All 18 pods are served, including Additionality, Registry, Validation, Verification, Methodology and VVB metadata. The versioned identity and lifecycle proposal remains separate: see the [proposal walkthrough](docs/twg-proposal.md). The milestone table below records the original implementation plan.
+**December 2026 · CDOP v3.0.0** — The API serves 17 categories plus the Full List. All 18 published examples validate. The API address stays at `/v2`. [How versioning works](#api-version-is-not-schema-version)
+
+### Walk through the work
+
+Open [review.html](apps/api/public/atlas/review.html) in a browser from your checkout, or visit [the local walkthrough](http://localhost:3000/atlas/review.html) after [starting the API](#quickstart). Use the arrow keys to move between topics. The walkthrough and saved comparison work offline. Atlas and the developer tools need the API.
+
+| Topic                 | What to look for                                                                                                       | Evidence                                                                                                                      |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 1 · API coverage      | 370 synthetic projects across seven standards. Labelled sample values can be switched off with `examples=0`.           | [Conformance](#conformance) · [Sample data](docs/adr/0017-synthetic-v3-examples.md)                                           |
+| 2 · CAD Trust         | One saved dashboard record, 29 source fields, nine mapped values. The Full List still fails on missing information.    | [Comparison files](examples/cad-trust/0.3.0/) · [CDOP fragment](examples/cad-trust/0.3.0/cdop-fragment.json)                  |
+| 3 · Registry transfer | A hypothetical move preserves project identity while the local reference changes. Assignment of global IDs is open.    | [Transfer example](https://cdop.rethinkcarbon.co.uk/atlas/examples.html#registry-transfer) · [Proposal](docs/twg-proposal.md) |
+| 4 · Feedback          | Start with the 7 December recheck. November labels and totals are historical.                                          | [Current findings](SCHEMA-FEEDBACK.md#migration-recheck-7-december) · [Validation results](docs/reviews/v3-2026-12-07.json)   |
+| 5 · Next test         | Confirm the CAD Trust API version and status meanings. Repeat with a project that has issued units and audit evidence. | [Mapping report](examples/cad-trust/0.3.0/mapping-report.json)                                                                |
+
+## Why this exists
+
+In September 2026 the CDOP Technical Working Group asked for a reference implementation. Rethink Carbon committed to building a working API with OpenAPI documentation and synthetic examples, exploring navigation between linked records and recording [feedback for the schema authors](SCHEMA-FEEDBACK.md). Rethink’s proposals are separate from the published protocol.
+
+**Developer shortcuts** · [curl tour](#a-five-step-tour-with-curl) · [REST, MCP and events](#three-surfaces-one-model) · [Development](#local-development) · [Endpoints](#endpoints) · [Repository layout](#repository-layout) · [Documentation](#documentation)
+
+<details>
+<summary>Original milestone plan (September 2026)</summary>
 
 | Milestone | Scope                                                                                                                                                                 | Target            |
 | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
@@ -24,6 +35,8 @@ The published schema baseline is v3.0.0. All 18 pods are served, including Addit
 | M2        | Ledger (issuances, unit blocks), HAL-FORMS actions with API keys, events (SSE, pull feed, webhooks), simulator, accounts, MCP write tools                             | weeks 2 to 3      |
 | M3        | 500 projects across 7 standards, golden fixtures, rate limiting, demo reset, `PUT` of pod documents, client package                                                   | weeks 4 to 5      |
 | M4        | TWG iteration, Round 2 pods (Registry, Validation, Verification Metadata), `v1.0.0`                                                                                   | week 6            |
+
+</details>
 
 ## Quickstart
 
@@ -37,14 +50,15 @@ docker compose up
 
 The first boot applies the migrations and seeds the synthetic dataset (`SEED_ON_START=true`). Then open:
 
-| URL                            | What                                                        |
-| ------------------------------ | ----------------------------------------------------------- |
-| http://localhost:3000/atlas    | Visual explorer: map, charts and drill-throughs (see below) |
-| http://localhost:3000/docs     | Documentation: guides and the OpenAPI 3.1 reference         |
-| http://localhost:3000/explorer | HAL browser (hal-explorer)                                  |
-| http://localhost:3000/v2       | HAL root: follow the links from here                        |
-| http://localhost:3000/mcp      | MCP endpoint (Streamable HTTP)                              |
-| http://localhost:3000/healthz  | Health check                                                |
+| URL                                     | What                                                        |
+| --------------------------------------- | ----------------------------------------------------------- |
+| http://localhost:3000/atlas/review.html | Walkthrough of v3, CAD Trust, identity and open questions   |
+| http://localhost:3000/atlas             | Visual explorer: map, charts and drill-throughs (see below) |
+| http://localhost:3000/docs              | Documentation: guides and the OpenAPI 3.1 reference         |
+| http://localhost:3000/explorer          | HAL browser (hal-explorer)                                  |
+| http://localhost:3000/v2                | HAL root: follow the links from here                        |
+| http://localhost:3000/mcp               | MCP endpoint (Streamable HTTP)                              |
+| http://localhost:3000/healthz           | Health check                                                |
 
 `/atlas` shows every project and registry account on a map, with drill-throughs into a project's status history, issuances, units, documents and CDOP documents, and charts of projects by stage and units by vintage. It is a HAL client of this API and lists the calls behind each view. The map needs a public Mapbox token: `MAPBOX_API_KEY=pk.… docker compose up`. Without one, everything but the map works.
 
@@ -54,7 +68,7 @@ If ports 3000 or 5433 are busy on your machine, set `CDOP_PORT` and `CDOP_DB_POR
 CDOP_PORT=3100 CDOP_DB_PORT=5434 docker compose up
 ```
 
-The hosted demo runs at https://cdop.rethinkcarbon.co.uk with the same routes.
+The [hosted demo](https://cdop.rethinkcarbon.co.uk) follows the deployed version of the API. New walkthrough pages are available locally before deployment.
 
 ## A five-step tour with curl
 
@@ -209,14 +223,15 @@ Reads are anonymous. Writes need `Authorization: Bearer cdop_<keyid>.<64hex>`. K
 
 ```
 apps/api/                 the API, MCP server, seeder and simulator (Hono, Kysely, Ajv)
-apps/docs/                the documentation site at /docs (Zudoku): guides from docs/ and the API reference
+  public/atlas/           visual explorer, review walkthrough and worked examples
   src/domain/lifecycle/   per-standard state machines and the canonical vocabularies
   src/http/               HAL, HAL-FORMS, problem details, cursors, ETags
   src/db/                 Kysely setup and the SQL migration runner
   src/seed/               deterministic synthetic data generator
-  src/routes/ src/mcp/    read-only routes and the MCP server (M1)
-  src/sim/ src/webhooks/  land in M2
+  src/routes/ src/mcp/    HTTP routes and MCP server
+  src/sim/ src/webhooks/  lifecycle simulator and webhook delivery
   test/                   generator, conformance and HTTP suites
+apps/docs/                the documentation site at /docs (Zudoku): guides from docs/ and the API reference
 packages/cdop-schemas/    vendored CDOP schemas + examples, field registry, Ajv validator, lint, sync, drift
 supabase/migrations/      SQL migrations (run by docker compose, supabase start and supabase db push alike)
 supabase/config.toml      local Supabase stack configuration
@@ -230,7 +245,7 @@ docker-compose.dokploy.yml  API only, for the hosted demo behind Traefik
 
 - [CAD Trust ↔ CDOP v3 side-by-side comparison](https://cdop.rethinkcarbon.co.uk/atlas/cad-trust/comparison.html): all 29 fields from the same saved project, with mapped values, proposed equivalences and missing information. Served in Atlas with downloadable source and mapped JSON; [machine-readable report](examples/cad-trust/0.3.0/mapping-report.json). Reproduce with `pnpm cad-trust:compare:check`.
 
-- [CAD Trust worked example](docs/cad-trust/briefing.md): a real dashboard record mapped to a CDOP identity/status fragment, with an [offline technical appendix](docs/cad-trust/technical-appendix.md) and [three-page briefing](output/pdf/cdop-cad-trust-briefing.pdf). Proposed for review; source data is isolated from the synthetic API dataset.
+- **Historical v2.1.0 material** — [November CAD Trust example](docs/cad-trust/briefing.md), [offline technical appendix](docs/cad-trust/technical-appendix.md) and [three-page briefing](output/pdf/cdop-cad-trust-briefing.pdf). Use the v3 comparison above for current identifier rules.
 
 - [SCHEMA-FEEDBACK.md](SCHEMA-FEEDBACK.md): the numbered register of schema defects, ambiguities and API gaps found while implementing.
 - [docs/api-profile.md](docs/api-profile.md): the companion "CDOP API profile" proposal (identifiers, timestamps, pagination, events, lifecycle vocabularies).

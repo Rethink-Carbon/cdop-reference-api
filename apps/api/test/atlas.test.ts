@@ -49,6 +49,27 @@ const directive = (csp: string, name: string) =>
     .find((d) => d.startsWith(`${name} `)) ?? "";
 
 describe("atlas", () => {
+  it("connects Atlas to each review step and serves the offline resources without a database", async () => {
+    const app = appWith();
+    const atlas = await app.request("/atlas/");
+    expect(await atlas.text()).toContain('href="/atlas/review.html"');
+    const response = await app.request("/atlas/review.html");
+    expect(response.status).toBe(200);
+    expect(response.headers.get("content-security-policy")).toBe(atlasCsp(false));
+    const review = await response.text();
+    for (const id of ["overview", "mapping", "transfer", "feedback", "next"]) {
+      expect(review).toContain(`href="#${id}"`);
+      expect(review).toContain(`<section id="${id}">`);
+    }
+    const files = [...review.matchAll(/(?:href|src)="(?!https?:|data:|[/#])([^"#]+)/g)].map(
+      (match) => match[1],
+    );
+    expect(files).toEqual(
+      expect.arrayContaining(["review.js", "review.css", "cad-trust/comparison.html"]),
+    );
+    for (const file of files) expect((await app.request(`/atlas/${file}`)).status, file).toBe(200);
+  });
+
   it("serves the real CAD Trust comparison and matching downloads without database access", async () => {
     const app = appWith();
     const root = await app.request("/atlas/");
@@ -61,6 +82,11 @@ describe("atlas", () => {
     expect(html).toContain("not a separately published registry record");
     expect(html).toContain("Full List validation fails");
     expect(html).not.toContain("<script");
+    expect(html).toContain("../review.html#mapping");
+    expect(html).toContain('id="field-details"');
+    expect(html).toContain('id="proposed"');
+    expect(html.match(/<tr class="included/g)).toHaveLength(9);
+    expect(html.match(/<tr class="[^"]+ proposed"/g)).toHaveLength(3);
     for (const name of [
       "mapping.svg",
       "cad-trust-source.json",
