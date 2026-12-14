@@ -1,6 +1,6 @@
 # CAD Trust discussion preparation
 
-> **December update:** this is the historical v2.1.0 preparation. Use the [7 December v3 review](../reviews/v3-2026-12-07.md) and example 0.2.0 for the upcoming discussion. The local registry ID must not be reused as v3 global project_id.
+> **December update:** this is the historical v2.1.0 preparation. Use the [7 December v3 review](../reviews/v3-2026-12-07.md) and [example 0.3.0](../../examples/cad-trust/0.3.0/) for the current comparison. The local registry ID must not be reused as v3 global project_id.
 
 ## Five minute speaking guide
 

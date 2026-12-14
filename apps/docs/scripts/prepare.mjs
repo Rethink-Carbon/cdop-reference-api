@@ -35,6 +35,11 @@ for (const [slug, source] of Object.entries(GUIDES)) {
     .replace(
       /\[([^\]]+)\]\(docs\/reviews\/round2-2026-11-13\.md\)/g,
       "$1 (repository file: `docs/reviews/round2-2026-11-13.md`)",
+    )
+    // Supporting evidence lives in the repository, outside the portal's guide routes.
+    .replace(
+      /\]\((?:docs\/)?((?:adr|reviews)\/[\w-]+\.(?:md|json))\)/g,
+      "](https://github.com/Rethink-Carbon/cdop-reference-api/blob/main/docs/$1)",
     );
   writeFileSync(path.join(out, `${slug}.md`), md);
 }

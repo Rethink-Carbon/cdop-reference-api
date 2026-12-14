@@ -4,6 +4,17 @@ This file is the numbered record of every point where the CDOP schema could not 
 
 The register is served by the API at `/rels/feedback` and to MCP clients as the `cdop://feedback` resource.
 
+## Reading the register for v3
+
+**Start with the [7 December migration recheck](#migration-recheck-7-december).** It supersedes earlier notes for the entries it covers. The 42 numbered entries preserve the history of implementation. The November totals and individual status labels have not all been reassessed against v3.
+
+| Review question                                    | Entries       | December position                                                        |
+| -------------------------------------------------- | ------------- | ------------------------------------------------------------------------ |
+| Which published changes can we adopt?              | 025, 028, 034 | WCC, WCU, PCU and nested verification events are in v3.                  |
+| How does identity survive a transfer?              | 010, 031, 032 | Keep registry IDs local. Global ID assignment remains open.              |
+| What can a source supply before an audit finishes? | 005, 035, 039 | Required outcomes and credential issuers can be unavailable.             |
+| What evidence supports the claims?                 | 029, 042      | Check accreditation, eligibility and additionality against real sources. |
+
 ## Synthetic demo update: 8 December 2026
 
 Demo exports now fill missing v3 requirements with explicitly labelled synthetic examples, documented field by field in an alternate manifest (`example_data=1`). This covers illustrative additionality, audit outcomes, credentials and label metadata. It does not resolve the source-evidence concerns in 005, 029, 035, 039 or 042. The original projection (`examples=0`) and real CAD Trust mapping still expose these gaps. No upstream schema was relaxed. Unit histories now derive v3 `Deposited` / `Pending Payment` from canonical state/reason instead of emitting the old combined labels; existing stored rows need no reseed. See [ADR 0017](docs/adr/0017-synthetic-v3-examples.md).
@@ -14,19 +25,19 @@ Published **v3.0.0** is now the reference API branch’s served contract. The v3
 
 ### Migration recheck, 7 December
 
-This dated recheck takes precedence over historical implementation notes below:
+These findings describe source data before the labelled demo additions of 8 December. Use `examples=0` to inspect those gaps.
 
 - **005 / 035:** required sections and audit outcome fields still exceed available source facts. Missing fields remain explicit; pending audits do not receive fabricated completion dates, quantities or reports.
 - **010 / 031 / 032:** published `project_id` is the global reference. The API preserves its stored immutable project identifier and puts the native registry ID in registration/unit fields. Registry, program and event joins are strings. Assignment of cross-registry global IDs remains an API-profile question.
 - **025 / 028:** published v3 includes separate WCU/PCU values and Woodland Carbon Code support; these fixes are adopted. Legacy synthetic GS `VER, CER` values project to `VER`, the credit type this seed represents.
 - **029:** accreditation and compliance are now independent arrays, adopted here. Required accreditation expiry and potential compliance eligibility remain missing from the aggregate and are reported rather than invented.
 - **034:** nested validation and verification event arrays are adopted, retaining event IDs and issuance joins.
-- **039:** the credential issuer is required in published v3 again. Default responses omit unknown issuers; strict mode explicitly flags `Not published` as a placeholder, never a real credential.
-- **042:** v3 now requires approaches, an explanation and a conclusion. The demo does not hold an assessment, so its Additionality export remains explicitly incomplete. Passing JSON Schema is still not evidence verification.
+- **039:** the credential issuer is required in published v3 again. The original projection omits unknown issuers; strict mode explicitly flags `Not published` as a placeholder, never a real credential.
+- **042:** v3 now requires approaches, an explanation and a conclusion. The original projection has no assessment. The default demo export supplies a labelled illustration. Passing JSON Schema is still not evidence verification.
 
 ## Historical position: 16 November 2026
 
-**6 entries are fixed in published CDOP and reflected in the demo. 36 are not yet fully resolved in the published/served contract.** The latter include local proposals, partial improvements and fixes available only in newer drafts.
+**November snapshot only · v2.1.0** — At that point 6 entries were fixed and 36 were still unresolved. The latter include local proposals, partial improvements and fixes available only in newer drafts.
 
 The **On this page** list labels every entry: **✓ FIXED** means closed in published CDOP; **DRAFT FIX** means addressed in a newer draft but not yet adopted; **PARTIAL** means some of the issue remains; **PROPOSAL / OPEN** means we have a working proposal awaiting agreement; **OPEN** means unresolved. The summary IDs below are clickable.
 

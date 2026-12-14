@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 80px;
+}
+body {
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+  color: #122f29;
+  background: #f5f7f3;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+main,
+header nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 32px clamp(16px, 4vw, 48px);
+}
+header {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  border-bottom: 1px solid #d5e1db;
+  z-index: 2;
+}
+nav,
+fieldset,
+.map-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  font-size: 14px;
+}
+header nav {
+  padding-block: 16px;
+}
+header a:first-child {
+  margin-right: auto;
+}
+h1,
+h2,
+h3 {
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin: 10px 0 16px;
+}
+h2 {
+  margin-top: 40px;
+  font-size: 28px;
+}
+a {
+  color: #08654e;
+  font-weight: 650;
+  text-underline-offset: 4px;
+}
+a:focus-visible,
+summary:focus-visible,
+label:focus-within {
+  outline: 3px solid #327db3;
+  outline-offset: 3px;
+}
+p {
+  max-width: 90ch;
+  color: #476059;
+}
+.eyebrow,
+legend {
+  color: #08654e;
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.notice {
+  background: #103b32;
+  color: white;
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.notice strong {
+  color: #cefa89;
+}
+.visual-map {
+  display: block;
+  width: 100%;
+  min-width: 820px;
+  height: auto;
+}
+.map-scroll {
+  overflow: auto;
+  margin: 18px 0;
+}
+.map-key span {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: white;
+}
+.cards,
+.json {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.card,
+pre,
+details {
+  background: white;
+  border: 1px solid #d5e1db;
+  border-radius: 14px;
+  padding: 20px;
+}
+.card h2 {
+  margin-top: 0;
+  font-size: 22px;
+}
+.card p:last-child {
+  margin-bottom: 0;
+}
+main nav {
+  margin: 24px 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: white;
+}
+td,
+th {
+  text-align: left;
+  vertical-align: top;
+  padding: 14px;
+  border-bottom: 1px solid #d5e1db;
+}
+th {
+  background: #103b32;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+td:nth-child(1) {
+  width: 17%;
+}
+td:nth-child(2),
+td:nth-child(3) {
+  width: 25%;
+}
+code,
+pre {
+  font:
+    13px/1.55 ui-monospace,
+    monospace;
+}
+small {
+  display: block;
+  color: #476059;
+  margin-top: 8px;
+}
+.tag {
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #edf0f2;
+}
+.yes {
+  background: #dcf2e9;
+  color: #14583f;
+}
+.proposed .tag {
+  background: #fff2d5;
+  color: #684500;
+}
+pre {
+  white-space: pre-wrap;
+  max-height: 540px;
+  overflow: auto;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.scroll {
+  overflow: auto;
+  max-height: 65vh;
+  border-radius: 12px;
+}
+fieldset {
+  padding: 8px 0 16px;
+  border: 0;
+  margin: 0;
+  gap: 8px;
+}
+label {
+  cursor: pointer;
+  padding: 7px 12px;
+  background: white;
+  border-radius: 8px;
+}
+input {
+  accent-color: #08654e;
+  margin: 0 6px 0 0;
+}
+label:has(:checked) {
+  background: #d6edce;
+}
+fieldset:has(#included:checked) + .scroll tbody tr:not(.included),
+fieldset:has(#proposed:checked) + .scroll tbody tr:not(.proposed),
+fieldset:has(#excluded:checked) + .scroll tbody tr.included {
+  display: none;
+}
+footer {
+  padding: 20px 0;
+  color: #476059;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  header nav {
+    gap: 8px 16px;
+    padding-block: 10px;
+  }
+  header a:first-child {
+    width: 100%;
+  }
+  html {
+    scroll-padding-top: 110px;
+  }
+  .cards,
+  .json {
+    grid-template-columns: 1fr;
+  }
+  table,
+  tbody,
+  tr,
+  td,
+  td:nth-child(n) {
+    display: block;
+    width: 100%;
+  }
+  thead {
+    position: absolute;
+    clip-path: inset(100%);
+    width: 1px;
+    overflow: hidden;
+  }
+  td {
+    border: 0;
+    padding: 6px 16px;
+  }
+  td:nth-child(2):before {
+    content: "CAD Trust · ";
+    font-weight: 650;
+  }
+  td:nth-child(3):before {
+    content: "CDOP · ";
+    font-weight: 650;
+  }
+  tr {
+    padding-block: 12px;
+    border-bottom: 4px solid #f5f7f3;
+  }
+}
+@media print {
+  body {
+    background: white;
+  }
+  header,
+  fieldset {
+    display: none;
+  }
+  main {
+    padding: 0;
+  }
+  .scroll,
+  pre {
+    max-height: none;
+    overflow: visible;
+  }
+  .visual-map {
+    min-width: 0;
+  }
+  tr {
+    break-inside: avoid;
+  }
+  tbody tr {
+    display: table-row !important;
+  }
+  th {
+    position: static;
+    color: black;
+    background: #eee;
+  }
+}
