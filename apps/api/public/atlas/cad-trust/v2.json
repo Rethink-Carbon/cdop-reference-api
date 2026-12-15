@@ -294,6 +294,12 @@
               }
             ]
           },
+          "vvb": {
+            "name": "Versa Expertos en Certificación",
+            "vvb_type": [
+              "Verification body"
+            ]
+          },
           "issuance": {
             "issuance": [
               {
@@ -351,6 +357,22 @@
             "note": "This text only names the developer."
           },
           {
+            "source": "verificationBody",
+            "target": "vvb.name",
+            "value": "Versa Expertos en Certificación",
+            "result": "Included",
+            "note": "The name alone cannot supply vvb_id or verification_vvb_id."
+          },
+          {
+            "source": "Verification role",
+            "target": "vvb.vvb_type",
+            "value": [
+              "Verification body"
+            ],
+            "result": "Included",
+            "note": ""
+          },
+          {
             "source": "verificationStartDate",
             "target": "project.verification.0.verification_reporting_period_start",
             "value": "2018-01-01",
@@ -369,7 +391,7 @@
             "target": "project.verification.0.verification_id",
             "value": "e33e4672-eca2-4d3d-a9e4-3ac42f159771",
             "result": "Held back",
-            "note": "Confirm global identity before use."
+            "note": "The registry gives VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018. Confirm whether the CAD Trust UUID qualifies as a global verification ID."
           },
           {
             "source": "issuanceDate",
@@ -468,11 +490,6 @@
             "path": "",
             "rule": "required",
             "detail": "must have required property 'vintage'"
-          },
-          {
-            "path": "",
-            "rule": "required",
-            "detail": "must have required property 'vvb'"
           },
           {
             "path": "/project",
@@ -578,6 +595,11 @@
             "path": "/project_registry_history/registrations/0",
             "rule": "required",
             "detail": "must have required property 'registry_name'"
+          },
+          {
+            "path": "/vvb",
+            "rule": "required",
+            "detail": "must have required property 'vvb_id'"
           },
           {
             "path": "/methodology/details",
@@ -1426,6 +1448,15 @@
               }
             ]
           },
+          "registry": {
+            "registry_website": "https://catsweb.worldbank.org/"
+          },
+          "vvb": {
+            "name": "SCS Global Services",
+            "vvb_type": [
+              "Verification body"
+            ]
+          },
           "issuance": {
             "issuance": [
               {
@@ -1489,9 +1520,9 @@
           },
           {
             "source": "projectLink",
-            "target": "project_registry_history.registrations.0.registry_project_link",
+            "target": "registry.registry_website",
             "value": "https://catsweb.worldbank.org/",
-            "result": "Held back",
+            "result": "Included",
             "note": "The CATS address opens the registry homepage."
           },
           {
@@ -1500,6 +1531,22 @@
             "value": "Registered",
             "result": "Included",
             "note": "Keep the original wording. The status date is separate from registration."
+          },
+          {
+            "source": "verificationBody",
+            "target": "vvb.name",
+            "value": "SCS Global Services",
+            "result": "Included",
+            "note": "The name alone cannot supply vvb_id or verification_vvb_id."
+          },
+          {
+            "source": "Verification role",
+            "target": "vvb.vvb_type",
+            "value": [
+              "Verification body"
+            ],
+            "result": "Included",
+            "note": ""
           },
           {
             "source": "verificationStartDate",
@@ -1520,7 +1567,7 @@
             "target": "project.verification.0.verification_id",
             "value": "146ea701-7804-413b-82b9-f95ca0c4c794",
             "result": "Held back",
-            "note": "Confirm global identity before use."
+            "note": "The registry gives VER00010. Confirm whether the CAD Trust UUID qualifies as a global verification ID."
           },
           {
             "source": "verificationStartDate",
@@ -1541,7 +1588,7 @@
             "target": "project.verification.1.verification_id",
             "value": "277b3523-3fe1-4d3c-adf0-815f8f6a302e",
             "result": "Held back",
-            "note": "Confirm global identity before use."
+            "note": "The registry gives VER00003. Confirm whether the CAD Trust UUID qualifies as a global verification ID."
           },
           {
             "source": "issuanceDate",
@@ -1881,17 +1928,7 @@
           {
             "path": "",
             "rule": "required",
-            "detail": "must have required property 'registry'"
-          },
-          {
-            "path": "",
-            "rule": "required",
             "detail": "must have required property 'vintage'"
-          },
-          {
-            "path": "",
-            "rule": "required",
-            "detail": "must have required property 'vvb'"
           },
           {
             "path": "/project",
@@ -2062,6 +2099,21 @@
             "path": "/project_registry_history/registrations/0",
             "rule": "required",
             "detail": "must have required property 'registry_project_link'"
+          },
+          {
+            "path": "/registry",
+            "rule": "required",
+            "detail": "must have required property 'registry_id'"
+          },
+          {
+            "path": "/registry",
+            "rule": "required",
+            "detail": "must have required property 'registry_name'"
+          },
+          {
+            "path": "/vvb",
+            "rule": "required",
+            "detail": "must have required property 'vvb_id'"
           },
           {
             "path": "/methodology/details",

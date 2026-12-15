@@ -42,7 +42,8 @@ function createMapping(source) {
     if (target) {
       const s = nodeAt(target);
       assert(s, `Undeclared target ${target}`);
-      fieldValid = ajv.compile(s)(value);
+      // A known destination with no source value has no value to test.
+      if (value != null) fieldValid = ajv.compile(s)(value);
     }
     if (emit) {
       assert.equal(fieldValid, true, target);
@@ -529,6 +530,10 @@ const destinations = {
   current_registry_project_link: "Current project link",
   crediting_program_name: "Crediting programme",
   registry_name: "Registry name",
+  registry_website: "Registry website",
+  validation_date: "Validation date",
+  "vvb.name": "Validation or verification body (VVB) name",
+  vvb_type: "VVB role",
   methodology_name: "Methodology",
   project_sector: "Project sector",
   cumulative_issued_volume: "Total issued up to this batch",
@@ -544,7 +549,7 @@ const decisions = {
   "Proposed equivalence": "Possible match",
   "Blocked by vocabulary": "Name not listed",
   "Missing detail": "More detail needed",
-  "Missing source value": "Blank in CAD Trust",
+  "Missing source value": "Blank on dashboard",
   "Unresolved meaning": "Meaning unclear",
   "No records supplied": "No entries",
 };
@@ -556,7 +561,8 @@ function displayValue(value) {
 }
 function fieldRow(r) {
   const possible = r.decision === "Proposed equivalence";
-  const destination = r.target && destinations[r.target.split(".").at(-1)];
+  const destination =
+    r.target && (destinations[r.target] ?? destinations[r.target.split(".").at(-1)]);
   assert(
     labels[r.sourceField] && decisions[r.decision] && (!r.target || destination),
     r.sourceField,
@@ -564,11 +570,19 @@ function fieldRow(r) {
   const sourceValue =
     r.sourceField === "location.geoCoordinates"
       ? `${coords.latitude}, ${coords.longitude}`
-      : displayValue(r.sourceValue);
+      : r.sourceField === "sample.vintage"
+        ? esc(r.sourceValue)
+        : displayValue(r.sourceValue);
+  const check =
+    r.fieldValid === null
+      ? "No source value to check"
+      : r.fieldValid
+        ? "Passes this field’s check"
+        : "Fails this field’s check";
   return `<tr class="${r.emitted ? "included" : "excluded"}${possible ? " proposed" : ""}">
 <td><span class="tag ${r.emitted ? "yes" : ""}">${decisions[r.decision]}</span><small>${r.emitted ? "Used in our example" : "Left out"}</small></td>
 <td><b>${labels[r.sourceField]}</b><br>${sourceValue}</td>
-<td>${r.target ? `<b>${destination}</b><br>${displayValue(r.targetValue)}<small>${r.fieldValid ? "Passes this field’s check" : "Fails this field’s check"}</small>` : "No value added"}</td>
+<td>${r.target ? `<b>${destination}</b>${r.targetValue == null ? "" : `<br>${displayValue(r.targetValue)}`}<small>${check}</small>` : "No value added"}</td>
 <td>${esc(r.note)}<details><summary>Field names</summary>CAD Trust<br><code>${esc(r.sourceField)}</code>${r.target ? `<br>CDOP<br><code>${esc(r.target)}</code>` : ""}</details></td></tr>`;
 }
 function renderFields(rows) {
@@ -587,6 +601,8 @@ function renderFields(rows) {
 const included = rows.filter((r) => r.emitted).length;
 const stylesheet = read("apps/api/scripts/comparison.css");
 const extra = buildProjectComparisons({
+  observer: JSON.parse(read("examples/cad-trust/0.5.0/observer.json")),
+  ghanaReports: JSON.parse(read("examples/cad-trust/0.4.0/ghana-reports.json")),
   publicReports: JSON.parse(read("examples/cad-trust/0.4.0/public-reports.json")),
   verra: JSON.parse(read("examples/cad-trust/0.4.0/verra-1582.json")),
   observations: JSON.parse(read("examples/cad-trust/0.4.0/observations.json")),

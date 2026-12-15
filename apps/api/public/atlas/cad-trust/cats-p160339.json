@@ -61,6 +61,40 @@
     "sampleRetired": 19322,
     "retirementRowCount": 1
   },
+  "supplementaryEvidence": {
+    "observer": {
+      "observedOn": "2026-12-14",
+      "url": "https://observer.climateactiondata.org/api/v2/project/c3037b12-6968-4912-9b71-7f658f23d72e",
+      "verificationId": "VER00010",
+      "cadTrustVerificationId": "146ea701-7804-413b-82b9-f95ca0c4c794",
+      "issuanceId": "ISS00011",
+      "methodologyCode": "01-FCPF",
+      "methodologyName": "FCPF Carbon Fund Methodological Framework",
+      "methodologyVersion": null
+    },
+    "reports": {
+      "reviewedOn": "2026-12-15",
+      "source": "https://forestcarbonpartnership.org/country/ghana",
+      "validation": {
+        "url": "https://forestcarbonpartnership.org/system/files/documents/fcpf_wb_ghana_validation_final_report_v1-1_081722.pdf",
+        "reportDate": "2022-07-20",
+        "body": "Scientific Certification Systems Global Services (SCS)"
+      },
+      "verification": {
+        "url": "https://forestcarbonpartnership.org/sites/default/files/documents/wb_fcpf_ghana_ver2_report_v1-3_030124.pdf",
+        "periodStart": "2020-01-01",
+        "periodEnd": "2021-12-31",
+        "frameworkVersion": "3",
+        "verifiedReductionsTCO2e": 4413741,
+        "buffersTCO2e": {
+          "uncertainty": 529648,
+          "reversal": 310728,
+          "pooledReversal": 194204
+        },
+        "fcpfERs": 3379161
+      }
+    }
+  },
   "rows": [
     {
       "sourceField": "name",
@@ -140,47 +174,47 @@
       "decision": "Blocked by vocabulary",
       "emitted": false,
       "fieldValid": false,
-      "note": "CAD Trust says “Tracking” and CDOP says “Trading”. We need to confirm whether both names mean the same registry."
+      "note": "“Tracking” is correct. CDOP v3.0.0 lists “Trading” in error. We kept the source spelling and left the name out pending correction."
     },
     {
       "sourceField": "link",
       "sourceValue": "https://cats.worldbank.org/",
-      "target": null,
-      "targetValue": null,
-      "decision": "Retained outside CDOP",
-      "emitted": false,
-      "fieldValid": null,
-      "note": "This link opens a registry homepage."
+      "target": "registry.registry_website",
+      "targetValue": "https://cats.worldbank.org/",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "This is the registry homepage. The registry_project_link field needs a page for this specific project."
     },
     {
       "sourceField": "methodology",
       "sourceValue": "CATS - FCPF",
       "target": "methodology.details.methodology_name",
       "targetValue": "CATS - FCPF",
-      "decision": "Missing detail",
+      "decision": "Blocked by vocabulary",
       "emitted": false,
       "fieldValid": false,
-      "note": "The dashboard label does not establish a CDOP methodology name or version."
+      "note": "“CATS - FCPF” is absent from the CDOP v3.0.0 methodology_name list. This check is independent of the registry spelling. The dashboard gives no version for methodology_version.details.version_label."
     },
     {
       "sourceField": "validationBody",
       "sourceValue": null,
-      "target": null,
+      "target": "vvb.name",
       "targetValue": null,
-      "decision": "Retained outside CDOP",
+      "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
+      "note": "The dashboard names no validator. We left validation_vvb_id empty and did not assume the verifier also validated the project."
     },
     {
       "sourceField": "validationDate",
       "sourceValue": null,
-      "target": null,
+      "target": "project.validation.0.validation_date",
       "targetValue": null,
-      "decision": "Retained outside CDOP",
+      "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
+      "note": "The dashboard gives no validation date. We left it blank."
     },
     {
       "sourceField": "issued",
@@ -279,30 +313,42 @@
       "sourceValue": "2020-01-01",
       "target": "project.verification.0.verification_reporting_period_start",
       "targetValue": "2020-01-01",
-      "decision": "Proposed equivalence",
+      "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
+      "note": "The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values."
     },
     {
       "sourceField": "sample.periodEnd",
       "sourceValue": "2021-12-31",
       "target": "project.verification.0.verification_reporting_period_end",
       "targetValue": "2021-12-31",
-      "decision": "Proposed equivalence",
+      "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
+      "note": "The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values."
     },
     {
       "sourceField": "sample.verifier",
       "sourceValue": "SCS Global Services",
-      "target": null,
-      "targetValue": null,
-      "decision": "Retained outside CDOP",
-      "emitted": false,
-      "fieldValid": null,
-      "note": "We need an ID for the verifier and details of who issued any credentials."
+      "target": "vvb.name",
+      "targetValue": "SCS Global Services",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "SCS Global Services",
+      "target": "vvb.vvb_type",
+      "targetValue": [
+        "Verification body"
+      ],
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The roles come from the dashboard fields that name this organisation."
     }
   ],
   "fragment": {
@@ -337,11 +383,20 @@
     "project_stakeholder": {
       "project_developer_name": "Forestry Commission"
     },
+    "registry": {
+      "registry_website": "https://cats.worldbank.org/"
+    },
     "issuance": {
       "issuance": [
         {
           "batch_issued_volume": 4413741
         }
+      ]
+    },
+    "vvb": {
+      "name": "SCS Global Services",
+      "vvb_type": [
+        "Verification body"
       ]
     }
   },
@@ -433,15 +488,6 @@
       "schemaPath": "#/required",
       "keyword": "required",
       "params": {
-        "missingProperty": "registry"
-      },
-      "message": "must have required property 'registry'"
-    },
-    {
-      "instancePath": "",
-      "schemaPath": "#/required",
-      "keyword": "required",
-      "params": {
         "missingProperty": "unit"
       },
       "message": "must have required property 'unit'"
@@ -454,15 +500,6 @@
         "missingProperty": "vintage"
       },
       "message": "must have required property 'vintage'"
-    },
-    {
-      "instancePath": "",
-      "schemaPath": "#/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "vvb"
-      },
-      "message": "must have required property 'vvb'"
     },
     {
       "instancePath": "/project",
@@ -697,6 +734,33 @@
         "missingProperty": "registry_project_link"
       },
       "message": "must have required property 'registry_project_link'"
+    },
+    {
+      "instancePath": "/registry",
+      "schemaPath": "#/properties/registry/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_id"
+      },
+      "message": "must have required property 'registry_id'"
+    },
+    {
+      "instancePath": "/registry",
+      "schemaPath": "#/properties/registry/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "registry_name"
+      },
+      "message": "must have required property 'registry_name'"
+    },
+    {
+      "instancePath": "/vvb",
+      "schemaPath": "#/properties/vvb/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vvb_id"
+      },
+      "message": "must have required property 'vvb_id'"
     }
   ]
 }

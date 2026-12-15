@@ -368,6 +368,71 @@ describe("atlas", () => {
       });
     }
   });
+  it("separates Ghana dashboard mappings from v2 identifiers and FCPF reports", async () => {
+    const app = appWith();
+    const url = "/atlas/cad-trust/cats-p160339";
+    const html = await (await app.request(url + ".html")).text();
+    const report = (await (await app.request(url + ".json")).json()) as {
+      rows: { sourceField: string }[];
+      fragment: { project: { verification: unknown[] }; registry: unknown; vvb: unknown };
+      supplementaryEvidence: unknown;
+    };
+    const { fragment, rows, supplementaryEvidence } = report;
+    expect(fragment.registry).toEqual({ registry_website: "https://cats.worldbank.org/" });
+    expect(fragment).not.toHaveProperty(
+      "project_registry_history.registrations.0.registry_project_link",
+    );
+    expect(fragment.vvb).toEqual({ name: "SCS Global Services", vvb_type: ["Verification body"] });
+    expect(fragment.project).not.toHaveProperty("validation");
+    expect(fragment.project.verification).toEqual([
+      {
+        verification_reporting_period_start: "2020-01-01",
+        verification_reporting_period_end: "2021-12-31",
+      },
+    ]);
+    for (const sourceField of ["validationBody", "validationDate"]) {
+      expect(rows.find((r) => r.sourceField === sourceField)).toMatchObject({
+        decision: "Missing source value",
+        emitted: false,
+        fieldValid: null,
+      });
+    }
+    for (const sourceField of ["registry", "methodology"]) {
+      expect(rows.find((r) => r.sourceField === sourceField)).toMatchObject({
+        decision: "Blocked by vocabulary",
+        emitted: false,
+        fieldValid: false,
+      });
+    }
+    expect(supplementaryEvidence).toMatchObject({
+      observer: {
+        verificationId: "VER00010",
+        issuanceId: "ISS00011",
+        methodologyCode: "01-FCPF",
+        methodologyVersion: null,
+      },
+      reports: {
+        verification: { frameworkVersion: "3", verifiedReductionsTCO2e: 4413741, fcpfERs: 3379161 },
+      },
+    });
+    expect(html).toContain("No source value to check");
+    expect(html).toContain('href="v2.html#cats-p160339"');
+    const v2 = (await (await app.request("/atlas/cad-trust/v2.json")).json()) as {
+      results: { id: string; cdop?: { fragment: unknown; checks: unknown[] } }[];
+    };
+    const cdop = v2.results.find((r) => r.id === "cats-p160339")?.cdop;
+    expect(cdop?.fragment).toMatchObject({
+      registry: { registry_website: "https://catsweb.worldbank.org/" },
+      vvb: fragment.vvb,
+    });
+    expect(cdop?.checks).toContainEqual(
+      expect.objectContaining({
+        target: "methodology.details.methodology_name",
+        value: "FCPF Carbon Fund Methodological Framework",
+        result: "Rejected",
+      }),
+    );
+  });
   it("links the six CAD Trust quantities to the Verra serials in dashboard order", async () => {
     const app = appWith();
     const url = "/atlas/cad-trust/verra-1582";

@@ -516,13 +516,13 @@ footer {
   <p class="evidence"><b>How could CDOP keep those details separate?</b> We could record who the retirement was for and the explanation in the retirement record. We still need to agree where to put the reason. The download keeps all three Verra fields separate.</p>
   <details><summary>Possible CDOP field names</summary><p>The beneficiary could go in <code>unit.retirement[].retirement_beneficiary</code> and the explanation in <code>retirement_detail</code>. Could <code>unit.status[].status_reason</code> hold the reason for retirement?</p></details></section>
 <h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
-<p>We used 11 values from the dashboard in our example. Each passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank. The serial numbers above came separately from Verra.</p>
+<p>We included 13 rows from the comparison below. Each value passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank. The serial numbers above came separately from Verra.</p>
 <p>Some possible matches are in our example and others are left out. Open “Field names” to see the technical names in each system.</p>
 <fieldset><legend>Show rows</legend>
-<label><input type="radio" name="filter" checked>All (24)</label>
-<label><input type="radio" name="filter" id="included">Used in our example (11)</label>
+<label><input type="radio" name="filter" checked>All (25)</label>
+<label><input type="radio" name="filter" id="included">Used in our example (13)</label>
 <label><input type="radio" name="filter" id="proposed">Possible matches (6)</label>
-<label><input type="radio" name="filter" id="excluded">Left out (13)</label>
+<label><input type="radio" name="filter" id="excluded">Left out (12)</label>
 </fieldset>
 <div class="scroll" tabindex="0" role="region" aria-label="Project details compared"><table><thead><tr><th>Our assessment</th><th>What CAD Trust shows</th><th>Where it could go in CDOP</th><th>Why</th></tr></thead><tbody><tr class="included">
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
@@ -564,15 +564,15 @@ footer {
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Methodology</b><br>ACM0002</td>
 <td><b>Methodology</b><br>CDM - ACM0002<small>Passes this field’s check</small></td>
-<td>CDOP lists “CDM - ACM0002”. The programme and version still need confirmation.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="excluded">
-<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td>CDOP lists “CDM - ACM0002”. The programme and version still need confirmation.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
 <td><b>Validation organisation</b><br>Carbon Check (Pty) Ltd</td>
-<td>No value added</td>
-<td>Validation checks the project design. The dashboard lacks enough detail to describe that review in full.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code></details></td></tr><tr class="excluded">
-<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td><b>Validation or verification body (VVB) name</b><br>Carbon Check (Pty) Ltd<small>Passes this field’s check</small></td>
+<td>The validator’s name is available. Linking it to a validation event requires its VVB ID.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
 <td><b>Validation date</b><br>Not supplied</td>
-<td>No value added</td>
-<td>Validation checks the project design. The dashboard lacks enough detail to describe that review in full.<details><summary>Field names</summary>CAD Trust<br><code>validationDate</code></details></td></tr><tr class="excluded proposed">
+<td><b>Validation date</b><small>No source value to check</small></td>
+<td>The dashboard gives no validation date. We left it blank.<details><summary>Field names</summary>CAD Trust<br><code>validationDate</code><br>CDOP<br><code>project.validation.0.validation_date</code></details></td></tr><tr class="excluded proposed">
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Total issued</b><br>1,224,168</td>
 <td><b>Total issued up to this batch</b><br>1,224,168<small>Passes this field’s check</small></td>
@@ -590,7 +590,7 @@ footer {
 <td><b>Credits issued in this batch</b><br>106,967<small>Passes this field’s check</small></td>
 <td>We treated one issuance as one batch in this example. We still need to confirm how the registry groups credits and identifies each batch.<details><summary>Field names</summary>CAD Trust<br><code>sample.quantity</code><br>CDOP<br><code>issuance.issuance.0.batch_issued_volume</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">More detail needed</span><small>Left out</small></td>
-<td><b>Vintage year</b><br>2,022</td>
+<td><b>Vintage year</b><br>2022</td>
 <td><b>Vintage date</b><br>2022<small>Fails this field’s check</small></td>
 <td>CDOP asks for a full date. The dashboard gives only a year.<details><summary>Field names</summary>CAD Trust<br><code>sample.vintage</code><br>CDOP<br><code>vintage.vintage</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Kept separately</span><small>Left out</small></td>
@@ -612,15 +612,19 @@ footer {
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>Start of verification period</b><br>2022-01-01</td>
 <td><b>Start of verification period</b><br>2022-01-01<small>Passes this field’s check</small></td>
-<td>The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="included proposed">
+<td>The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="included proposed">
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>End of verification period</b><br>2022-06-30</td>
 <td><b>End of verification period</b><br>2022-06-30<small>Passes this field’s check</small></td>
-<td>The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr><tr class="excluded">
-<td><span class="tag ">Kept separately</span><small>Left out</small></td>
+<td>The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
 <td><b>Verifier</b><br>Not supplied</td>
-<td>No value added</td>
-<td>We need an ID for the verifier and details of who issued any credentials.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code></details></td></tr></tbody></table></div>
+<td><b>Validation or verification body (VVB) name</b><small>No source value to check</small></td>
+<td>The dashboard names no verifier. We did not infer one from the validator.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
+<td><b>Validation organisation</b><br>Carbon Check (Pty) Ltd</td>
+<td><b>VVB role</b><br>Validation body<small>Passes this field’s check</small></td>
+<td>The roles come from the dashboard fields that name this organisation.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.vvb_type</code></details></td></tr></tbody></table></div>
 
 <h2 id="json">What the CDOP example contains</h2><a href="verra-1582.json" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>{
@@ -658,6 +662,12 @@ footer {
   },
   &quot;registry&quot;: {
     &quot;registry_name&quot;: &quot;Verra&quot;
+  },
+  &quot;vvb&quot;: {
+    &quot;name&quot;: &quot;Carbon Check (Pty) Ltd&quot;,
+    &quot;vvb_type&quot;: [
+      &quot;Validation body&quot;
+    ]
   },
   &quot;issuance&quot;: {
     &quot;issuance&quot;: [
@@ -766,15 +776,6 @@ footer {
       &quot;missingProperty&quot;: &quot;vintage&quot;
     },
     &quot;message&quot;: &quot;must have required property &#39;vintage&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;&quot;,
-    &quot;schemaPath&quot;: &quot;#/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;vvb&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;vvb&#39;&quot;
   },
   {
     &quot;instancePath&quot;: &quot;/project&quot;,
@@ -1009,6 +1010,15 @@ footer {
       &quot;missingProperty&quot;: &quot;registry_id&quot;
     },
     &quot;message&quot;: &quot;must have required property &#39;registry_id&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/vvb&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/vvb/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;vvb_id&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;vvb_id&#39;&quot;
   }
 ]</pre></details>
-<footer>We used the CAD Trust dashboard and the Verra Registry. We still need the full record from the CAD Trust API to check these matches. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>
+<footer>This mapping uses the saved CAD Trust dashboard. <a href="v2.html#matches">See the separate CAD Trust v2 review</a>. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>

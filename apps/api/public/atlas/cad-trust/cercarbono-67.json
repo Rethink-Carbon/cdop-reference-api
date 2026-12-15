@@ -425,22 +425,22 @@
     {
       "sourceField": "validationBody",
       "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
-      "target": null,
-      "targetValue": null,
-      "decision": "Retained outside CDOP",
-      "emitted": false,
-      "fieldValid": null,
-      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
+      "target": "vvb.name",
+      "targetValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The validator’s name is available. Linking it to a validation event requires its VVB ID."
     },
     {
       "sourceField": "validationDate",
       "sourceValue": "2023-09-21",
-      "target": null,
-      "targetValue": null,
-      "decision": "Retained outside CDOP",
+      "target": "project.validation.0.validation_date",
+      "targetValue": "2023-09-21",
+      "decision": "Proposed equivalence",
       "emitted": false,
-      "fieldValid": null,
-      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
+      "fieldValid": true,
+      "note": "We need to confirm which validation event this date refers to."
     },
     {
       "sourceField": "issued",
@@ -542,7 +542,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
+      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
     },
     {
       "sourceField": "sample.periodEnd",
@@ -552,17 +552,30 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
+      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
     },
     {
       "sourceField": "sample.verifier",
       "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
-      "target": null,
-      "targetValue": null,
-      "decision": "Retained outside CDOP",
-      "emitted": false,
-      "fieldValid": null,
-      "note": "We need an ID for the verifier and details of who issued any credentials."
+      "target": "vvb.name",
+      "targetValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "target": "vvb.vvb_type",
+      "targetValue": [
+        "Validation body",
+        "Verification body"
+      ],
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The roles come from the dashboard fields that name this organisation."
     }
   ],
   "fragment": {
@@ -597,6 +610,13 @@
     },
     "project_stakeholder": {
       "project_developer_name": "HUMAN FOREST SAS"
+    },
+    "vvb": {
+      "name": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "vvb_type": [
+        "Validation body",
+        "Verification body"
+      ]
     },
     "issuance": {
       "issuance": [
@@ -715,15 +735,6 @@
         "missingProperty": "vintage"
       },
       "message": "must have required property 'vintage'"
-    },
-    {
-      "instancePath": "",
-      "schemaPath": "#/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "vvb"
-      },
-      "message": "must have required property 'vvb'"
     },
     {
       "instancePath": "/project",
@@ -949,6 +960,15 @@
         "missingProperty": "registry_name"
       },
       "message": "must have required property 'registry_name'"
+    },
+    {
+      "instancePath": "/vvb",
+      "schemaPath": "#/properties/vvb/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vvb_id"
+      },
+      "message": "must have required property 'vvb_id'"
     }
   ]
 }
