@@ -154,7 +154,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Both systems use the same word. We need to confirm that they mean the same thing."
+      "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
     },
     {
       "sourceField": "statusUpdated",
@@ -204,7 +204,29 @@
       "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "The dashboard names no validator. We left validation_vvb_id empty and did not assume the verifier also validated the project."
+      "note": "The dashboard names no validator. We left validation_vvb_id empty."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "SCS Global Services",
+      "target": "vvb.name",
+      "targetValue": "SCS Global Services",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The name and role fit. Linking the organisation to the event through verification_vvb_id still needs vvb_id."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "SCS Global Services",
+      "target": "vvb.vvb_type",
+      "targetValue": [
+        "Verification body"
+      ],
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Each role comes from the dashboard field naming this organisation."
     },
     {
       "sourceField": "validationDate",
@@ -327,28 +349,6 @@
       "emitted": true,
       "fieldValid": true,
       "note": "The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values."
-    },
-    {
-      "sourceField": "sample.verifier",
-      "sourceValue": "SCS Global Services",
-      "target": "vvb.name",
-      "targetValue": "SCS Global Services",
-      "decision": "Copied",
-      "emitted": true,
-      "fieldValid": true,
-      "note": "We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field."
-    },
-    {
-      "sourceField": "sample.verifier",
-      "sourceValue": "SCS Global Services",
-      "target": "vvb.vvb_type",
-      "targetValue": [
-        "Verification body"
-      ],
-      "decision": "Normalised",
-      "emitted": true,
-      "fieldValid": true,
-      "note": "The roles come from the dashboard fields that name this organisation."
     }
   ],
   "fragment": {
@@ -386,17 +386,17 @@
     "registry": {
       "registry_website": "https://cats.worldbank.org/"
     },
+    "vvb": {
+      "name": "SCS Global Services",
+      "vvb_type": [
+        "Verification body"
+      ]
+    },
     "issuance": {
       "issuance": [
         {
           "batch_issued_volume": 4413741
         }
-      ]
-    },
-    "vvb": {
-      "name": "SCS Global Services",
-      "vvb_type": [
-        "Verification body"
       ]
     }
   },

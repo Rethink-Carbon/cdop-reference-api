@@ -1,3 +1,4 @@
+import { catsName, catsNote, versionPath } from "./cad-trust-fields.mjs";
 import { linksFor } from "./feedback-projects.mjs";
 const h = (v) =>
   String(v ?? "—")
@@ -47,7 +48,7 @@ function fields(entries) {
     ["Source", "Value", "CDOP field", "Result", "Notes"],
     entries.map((f) => [
       f.from,
-      typeof f.value === "object" ? JSON.stringify(f.value) : f.value,
+      Array.isArray(f.value) ? f.value.join(", ") : f.value,
       f.path,
       f.decision,
       f.why,
@@ -74,6 +75,30 @@ const states = (s) =>
   Object.entries(s.contracts).sort(([a], [b]) =>
     a === "Full_List" ? -1 : b === "Full_List" ? 1 : a.localeCompare(b),
   );
+function linkType(s) {
+  if (s.fragment.registry?.registry_website) return "Registry website";
+  return s.fragment.project_registry_history.registrations[0].registry_project_link
+    ? "Project page"
+    : "Shared documents held for review";
+}
+function statusLabel(s) {
+  const status = s.fragment.project.status?.[0]?.project_status;
+  return status ? status + " (proposed)" : "No exact status. Original retained.";
+}
+function methodVersion(s) {
+  const labels = s.fields.filter((f) => f.path === versionPath && f.value != null);
+  if (!labels.length) return "No version supplied";
+  return labels
+    .map((f) => (f.decision === "Mapped" ? f.value : f.from + " · " + f.value + " (review)"))
+    .join(" / ");
+}
+function bodySummary(s) {
+  const body = s.fragment.vvb;
+  if (body) return body.vvb_type.join(" and ") + " · " + body.name;
+  return s.fields.some((f) => f.path === "vvb.name")
+    ? "Separate organisations under review"
+    : "No organisation supplied";
+}
 function core(s) {
   const rows = states(s).map(([key, v]) => [
     label(key),
@@ -113,7 +138,7 @@ function core(s) {
       ]);
   const checks = s.fields.filter((f) => f.decision === "Rejected");
   const names = [...new Set(checks.map((f) => String(f.value)))].slice(0, 4);
-  return `<div class="source">${link(s.publicSource, source ? "Verra project record ↗" : "CAD Trust v2 record ↗")}${source ? link(s.raw.background, "Verra case study ↗") : s.link.startsWith("https://") && !/^https:\/\/[^/]+\/?$/.test(s.link) ? link(s.link, "Source listed by the registry ↗") : ""}</div>
+  return `<div class="source">${link(s.publicSource, source ? "Verra project record ↗" : "CAD Trust v2 record ↗")}${source ? link(s.raw.background, "Verra case study ↗") : s.link.startsWith("https://") ? link(s.link, linkType(s) + " ↗") : ""}</div>
  <dl class="stats">${stats(s)
    .map(([k, v]) => "<div><dt>" + h(k) + "</dt><dd>" + h(v) + "</dd></div>")
    .join("")}</dl>
@@ -128,11 +153,8 @@ function core(s) {
        s.fragment.project_registry_history.registrations[0].registry_name ??
          "No exact registry label",
      ],
-     [
-       "Status",
-       s.status,
-       s.fragment.project.status?.[0]?.project_status ?? "No exact status. Original retained.",
-     ],
+     ["Registry link", s.link, linkType(s)],
+     ["Status", s.status, statusLabel(s)],
      [
        "Methodology",
        source
@@ -141,7 +163,19 @@ function core(s) {
        s.fragment.methodology?.details?.methodology_code ??
          (s.counts.methodology > 1
            ? "Multiple methods. Keep their separate links."
-           : "No code mapped"),
+           : "No confirmed code"),
+     ],
+     [
+       "Methodology version",
+       methodVersion(s),
+       s.fragment.methodology_version
+         ? "Label only. Version ID unconfirmed."
+         : "No single version mapped.",
+     ],
+     [
+       "Validation and verification",
+       bodySummary(s),
+       s.fragment.vvb ? "Name and role mapped. VVB ID missing." : "No single body mapped.",
      ],
      [
        "Issuances",
@@ -157,8 +191,9 @@ function core(s) {
      ],
    ],
  )}</div>
+ ${s.registry === catsName ? `<p>${h(catsNote)}</p>` : ""}
  ${names.length ? `<p><strong>Where the wording differs</strong><br>${names.map((x) => "<code>" + h(x) + "</code>").join(" ")}</p>` : ""}
- ${periods.length ? disclosure("Verification periods and issue dates", table(["Verification", "From", "To", "Verifier", "Issue dates"], periods)) : ""}
+ ${periods.length ? disclosure("Verification periods and issue dates", table(["Verification", "From", "To", "Verifier", "Issue dates"], periods) + "<p>The observer gives local references and CAD Trust UUIDs. Their global scope needs confirmation. The saved events lack report URLs and audited quantities. CDOP has separate fields for each.</p>") : ""}
  ${
    unitRows.length
      ? disclosure(
@@ -174,7 +209,7 @@ function core(s) {
  ${disclosure("Results for all 18 CDOP documents", "<p>Pass means the populated fields satisfy the published schema. No data means we could not supply any fields for that document. Neither confirms that an event happened.</p>" + table(["Document", "Result", "Example or scope"], rows) + disclosure("All validation messages", raw(rawErrors)))}
  ${disclosure(
    "Field-by-field comparison",
-   "<p>Mapped values are in the proposed CDOP extract. Rejected values fail the target field. Review means the type fits but the meaning needs confirmation. Separate values stay with the source.</p>" +
+   "<p>Mapped values are in the proposed CDOP extract. Rejected values fail the target field. Review means the type fits but the meaning needs confirmation. Separate values stay with the source. “Not supplied” means the saved source gave no value to test.</p>" +
      fields(s.fields) +
      s.units
        .map((u, i) =>
@@ -212,7 +247,10 @@ function values(c) {
     ["Registry ID", p.id],
     ["Activity", c.activity],
     ["Source status", p.status],
-    ["CDOP status", p.fragment.project.status?.[0]?.project_status ?? "No exact match"],
+    ["CDOP status", statusLabel(p)],
+    ["Registry link", linkType(p)],
+    ["Methodology version", methodVersion(p)],
+    ["Validation and verification bodies", bodySummary(p)],
     ["CDOP registry", reg.registry_name ?? "No exact match"],
     ["Methodologies", v.methodology ?? "1 shown"],
     ["Validations", v.validation ?? "Reports listed"],
@@ -255,7 +293,7 @@ export function renderStudy({ projects }) {
  <div class="intro"><div><strong>What came through?</strong><p>All 12 names and local IDs fit. Six projects supplied issue dates that pass the Issuances schema, even without batch volumes.</p></div><div><strong>What’s missing?</strong><p>None of these extracts meets the full CDOP requirements. We would still need evidence such as legal declarations and a project boundary file.</p></div></div>
  <section id="projects"><h2>Choose a project</h2><p>Each link opens the reason for choosing the project, our findings and the underlying records.</p>
  <div class="cards">${projects.map((c, i) => `<a class="card" href="#${c.key}"><small>${String(i + 1).padStart(2, "0")} · ${h(c.place)}</small><strong>${h(c.title)} ↗</strong><span>${h(c.activity)}</span><em>${h(c.primary.registry)} · ${h(c.id)}</em></a>`).join("")}</div></section>
- <section id="compare" class="panel"><h2>Compare two projects</h2><p>The first rows show what the sources provided. The document checks follow below.</p>
+ <section id="compare" class="panel"><h2>Compare two projects</h2><p>We use matching status labels provisionally. Their meanings still need confirmation. The document checks follow the source details.</p>
  <div class="selects"><label>First project<select id="first">${options}</select></label><label>Second project<select id="second">${options.replace('value="baudo"', 'value="baudo" selected')}</select></label></div>
  <div class="compare"><table><thead><tr><th scope="col">Field or document</th>${projects.map((c, j) => '<th data-key="' + c.key + '" scope="col" ' + (j > 1 ? "hidden" : "") + '><a href="#' + c.key + '">' + h(c.title) + "</a></th>").join("")}</tr></thead><tbody>${matrix}</tbody></table></div><a class="back" href="#projects">↑ Project list</a></section>
  ${projects.map(article).join("")}

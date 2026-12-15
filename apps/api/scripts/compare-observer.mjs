@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { mapRegistry, mapBodies, mapMethods, mapVerification } from "./cad-trust-fields.mjs";
 import { renderObserver } from "./observer-report.mjs";
 const root = new URL("../../../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
@@ -62,6 +63,10 @@ function mapDocument() {
     const parts = target.split(".");
     const def = parts.reduce((s, k) => (/^\d+$/.test(k) ? s.items : s.properties[k]), cdop);
     assert(def, target);
+    if (value == null) {
+      checks.push({ source, target, value: null, result: "Not supplied", note });
+      return false;
+    }
     const accepted = ajv.validate(def, value);
     checks.push({
       source,
@@ -76,6 +81,7 @@ function mapDocument() {
       if (i === parts.length - 1) out[k] = value;
       else out = out[k] ??= /^\d+$/.test(parts[i + 1]) ? [] : {};
     }
+    return true;
   }
   function finish() {
     const valid = full(fragment);
@@ -99,26 +105,33 @@ function compare(records, local) {
     p.projectId,
     "The ID stays with its registry. We have no confirmed global CDOP ID.",
   );
-  field("projectRegistryName", reg + "registry_name", p.projectRegistryName);
-  const deep = local || p.projectLink.includes("/projects/");
-  field(
-    "projectLink",
-    deep ? reg + "registry_project_link" : "registry.registry_website",
-    p.projectLink,
-    deep ? "" : "The CATS address opens the registry homepage.",
+  mapRegistry(field, p.projectRegistryName, p.projectLink, p.projectStatus);
+  mapBodies(
+    field,
+    records.validation.map((v) => v.validationBody),
+    (records.verification ?? []).map((v) => v.verificationBody),
   );
-  field(
-    "projectStatus",
-    "project.status.0.project_status",
-    p.projectStatus,
-    "Keep the original wording. The status date is separate from registration.",
+  records.validation.forEach((v, i) =>
+    field(
+      "Validation date",
+      "project.validation." + i + ".validation_date",
+      v.validationDate,
+      v.validationDate ? "" : "No validation date in the saved source.",
+    ),
   );
-  if (p.projectDescription)
+  if (p.projectDescription?.startsWith("Project Developer:"))
+    field(
+      "projectDescription",
+      "project_stakeholder.project_developer_name",
+      p.projectDescription.slice("Project Developer:".length).trim(),
+      "Extracted from the explicit developer label.",
+    );
+  else if (p.projectDescription)
     field(
       "projectDescription",
       "project.project_description",
       p.projectDescription,
-      "This text only names the developer.",
+      "Confirm the description before inclusion.",
       false,
     );
   if (local) {
@@ -131,7 +144,6 @@ function compare(records, local) {
       "Broader category for discussion.",
       false,
     );
-    field("Validator", "vvb.name", local.validator);
     field("PIU serial", "unit.registry_project_id", local.projectId);
     field("PIU serial", "unit.reference.0.serial_number", local.sample.serial);
     field("Unit type", "unit.descriptor.0.type", local.sample.type);
@@ -145,44 +157,11 @@ function compare(records, local) {
       "This field takes a single date.",
     );
   } else {
-    const bodies = new Set(records.verification.map((v) => v.verificationBody));
-    if (bodies.size === 1 && records.verification[0].verificationBody) {
-      field(
-        "verificationBody",
-        "vvb.name",
-        records.verification[0].verificationBody,
-        "The name alone cannot supply vvb_id or verification_vvb_id.",
-      );
-      field("Verification role", "vvb.vvb_type", ["Verification body"]);
-    }
-    for (const [i, v] of records.verification.entries()) {
-      const prefix = "project.verification." + i + ".";
-      field(
-        "verificationStartDate",
-        prefix + "verification_reporting_period_start",
-        v.verificationStartDate,
-      );
-      field(
-        "verificationEndDate",
-        prefix + "verification_reporting_period_end",
-        v.verificationEndDate,
-      );
-      field(
-        "cadTrustVerificationId",
-        prefix + "verification_id",
-        v.cadTrustVerificationId,
-        "The registry gives " +
-          v.verificationId +
-          ". Confirm whether the CAD Trust UUID qualifies as a global verification ID.",
-        false,
-      );
-    }
+    records.verification.forEach((v, i) => mapVerification(field, v, i));
     for (const [i, v] of records.issuance.entries()) {
       field("issuanceDate", "issuance.issuance." + i + ".date_of_issuance", v.issuanceDate);
     }
-    const method = records.methodology[0];
-    field("methodologyCode", "methodology.details.methodology_code", method.methodologyCode);
-    field("methodologyName", "methodology.details.methodology_name", method.methodologyName);
+    mapMethods(field, records.methodology);
     field("projectSector[0]", "project.mitigation.0.project_sector", p.projectSector[0]);
     field("projectType[0]", "project.mitigation.0.project_type", p.projectType[0]);
     if (records.unit.length) field("projectId", "unit.registry_project_id", p.projectId);

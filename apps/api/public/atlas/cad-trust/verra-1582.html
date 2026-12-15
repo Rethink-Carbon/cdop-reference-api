@@ -455,9 +455,10 @@ footer {
 <p><b>61,629 credits were retired</b> across 6 entries. The dashboard shows 45,338 still available.</p>
 <p>Retired credits have been taken out of circulation and cannot be used again.</p>
 <a href="https://data.climateactiondata.org/issuance?id=1562cdb8-25ba-4b67-b32f-eb77061c2dfd">View this batch on CAD Trust ↗</a></section>
-<section class="card"><h3>What period did the verifier check?</h3>
+<section class="card"><h3>What period does the dashboard show?</h3>
 <p>1 January 2022 to 30 June 2022<br>CAD Trust does not name the verifier</p>
 <p><b>Report date on the project page</b><br>30 June 2022<br><b>Report date on the issuance page</b><br>No date shown</p></section></div>
+<p class="evidence">The <a href="https://carbonmeld.com/docs/wind-grouped-project-by-hero-future-energies-private-limited-b8f20b/4a04b68e4a1b369e.pdf">project’s monitoring report</a> cites ACM0002 version 17.0. It reports 271,146 tCO₂e from 1 April 2021 to 30 June 2022, including 106,967 for January to June 2022. The sampled serial range covers only that last part. We still need the verifier’s report to confirm the verification period, ID and audited volume.</p>
 <section id="serials">
   <h2>Who were the credits retired for?</h2>
   <div class="evidence stats"><span><b>CO2 Advisor</b>60,000 credits in 5 entries</span><span><b>Sunshine Coast Airport</b>1,629 credits in 1 entry</span></div>
@@ -519,10 +520,10 @@ footer {
 <p>We included 13 rows from the comparison below. Each value passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank. The serial numbers above came separately from Verra.</p>
 <p>Some possible matches are in our example and others are left out. Open “Field names” to see the technical names in each system.</p>
 <fieldset><legend>Show rows</legend>
-<label><input type="radio" name="filter" checked>All (25)</label>
+<label><input type="radio" name="filter" checked>All (27)</label>
 <label><input type="radio" name="filter" id="included">Used in our example (13)</label>
 <label><input type="radio" name="filter" id="proposed">Possible matches (6)</label>
-<label><input type="radio" name="filter" id="excluded">Left out (12)</label>
+<label><input type="radio" name="filter" id="excluded">Left out (14)</label>
 </fieldset>
 <div class="scroll" tabindex="0" role="region" aria-label="Project details compared"><table><thead><tr><th>Our assessment</th><th>What CAD Trust shows</th><th>Where it could go in CDOP</th><th>Why</th></tr></thead><tbody><tr class="included">
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
@@ -548,7 +549,7 @@ footer {
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>Project status</b><br>Registered</td>
 <td><b>Project status</b><br>Registered<small>Passes this field’s check</small></td>
-<td>Both systems use the same word. We need to confirm that they mean the same thing.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
+<td>We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Kept separately</span><small>Left out</small></td>
 <td><b>Status last updated</b><br>2023-04-26</td>
 <td>No value added</td>
@@ -560,15 +561,31 @@ footer {
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
 <td><b>Registry link</b><br>https://registry.verra.org/app/projectDetail/VCS/1582</td>
 <td><b>Link for this registration</b><br>https://registry.verra.org/app/projectDetail/VCS/1582<small>Passes this field’s check</small></td>
-<td>Project-specific registry link.<details><summary>Field names</summary>CAD Trust<br><code>link</code><br>CDOP<br><code>project_registry_history.registrations.0.registry_project_link</code></details></td></tr><tr class="excluded proposed">
+<td>Project-specific registry link.<details><summary>Field names</summary>CAD Trust<br><code>link</code><br>CDOP<br><code>project_registry_history.registrations.0.registry_project_link</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Registry link</b><br>https://registry.verra.org/app/projectDetail/VCS/1582</td>
+<td><b>Current project link</b><br>https://registry.verra.org/app/projectDetail/VCS/1582<small>Passes this field’s check</small></td>
+<td>Current registry page at capture.<details><summary>Field names</summary>CAD Trust<br><code>link</code><br>CDOP<br><code>project.current_registry_project_link</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Methodology</b><br>ACM0002</td>
+<td><b>Methodology code</b><br>ACM0002<small>Passes this field’s check</small></td>
+<td>The dashboard supplies the published code. The name and version have separate fields.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_code</code></details></td></tr><tr class="excluded proposed">
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Methodology</b><br>ACM0002</td>
 <td><b>Methodology</b><br>CDM - ACM0002<small>Passes this field’s check</small></td>
-<td>CDOP lists “CDM - ACM0002”. The programme and version still need confirmation.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="included">
+<td>The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. Only the monitoring report supplies the version.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="included">
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
 <td><b>Validation organisation</b><br>Carbon Check (Pty) Ltd</td>
 <td><b>Validation or verification body (VVB) name</b><br>Carbon Check (Pty) Ltd<small>Passes this field’s check</small></td>
-<td>The validator’s name is available. Linking it to a validation event requires its VVB ID.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="excluded">
+<td>The name and role fit. Linking the organisation to the event through validation_vvb_id still needs vvb_id.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="excluded">
+<td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
+<td><b>Verifier</b><br>Not supplied</td>
+<td><b>Validation or verification body (VVB) name</b><small>No source value to check</small></td>
+<td>The dashboard names no verifier. We did not infer one from the validator.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
+<td><b>Validation organisation</b><br>Carbon Check (Pty) Ltd</td>
+<td><b>VVB role</b><br>Validation body<small>Passes this field’s check</small></td>
+<td>Each role comes from the dashboard field naming this organisation.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.vvb_type</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
 <td><b>Validation date</b><br>Not supplied</td>
 <td><b>Validation date</b><small>No source value to check</small></td>
@@ -608,23 +625,15 @@ footer {
 <td><span class="tag ">Kept separately</span><small>Left out</small></td>
 <td><b>Report date on issuance page</b><br>Not supplied</td>
 <td>No value added</td>
-<td>Kept separately. Neither date establishes a verification decision or when the credits were issued.<details><summary>Field names</summary>CAD Trust<br><code>sample.detailReportDate</code></details></td></tr><tr class="included proposed">
-<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td>Kept separately. Neither date establishes a verification decision or when the credits were issued.<details><summary>Field names</summary>CAD Trust<br><code>sample.detailReportDate</code></details></td></tr><tr class="excluded proposed">
+<td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Start of verification period</b><br>2022-01-01</td>
 <td><b>Start of verification period</b><br>2022-01-01<small>Passes this field’s check</small></td>
-<td>The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="included proposed">
-<td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
+<td>These are the serial range dates. The monitoring report covers a longer period. We withheld the dates until a verification report confirms the event.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="excluded proposed">
+<td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>End of verification period</b><br>2022-06-30</td>
 <td><b>End of verification period</b><br>2022-06-30<small>Passes this field’s check</small></td>
-<td>The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr><tr class="excluded">
-<td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
-<td><b>Verifier</b><br>Not supplied</td>
-<td><b>Validation or verification body (VVB) name</b><small>No source value to check</small></td>
-<td>The dashboard names no verifier. We did not infer one from the validator.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
-<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
-<td><b>Validation organisation</b><br>Carbon Check (Pty) Ltd</td>
-<td><b>VVB role</b><br>Validation body<small>Passes this field’s check</small></td>
-<td>The roles come from the dashboard fields that name this organisation.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.vvb_type</code></details></td></tr></tbody></table></div>
+<td>These are the serial range dates. The monitoring report covers a longer period. We withheld the dates until a verification report confirms the event.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr></tbody></table></div>
 
 <h2 id="json">What the CDOP example contains</h2><a href="verra-1582.json" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>{
@@ -642,12 +651,7 @@ footer {
         &quot;is_current&quot;: true
       }
     ],
-    &quot;verification&quot;: [
-      {
-        &quot;verification_reporting_period_start&quot;: &quot;2022-01-01&quot;,
-        &quot;verification_reporting_period_end&quot;: &quot;2022-06-30&quot;
-      }
-    ]
+    &quot;current_registry_project_link&quot;: &quot;https://registry.verra.org/app/projectDetail/VCS/1582&quot;
   },
   &quot;project_registry_history&quot;: {
     &quot;registrations&quot;: [
@@ -663,6 +667,11 @@ footer {
   &quot;registry&quot;: {
     &quot;registry_name&quot;: &quot;Verra&quot;
   },
+  &quot;methodology&quot;: {
+    &quot;details&quot;: {
+      &quot;methodology_code&quot;: &quot;ACM0002&quot;
+    }
+  },
   &quot;vvb&quot;: {
     &quot;name&quot;: &quot;Carbon Check (Pty) Ltd&quot;,
     &quot;vvb_type&quot;: [
@@ -677,7 +686,7 @@ footer {
     ]
   }
 }</pre>
-<details><summary>What’s missing from the full CDOP record? (38 errors)</summary><pre>[
+<details><summary>What’s missing from the full CDOP record? (29 errors)</summary><pre>[
   {
     &quot;instancePath&quot;: &quot;&quot;,
     &quot;schemaPath&quot;: &quot;#/required&quot;,
@@ -731,15 +740,6 @@ footer {
       &quot;missingProperty&quot;: &quot;geolocation_file&quot;
     },
     &quot;message&quot;: &quot;must have required property &#39;geolocation_file&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;&quot;,
-    &quot;schemaPath&quot;: &quot;#/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;methodology&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;methodology&#39;&quot;
   },
   {
     &quot;instancePath&quot;: &quot;&quot;,
@@ -877,87 +877,6 @@ footer {
     &quot;message&quot;: &quot;must have required property &#39;geographical_region_name&#39;&quot;
   },
   {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_applied_standard&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_applied_standard&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_claim_type&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_claim_type&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_credential_issuer_id&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_credential_issuer_id&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_date&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_date&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_description&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_description&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_id&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_id&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_quantity_uom&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_quantity_uom&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verification_report_url&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verification_report_url&#39;&quot;
-  },
-  {
-    &quot;instancePath&quot;: &quot;/project/verification/0&quot;,
-    &quot;schemaPath&quot;: &quot;#/properties/project/properties/verification/items/required&quot;,
-    &quot;keyword&quot;: &quot;required&quot;,
-    &quot;params&quot;: {
-      &quot;missingProperty&quot;: &quot;verified_quantity&quot;
-    },
-    &quot;message&quot;: &quot;must have required property &#39;verified_quantity&#39;&quot;
-  },
-  {
     &quot;instancePath&quot;: &quot;/project_registry_history/registrations/0&quot;,
     &quot;schemaPath&quot;: &quot;#/properties/project_registry_history/properties/registrations/items/required&quot;,
     &quot;keyword&quot;: &quot;required&quot;,
@@ -1019,6 +938,15 @@ footer {
       &quot;missingProperty&quot;: &quot;vvb_id&quot;
     },
     &quot;message&quot;: &quot;must have required property &#39;vvb_id&#39;&quot;
+  },
+  {
+    &quot;instancePath&quot;: &quot;/methodology/details&quot;,
+    &quot;schemaPath&quot;: &quot;#/properties/methodology/properties/details/required&quot;,
+    &quot;keyword&quot;: &quot;required&quot;,
+    &quot;params&quot;: {
+      &quot;missingProperty&quot;: &quot;crediting_program&quot;
+    },
+    &quot;message&quot;: &quot;must have required property &#39;crediting_program&#39;&quot;
   }
 ]</pre></details>
 <footer>This mapping uses the saved CAD Trust dashboard. <a href="v2.html#matches">See the separate CAD Trust v2 review</a>. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>

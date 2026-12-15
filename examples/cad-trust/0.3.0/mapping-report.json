@@ -1,7 +1,7 @@
 {
   "mappingVersion": "0.3.0",
   "sourceCapturedOn": "2026-11-24",
-  "reviewedOn": "2026-12-07",
+  "reviewedOn": "2026-12-15",
   "sourcePath": "examples/cad-trust/0.1.0/evidence/dashboard-project.json",
   "sourceSha256": "4c4c3618d40a255a05a2ec753dd0f5dfa372b973acd32effd78ea8099c37b27a",
   "cdopRelease": "v3.0.0",
@@ -46,7 +46,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Both use the word Registered. We still need to check that it means the same thing in each system."
+      "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
     },
     {
       "sourceField": "statusDate",
@@ -143,10 +143,10 @@
       "sourceValue": "Other",
       "target": "methodology.details.methodology_name",
       "targetValue": "Other",
-      "decision": "Missing detail",
+      "decision": "Blocked by vocabulary",
       "emitted": false,
       "fieldValid": false,
-      "note": "“Other” does not identify a methodology or version and is not an accepted methodology name."
+      "note": "“Other” is absent from the methodology_name list. The dashboard gives no version for methodology_version.details.version_label."
     },
     {
       "sourceField": "sector",
@@ -221,32 +221,32 @@
     {
       "sourceField": "validation.body",
       "sourceValue": "NULL",
-      "target": null,
+      "target": "vvb.name",
       "targetValue": null,
       "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "The source says NULL, so we do not know which organisation carried out validation."
+      "note": "The source says NULL. We have no validator name or VVB ID to link to a validation event."
     },
     {
       "sourceField": "validation.date",
       "sourceValue": "2024-10-07T15:29:44.920Z",
-      "target": null,
-      "targetValue": null,
+      "target": "project.validation.0.validation_date",
+      "targetValue": "2024-10-07",
       "decision": "Unresolved meaning",
       "emitted": false,
-      "fieldValid": null,
-      "note": "There is a date, but no validation organisation, event ID, report or result. The date alone does not tell us whether validation was completed."
+      "fieldValid": true,
+      "note": "The UTC date fits the field. The timestamp nearly matches the status update and lacks a linked validator or event ID. We held it back until its meaning is clear."
     },
     {
       "sourceField": "validation.verifications",
       "sourceValue": [],
-      "target": null,
+      "target": "project.verification",
       "targetValue": null,
       "decision": "No records supplied",
       "emitted": false,
       "fieldValid": null,
-      "note": "No verification events or credentials were supplied."
+      "note": "The source has no verification events. We left the CDOP verification array out."
     },
     {
       "sourceField": "units.estimated",
@@ -366,8 +366,8 @@
       "The dashboard shows zero credits. We still need to establish which estimates, agreements and other benefits apply at registration, and when credit serial numbers and vintage years become available."
     ],
     [
-      "What does the current API return?",
-      "We used the dashboard’s /api/v1 record. The CAD Trust v2 API may supply more detail. We have yet to check its response for this project."
+      "Did the observer find this registration?",
+      "The public v2 observer returned an unrelated CDM project with the same local ID. We kept the dashboard registration separate."
     ]
   ],
   "validation": {

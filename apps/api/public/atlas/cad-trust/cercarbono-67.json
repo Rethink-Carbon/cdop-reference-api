@@ -321,6 +321,16 @@
     "sampleRetired": 7659,
     "retirementRowCount": 1
   },
+  "supplementaryEvidence": {
+    "observer": {
+      "observedOn": "2026-12-14",
+      "url": "https://observer.climateactiondata.org/api/v2/project/3fd1dc68-da80-4ddc-acbc-928b80d5ae94",
+      "verificationId": "VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018",
+      "start": "2018-01-01",
+      "end": "2018-12-31",
+      "verifier": "Versa Expertos en Certificación"
+    }
+  },
   "rows": [
     {
       "sourceField": "name",
@@ -380,7 +390,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Both systems use the same word. We need to confirm that they mean the same thing."
+      "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
     },
     {
       "sourceField": "statusUpdated",
@@ -413,6 +423,16 @@
       "note": "Project-specific registry link."
     },
     {
+      "sourceField": "link",
+      "sourceValue": "https://www.ecoregistry.io/projects/67",
+      "target": "project.current_registry_project_link",
+      "targetValue": "https://www.ecoregistry.io/projects/67",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Current registry page at capture."
+    },
+    {
       "sourceField": "methodology",
       "sourceValue": "CCB - M/LU-REDD+",
       "target": "methodology.details.methodology_name",
@@ -420,7 +440,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "The method name begins with this code. We still need the method’s ID and version."
+      "note": "Only the displayed prefix was captured. It matches a CDOP label, but the full name and version for this batch remain unconfirmed."
     },
     {
       "sourceField": "validationBody",
@@ -430,7 +450,30 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "The validator’s name is available. Linking it to a validation event requires its VVB ID."
+      "note": "The name and role fit. Linking the organisation to the event through validation_vvb_id still needs vvb_id."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "target": "vvb.name",
+      "targetValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The name and role fit. Linking the organisation to the event through verification_vvb_id still needs vvb_id."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
+      "target": "vvb.vvb_type",
+      "targetValue": [
+        "Validation body",
+        "Verification body"
+      ],
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Each role comes from the dashboard field naming this organisation."
     },
     {
       "sourceField": "validationDate",
@@ -440,7 +483,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "We need to confirm which validation event this date refers to."
+      "note": "The issuance page also uses this as its report date. We need the validation event to confirm its meaning."
     },
     {
       "sourceField": "issued",
@@ -542,7 +585,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
+      "note": "The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity."
     },
     {
       "sourceField": "sample.periodEnd",
@@ -552,30 +595,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
-    },
-    {
-      "sourceField": "sample.verifier",
-      "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
-      "target": "vvb.name",
-      "targetValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
-      "decision": "Copied",
-      "emitted": true,
-      "fieldValid": true,
-      "note": "We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field."
-    },
-    {
-      "sourceField": "sample.verifier",
-      "sourceValue": "Colombian Institute for Technical Standards and Certification (ICONTEC)",
-      "target": "vvb.vvb_type",
-      "targetValue": [
-        "Validation body",
-        "Verification body"
-      ],
-      "decision": "Normalised",
-      "emitted": true,
-      "fieldValid": true,
-      "note": "The roles come from the dashboard fields that name this organisation."
+      "note": "The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity."
     }
   ],
   "fragment": {
@@ -593,6 +613,7 @@
           "is_current": true
         }
       ],
+      "current_registry_project_link": "https://www.ecoregistry.io/projects/67",
       "verification": [
         {
           "verification_reporting_period_start": "2020-01-01",

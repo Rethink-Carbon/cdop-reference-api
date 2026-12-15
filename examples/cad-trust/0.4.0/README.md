@@ -22,7 +22,13 @@ The [dashboard comparison](../../../apps/api/public/atlas/cad-trust/cats-p160339
 
 The [v2 observer](../0.5.0/observer.json) links verification `VER00010` to issuance `ISS00011` and methodology `01-FCPF`. It gives no version. The [FCPF verification report](https://forestcarbonpartnership.org/sites/default/files/documents/wb_fcpf_ghana_ver2_report_v1-3_030124.pdf) confirms the 2020–21 reporting period and cites framework version 3. It distinguishes 4,413,741 tCO₂e verified from 3,379,161 emission reductions after buffer allocations. The [validation report](https://forestcarbonpartnership.org/system/files/documents/fcpf_wb_ghana_validation_final_report_v1-1_081722.pdf) identifies SCS and gives a report date. We kept [these observations](ghana-reports.json) and the v2 findings under `supplementaryEvidence` in the [download](../../../apps/api/public/atlas/cad-trust/cats-p160339.json). The fragment uses dashboard values only.
 
+## Cercarbono 67
+
+The 2020 dashboard sample names ICONTEC in both roles. The [observer](../0.5.0/observer.json) identifies a different organisation for a 2018 event. Neither the ID nor the verifier from 2018 belongs in the 2020 extract. The dashboard uses 21 September 2023 for both validation and a report date, so we left the validation date for review.
+
 ## Verra serial numbers for project 1582
+
+The [project monitoring report](https://carbonmeld.com/docs/wind-grouped-project-by-hero-future-energies-private-limited-b8f20b/4a04b68e4a1b369e.pdf) cites ACM0002 version 17.0. Its 271,146 tCO₂e cover April 2021 to June 2022. The sampled serials cover only January to June 2022. The [report figures](verra-1582-monitoring.json) are supplementary evidence. We kept the source methodology code and validator and withheld the verification dates pending confirmation of the audit period.
 
 In the [Verra Registry](https://registry.verra.org/verra/public/program/VCS), filter Issuances, Retirements and Holdings by project ID 1582 and vintage 2022. The [registry observations](verra-1582.json) include both issuances, the six retirement rows and the four active holdings for the January to June period. Verra issued those 106,967 VCUs on 5 July 2023. The 72,856 credits for July to December appear separately in Verra. Only the first issuance appears in the saved CAD Trust 2022 rows.
 

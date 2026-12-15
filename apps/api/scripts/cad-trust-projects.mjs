@@ -1,6 +1,7 @@
 // Generate the dashboard comparisons without making network requests.
 import assert from "node:assert/strict";
 
+import { bodyRoles, catsNote, registryLink, statusNote } from "./cad-trust-fields.mjs";
 import { compareSerials, renderSerials } from "./verra-serials.mjs";
 
 const review = {
@@ -10,7 +11,8 @@ const review = {
     topic: "Who were the credits retired for?",
     registryNote:
       "The registry name matches the CDOP list. Its registry ID still needs confirmation.",
-    methodNote: "CDOP lists “CDM - ACM0002”. The programme and version still need confirmation.",
+    methodNote:
+      "The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. Only the monitoring report supplies the version.",
   },
   "cercarbono-67": {
     registry: "Cercarbono",
@@ -20,14 +22,14 @@ const review = {
       "The project page gives 31 December 2020, the last day of the period under review. The issuance page gives 21 September 2023. We need the report itself to confirm when the verifier published it.",
     registryNote:
       "CDOP lists Cercarbono as a programme. The project link opens EcoRegistry. Which organisation runs the registry for this project?",
-    methodNote: "The method name begins with this code. We still need the method’s ID and version.",
+    methodNote:
+      "Only the displayed prefix was captured. It matches a CDOP label, but the full name and version for this batch remain unconfirmed.",
   },
   "cats-p160339": {
     registry: "CATS",
     method: null,
     topic: "What did the verifier confirm?",
-    registryNote:
-      "“Tracking” is correct. CDOP v3.0.0 lists “Trading” in error. We kept the source spelling and left the name out pending correction.",
+    registryNote: catsNote,
     methodNote:
       "“CATS - FCPF” is absent from the CDOP v3.0.0 methodology_name list. This check is independent of the registry spelling. The dashboard gives no version for methodology_version.details.version_label.",
   },
@@ -87,14 +89,7 @@ function mapProject(p, createMapping, validate, evidence) {
     p.iso3,
     true,
   );
-  row(
-    "status",
-    "project.status.0.project_status",
-    proposed,
-    "Both systems use the same word. We need to confirm that they mean the same thing.",
-    p.status,
-    true,
-  );
+  row("status", "project.status.0.project_status", proposed, statusNote, p.status, true);
   set("project.status.0.is_current", true);
   row("statusUpdated", null, kept, "The status update does not establish the registration date.");
   row(
@@ -105,17 +100,15 @@ function mapProject(p, createMapping, validate, evidence) {
     p.registry,
     p.registry === "Verra",
   );
-  if (new URL(p.link).pathname === "/")
+  const link = registryLink(p.link);
+  row("link", link.target, link.use ? "Copied" : proposed, link.note, p.link, link.use);
+  if (link.use && link.target.endsWith(".registry_project_link"))
+    copy("link", "project.current_registry_project_link", "Current registry page at capture.");
+  if (p.slug === "verra-1582")
     copy(
-      "link",
-      "registry.registry_website",
-      "This is the registry homepage. The registry_project_link field needs a page for this specific project.",
-    );
-  else
-    copy(
-      "link",
-      "project_registry_history.registrations.0.registry_project_link",
-      "Project-specific registry link.",
+      "methodology",
+      "methodology.details.methodology_code",
+      "The dashboard supplies the published code. The name and version have separate fields.",
     );
   row(
     "methodology",
@@ -125,24 +118,45 @@ function mapProject(p, createMapping, validate, evidence) {
     r.method ?? p.methodology,
   );
   const missing = "Missing source value";
-  // The Full List has a single VVB object. Never merge different organisations into it.
-  if (p.validationBody && s.verifier) assert.equal(p.validationBody, s.verifier);
-  row(
-    "validationBody",
-    "vvb.name",
-    p.validationBody ? "Copied" : missing,
-    p.validationBody
-      ? "The validator’s name is available. Linking it to a validation event requires its VVB ID."
-      : "The dashboard names no validator. We left validation_vvb_id empty and did not assume the verifier also validated the project.",
-    p.validationBody,
-    Boolean(p.validationBody),
-  );
+  const bodies = bodyRoles([p.validationBody], [s.verifier]);
+  const single = bodies.size === 1;
+  for (const [key, name] of [
+    ["validationBody", p.validationBody],
+    ["sample.verifier", s.verifier],
+  ]) {
+    const blank =
+      key === "validationBody"
+        ? "The dashboard names no validator. We left validation_vvb_id empty."
+        : "The dashboard names no verifier. We did not infer one from the validator.";
+    const note = single
+      ? "The name and role fit. Linking the organisation to the event through " +
+        (key === "validationBody" ? "validation_vvb_id" : "verification_vvb_id") +
+        " still needs vvb_id."
+      : "Different organisations need separate VVB records and IDs.";
+    row(
+      key,
+      "vvb.name",
+      !name ? missing : single ? "Copied" : proposed,
+      name ? note : blank,
+      name,
+      Boolean(name && single),
+    );
+  }
+  for (const [name, roles] of bodies)
+    row(
+      name === s.verifier ? "sample.verifier" : "validationBody",
+      "vvb.vvb_type",
+      single ? "Normalised" : proposed,
+      "Each role comes from the dashboard field naming this organisation.",
+      roles,
+      single,
+    );
   row(
     "validationDate",
     "project.validation.0.validation_date",
     p.validationDate ? proposed : missing,
     p.validationDate
-      ? "We need to confirm which validation event this date refers to."
+      ? "The issuance page also uses this as its report date. We need the validation event to confirm its meaning."
       : "The dashboard gives no validation date. We left it blank.",
   );
   row(
@@ -196,34 +210,14 @@ function mapProject(p, createMapping, validate, evidence) {
     row(
       "sample.period" + key,
       "project.verification.0.verification_reporting_period_" + key.toLowerCase(),
-      evidence ? "Copied" : proposed,
-      evidence
+      evidence.reports ? "Copied" : proposed,
+      evidence.reports
         ? "The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values."
-        : "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.",
+        : evidence.monitoring
+          ? "These are the serial range dates. The monitoring report covers a longer period. We withheld the dates until a verification report confirms the event."
+          : "The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity.",
       s["period" + key],
-      true,
-    );
-  row(
-    "sample.verifier",
-    "vvb.name",
-    s.verifier ? "Copied" : missing,
-    s.verifier
-      ? "We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field."
-      : "The dashboard names no verifier. We did not infer one from the validator.",
-    s.verifier,
-    Boolean(s.verifier),
-  );
-  const roles = [];
-  if (p.validationBody) roles.push("Validation body");
-  if (s.verifier) roles.push("Verification body");
-  if (roles.length)
-    row(
-      s.verifier ? "sample.verifier" : "validationBody",
-      "vvb.vvb_type",
-      "Normalised",
-      "The roles come from the dashboard fields that name this organisation.",
-      roles,
-      true,
+      !evidence.monitoring,
     );
   assert(rows.every((r) => !r.emitted || r.fieldValid));
   assert.equal(validate(fragment), false);
@@ -290,10 +284,59 @@ function renderGhanaEvidence({ observer, reports }, esc) {
 <p>The <a href="${esc(validation.url)}">validation report</a> names SCS. We kept the report date (${readableDate(validation.reportDate)}) separate from the validation event date. The v2 record has no linked validation.</p></section></div></section>`;
 }
 
+function otherEvidence(p, observer, monitoring) {
+  const { records } = observer.projects[p.slug];
+  if (p.slug === "verra-1582") {
+    assert.equal(records, null);
+    assert.equal(monitoring.projectId, p.registryId);
+    assert.equal(monitoring.methodologyCode, p.methodology);
+    assert.equal(
+      sum(monitoring.breakdown.map((r) => r.quantity)),
+      monitoring.reportedReductionsTCO2e,
+    );
+    assert(
+      monitoring.periodStart < p.sample.periodStart && monitoring.periodEnd === p.sample.periodEnd,
+    );
+    const [first, sample] = monitoring.breakdown;
+    assert.equal(first.start, monitoring.periodStart);
+    assert(p.issuanceRows.some(([year, quantity]) => year === 2021 && quantity === first.quantity));
+    assert.deepEqual(sample, {
+      start: p.sample.periodStart,
+      end: p.sample.periodEnd,
+      quantity: p.sample.quantity,
+    });
+    return { monitoring };
+  }
+  assert.equal(records.project[0].projectId, p.registryId);
+  assert.equal(records.project[0].projectLink, p.link);
+  assert.equal(records.verification.length, 1);
+  const [event] = records.verification;
+  assert(event.verificationEndDate < p.sample.periodStart);
+  return {
+    observer: {
+      observedOn: observer.observedOn,
+      url: observer.base + "project/" + records.project[0].cadTrustProjectId,
+      verificationId: event.verificationId,
+      start: event.verificationStartDate,
+      end: event.verificationEndDate,
+      verifier: event.verificationBody,
+    },
+  };
+}
+
+function renderOtherEvidence(evidence, esc) {
+  const m = evidence.monitoring;
+  if (m)
+    return `<p class="evidence">The <a href="${esc(m.url)}">project’s monitoring report</a> cites ${esc(m.methodologyCode)} version ${esc(m.methodologyVersion)}. It reports ${number(m.reportedReductionsTCO2e)} tCO₂e from ${readableDate(m.periodStart)} to ${readableDate(m.periodEnd)}, including ${number(m.breakdown[1].quantity)} for January to June 2022. The sampled serial range covers only that last part. We still need the verifier’s report to confirm the verification period, ID and audited volume.</p>`;
+  const v = evidence.observer;
+  return `<p class="evidence">${esc(review["cercarbono-67"].question)} The <a href="v2.html#cercarbono-67">v2 record</a> names ${esc(v.verifier)} for ${readableDate(v.start)} to ${readableDate(v.end)}. We kept that event separate from the dashboard’s 2020 sample.</p>`;
+}
+
 export function buildProjectComparisons({
   observations,
   observer,
   ghanaReports,
+  monitoring,
   verra,
   publicReports,
   pin,
@@ -333,7 +376,10 @@ export function buildProjectComparisons({
       assert.equal(new URL(url).origin, "https://data.climateactiondata.org");
     const checks = reconcile(p);
     const registryTrace = p.slug === "verra-1582" ? compareSerials(p, verra) : null;
-    const evidence = p.slug === "cats-p160339" ? ghanaEvidence(p, observer, ghanaReports) : null;
+    const evidence =
+      p.slug === "cats-p160339"
+        ? ghanaEvidence(p, observer, ghanaReports)
+        : otherEvidence(p, observer, monitoring);
     const result = mapProject(p, createMapping, validate, evidence);
     const report = {
       observedOn,
@@ -346,7 +392,7 @@ export function buildProjectComparisons({
       observations: p,
       checks,
       ...(registryTrace ? { registryTrace, publicReports } : {}),
-      ...(evidence ? { supplementaryEvidence: evidence } : {}),
+      supplementaryEvidence: evidence,
       ...result,
     };
     const count = result.rows.filter((x) => x.emitted).length;
@@ -365,10 +411,11 @@ export function buildProjectComparisons({
 <p><b>${number(checks.sampleRetired)} credits were retired</b> ${checks.retirementRowCount === 1 ? "in one entry" : "across " + checks.retirementRowCount + " entries"}. The dashboard shows ${number(s.available)} still available.</p>
 <p>Retired credits have been taken out of circulation and cannot be used again.</p>
 <a href="${esc(s.issuanceUrl)}">View this batch on CAD Trust ↗</a></section>
-<section class="card"><h3>What period did the verifier check?</h3>
+<section class="card"><h3>What period does the dashboard show?</h3>
 <p>${readableDate(s.periodStart)} to ${readableDate(s.periodEnd)}<br>${esc(s.verifier ?? "CAD Trust does not name the verifier")}</p>
 <p><b>Report date on the project page</b><br>${readableDate(s.tableReportDate)}<br><b>Report date on the issuance page</b><br>${readableDate(s.detailReportDate)}</p></section></div>
-${registryTrace ? renderSerials(registryTrace, publicReports, esc, number) : evidence ? renderGhanaEvidence(evidence, esc) : `<p class="evidence">${r.question}</p>`}
+${evidence.reports ? renderGhanaEvidence(evidence, esc) : renderOtherEvidence(evidence, esc)}
+${registryTrace ? renderSerials(registryTrace, publicReports, esc, number) : ""}
 <h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
 <p>We included ${count} rows from the comparison below. Each value passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.${registryTrace ? " The serial numbers above came separately from Verra." : ""}</p>
 ${renderFields(result.rows)}

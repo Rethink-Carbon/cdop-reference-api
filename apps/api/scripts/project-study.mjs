@@ -4,6 +4,13 @@ import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
 import Ajv from "ajv/dist/2020.js";
 import formats from "ajv-formats";
+import {
+  mapRegistry,
+  mapBodies,
+  mapMethods,
+  mapVerification,
+  versionPath,
+} from "./cad-trust-fields.mjs";
 import { renderStudy } from "./project-study-page.mjs";
 const root = new URL("../../../", import.meta.url);
 const load = (p) => readFileSync(new URL(p, root), "utf8");
@@ -62,11 +69,17 @@ function mapping() {
   function keep(from, value, why) {
     if (value != null) rows.push({ from, value, decision: "Separate", why });
   }
-  return { rows, fragment, put, keep };
+  function field(from, path, value, why = "", use = true) {
+    if (value != null) return put(from, path, value, why, !use);
+    assert(target(path), path);
+    rows.push({ from, path, value: null, decision: "Not supplied", why });
+    return false;
+  }
+  return { rows, fragment, put, keep, field };
 }
 function project(key, raw) {
   const map = mapping(),
-    { put, keep } = map;
+    { put, keep, field } = map;
   const direct = key === "delta",
     p = direct ? null : raw.project;
   const registry = direct ? raw.registry : p.projectRegistryName;
@@ -77,16 +90,7 @@ function project(key, raw) {
   const reg = "project_registry_history.registrations.0.";
   put("Project name", "project.project_name", name.trim());
   put("Registry ID", reg + "registry_project_id", id, "Unique within this registry.");
-  put("Registry name", reg + "registry_name", registry);
-  const rootLink = /^https?:\/\/[^/]+\/?$/.test(link);
-  put(
-    "Registry link",
-    reg + "registry_project_link",
-    link,
-    rootLink ? "Registry homepage only." : "",
-    rootLink,
-  );
-  put("Status", "project.status.0.project_status", status);
+  mapRegistry(field, registry, link, status);
   const standard = direct
     ? raw.standard
     : registry === "CDM UNFCCC"
@@ -103,7 +107,6 @@ function project(key, raw) {
   const alias = {
     "CDM UNFCCC": "CDM Registry",
     "BioCarbon Standard": "Biocarbon Registry (BCR)",
-    "Carbon Assets Tracking System (CATS)": "Carbon Assets Trading System (CATS)",
     Carbono: "EcoRegistry",
   }[registry];
   put(
@@ -149,7 +152,19 @@ function project(key, raw) {
       "CDOP label corresponding to the registry code.",
     );
     put("Programme", "methodology.details.crediting_program", registry);
-    put("Validator", "vvb.name", raw.validator);
+    mapBodies(field, [raw.validator], []);
+    field(
+      "Validation date",
+      "project.validation.0.validation_date",
+      null,
+      "The registry extract names a validator but supplies no event date.",
+    );
+    field(
+      "Version of " + raw.method,
+      versionPath,
+      raw.version === "NA" ? null : raw.version,
+      "Verra shows NA. The report filenames do not identify a methodology version.",
+    );
     put(
       "Annual estimate",
       "estimations.mitigation.0.estimated_annual_emissions_mitigation",
@@ -236,8 +251,20 @@ function project(key, raw) {
     });
     for (const [i, v] of raw.validation.entries()) {
       const q = "project.validation." + i + ".";
-      put("Validation ID", q + "validation_id", v.validationId);
-      put("Validation date", q + "validation_date", v.validationDate);
+      const unique = raw.validation.filter((x) => x.validationId === v.validationId).length === 1;
+      field(
+        "Validation ID",
+        q + "validation_id",
+        v.validationId,
+        unique ? "" : "The same reference occurs on different validation events.",
+        unique,
+      );
+      field(
+        "Validation date",
+        q + "validation_date",
+        v.validationDate,
+        v.validationDate ? "" : "No date supplied for this validation event.",
+      );
       put("Validation type", q + "validation_type", v.validationType);
       put(
         "Crediting start",
@@ -250,59 +277,13 @@ function project(key, raw) {
         v.validationCreditPeriodEndDate,
       );
     }
-    const bodies = [
-      ...new Set(
-        [
-          ...raw.validation.map((v) => v.validationBody),
-          ...raw.verification.map((v) => v.verificationBody),
-        ].filter(Boolean),
-      ),
-    ];
-    for (const body of bodies)
-      put(
-        "Validation or verification body",
-        "vvb.name",
-        body,
-        bodies.length > 1 ? "Multiple bodies. Keep their individual roles." : "",
-        bodies.length > 1,
-      );
-    for (const [i, v] of raw.verification.entries()) {
-      const q = "project.verification." + i + ".";
-      put(
-        "Verification reference",
-        q + "verification_id",
-        v.verificationId,
-        "Local reference has no confirmed global scope.",
-        true,
-      );
-      put("Verification start", q + "verification_reporting_period_start", v.verificationStartDate);
-      put("Verification end", q + "verification_reporting_period_end", v.verificationEndDate);
-    }
-    raw.methodology.forEach((m) => {
-      const multiple = raw.methodology.length > 1;
-      const note = multiple
-        ? "More than one methodology. Resolve the version and link before selecting a single record."
-        : "";
-      put(
-        "Methodology code",
-        "methodology.details.methodology_code",
-        m.methodologyCode,
-        note,
-        multiple,
-      );
-      put(
-        "Methodology name",
-        "methodology.details.methodology_name",
-        m.methodologyName,
-        note,
-        multiple,
-      );
-      keep(
-        "Version",
-        m.methodologyVersion,
-        "Do not substitute a version string for a methodology version ID.",
-      );
-    });
+    mapBodies(
+      field,
+      raw.validation.map((v) => v.validationBody),
+      raw.verification.map((v) => v.verificationBody),
+    );
+    raw.verification.forEach((v, i) => mapVerification(field, v, i));
+    mapMethods(field, raw.methodology);
     raw.issuance.forEach((a, i) => {
       const q = "issuance.issuance." + i + ".";
       put(

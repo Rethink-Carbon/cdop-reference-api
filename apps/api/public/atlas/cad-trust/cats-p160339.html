@@ -455,7 +455,7 @@ footer {
 <p><b>19,322 credits were retired</b> in one entry. The dashboard shows 4,394,419 still available.</p>
 <p>Retired credits have been taken out of circulation and cannot be used again.</p>
 <a href="https://data.climateactiondata.org/issuance?id=8460cb58-e55a-4638-a0bb-119a418a2a68">View this batch on CAD Trust ↗</a></section>
-<section class="card"><h3>What period did the verifier check?</h3>
+<section class="card"><h3>What period does the dashboard show?</h3>
 <p>1 January 2020 to 31 December 2021<br>SCS Global Services</p>
 <p><b>Report date on the project page</b><br>31 December 2021<br><b>Report date on the issuance page</b><br>No date shown</p></section></div>
 <section id="evidence"><h2>What do the other sources confirm?</h2>
@@ -466,6 +466,7 @@ footer {
 <section class="card"><h3>Forest Carbon Partnership Facility</h3>
 <p>The <a href="https://forestcarbonpartnership.org/sites/default/files/documents/wb_fcpf_ghana_ver2_report_v1-3_030124.pdf">verification report</a> cites framework version 3 and confirms the reporting dates. SCS verified 4,413,741 tCO₂e. The report lists 3,379,161 emission reductions after buffer allocations. Which figure should CDOP use for <code>verified_quantity</code>?</p>
 <p>The <a href="https://forestcarbonpartnership.org/system/files/documents/fcpf_wb_ghana_validation_final_report_v1-1_081722.pdf">validation report</a> names SCS. We kept the report date (20 July 2022) separate from the validation event date. The v2 record has no linked validation.</p></section></div></section>
+
 <h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
 <p>We included 12 rows from the comparison below. Each value passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.</p>
 <p>Some possible matches are in our example and others are left out. Open “Field names” to see the technical names in each system.</p>
@@ -499,7 +500,7 @@ footer {
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>Project status</b><br>Registered</td>
 <td><b>Project status</b><br>Registered<small>Passes this field’s check</small></td>
-<td>Both systems use the same word. We need to confirm that they mean the same thing.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
+<td>We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Kept separately</span><small>Left out</small></td>
 <td><b>Status last updated</b><br>2019-06-11</td>
 <td>No value added</td>
@@ -519,7 +520,15 @@ footer {
 <td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
 <td><b>Validation organisation</b><br>Not supplied</td>
 <td><b>Validation or verification body (VVB) name</b><small>No source value to check</small></td>
-<td>The dashboard names no validator. We left validation_vvb_id empty and did not assume the verifier also validated the project.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="excluded">
+<td>The dashboard names no validator. We left validation_vvb_id empty.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Verifier</b><br>SCS Global Services</td>
+<td><b>Validation or verification body (VVB) name</b><br>SCS Global Services<small>Passes this field’s check</small></td>
+<td>The name and role fit. Linking the organisation to the event through verification_vvb_id still needs vvb_id.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
+<td><b>Verifier</b><br>SCS Global Services</td>
+<td><b>VVB role</b><br>Verification body<small>Passes this field’s check</small></td>
+<td>Each role comes from the dashboard field naming this organisation.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.vvb_type</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
 <td><b>Validation date</b><br>Not supplied</td>
 <td><b>Validation date</b><small>No source value to check</small></td>
@@ -567,15 +576,7 @@ footer {
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
 <td><b>End of verification period</b><br>2021-12-31</td>
 <td><b>End of verification period</b><br>2021-12-31<small>Passes this field’s check</small></td>
-<td>The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr><tr class="included">
-<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
-<td><b>Verifier</b><br>SCS Global Services</td>
-<td><b>Validation or verification body (VVB) name</b><br>SCS Global Services<small>Passes this field’s check</small></td>
-<td>We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
-<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
-<td><b>Verifier</b><br>SCS Global Services</td>
-<td><b>VVB role</b><br>Verification body<small>Passes this field’s check</small></td>
-<td>The roles come from the dashboard fields that name this organisation.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.vvb_type</code></details></td></tr></tbody></table></div>
+<td>The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr></tbody></table></div>
 
 <h2 id="json">What the CDOP example contains</h2><a href="cats-p160339.json" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>{
@@ -613,17 +614,17 @@ footer {
   &quot;registry&quot;: {
     &quot;registry_website&quot;: &quot;https://cats.worldbank.org/&quot;
   },
+  &quot;vvb&quot;: {
+    &quot;name&quot;: &quot;SCS Global Services&quot;,
+    &quot;vvb_type&quot;: [
+      &quot;Verification body&quot;
+    ]
+  },
   &quot;issuance&quot;: {
     &quot;issuance&quot;: [
       {
         &quot;batch_issued_volume&quot;: 4413741
       }
-    ]
-  },
-  &quot;vvb&quot;: {
-    &quot;name&quot;: &quot;SCS Global Services&quot;,
-    &quot;vvb_type&quot;: [
-      &quot;Verification body&quot;
     ]
   }
 }</pre>

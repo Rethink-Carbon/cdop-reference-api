@@ -1,4 +1,5 @@
 // Reproducible comparison of captured dashboard observations with the pinned CDOP v3 contract.
+import { registryLink, statusNote } from "./cad-trust-fields.mjs";
 import { buildProjectComparisons } from "./cad-trust-projects.mjs";
 import assert from "node:assert/strict";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
@@ -89,7 +90,7 @@ row(
   "status",
   "project.status.0.project_status",
   "Proposed equivalence",
-  "Both use the word Registered. We still need to check that it means the same thing in each system.",
+  statusNote,
   source.status,
   true,
 );
@@ -134,7 +135,7 @@ row(
 );
 row(
   "link",
-  "project_registry_history.registrations.0.registry_project_link",
+  registryLink(source.link).target,
   "Copied",
   "This link opens the project page in the registry.",
   source.link,
@@ -167,8 +168,8 @@ row(
 row(
   "methodology",
   "methodology.details.methodology_name",
-  "Missing detail",
-  "“Other” does not identify a methodology or version and is not an accepted methodology name.",
+  "Blocked by vocabulary",
+  "“Other” is absent from the methodology_name list. The dashboard gives no version for methodology_version.details.version_label.",
   source.methodology,
   false,
 );
@@ -203,21 +204,24 @@ row(
 );
 row(
   "validation.body",
-  null,
+  "vvb.name",
   "Missing source value",
-  "The source says NULL, so we do not know which organisation carried out validation.",
+  "The source says NULL. We have no validator name or VVB ID to link to a validation event.",
+  null,
 );
 row(
   "validation.date",
-  null,
+  "project.validation.0.validation_date",
   "Unresolved meaning",
-  "There is a date, but no validation organisation, event ID, report or result. The date alone does not tell us whether validation was completed.",
+  "The UTC date fits the field. The timestamp nearly matches the status update and lacks a linked validator or event ID. We held it back until its meaning is clear.",
+  source.validation.date.slice(0, 10),
 );
 row(
   "validation.verifications",
-  null,
+  "project.verification",
   "No records supplied",
-  "No verification events or credentials were supplied.",
+  "The source has no verification events. We left the CDOP verification array out.",
+  null,
 );
 for (const key of ["estimated", "issued", "retired", "available"])
   row(
@@ -314,14 +318,14 @@ const gaps = [
     "The dashboard shows zero credits. We still need to establish which estimates, agreements and other benefits apply at registration, and when credit serial numbers and vintage years become available.",
   ],
   [
-    "What does the current API return?",
-    "We used the dashboard’s /api/v1 record. The CAD Trust v2 API may supply more detail. We have yet to check its response for this project.",
+    "Did the observer find this registration?",
+    "The public v2 observer returned an unrelated CDM project with the same local ID. We kept the dashboard registration separate.",
   ],
 ];
 const report = {
   mappingVersion: "0.3.0",
   sourceCapturedOn: "2026-11-24",
-  reviewedOn: "2026-12-07",
+  reviewedOn: "2026-12-15",
   sourcePath,
   sourceSha256: old.sourceSha256,
   cdopRelease: "v3.0.0",
@@ -531,6 +535,8 @@ const destinations = {
   crediting_program_name: "Crediting programme",
   registry_name: "Registry name",
   registry_website: "Registry website",
+  methodology_code: "Methodology code",
+  verification: "Verification events",
   validation_date: "Validation date",
   "vvb.name": "Validation or verification body (VVB) name",
   vvb_type: "VVB role",
@@ -602,6 +608,7 @@ const included = rows.filter((r) => r.emitted).length;
 const stylesheet = read("apps/api/scripts/comparison.css");
 const extra = buildProjectComparisons({
   observer: JSON.parse(read("examples/cad-trust/0.5.0/observer.json")),
+  monitoring: JSON.parse(read("examples/cad-trust/0.4.0/verra-1582-monitoring.json")),
   ghanaReports: JSON.parse(read("examples/cad-trust/0.4.0/ghana-reports.json")),
   publicReports: JSON.parse(read("examples/cad-trust/0.4.0/public-reports.json")),
   verra: JSON.parse(read("examples/cad-trust/0.4.0/verra-1582.json")),
@@ -634,7 +641,7 @@ ${extra.summary(reviewPath === "../review.html" ? "" : "../../../apps/api/public
 <p>We marked the project’s status as current on 24 November 2026, the date we saved the record.</p>
 </section><h2 id="gaps">What else do we need for this project?</h2><div class="cards">${gaps.map(([title, body]) => `<section class="card"><strong>${esc(title)}</strong><p>${esc(body)}</p></section>`).join("")}</div>
 <h2 id="json">Compare the original data with our CDOP example</h2><div class="json"><section><h3>Saved CAD Trust record</h3><pre>${esc(JSON.stringify(source, null, 2))}</pre></section><section><h3>Our partial CDOP v3 record</h3><pre>${esc(JSON.stringify(fragment, null, 2))}</pre></section></div>
-<details><summary>Why the record failed (${validation.errors.length} checks)</summary><p>CDOP requires the information listed below. Some of it may only become available once a project has issued credits.</p><pre>${esc(JSON.stringify(validation, null, 2))}</pre></details><p>The coordinates are saved separately as a GeoJSON point. They do not describe the project boundary. The source file and mapping report contain all the original fields.</p><footer><details><summary>Source file and schema versions</summary>File checksum (SHA-256) <code>${old.sourceSha256}</code><br>CDOP revision <code>${pin.commit}</code><br>We compared the data on 7 December 2026 and updated the wording on 14 December 2026. We have not filled in a global ID, registration date, validation result or credit block where the source did not provide one.</details></footer></main></html>`;
+<details><summary>Why the record failed (${validation.errors.length} checks)</summary><p>CDOP requires the information listed below. Some of it may only become available once a project has issued credits.</p><pre>${esc(JSON.stringify(validation, null, 2))}</pre></details><p>The coordinates are saved separately as a GeoJSON point. They do not describe the project boundary. The source file and mapping report contain all the original fields.</p><footer><details><summary>Source file and schema versions</summary>File checksum (SHA-256) <code>${old.sourceSha256}</code><br>CDOP revision <code>${pin.commit}</code><br>We compared the data on 7 December 2026 and reviewed the mappings on 15 December 2026. We have not filled in a global ID, registration date, validation result or credit block where the source did not provide one.</details></footer></main></html>`;
 const dir = "examples/cad-trust/0.3.0/";
 const outputs = {
   "mapping.svg": mapSvg,

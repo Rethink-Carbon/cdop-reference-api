@@ -455,16 +455,17 @@ footer {
 <p><b>7,659 credits were retired</b> in one entry. The dashboard shows 4,428 still available.</p>
 <p>Retired credits have been taken out of circulation and cannot be used again.</p>
 <a href="https://data.climateactiondata.org/issuance?id=396375e4-a236-4dc5-9b57-b5f25e5dd4b1">View this batch on CAD Trust ↗</a></section>
-<section class="card"><h3>What period did the verifier check?</h3>
+<section class="card"><h3>What period does the dashboard show?</h3>
 <p>1 January 2020 to 31 December 2020<br>Colombian Institute for Technical Standards and Certification (ICONTEC)</p>
 <p><b>Report date on the project page</b><br>31 December 2020<br><b>Report date on the issuance page</b><br>21 September 2023</p></section></div>
-<p class="evidence">The project page gives 31 December 2020, the last day of the period under review. The issuance page gives 21 September 2023. We need the report itself to confirm when the verifier published it.</p>
+<p class="evidence">The project page gives 31 December 2020, the last day of the period under review. The issuance page gives 21 September 2023. We need the report itself to confirm when the verifier published it. The <a href="v2.html#cercarbono-67">v2 record</a> names Versa Expertos en Certificación for 1 January 2018 to 31 December 2018. We kept that event separate from the dashboard’s 2020 sample.</p>
+
 <h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
-<p>We included 13 rows from the comparison below. Each value passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.</p>
+<p>We included 14 rows from the comparison below. Each value passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.</p>
 <p>Some possible matches are in our example and others are left out. Open “Field names” to see the technical names in each system.</p>
 <fieldset><legend>Show rows</legend>
-<label><input type="radio" name="filter" checked>All (25)</label>
-<label><input type="radio" name="filter" id="included">Used in our example (13)</label>
+<label><input type="radio" name="filter" checked>All (26)</label>
+<label><input type="radio" name="filter" id="included">Used in our example (14)</label>
 <label><input type="radio" name="filter" id="proposed">Possible matches (7)</label>
 <label><input type="radio" name="filter" id="excluded">Left out (12)</label>
 </fieldset>
@@ -492,7 +493,7 @@ footer {
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>Project status</b><br>Approved</td>
 <td><b>Project status</b><br>Approved<small>Passes this field’s check</small></td>
-<td>Both systems use the same word. We need to confirm that they mean the same thing.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
+<td>We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Kept separately</span><small>Left out</small></td>
 <td><b>Status last updated</b><br>2024-07-28</td>
 <td>No value added</td>
@@ -504,19 +505,31 @@ footer {
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
 <td><b>Registry link</b><br>https://www.ecoregistry.io/projects/67</td>
 <td><b>Link for this registration</b><br>https://www.ecoregistry.io/projects/67<small>Passes this field’s check</small></td>
-<td>Project-specific registry link.<details><summary>Field names</summary>CAD Trust<br><code>link</code><br>CDOP<br><code>project_registry_history.registrations.0.registry_project_link</code></details></td></tr><tr class="excluded proposed">
+<td>Project-specific registry link.<details><summary>Field names</summary>CAD Trust<br><code>link</code><br>CDOP<br><code>project_registry_history.registrations.0.registry_project_link</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Registry link</b><br>https://www.ecoregistry.io/projects/67</td>
+<td><b>Current project link</b><br>https://www.ecoregistry.io/projects/67<small>Passes this field’s check</small></td>
+<td>Current registry page at capture.<details><summary>Field names</summary>CAD Trust<br><code>link</code><br>CDOP<br><code>project.current_registry_project_link</code></details></td></tr><tr class="excluded proposed">
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Methodology</b><br>CCB - M/LU-REDD+</td>
 <td><b>Methodology</b><br>CCB - M/LU-REDD+<small>Passes this field’s check</small></td>
-<td>The method name begins with this code. We still need the method’s ID and version.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="included">
+<td>Only the displayed prefix was captured. It matches a CDOP label, but the full name and version for this batch remain unconfirmed.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="included">
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
 <td><b>Validation organisation</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)</td>
 <td><b>Validation or verification body (VVB) name</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)<small>Passes this field’s check</small></td>
-<td>The validator’s name is available. Linking it to a validation event requires its VVB ID.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="excluded proposed">
+<td>The name and role fit. Linking the organisation to the event through validation_vvb_id still needs vvb_id.<details><summary>Field names</summary>CAD Trust<br><code>validationBody</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
+<td><b>Verifier</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)</td>
+<td><b>Validation or verification body (VVB) name</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)<small>Passes this field’s check</small></td>
+<td>The name and role fit. Linking the organisation to the event through verification_vvb_id still needs vvb_id.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
+<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
+<td><b>Verifier</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)</td>
+<td><b>VVB role</b><br>Validation body, Verification body<small>Passes this field’s check</small></td>
+<td>Each role comes from the dashboard field naming this organisation.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.vvb_type</code></details></td></tr><tr class="excluded proposed">
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Validation date</b><br>2023-09-21</td>
 <td><b>Validation date</b><br>2023-09-21<small>Passes this field’s check</small></td>
-<td>We need to confirm which validation event this date refers to.<details><summary>Field names</summary>CAD Trust<br><code>validationDate</code><br>CDOP<br><code>project.validation.0.validation_date</code></details></td></tr><tr class="excluded proposed">
+<td>The issuance page also uses this as its report date. We need the validation event to confirm its meaning.<details><summary>Field names</summary>CAD Trust<br><code>validationDate</code><br>CDOP<br><code>project.validation.0.validation_date</code></details></td></tr><tr class="excluded proposed">
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Total issued</b><br>618,507</td>
 <td><b>Total issued up to this batch</b><br>618,507<small>Passes this field’s check</small></td>
@@ -556,19 +569,11 @@ footer {
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>Start of verification period</b><br>2020-01-01</td>
 <td><b>Start of verification period</b><br>2020-01-01<small>Passes this field’s check</small></td>
-<td>The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="included proposed">
+<td>The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodStart</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_start</code></details></td></tr><tr class="included proposed">
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>End of verification period</b><br>2020-12-31</td>
 <td><b>End of verification period</b><br>2020-12-31<small>Passes this field’s check</small></td>
-<td>The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr><tr class="included">
-<td><span class="tag yes">Copied</span><small>Used in our example</small></td>
-<td><b>Verifier</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)</td>
-<td><b>Validation or verification body (VVB) name</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)<small>Passes this field’s check</small></td>
-<td>We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="included">
-<td><span class="tag yes">Reformatted</span><small>Used in our example</small></td>
-<td><b>Verifier</b><br>Colombian Institute for Technical Standards and Certification (ICONTEC)</td>
-<td><b>VVB role</b><br>Validation body, Verification body<small>Passes this field’s check</small></td>
-<td>The roles come from the dashboard fields that name this organisation.<details><summary>Field names</summary>CAD Trust<br><code>sample.verifier</code><br>CDOP<br><code>vvb.vvb_type</code></details></td></tr></tbody></table></div>
+<td>The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity.<details><summary>Field names</summary>CAD Trust<br><code>sample.periodEnd</code><br>CDOP<br><code>project.verification.0.verification_reporting_period_end</code></details></td></tr></tbody></table></div>
 
 <h2 id="json">What the CDOP example contains</h2><a href="cercarbono-67.json" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>{
@@ -586,6 +591,7 @@ footer {
         &quot;is_current&quot;: true
       }
     ],
+    &quot;current_registry_project_link&quot;: &quot;https://www.ecoregistry.io/projects/67&quot;,
     &quot;verification&quot;: [
       {
         &quot;verification_reporting_period_start&quot;: &quot;2020-01-01&quot;,

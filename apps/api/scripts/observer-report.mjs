@@ -37,7 +37,7 @@ function evidence(r) {
     ) +
     fold(
       "CDOP field checks",
-      "<p>Included values passed their individual checks. We held back values where the meaning is uncertain. Rejected values failed the target field’s own rules.</p>" +
+      "<p>Included values passed their individual checks. We held back values where the meaning is uncertain. Rejected values failed the target field’s own rules. “Not supplied” means the saved source gave no value to test. Matching project statuses are provisional.</p>" +
         table(
           ["Source", "Value", "CDOP field", "Result", "Reason"],
           cdop.checks.map((c) => [c.source, c.value, c.target, c.result, c.note]),
@@ -88,7 +88,7 @@ function observer(r, base) {
  <p>CDOP accepts “Registered” as a label. Its meaning still needs confirmation. The correct CATS name uses “Tracking”. CDOP v3.0.0 lists “Trading” in error. The linked Forestry Commission record identifies an owner, so we did not assign it the developer role.</p>
  <p>We mapped the CATS homepage and the verifier’s name and role. The <a href="cats-p160339.html#evidence">published reports</a> provide separate evidence for the methodology version and verified volume.</p>`
      : `<p>The earlier dashboard record showed <strong>Approved</strong>. This v2 record says <strong>Certified</strong>, dated 26 October 2026. CDOP has no exact match for Certified. The registry is labelled Carbono in v2 and the project link points to EcoRegistry.</p>
- <p>We matched the title and project ID and checked the EcoRegistry link. We found one linked issuance for 2018 and no linked unit rows. The dashboard showed 54 issuance rows and 329,767 retired units. We cannot confirm those figures or the 2020 reporting dates from this v2 response.</p>`
+ <p>We matched the title and project ID and checked the EcoRegistry link. We found one linked issuance for 2018 and no linked unit rows. The dashboard showed 54 issuance rows and 329,767 retired units. The 2018 event names Versa Expertos en Certificación. We kept it separate from ICONTEC and the 2020 period on the <a href="cercarbono-67.html#field-details">dashboard</a>. The v2 response cannot confirm those totals or the 2020 dates.</p>`
  }
  <h3>Which dates came through?</h3>
  ${table(
@@ -106,7 +106,7 @@ function observer(r, base) {
      ];
    }),
  )}
- <p>The verification periods and issuance dates fit CDOP. None of these dates tells us when the verification report was published. CAD Trust’s field guide marks the location ID as required on issuance, but the observer returned it empty.</p>
+ <p>The verification periods and issuance dates fit CDOP. The saved verification rows give local IDs and CAD Trust UUIDs. We need to confirm their global scope. CDOP has fields for the report URL and audited quantity, but these rows supply neither. CAD Trust’s field guide marks the location ID as required on issuance, but the observer returned it empty.</p>
  ${evidence(r)}</section>`;
 }
 function british(r) {
@@ -122,7 +122,7 @@ function british(r) {
        "Project status",
        q.status,
        pc ? "No exact match" : "Accepted",
-       pc ? "No exact match" : "Accepted",
+       pc ? "No exact match" : "Label fits. Meaning to confirm.",
      ],
      [
        "Project type",
@@ -134,7 +134,7 @@ function british(r) {
        "Validator",
        q.validator,
        "Absent from the observer’s validation body list",
-       "Name accepted as text",
+       "Name and validation role mapped. VVB ID missing.",
      ],
      [
        "Unit type",
