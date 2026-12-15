@@ -47,7 +47,7 @@ export const projectExamples = {
   },
   21: {
     cooking:
-      "The registry says Carbon Assets Tracking System. The CDOP list says Carbon Assets Trading System.",
+      "Carbon Assets Tracking System is correct. The v3.0.0 registry list says “Trading” in error.",
     sahbio: "BioCarbon Standard fits the standard list but is not an exact registry label.",
   },
   22: {

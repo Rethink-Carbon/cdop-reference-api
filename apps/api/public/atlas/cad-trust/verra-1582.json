@@ -465,6 +465,32 @@
       }
     }
   },
+  "supplementaryEvidence": {
+    "monitoring": {
+      "reviewedOn": "2026-12-15",
+      "source": "EKI Energy Services Limited, monitoring report VVER 1582, version 02, cover and page 21 (copy hosted by CarbonMeld)",
+      "url": "https://carbonmeld.com/docs/wind-grouped-project-by-hero-future-energies-private-limited-b8f20b/4a04b68e4a1b369e.pdf",
+      "projectId": "1582",
+      "reportDate": "2023-02-01",
+      "methodologyCode": "ACM0002",
+      "methodologyVersion": "17.0",
+      "periodStart": "2021-04-01",
+      "periodEnd": "2022-06-30",
+      "reportedReductionsTCO2e": 271146,
+      "breakdown": [
+        {
+          "start": "2021-04-01",
+          "end": "2021-12-31",
+          "quantity": 164179
+        },
+        {
+          "start": "2022-01-01",
+          "end": "2022-06-30",
+          "quantity": 106967
+        }
+      ]
+    }
+  },
   "rows": [
     {
       "sourceField": "name",
@@ -524,7 +550,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "Both systems use the same word. We need to confirm that they mean the same thing."
+      "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
     },
     {
       "sourceField": "statusUpdated",
@@ -557,6 +583,26 @@
       "note": "Project-specific registry link."
     },
     {
+      "sourceField": "link",
+      "sourceValue": "https://registry.verra.org/app/projectDetail/VCS/1582",
+      "target": "project.current_registry_project_link",
+      "targetValue": "https://registry.verra.org/app/projectDetail/VCS/1582",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Current registry page at capture."
+    },
+    {
+      "sourceField": "methodology",
+      "sourceValue": "ACM0002",
+      "target": "methodology.details.methodology_code",
+      "targetValue": "ACM0002",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The dashboard supplies the published code. The name and version have separate fields."
+    },
+    {
       "sourceField": "methodology",
       "sourceValue": "ACM0002",
       "target": "methodology.details.methodology_name",
@@ -564,7 +610,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "CDOP lists “CDM - ACM0002”. The programme and version still need confirmation."
+      "note": "The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. Only the monitoring report supplies the version."
     },
     {
       "sourceField": "validationBody",
@@ -574,7 +620,29 @@
       "decision": "Copied",
       "emitted": true,
       "fieldValid": true,
-      "note": "The validator’s name is available. Linking it to a validation event requires its VVB ID."
+      "note": "The name and role fit. Linking the organisation to the event through validation_vvb_id still needs vvb_id."
+    },
+    {
+      "sourceField": "sample.verifier",
+      "sourceValue": null,
+      "target": "vvb.name",
+      "targetValue": null,
+      "decision": "Missing source value",
+      "emitted": false,
+      "fieldValid": null,
+      "note": "The dashboard names no verifier. We did not infer one from the validator."
+    },
+    {
+      "sourceField": "validationBody",
+      "sourceValue": "Carbon Check (Pty) Ltd",
+      "target": "vvb.vvb_type",
+      "targetValue": [
+        "Validation body"
+      ],
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "Each role comes from the dashboard field naming this organisation."
     },
     {
       "sourceField": "validationDate",
@@ -689,9 +757,9 @@
       "target": "project.verification.0.verification_reporting_period_start",
       "targetValue": "2022-01-01",
       "decision": "Proposed equivalence",
-      "emitted": true,
+      "emitted": false,
       "fieldValid": true,
-      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
+      "note": "These are the serial range dates. The monitoring report covers a longer period. We withheld the dates until a verification report confirms the event."
     },
     {
       "sourceField": "sample.periodEnd",
@@ -699,31 +767,9 @@
       "target": "project.verification.0.verification_reporting_period_end",
       "targetValue": "2022-06-30",
       "decision": "Proposed equivalence",
-      "emitted": true,
-      "fieldValid": true,
-      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
-    },
-    {
-      "sourceField": "sample.verifier",
-      "sourceValue": null,
-      "target": "vvb.name",
-      "targetValue": null,
-      "decision": "Missing source value",
       "emitted": false,
-      "fieldValid": null,
-      "note": "The dashboard names no verifier. We did not infer one from the validator."
-    },
-    {
-      "sourceField": "validationBody",
-      "sourceValue": "Carbon Check (Pty) Ltd",
-      "target": "vvb.vvb_type",
-      "targetValue": [
-        "Validation body"
-      ],
-      "decision": "Normalised",
-      "emitted": true,
       "fieldValid": true,
-      "note": "The roles come from the dashboard fields that name this organisation."
+      "note": "These are the serial range dates. The monitoring report covers a longer period. We withheld the dates until a verification report confirms the event."
     }
   ],
   "fragment": {
@@ -741,12 +787,7 @@
           "is_current": true
         }
       ],
-      "verification": [
-        {
-          "verification_reporting_period_start": "2022-01-01",
-          "verification_reporting_period_end": "2022-06-30"
-        }
-      ]
+      "current_registry_project_link": "https://registry.verra.org/app/projectDetail/VCS/1582"
     },
     "project_registry_history": {
       "registrations": [
@@ -761,6 +802,11 @@
     },
     "registry": {
       "registry_name": "Verra"
+    },
+    "methodology": {
+      "details": {
+        "methodology_code": "ACM0002"
+      }
     },
     "vvb": {
       "name": "Carbon Check (Pty) Ltd",
@@ -831,15 +877,6 @@
         "missingProperty": "geolocation_file"
       },
       "message": "must have required property 'geolocation_file'"
-    },
-    {
-      "instancePath": "",
-      "schemaPath": "#/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "methodology"
-      },
-      "message": "must have required property 'methodology'"
     },
     {
       "instancePath": "",
@@ -977,87 +1014,6 @@
       "message": "must have required property 'geographical_region_name'"
     },
     {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_applied_standard"
-      },
-      "message": "must have required property 'verification_applied_standard'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_claim_type"
-      },
-      "message": "must have required property 'verification_claim_type'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_credential_issuer_id"
-      },
-      "message": "must have required property 'verification_credential_issuer_id'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_date"
-      },
-      "message": "must have required property 'verification_date'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_description"
-      },
-      "message": "must have required property 'verification_description'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_id"
-      },
-      "message": "must have required property 'verification_id'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_quantity_uom"
-      },
-      "message": "must have required property 'verification_quantity_uom'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verification_report_url"
-      },
-      "message": "must have required property 'verification_report_url'"
-    },
-    {
-      "instancePath": "/project/verification/0",
-      "schemaPath": "#/properties/project/properties/verification/items/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "verified_quantity"
-      },
-      "message": "must have required property 'verified_quantity'"
-    },
-    {
       "instancePath": "/project_registry_history/registrations/0",
       "schemaPath": "#/properties/project_registry_history/properties/registrations/items/required",
       "keyword": "required",
@@ -1119,6 +1075,15 @@
         "missingProperty": "vvb_id"
       },
       "message": "must have required property 'vvb_id'"
+    },
+    {
+      "instancePath": "/methodology/details",
+      "schemaPath": "#/properties/methodology/properties/details/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "crediting_program"
+      },
+      "message": "must have required property 'crediting_program'"
     }
   ]
 }

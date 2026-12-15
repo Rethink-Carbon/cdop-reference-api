@@ -495,7 +495,7 @@ footer {
 <td><span class="tag yes">Possible match</span><small>Used in our example</small></td>
 <td><b>Project status</b><br>Registered</td>
 <td><b>Project status</b><br>Registered<small>Passes this field’s check</small></td>
-<td>Both use the word Registered. We still need to check that it means the same thing in each system.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
+<td>We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation.<details><summary>Field names</summary>CAD Trust<br><code>status</code><br>CDOP<br><code>project.status.0.project_status</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Kept separately</span><small>Left out</small></td>
 <td><b>Status date</b><br>2024-10-07T15:29:44.000Z</td>
 <td>No value added</td>
@@ -532,10 +532,10 @@ footer {
 <td><b>Standard</b><br>Asia Carbon Institute</td>
 <td><b>Registry name</b><br>Asia Carbon Institute<small>Fails this field’s check</small></td>
 <td>Asia Carbon Institute is not in the CDOP registry list, so we have left this field empty.<details><summary>Field names</summary>CAD Trust<br><code>standard</code><br>CDOP<br><code>registry.registry_name</code></details></td></tr><tr class="excluded">
-<td><span class="tag ">More detail needed</span><small>Left out</small></td>
+<td><span class="tag ">Name not listed</span><small>Left out</small></td>
 <td><b>Methodology</b><br>Other</td>
 <td><b>Methodology</b><br>Other<small>Fails this field’s check</small></td>
-<td>“Other” does not identify a methodology or version and is not an accepted methodology name.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="excluded proposed">
+<td>“Other” is absent from the methodology_name list. The dashboard gives no version for methodology_version.details.version_label.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="excluded proposed">
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Sector</b><br>Electricity; gas, steam and air conditioning supply</td>
 <td><b>Project sector</b><br>D35 - Electricity, gas, steam and air conditioning supply<small>Passes this field’s check</small></td>
@@ -566,16 +566,16 @@ footer {
 <td>The saved record has no co-benefit entries. We do not know whether any are recorded elsewhere.<details><summary>Field names</summary>CAD Trust<br><code>coBenefits</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Blank on dashboard</span><small>Left out</small></td>
 <td><b>Validation organisation</b><br>Not supplied</td>
-<td>No value added</td>
-<td>The source says NULL, so we do not know which organisation carried out validation.<details><summary>Field names</summary>CAD Trust<br><code>validation.body</code></details></td></tr><tr class="excluded">
+<td><b>Validation or verification body (VVB) name</b><small>No source value to check</small></td>
+<td>The source says NULL. We have no validator name or VVB ID to link to a validation event.<details><summary>Field names</summary>CAD Trust<br><code>validation.body</code><br>CDOP<br><code>vvb.name</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Meaning unclear</span><small>Left out</small></td>
 <td><b>Validation date</b><br>2024-10-07T15:29:44.920Z</td>
-<td>No value added</td>
-<td>There is a date, but no validation organisation, event ID, report or result. The date alone does not tell us whether validation was completed.<details><summary>Field names</summary>CAD Trust<br><code>validation.date</code></details></td></tr><tr class="excluded">
+<td><b>Validation date</b><br>2024-10-07<small>Passes this field’s check</small></td>
+<td>The UTC date fits the field. The timestamp nearly matches the status update and lacks a linked validator or event ID. We held it back until its meaning is clear.<details><summary>Field names</summary>CAD Trust<br><code>validation.date</code><br>CDOP<br><code>project.validation.0.validation_date</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">No entries</span><small>Left out</small></td>
 <td><b>Verification records</b><br>No entries</td>
-<td>No value added</td>
-<td>No verification events or credentials were supplied.<details><summary>Field names</summary>CAD Trust<br><code>validation.verifications</code></details></td></tr><tr class="excluded">
+<td><b>Verification events</b><small>No source value to check</small></td>
+<td>The source has no verification events. We left the CDOP verification array out.<details><summary>Field names</summary>CAD Trust<br><code>validation.verifications</code><br>CDOP<br><code>project.verification</code></details></td></tr><tr class="excluded">
 <td><span class="tag ">Kept separately</span><small>Left out</small></td>
 <td><b>Estimated credits</b><br>0</td>
 <td>No value added</td>
@@ -610,7 +610,7 @@ footer {
 <td>No watchlist records were supplied. The empty list is kept in the source file.<details><summary>Field names</summary>CAD Trust<br><code>watchlists</code></details></td></tr></tbody></table></div>
 
 <p>We marked the project’s status as current on 24 November 2026, the date we saved the record.</p>
-</section><h2 id="gaps">What else do we need for this project?</h2><div class="cards"><section class="card"><strong>Which ID stays with the project?</strong><p>The registry and CAD Trust each give the project an ID. We still need to confirm which ID, if either, would follow the project to a new registry.</p></section><section class="card"><strong>Which registry and programme apply?</strong><p>CDOP lists Asia Carbon Institute as a programme. Its registry list omits that name. We need the two IDs and confirmation of what CAD Trust means by “standard”.</p></section><section class="card"><strong>When did the project register?</strong><p>The dashboard shows when the status changed. We still need the registration date, earlier registrations and the registry’s definition of “Registered”.</p></section><section class="card"><strong>Which method did the project use?</strong><p>The record says “Other”. We need the method’s name, ID and version history, plus a description of the activity and how it reduces or removes emissions.</p></section><section class="card"><strong>Project boundary</strong><p>We need a file showing the project boundary, where it came from and when it applies. The supplied coordinates only give us a point.</p></section><section class="card"><strong>What did the auditors check?</strong><p>We need the assessment of whether the project would have gone ahead without carbon finance. We also need any validation and verification reports and the names of the organisations involved.</p></section><section class="card"><strong>Which credit and financial records apply?</strong><p>The dashboard shows zero credits. We still need to establish which estimates, agreements and other benefits apply at registration, and when credit serial numbers and vintage years become available.</p></section><section class="card"><strong>What does the current API return?</strong><p>We used the dashboard’s /api/v1 record. The CAD Trust v2 API may supply more detail. We have yet to check its response for this project.</p></section></div>
+</section><h2 id="gaps">What else do we need for this project?</h2><div class="cards"><section class="card"><strong>Which ID stays with the project?</strong><p>The registry and CAD Trust each give the project an ID. We still need to confirm which ID, if either, would follow the project to a new registry.</p></section><section class="card"><strong>Which registry and programme apply?</strong><p>CDOP lists Asia Carbon Institute as a programme. Its registry list omits that name. We need the two IDs and confirmation of what CAD Trust means by “standard”.</p></section><section class="card"><strong>When did the project register?</strong><p>The dashboard shows when the status changed. We still need the registration date, earlier registrations and the registry’s definition of “Registered”.</p></section><section class="card"><strong>Which method did the project use?</strong><p>The record says “Other”. We need the method’s name, ID and version history, plus a description of the activity and how it reduces or removes emissions.</p></section><section class="card"><strong>Project boundary</strong><p>We need a file showing the project boundary, where it came from and when it applies. The supplied coordinates only give us a point.</p></section><section class="card"><strong>What did the auditors check?</strong><p>We need the assessment of whether the project would have gone ahead without carbon finance. We also need any validation and verification reports and the names of the organisations involved.</p></section><section class="card"><strong>Which credit and financial records apply?</strong><p>The dashboard shows zero credits. We still need to establish which estimates, agreements and other benefits apply at registration, and when credit serial numbers and vintage years become available.</p></section><section class="card"><strong>Did the observer find this registration?</strong><p>The public v2 observer returned an unrelated CDM project with the same local ID. We kept the dashboard registration separate.</p></section></div>
 <h2 id="json">Compare the original data with our CDOP example</h2><div class="json"><section><h3>Saved CAD Trust record</h3><pre>{
   &quot;warehouseProjectId&quot;: &quot;466051c2-f798-43be-b764-daae030fb32c&quot;,
   &quot;id&quot;: &quot;1&quot;,
@@ -934,4 +934,4 @@ footer {
       &quot;message&quot;: &quot;must have required property &#39;registry_name&#39;&quot;
     }
   ]
-}</pre></details><p>The coordinates are saved separately as a GeoJSON point. They do not describe the project boundary. The source file and mapping report contain all the original fields.</p><footer><details><summary>Source file and schema versions</summary>File checksum (SHA-256) <code>4c4c3618d40a255a05a2ec753dd0f5dfa372b973acd32effd78ea8099c37b27a</code><br>CDOP revision <code>380aa0eac27876405efde5eac9d52b1408c62182</code><br>We compared the data on 7 December 2026 and updated the wording on 14 December 2026. We have not filled in a global ID, registration date, validation result or credit block where the source did not provide one.</details></footer></main></html>
+}</pre></details><p>The coordinates are saved separately as a GeoJSON point. They do not describe the project boundary. The source file and mapping report contain all the original fields.</p><footer><details><summary>Source file and schema versions</summary>File checksum (SHA-256) <code>4c4c3618d40a255a05a2ec753dd0f5dfa372b973acd32effd78ea8099c37b27a</code><br>CDOP revision <code>380aa0eac27876405efde5eac9d52b1408c62182</code><br>We compared the data on 7 December 2026 and reviewed the mappings on 15 December 2026. We have not filled in a global ID, registration date, validation result or credit block where the source did not provide one.</details></footer></main></html>

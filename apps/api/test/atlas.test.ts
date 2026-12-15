@@ -358,7 +358,7 @@ describe("atlas", () => {
       expect(detail).not.toContain("<script");
       expect(detail).toContain("Which project details can we transfer from CAD Trust to CDOP?");
       expect(detail).toContain("What happened to this batch");
-      expect(detail).toContain("What period did the verifier check?");
+      expect(detail).toContain("What period does the dashboard show?");
       const report = await app.request(`/atlas/cad-trust/${slug}.json`);
       expect(await report.json()).toMatchObject({
         observations: { registryId: id },

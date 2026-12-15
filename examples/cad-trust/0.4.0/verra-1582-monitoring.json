@@ -1,0 +1,16 @@
+{
+  "reviewedOn": "2026-12-15",
+  "source": "EKI Energy Services Limited, monitoring report VVER 1582, version 02, cover and page 21 (copy hosted by CarbonMeld)",
+  "url": "https://carbonmeld.com/docs/wind-grouped-project-by-hero-future-energies-private-limited-b8f20b/4a04b68e4a1b369e.pdf",
+  "projectId": "1582",
+  "reportDate": "2023-02-01",
+  "methodologyCode": "ACM0002",
+  "methodologyVersion": "17.0",
+  "periodStart": "2021-04-01",
+  "periodEnd": "2022-06-30",
+  "reportedReductionsTCO2e": 271146,
+  "breakdown": [
+    { "start": "2021-04-01", "end": "2021-12-31", "quantity": 164179 },
+    { "start": "2022-01-01", "end": "2022-06-30", "quantity": 106967 }
+  ]
+}

@@ -279,6 +279,7 @@
         "fragment": {
           "project": {
             "project_name": "Proyecto REDD+ Zona Isana y Surubi",
+            "current_registry_project_link": "https://www.ecoregistry.io/projects/67",
             "verification": [
               {
                 "verification_reporting_period_start": "2018-01-01",
@@ -300,17 +301,15 @@
               "Verification body"
             ]
           },
+          "project_stakeholder": {
+            "project_developer_name": "HUMAN FOREST SAS"
+          },
           "issuance": {
             "issuance": [
               {
                 "date_of_issuance": "2023-11-01"
               }
             ]
-          },
-          "methodology": {
-            "details": {
-              "methodology_code": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels"
-            }
           }
         },
         "checks": [
@@ -329,69 +328,97 @@
             "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
           },
           {
-            "source": "projectRegistryName",
+            "source": "Registry name",
             "target": "project_registry_history.registrations.0.registry_name",
             "value": "Carbono",
             "result": "Rejected",
             "note": ""
           },
           {
-            "source": "projectLink",
+            "source": "Registry link",
             "target": "project_registry_history.registrations.0.registry_project_link",
             "value": "https://www.ecoregistry.io/projects/67",
             "result": "Included",
-            "note": ""
+            "note": "Project-specific registry link."
           },
           {
-            "source": "projectStatus",
+            "source": "Current project link",
+            "target": "project.current_registry_project_link",
+            "value": "https://www.ecoregistry.io/projects/67",
+            "result": "Included",
+            "note": "Current registry page at capture."
+          },
+          {
+            "source": "Status",
             "target": "project.status.0.project_status",
             "value": "Certified",
             "result": "Rejected",
-            "note": "Keep the original wording. The status date is separate from registration."
+            "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
           },
           {
-            "source": "projectDescription",
-            "target": "project.project_description",
-            "value": "Project Developer: HUMAN FOREST SAS",
-            "result": "Held back",
-            "note": "This text only names the developer."
-          },
-          {
-            "source": "verificationBody",
+            "source": "Verification body",
             "target": "vvb.name",
             "value": "Versa Expertos en Certificación",
             "result": "Included",
-            "note": "The name alone cannot supply vvb_id or verification_vvb_id."
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
           },
           {
-            "source": "Verification role",
+            "source": "Role of Versa Expertos en Certificación",
             "target": "vvb.vvb_type",
             "value": [
               "Verification body"
             ],
             "result": "Included",
-            "note": ""
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
           },
           {
-            "source": "verificationStartDate",
-            "target": "project.verification.0.verification_reporting_period_start",
-            "value": "2018-01-01",
+            "source": "projectDescription",
+            "target": "project_stakeholder.project_developer_name",
+            "value": "HUMAN FOREST SAS",
             "result": "Included",
-            "note": ""
+            "note": "Extracted from the explicit developer label."
           },
           {
-            "source": "verificationEndDate",
-            "target": "project.verification.0.verification_reporting_period_end",
-            "value": "2018-12-31",
-            "result": "Included",
-            "note": ""
+            "source": "Verification reference",
+            "target": "project.verification.0.verification_id",
+            "value": "VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018",
+            "result": "Held back",
+            "note": "Registry reference. Global uniqueness is unconfirmed."
           },
           {
             "source": "cadTrustVerificationId",
             "target": "project.verification.0.verification_id",
             "value": "e33e4672-eca2-4d3d-a9e4-3ac42f159771",
             "result": "Held back",
-            "note": "The registry gives VER-CDC_67_1_11_321_14_R4_1A_CO_1_1_2018. Confirm whether the CAD Trust UUID qualifies as a global verification ID."
+            "note": "Confirm the scope of the CAD Trust UUID before using it as a global CDOP ID."
+          },
+          {
+            "source": "Verification start",
+            "target": "project.verification.0.verification_reporting_period_start",
+            "value": "2018-01-01",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Verification end",
+            "target": "project.verification.0.verification_reporting_period_end",
+            "value": "2018-12-31",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Verification report",
+            "target": "project.verification.0.verification_report_url",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The captured verification has no report URL."
+          },
+          {
+            "source": "Verified quantity",
+            "target": "project.verification.0.verified_quantity",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
           },
           {
             "source": "issuanceDate",
@@ -401,18 +428,25 @@
             "note": ""
           },
           {
-            "source": "methodologyCode",
+            "source": "Methodology code",
             "target": "methodology.details.methodology_code",
             "value": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
-            "result": "Included",
-            "note": ""
+            "result": "Held back",
+            "note": "The source repeats the full label as a code. Confirm the published code."
           },
           {
-            "source": "methodologyName",
+            "source": "Methodology name",
             "target": "methodology.details.methodology_name",
             "value": "M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
             "result": "Rejected",
-            "note": ""
+            "note": "The methodology list checks the name independently of registry spelling and version."
+          },
+          {
+            "source": "Version of M/UTREDD+ For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+            "target": "methodology_version.details.version_label",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The observer supplies no version for this method."
           },
           {
             "source": "projectSector[0]",
@@ -464,17 +498,17 @@
           {
             "path": "",
             "rule": "required",
+            "detail": "must have required property 'methodology'"
+          },
+          {
+            "path": "",
+            "rule": "required",
             "detail": "must have required property 'methodology_version'"
           },
           {
             "path": "",
             "rule": "required",
             "detail": "must have required property 'project_methodology_history'"
-          },
-          {
-            "path": "",
-            "rule": "required",
-            "detail": "must have required property 'project_stakeholder'"
           },
           {
             "path": "",
@@ -600,11 +634,6 @@
             "path": "/vvb",
             "rule": "required",
             "detail": "must have required property 'vvb_id'"
-          },
-          {
-            "path": "/methodology/details",
-            "rule": "required",
-            "detail": "must have required property 'crediting_program'"
           }
         ]
       }
@@ -1414,7 +1443,8 @@
             "project_name": "Ghana Cocoa Forest REDD+ Program",
             "status": [
               {
-                "project_status": "Registered"
+                "project_status": "Registered",
+                "is_current": true
               }
             ],
             "verification": [
@@ -1512,83 +1542,132 @@
             "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
           },
           {
-            "source": "projectRegistryName",
+            "source": "Registry name",
             "target": "project_registry_history.registrations.0.registry_name",
             "value": "Carbon Assets Tracking System (CATS)",
             "result": "Rejected",
-            "note": ""
+            "note": "“Tracking” is correct. CDOP v3.0.0 lists “Trading” in error. We kept the source spelling and left the name out pending correction."
           },
           {
-            "source": "projectLink",
+            "source": "Registry link",
             "target": "registry.registry_website",
             "value": "https://catsweb.worldbank.org/",
             "result": "Included",
-            "note": "The CATS address opens the registry homepage."
+            "note": "This is the registry homepage. The registry_project_link field needs a page for this specific project."
           },
           {
-            "source": "projectStatus",
+            "source": "Status",
             "target": "project.status.0.project_status",
             "value": "Registered",
             "result": "Included",
-            "note": "Keep the original wording. The status date is separate from registration."
+            "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
           },
           {
-            "source": "verificationBody",
+            "source": "Status at capture",
+            "target": "project.status.0.is_current",
+            "value": true,
+            "result": "Included",
+            "note": "Current when the source was captured."
+          },
+          {
+            "source": "Verification body",
             "target": "vvb.name",
             "value": "SCS Global Services",
             "result": "Included",
-            "note": "The name alone cannot supply vvb_id or verification_vvb_id."
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
           },
           {
-            "source": "Verification role",
+            "source": "Role of SCS Global Services",
             "target": "vvb.vvb_type",
             "value": [
               "Verification body"
             ],
             "result": "Included",
-            "note": ""
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
           },
           {
-            "source": "verificationStartDate",
-            "target": "project.verification.0.verification_reporting_period_start",
-            "value": "2020-01-01",
-            "result": "Included",
-            "note": ""
-          },
-          {
-            "source": "verificationEndDate",
-            "target": "project.verification.0.verification_reporting_period_end",
-            "value": "2021-12-31",
-            "result": "Included",
-            "note": ""
+            "source": "Verification reference",
+            "target": "project.verification.0.verification_id",
+            "value": "VER00010",
+            "result": "Held back",
+            "note": "Registry reference. Global uniqueness is unconfirmed."
           },
           {
             "source": "cadTrustVerificationId",
             "target": "project.verification.0.verification_id",
             "value": "146ea701-7804-413b-82b9-f95ca0c4c794",
             "result": "Held back",
-            "note": "The registry gives VER00010. Confirm whether the CAD Trust UUID qualifies as a global verification ID."
+            "note": "Confirm the scope of the CAD Trust UUID before using it as a global CDOP ID."
           },
           {
-            "source": "verificationStartDate",
-            "target": "project.verification.1.verification_reporting_period_start",
-            "value": "2019-06-11",
+            "source": "Verification start",
+            "target": "project.verification.0.verification_reporting_period_start",
+            "value": "2020-01-01",
             "result": "Included",
             "note": ""
           },
           {
-            "source": "verificationEndDate",
-            "target": "project.verification.1.verification_reporting_period_end",
-            "value": "2019-12-31",
+            "source": "Verification end",
+            "target": "project.verification.0.verification_reporting_period_end",
+            "value": "2021-12-31",
             "result": "Included",
             "note": ""
+          },
+          {
+            "source": "Verification report",
+            "target": "project.verification.0.verification_report_url",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The captured verification has no report URL."
+          },
+          {
+            "source": "Verified quantity",
+            "target": "project.verification.0.verified_quantity",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+          },
+          {
+            "source": "Verification reference",
+            "target": "project.verification.1.verification_id",
+            "value": "VER00003",
+            "result": "Held back",
+            "note": "Registry reference. Global uniqueness is unconfirmed."
           },
           {
             "source": "cadTrustVerificationId",
             "target": "project.verification.1.verification_id",
             "value": "277b3523-3fe1-4d3c-adf0-815f8f6a302e",
             "result": "Held back",
-            "note": "The registry gives VER00003. Confirm whether the CAD Trust UUID qualifies as a global verification ID."
+            "note": "Confirm the scope of the CAD Trust UUID before using it as a global CDOP ID."
+          },
+          {
+            "source": "Verification start",
+            "target": "project.verification.1.verification_reporting_period_start",
+            "value": "2019-06-11",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Verification end",
+            "target": "project.verification.1.verification_reporting_period_end",
+            "value": "2019-12-31",
+            "result": "Included",
+            "note": ""
+          },
+          {
+            "source": "Verification report",
+            "target": "project.verification.1.verification_report_url",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The captured verification has no report URL."
+          },
+          {
+            "source": "Verified quantity",
+            "target": "project.verification.1.verified_quantity",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
           },
           {
             "source": "issuanceDate",
@@ -1605,18 +1684,25 @@
             "note": ""
           },
           {
-            "source": "methodologyCode",
+            "source": "Methodology code",
             "target": "methodology.details.methodology_code",
             "value": "01-FCPF",
             "result": "Included",
             "note": ""
           },
           {
-            "source": "methodologyName",
+            "source": "Methodology name",
             "target": "methodology.details.methodology_name",
             "value": "FCPF Carbon Fund Methodological Framework",
             "result": "Rejected",
-            "note": ""
+            "note": "The methodology list checks the name independently of registry spelling and version."
+          },
+          {
+            "source": "Version of 01-FCPF",
+            "target": "methodology_version.details.version_label",
+            "value": null,
+            "result": "Not supplied",
+            "note": "The observer supplies no version for this method."
           },
           {
             "source": "projectSector[0]",
@@ -2358,9 +2444,11 @@
         "fragment": {
           "project": {
             "project_name": "Airds of Parton NWC",
+            "current_registry_project_link": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190",
             "status": [
               {
-                "project_status": "Validated"
+                "project_status": "Validated",
+                "is_current": true
               }
             ],
             "location": [
@@ -2383,15 +2471,18 @@
               }
             ]
           },
+          "vvb": {
+            "name": "Soil Association Certification Ltd",
+            "vvb_type": [
+              "Validation body"
+            ]
+          },
           "standard": {
             "standard": [
               {
                 "standard_name": "Woodland Carbon Code"
               }
             ]
-          },
-          "vvb": {
-            "name": "Soil Association Certification Ltd"
           },
           "unit": {
             "registry_project_id": "104000000029190",
@@ -2431,25 +2522,62 @@
             "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
           },
           {
-            "source": "projectRegistryName",
+            "source": "Registry name",
             "target": "project_registry_history.registrations.0.registry_name",
             "value": "UK Land Carbon Registry",
             "result": "Included",
             "note": ""
           },
           {
-            "source": "projectLink",
+            "source": "Registry link",
             "target": "project_registry_history.registrations.0.registry_project_link",
             "value": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190",
             "result": "Included",
-            "note": ""
+            "note": "Project-specific registry link."
           },
           {
-            "source": "projectStatus",
+            "source": "Current project link",
+            "target": "project.current_registry_project_link",
+            "value": "https://registry.spglobal.com/uklandcarbonregistry/public/wcc/projects/104000000029190",
+            "result": "Included",
+            "note": "Current registry page at capture."
+          },
+          {
+            "source": "Status",
             "target": "project.status.0.project_status",
             "value": "Validated",
             "result": "Included",
-            "note": "Keep the original wording. The status date is separate from registration."
+            "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
+          },
+          {
+            "source": "Status at capture",
+            "target": "project.status.0.is_current",
+            "value": true,
+            "result": "Included",
+            "note": "Current when the source was captured."
+          },
+          {
+            "source": "Validation body",
+            "target": "vvb.name",
+            "value": "Soil Association Certification Ltd",
+            "result": "Included",
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+          },
+          {
+            "source": "Role of Soil Association Certification Ltd",
+            "target": "vvb.vvb_type",
+            "value": [
+              "Validation body"
+            ],
+            "result": "Included",
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+          },
+          {
+            "source": "Validation date",
+            "target": "project.validation.0.validation_date",
+            "value": null,
+            "result": "Not supplied",
+            "note": "No validation date in the saved source."
           },
           {
             "source": "Programme",
@@ -2471,13 +2599,6 @@
             "value": "Afforestation",
             "result": "Held back",
             "note": "Broader category for discussion."
-          },
-          {
-            "source": "Validator",
-            "target": "vvb.name",
-            "value": "Soil Association Certification Ltd",
-            "result": "Included",
-            "note": ""
           },
           {
             "source": "PIU serial",
@@ -2711,11 +2832,6 @@
             "path": "/vvb",
             "rule": "required",
             "detail": "must have required property 'vvb_id'"
-          },
-          {
-            "path": "/vvb",
-            "rule": "required",
-            "detail": "must have required property 'vvb_type'"
           }
         ]
       }
@@ -2955,6 +3071,7 @@
         "fragment": {
           "project": {
             "project_name": "Sutherland Estate Phase 1",
+            "current_registry_project_link": "https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793",
             "location": [
               {
                 "country_name": "United Kingdom of Great Britain and Northern Ireland (the)",
@@ -2975,15 +3092,18 @@
               }
             ]
           },
+          "vvb": {
+            "name": "Soil Association Certification Ltd",
+            "vvb_type": [
+              "Validation body"
+            ]
+          },
           "standard": {
             "standard": [
               {
                 "standard_name": "Peatland Code"
               }
             ]
-          },
-          "vvb": {
-            "name": "Soil Association Certification Ltd"
           },
           "unit": {
             "registry_project_id": "104000000029793",
@@ -3023,25 +3143,55 @@
             "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
           },
           {
-            "source": "projectRegistryName",
+            "source": "Registry name",
             "target": "project_registry_history.registrations.0.registry_name",
             "value": "UK Land Carbon Registry",
             "result": "Included",
             "note": ""
           },
           {
-            "source": "projectLink",
+            "source": "Registry link",
             "target": "project_registry_history.registrations.0.registry_project_link",
             "value": "https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793",
             "result": "Included",
-            "note": ""
+            "note": "Project-specific registry link."
           },
           {
-            "source": "projectStatus",
+            "source": "Current project link",
+            "target": "project.current_registry_project_link",
+            "value": "https://registry.spglobal.com/uklandcarbonregistry/public/pc/projects/104000000029793",
+            "result": "Included",
+            "note": "Current registry page at capture."
+          },
+          {
+            "source": "Status",
             "target": "project.status.0.project_status",
             "value": "Restoration Validated",
             "result": "Rejected",
-            "note": "Keep the original wording. The status date is separate from registration."
+            "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
+          },
+          {
+            "source": "Validation body",
+            "target": "vvb.name",
+            "value": "Soil Association Certification Ltd",
+            "result": "Included",
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+          },
+          {
+            "source": "Role of Soil Association Certification Ltd",
+            "target": "vvb.vvb_type",
+            "value": [
+              "Validation body"
+            ],
+            "result": "Included",
+            "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+          },
+          {
+            "source": "Validation date",
+            "target": "project.validation.0.validation_date",
+            "value": null,
+            "result": "Not supplied",
+            "note": "No validation date in the saved source."
           },
           {
             "source": "Programme",
@@ -3063,13 +3213,6 @@
             "value": "Wetland Restoration",
             "result": "Held back",
             "note": "Broader category for discussion."
-          },
-          {
-            "source": "Validator",
-            "target": "vvb.name",
-            "value": "Soil Association Certification Ltd",
-            "result": "Included",
-            "note": ""
           },
           {
             "source": "PIU serial",
@@ -3303,11 +3446,6 @@
             "path": "/vvb",
             "rule": "required",
             "detail": "must have required property 'vvb_id'"
-          },
-          {
-            "path": "/vvb",
-            "rule": "required",
-            "detail": "must have required property 'vvb_type'"
           }
         ]
       }
