@@ -14,7 +14,13 @@ On 14 December 2026 we used the [public dashboard](https://data.climateactiondat
 
 Run `pnpm cad-trust:compare:check` from the repository root to verify the 76 rows, three selected retirement breakdowns and partial mappings against the pinned v3.0.0 schema. `pnpm cad-trust:compare` rebuilds the [HTML and JSON reports](../../../apps/api/public/atlas/cad-trust/). Neither command fetches live data.
 
-For each project, the sum of issuance quantities and the sum of available quantities match the project figures. For each selected issuance, the retirement entries plus available units equal its quantity. These checks establish arithmetic consistency only. Global identifiers, report publication dates and full API v2 coverage remain open. The sample mappings treat the batch and verification-period fields as proposals. No Full List document passes validation.
+For each project, the sum of issuance quantities and the sum of available quantities match the project figures. For each selected issuance, the retirement entries plus available units equal its quantity. These checks establish arithmetic consistency only. Global identifiers, report publication dates and full API v2 coverage remain open. The batch mappings remain proposals. For Ghana, the verification report confirms the two reporting dates. The other date mappings remain proposals. No Full List document passes validation.
+
+## Ghana Cocoa Forest P160339
+
+The [dashboard comparison](../../../apps/api/public/atlas/cad-trust/cats-p160339.html) maps the CATS homepage to `registry.registry_website` and SCS Global Services to `vvb.name` with the role `Verification body`. Neither a VVB identifier nor a validation event can be inferred from that name. A missing source value has `fieldValid: null`. A value that fails a field check has `fieldValid: false`. The registry spelling and the methodology name fail independent lists in CDOP v3.0.0.
+
+The [v2 observer](../0.5.0/observer.json) links verification `VER00010` to issuance `ISS00011` and methodology `01-FCPF`. It gives no version. The [FCPF verification report](https://forestcarbonpartnership.org/sites/default/files/documents/wb_fcpf_ghana_ver2_report_v1-3_030124.pdf) confirms the 2020–21 reporting period and cites framework version 3. It distinguishes 4,413,741 tCO₂e verified from 3,379,161 emission reductions after buffer allocations. The [validation report](https://forestcarbonpartnership.org/system/files/documents/fcpf_wb_ghana_validation_final_report_v1-1_081722.pdf) identifies SCS and gives a report date. We kept [these observations](ghana-reports.json) and the v2 findings under `supplementaryEvidence` in the [download](../../../apps/api/public/atlas/cad-trust/cats-p160339.json). The fragment uses dashboard values only.
 
 ## Verra serial numbers for project 1582
 

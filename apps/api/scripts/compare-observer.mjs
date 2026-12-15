@@ -103,10 +103,9 @@ function compare(records, local) {
   const deep = local || p.projectLink.includes("/projects/");
   field(
     "projectLink",
-    reg + "registry_project_link",
+    deep ? reg + "registry_project_link" : "registry.registry_website",
     p.projectLink,
     deep ? "" : "The CATS address opens the registry homepage.",
-    Boolean(deep),
   );
   field(
     "projectStatus",
@@ -146,6 +145,16 @@ function compare(records, local) {
       "This field takes a single date.",
     );
   } else {
+    const bodies = new Set(records.verification.map((v) => v.verificationBody));
+    if (bodies.size === 1 && records.verification[0].verificationBody) {
+      field(
+        "verificationBody",
+        "vvb.name",
+        records.verification[0].verificationBody,
+        "The name alone cannot supply vvb_id or verification_vvb_id.",
+      );
+      field("Verification role", "vvb.vvb_type", ["Verification body"]);
+    }
     for (const [i, v] of records.verification.entries()) {
       const prefix = "project.verification." + i + ".";
       field(
@@ -162,7 +171,9 @@ function compare(records, local) {
         "cadTrustVerificationId",
         prefix + "verification_id",
         v.cadTrustVerificationId,
-        "Confirm global identity before use.",
+        "The registry gives " +
+          v.verificationId +
+          ". Confirm whether the CAD Trust UUID qualifies as a global verification ID.",
         false,
       );
     }

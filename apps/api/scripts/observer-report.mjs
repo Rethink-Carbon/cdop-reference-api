@@ -85,18 +85,20 @@ function observer(r, base) {
    ]),
  )}
  <p>The other four rows have zero units and end one number before they start. We kept them in the evidence. These six rows cannot establish the dashboard’s full issued total of 5,702,785.</p>
- <p>CDOP accepts “Registered” and the verification periods. Its list says “Carbon Assets Trading System”, while the v2 registry name says “Carbon Assets Tracking System”. The linked Forestry Commission record identifies an owner, so we did not assign it the developer role.</p>`
+ <p>CDOP accepts “Registered” as a label. Its meaning still needs confirmation. The correct CATS name uses “Tracking”. CDOP v3.0.0 lists “Trading” in error. The linked Forestry Commission record identifies an owner, so we did not assign it the developer role.</p>
+ <p>We mapped the CATS homepage and the verifier’s name and role. The <a href="cats-p160339.html#evidence">published reports</a> provide separate evidence for the methodology version and verified volume.</p>`
      : `<p>The earlier dashboard record showed <strong>Approved</strong>. This v2 record says <strong>Certified</strong>, dated 26 October 2026. CDOP has no exact match for Certified. The registry is labelled Carbono in v2 and the project link points to EcoRegistry.</p>
  <p>We matched the title and project ID and checked the EcoRegistry link. We found one linked issuance for 2018 and no linked unit rows. The dashboard showed 54 issuance rows and 329,767 retired units. We cannot confirm those figures or the 2020 reporting dates from this v2 response.</p>`
  }
  <h3>Which dates came through?</h3>
  ${table(
-   ["Verification period", "Verifier", "Issuance ID", "Issued on"],
+   ["Verification ID", "Verification period", "Verifier", "Issuance ID", "Issued on"],
    records.issuance.map((i) => {
      const v = records.verification.find(
        (v) => v.cadTrustVerificationId === i.cadTrustVerificationId,
      );
      return [
+       v.verificationId,
        v.verificationStartDate + " to " + v.verificationEndDate,
        v.verificationBody,
        i.issuanceId,

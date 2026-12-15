@@ -569,22 +569,22 @@
     {
       "sourceField": "validationBody",
       "sourceValue": "Carbon Check (Pty) Ltd",
-      "target": null,
-      "targetValue": null,
-      "decision": "Retained outside CDOP",
-      "emitted": false,
-      "fieldValid": null,
-      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
+      "target": "vvb.name",
+      "targetValue": "Carbon Check (Pty) Ltd",
+      "decision": "Copied",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The validator’s name is available. Linking it to a validation event requires its VVB ID."
     },
     {
       "sourceField": "validationDate",
       "sourceValue": null,
-      "target": null,
+      "target": "project.validation.0.validation_date",
       "targetValue": null,
-      "decision": "Retained outside CDOP",
+      "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "Validation checks the project design. The dashboard lacks enough detail to describe that review in full."
+      "note": "The dashboard gives no validation date. We left it blank."
     },
     {
       "sourceField": "issued",
@@ -691,7 +691,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
+      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
     },
     {
       "sourceField": "sample.periodEnd",
@@ -701,17 +701,29 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity."
+      "note": "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount."
     },
     {
       "sourceField": "sample.verifier",
       "sourceValue": null,
-      "target": null,
+      "target": "vvb.name",
       "targetValue": null,
-      "decision": "Retained outside CDOP",
+      "decision": "Missing source value",
       "emitted": false,
       "fieldValid": null,
-      "note": "We need an ID for the verifier and details of who issued any credentials."
+      "note": "The dashboard names no verifier. We did not infer one from the validator."
+    },
+    {
+      "sourceField": "validationBody",
+      "sourceValue": "Carbon Check (Pty) Ltd",
+      "target": "vvb.vvb_type",
+      "targetValue": [
+        "Validation body"
+      ],
+      "decision": "Normalised",
+      "emitted": true,
+      "fieldValid": true,
+      "note": "The roles come from the dashboard fields that name this organisation."
     }
   ],
   "fragment": {
@@ -749,6 +761,12 @@
     },
     "registry": {
       "registry_name": "Verra"
+    },
+    "vvb": {
+      "name": "Carbon Check (Pty) Ltd",
+      "vvb_type": [
+        "Validation body"
+      ]
     },
     "issuance": {
       "issuance": [
@@ -858,15 +876,6 @@
         "missingProperty": "vintage"
       },
       "message": "must have required property 'vintage'"
-    },
-    {
-      "instancePath": "",
-      "schemaPath": "#/required",
-      "keyword": "required",
-      "params": {
-        "missingProperty": "vvb"
-      },
-      "message": "must have required property 'vvb'"
     },
     {
       "instancePath": "/project",
@@ -1101,6 +1110,15 @@
         "missingProperty": "registry_id"
       },
       "message": "must have required property 'registry_id'"
+    },
+    {
+      "instancePath": "/vvb",
+      "schemaPath": "#/properties/vvb/required",
+      "keyword": "required",
+      "params": {
+        "missingProperty": "vvb_id"
+      },
+      "message": "must have required property 'vvb_id'"
     }
   ]
 }

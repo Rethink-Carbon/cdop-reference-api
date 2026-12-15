@@ -25,12 +25,11 @@ const review = {
   "cats-p160339": {
     registry: "CATS",
     method: null,
-    topic: "Which registry name should we use?",
-    question:
-      "CAD Trust calls it the Carbon Assets Tracking System. CDOP v3 calls it the Carbon Assets Trading System. Do they refer to the same registry? If so, which ID should we use?",
+    topic: "What did the verifier confirm?",
     registryNote:
-      "CAD Trust says “Tracking” and CDOP says “Trading”. We need to confirm whether both names mean the same registry.",
-    methodNote: "The dashboard label does not establish a CDOP methodology name or version.",
+      "“Tracking” is correct. CDOP v3.0.0 lists “Trading” in error. We kept the source spelling and left the name out pending correction.",
+    methodNote:
+      "“CATS - FCPF” is absent from the CDOP v3.0.0 methodology_name list. This check is independent of the registry spelling. The dashboard gives no version for methodology_version.details.version_label.",
   },
 };
 const sum = (values) => values.reduce((a, b) => a + b, 0);
@@ -61,7 +60,7 @@ function reconcile(p) {
   };
 }
 
-function mapProject(p, createMapping, validate) {
+function mapProject(p, createMapping, validate, evidence) {
   const { row, set, rows, fragment } = createMapping(p);
   const r = review[p.slug];
   const s = p.sample;
@@ -107,7 +106,11 @@ function mapProject(p, createMapping, validate) {
     p.registry === "Verra",
   );
   if (new URL(p.link).pathname === "/")
-    row("link", null, kept, "This link opens a registry homepage.");
+    copy(
+      "link",
+      "registry.registry_website",
+      "This is the registry homepage. The registry_project_link field needs a page for this specific project.",
+    );
   else
     copy(
       "link",
@@ -117,17 +120,31 @@ function mapProject(p, createMapping, validate) {
   row(
     "methodology",
     "methodology.details.methodology_name",
-    r.method ? proposed : "Missing detail",
+    r.method ? proposed : "Blocked by vocabulary",
     r.methodNote,
     r.method ?? p.methodology,
   );
-  for (const key of ["validationBody", "validationDate"])
-    row(
-      key,
-      null,
-      kept,
-      "Validation checks the project design. The dashboard lacks enough detail to describe that review in full.",
-    );
+  const missing = "Missing source value";
+  // The Full List has a single VVB object. Never merge different organisations into it.
+  if (p.validationBody && s.verifier) assert.equal(p.validationBody, s.verifier);
+  row(
+    "validationBody",
+    "vvb.name",
+    p.validationBody ? "Copied" : missing,
+    p.validationBody
+      ? "The validator’s name is available. Linking it to a validation event requires its VVB ID."
+      : "The dashboard names no validator. We left validation_vvb_id empty and did not assume the verifier also validated the project.",
+    p.validationBody,
+    Boolean(p.validationBody),
+  );
+  row(
+    "validationDate",
+    "project.validation.0.validation_date",
+    p.validationDate ? proposed : missing,
+    p.validationDate
+      ? "We need to confirm which validation event this date refers to."
+      : "The dashboard gives no validation date. We left it blank.",
+  );
   row(
     "issued",
     "issuance.issuance.0.cumulative_issued_volume",
@@ -179,17 +196,35 @@ function mapProject(p, createMapping, validate) {
     row(
       "sample.period" + key,
       "project.verification.0.verification_reporting_period_" + key.toLowerCase(),
-      proposed,
-      "The dashboard shows the period the verifier checked. We still need the verification ID, report and verified quantity.",
+      evidence ? "Copied" : proposed,
+      evidence
+        ? "The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values."
+        : "The date fits CDOP’s reporting period. The dashboard sample lacks values for verification_id, verification_report_url and verified_quantity. The issued quantity alone cannot establish the verified amount.",
       s["period" + key],
       true,
     );
   row(
     "sample.verifier",
-    null,
-    kept,
-    "We need an ID for the verifier and details of who issued any credentials.",
+    "vvb.name",
+    s.verifier ? "Copied" : missing,
+    s.verifier
+      ? "We can record the verifier’s name and role. We need vvb_id to link the organisation through verification_vvb_id. The credential issuer is a separate field."
+      : "The dashboard names no verifier. We did not infer one from the validator.",
+    s.verifier,
+    Boolean(s.verifier),
   );
+  const roles = [];
+  if (p.validationBody) roles.push("Validation body");
+  if (s.verifier) roles.push("Verification body");
+  if (roles.length)
+    row(
+      s.verifier ? "sample.verifier" : "validationBody",
+      "vvb.vvb_type",
+      "Normalised",
+      "The roles come from the dashboard fields that name this organisation.",
+      roles,
+      true,
+    );
   assert(rows.every((r) => !r.emitted || r.fieldValid));
   assert.equal(validate(fragment), false);
   const errors = globalThis.structuredClone(validate.errors);
@@ -197,8 +232,68 @@ function mapProject(p, createMapping, validate) {
   return { rows, fragment, fullListValid: false, errors };
 }
 
+// Keep the observer and published reports separate from the dashboard-only fragment.
+function ghanaEvidence(p, observer, reports) {
+  const { records } = observer.projects[p.slug];
+  const { verification: report } = reports;
+  assert.equal(records.project[0].projectId, p.registryId);
+  assert.equal(records.project[0].projectRegistryName, p.registry);
+  assert.equal(records.validation.length, 0);
+  assert.equal(report.periodStart, p.sample.periodStart);
+  assert.equal(report.periodEnd, p.sample.periodEnd);
+  const matches = records.verification.filter(
+    (v) =>
+      v.verificationStartDate === report.periodStart && v.verificationEndDate === report.periodEnd,
+  );
+  assert.equal(matches.length, 1);
+  const [event] = matches;
+  assert.equal(event.verificationBody, p.sample.verifier);
+  const issuance = records.issuance.find(
+    (i) => i.cadTrustVerificationId === event.cadTrustVerificationId,
+  );
+  const link = records["project-methodology"].find(
+    (m) => m.cadTrustProjectMethodologyId === issuance.cadTrustProjectMethodologyId,
+  );
+  const method = records.methodology.find(
+    (m) => m.cadTrustMethodologyId === link.cadTrustMethodologyId,
+  );
+  assert.equal(method.methodologyVersion, null);
+  assert.equal(report.verifiedReductionsTCO2e, p.sample.quantity);
+  assert.equal(
+    report.verifiedReductionsTCO2e - sum(Object.values(report.buffersTCO2e)),
+    report.fcpfERs,
+  );
+  return {
+    observer: {
+      observedOn: observer.observedOn,
+      url: observer.base + "project/" + records.project[0].cadTrustProjectId,
+      verificationId: event.verificationId,
+      cadTrustVerificationId: event.cadTrustVerificationId,
+      issuanceId: issuance.issuanceId,
+      methodologyCode: method.methodologyCode,
+      methodologyName: method.methodologyName,
+      methodologyVersion: method.methodologyVersion,
+    },
+    reports,
+  };
+}
+
+function renderGhanaEvidence({ observer, reports }, esc) {
+  const { verification, validation } = reports;
+  return `<section id="evidence"><h2>What do the other sources confirm?</h2>
+<p>We kept this evidence separate so the table below shows what we could transfer from the dashboard alone.</p>
+<div class="cards"><section class="card"><h3>CAD Trust v2</h3>
+<p>The <a href="v2.html#cats-p160339">v2 record</a> links issuance <strong>${esc(observer.issuanceId)}</strong> to verification <strong>${esc(observer.verificationId)}</strong> for the same period. CAD Trust also assigns a UUID. We need to confirm which identifier qualifies as a global <code>verification_id</code>.</p>
+<p>It names ${esc(observer.methodologyName)} (${esc(observer.methodologyCode)}) and leaves the version blank. CDOP v3.0.0 accepts the code but lists neither the full name nor the dashboard label.</p></section>
+<section class="card"><h3>Forest Carbon Partnership Facility</h3>
+<p>The <a href="${esc(verification.url)}">verification report</a> cites framework version ${esc(verification.frameworkVersion)} and confirms the reporting dates. SCS verified ${number(verification.verifiedReductionsTCO2e)} tCO₂e. The report lists ${number(verification.fcpfERs)} emission reductions after buffer allocations. Which figure should CDOP use for <code>verified_quantity</code>?</p>
+<p>The <a href="${esc(validation.url)}">validation report</a> names SCS. We kept the report date (${readableDate(validation.reportDate)}) separate from the validation event date. The v2 record has no linked validation.</p></section></div></section>`;
+}
+
 export function buildProjectComparisons({
   observations,
+  observer,
+  ghanaReports,
   verra,
   publicReports,
   pin,
@@ -238,7 +333,8 @@ export function buildProjectComparisons({
       assert.equal(new URL(url).origin, "https://data.climateactiondata.org");
     const checks = reconcile(p);
     const registryTrace = p.slug === "verra-1582" ? compareSerials(p, verra) : null;
-    const result = mapProject(p, createMapping, validate);
+    const evidence = p.slug === "cats-p160339" ? ghanaEvidence(p, observer, ghanaReports) : null;
+    const result = mapProject(p, createMapping, validate, evidence);
     const report = {
       observedOn,
       source: observations.source,
@@ -250,6 +346,7 @@ export function buildProjectComparisons({
       observations: p,
       checks,
       ...(registryTrace ? { registryTrace, publicReports } : {}),
+      ...(evidence ? { supplementaryEvidence: evidence } : {}),
       ...result,
     };
     const count = result.rows.filter((x) => x.emitted).length;
@@ -271,14 +368,14 @@ export function buildProjectComparisons({
 <section class="card"><h3>What period did the verifier check?</h3>
 <p>${readableDate(s.periodStart)} to ${readableDate(s.periodEnd)}<br>${esc(s.verifier ?? "CAD Trust does not name the verifier")}</p>
 <p><b>Report date on the project page</b><br>${readableDate(s.tableReportDate)}<br><b>Report date on the issuance page</b><br>${readableDate(s.detailReportDate)}</p></section></div>
-${registryTrace ? renderSerials(registryTrace, publicReports, esc, number) : `<p class="evidence">${r.question}</p>`}
+${registryTrace ? renderSerials(registryTrace, publicReports, esc, number) : evidence ? renderGhanaEvidence(evidence, esc) : `<p class="evidence">${r.question}</p>`}
 <h2 id="field-details">Which project details can we transfer from CAD Trust to CDOP?</h2>
-<p>We used ${count} values from the dashboard in our example. Each passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.${registryTrace ? " The serial numbers above came separately from Verra." : ""}</p>
+<p>We included ${count} rows from the comparison below. Each value passes its own CDOP check, but some matches still need confirmation. The record as a whole fails because required details are missing. We left the global project ID and serial numbers blank.${registryTrace ? " The serial numbers above came separately from Verra." : ""}</p>
 ${renderFields(result.rows)}
 <h2 id="json">What the CDOP example contains</h2><a href="${reportFile}" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>${esc(JSON.stringify(result.fragment, null, 2))}</pre>
 <details><summary>What’s missing from the full CDOP record? (${result.errors.length} errors)</summary><pre>${esc(JSON.stringify(result.errors, null, 2))}</pre></details>
-<footer>We used the CAD Trust dashboard${registryTrace ? " and the Verra Registry" : ""}. We still need the full record from the CAD Trust API to check these matches. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>`;
+<footer>This mapping uses the saved CAD Trust dashboard. <a href="v2.html#${observer.projects[p.slug].records ? p.slug : "matches"}">See the separate CAD Trust v2 review</a>. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>`;
   }
   return { summary, files };
 }

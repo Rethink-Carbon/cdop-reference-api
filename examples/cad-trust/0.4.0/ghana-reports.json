@@ -1,0 +1,22 @@
+{
+  "reviewedOn": "2026-12-15",
+  "source": "https://forestcarbonpartnership.org/country/ghana",
+  "validation": {
+    "url": "https://forestcarbonpartnership.org/system/files/documents/fcpf_wb_ghana_validation_final_report_v1-1_081722.pdf",
+    "reportDate": "2022-07-20",
+    "body": "Scientific Certification Systems Global Services (SCS)"
+  },
+  "verification": {
+    "url": "https://forestcarbonpartnership.org/sites/default/files/documents/wb_fcpf_ghana_ver2_report_v1-3_030124.pdf",
+    "periodStart": "2020-01-01",
+    "periodEnd": "2021-12-31",
+    "frameworkVersion": "3",
+    "verifiedReductionsTCO2e": 4413741,
+    "buffersTCO2e": {
+      "uncertainty": 529648,
+      "reversal": 310728,
+      "pooledReversal": 194204
+    },
+    "fcpfERs": 3379161
+  }
+}
