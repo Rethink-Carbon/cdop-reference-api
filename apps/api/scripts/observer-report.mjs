@@ -9,12 +9,24 @@ const data = (v) => "<pre>" + escape(JSON.stringify(v, null, 2)) + "</pre>";
 const link = (url, label) => '<a href="' + escape(url) + '">' + escape(label) + "</a>";
 const fold = (title, body) =>
   "<details><summary>" + escape(title) + "</summary>" + body + "</details>";
-const table = (heads, rows) =>
-  '<div class="scroll"><table><thead><tr>' +
+const table = (heads, rows, { fieldChecks = false } = {}) =>
+  `<div class="scroll"><table${fieldChecks ? ' class="cdop-checks"' : ""}><thead><tr>` +
   heads.map((h) => '<th scope="col">' + escape(h) + "</th>").join("") +
   "</tr></thead><tbody>" +
   rows
-    .map((row) => "<tr>" + row.map((v) => "<td>" + escape(v) + "</td>").join("") + "</tr>")
+    .map(
+      (row) =>
+        "<tr>" +
+        row
+          .map((v, i) => {
+            const value = escape(v);
+            if (!fieldChecks) return "<td>" + value + "</td>";
+            const content = i === 2 ? value.replaceAll(".", ".<wbr>") : value;
+            return `<td data-label="${escape(heads[i])}">${content}</td>`;
+          })
+          .join("") +
+        "</tr>",
+    )
     .join("") +
   "</tbody></table></div>";
 function evidence(r) {
@@ -58,6 +70,7 @@ function cdopEvidence(cdop) {
         table(
           ["Source", "Value", "CDOP field", "Result", "Reason"],
           cdop.checks.map((c) => [c.source, c.value, c.target, c.result, c.note]),
+          { fieldChecks: true },
         ),
     ) +
     fold(
@@ -253,8 +266,24 @@ export function renderObserver(report) {
  #demo th,#demo td{white-space:nowrap}
  #demo tr>:first-child{position:sticky;left:0;background:#e9f2ec}
  #demo td:not(:first-child),#demo th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
- [id^="demo-"] details:first-of-type table{min-width:760px}
+ [id^="demo-"] details:first-of-type table:not(.cdop-checks){min-width:760px}
  #demo-verra-1582 details:nth-of-type(2) table{min-width:800px}
+ .cdop-checks{table-layout:fixed}
+ .cdop-checks th:first-child{width:16%}
+ .cdop-checks th:nth-child(2){width:22%}
+ .cdop-checks th:nth-child(3){width:26%}
+ .cdop-checks tr>:nth-child(4){width:9em;white-space:nowrap}
+ @media screen and (max-width:920px){
+   .cdop-checks,.cdop-checks tbody{display:block;min-width:0}
+   .cdop-checks thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+   .cdop-checks tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;border-bottom:1px solid #dee7e1;padding-bottom:10px}
+   .cdop-checks td{grid-column:1/-1;border:0;padding:6px 10px}
+   .cdop-checks td:empty{display:none}
+   .cdop-checks td::before{content:attr(data-label);display:block;color:#34564b;font-size:12px;font-weight:600}
+   .cdop-checks td:first-child,.cdop-checks td:nth-child(4){background:#e9f2ec;font-weight:600;margin-bottom:4px}
+   .cdop-checks td:first-child{grid-area:1/1}
+   .cdop-checks tr>td:nth-child(4){grid-area:1/2;width:auto;text-align:right}
+ }
  </style></head><body id="top">
  <header><nav><a href="https://cdop.rethinkcarbon.co.uk/">rethink<b>.</b></a><a href="projects.html">12 public projects</a><a href="#demo">Four demo projects</a><a href="#matches">Public search</a><a href="#wcc">Woodland</a><a href="#pc">Peatland</a><a href="#method">How we checked</a></nav></header>
  <main><small>December 2026 · CAD Trust v2.0.2 field guide · CDOP v3.0.0</small>
