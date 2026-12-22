@@ -146,13 +146,14 @@ export function mapVerification(field, v, index) {
     "Registry reference. Global uniqueness is unconfirmed.",
     false,
   );
-  field(
-    "cadTrustVerificationId",
-    prefix + "verification_id",
-    v.cadTrustVerificationId,
-    "Confirm the scope of the CAD Trust UUID before using it as a global CDOP ID.",
-    false,
-  );
+  if (v.cadTrustVerificationId)
+    field(
+      "cadTrustVerificationId",
+      prefix + "verification_id",
+      v.cadTrustVerificationId,
+      "Confirm the scope of the CAD Trust UUID before using it as a global CDOP ID.",
+      false,
+    );
   field(
     "Verification start",
     prefix + "verification_reporting_period_start",

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import { mapRegistry, mapBodies, mapMethods, mapVerification } from "./cad-trust-fields.mjs";
+import { compareDemo } from "./cad-trust-demo.mjs";
 import { renderObserver } from "./observer-report.mjs";
 const root = new URL("../../../", import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), "utf8");
@@ -94,7 +95,7 @@ function mapDocument() {
   }
   return { field, finish };
 }
-function compare(records, local) {
+function mapProject(records, local) {
   const { field, finish } = mapDocument();
   const p = records.project[0];
   const reg = "project_registry_history.registrations.0.";
@@ -163,9 +164,17 @@ function compare(records, local) {
     }
     mapMethods(field, records.methodology);
     field("projectSector[0]", "project.mitigation.0.project_sector", p.projectSector[0]);
-    field("projectType[0]", "project.mitigation.0.project_type", p.projectType[0]);
-    if (records.unit.length) field("projectId", "unit.registry_project_id", p.projectId);
-    for (const [i, u] of records.unit.entries()) {
+    p.projectType.forEach((type, i) =>
+      field("projectType[" + i + "]", "project.mitigation." + i + ".project_type", type),
+    );
+    if (p.projectCreditingProgram)
+      field(
+        "projectCreditingProgram",
+        "crediting_program.crediting_program.0.crediting_program_name",
+        p.projectCreditingProgram,
+      );
+    if (records.unit?.length) field("projectId", "unit.registry_project_id", p.projectId);
+    for (const [i, u] of (records.unit ?? []).entries()) {
       const active = u.unitCount > 0;
       const note = active ? "" : "Zero count and reversed range. Kept in evidence only.";
       field("unitSerialId", "unit.reference." + i + ".serial_number", u.unitSerialId, note, active);
@@ -195,6 +204,23 @@ function compare(records, local) {
         "United Kingdom of Great Britain and Northern Ireland (the)",
         "CDOP uses the long name.",
       );
+    const geography = {
+      India: {
+        country_code: "IND",
+        geographical_region_name: "Southern Asia",
+        geographical_region_code: "034",
+      },
+      Colombia: {
+        country_code: "COL",
+        geographical_region_name: "South America",
+        geographical_region_code: "005",
+      },
+      Ghana: {
+        country_code: "GHA",
+        geographical_region_name: "Western Africa",
+        geographical_region_code: "011",
+      },
+    };
     for (const [key, value] of Object.entries(
       local
         ? {
@@ -204,15 +230,14 @@ function compare(records, local) {
             geographical_region_name: "Northern Europe",
             geographical_region_code: "154",
           }
-        : {
-            country_code: "GHA",
-            geographical_region_name: "Western Africa",
-            geographical_region_code: "011",
-          },
+        : geography[country],
     ))
       field("ISO or UN M49 lookup", loc + key, value);
   }
-  return { cad: cadCheck(records), cdop: finish() };
+  return finish();
+}
+function compare(records, local) {
+  return { cad: cadCheck(records), cdop: mapProject(records, local) };
 }
 const results = [];
 for (const [id, entry] of Object.entries(obs.projects)) {
@@ -355,8 +380,17 @@ const report = {
   registries: obs.registries,
   count,
   results,
+  demo: compareDemo({
+    snapshot: json("examples/cad-trust/0.7.0/demo.json"),
+    baseline: json("examples/cad-trust/0.3.0/cad-trust-source.json"),
+    registry: json("examples/cad-trust/0.4.0/verra-1582.json"),
+    monitoring: json("examples/cad-trust/0.4.0/verra-1582-monitoring.json"),
+    dashboard,
+    mapProject,
+    mapDocument,
+  }),
 };
-const html = renderObserver(report);
+const html = renderObserver(report).replace(/[ \t]+$/gm, "");
 for (const [name, content] of Object.entries({
   "v2.html": html,
   "v2.json": JSON.stringify(report, null, 2) + "\n",
@@ -365,6 +399,4 @@ for (const [name, content] of Object.entries({
   if (process.argv.includes("--check")) assert.equal(read(file), content, "Stale " + name);
   else writeFileSync(new URL(file, root), content);
 }
-console.log(
-  "Observer review verified. Two v2 matches and two UK trials. All four are partial CDOP documents.",
-);
+console.log("Verified two public v2 matches, two UK trials and four separate v2 demo mappings.");

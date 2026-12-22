@@ -456,15 +456,15 @@ footer {
 <p>Retired credits have been taken out of circulation and cannot be used again.</p>
 <a href="https://data.climateactiondata.org/issuance?id=1562cdb8-25ba-4b67-b32f-eb77061c2dfd">View this batch on CAD Trust ↗</a></section>
 <section class="card"><h3>What period does the dashboard show?</h3>
-<p>1 January 2022 to 30 June 2022<br>CAD Trust does not name the verifier</p>
+<p>1 January 2022 to 30 June 2022<br>The dashboard does not name the verifier</p>
 <p><b>Report date on the project page</b><br>30 June 2022<br><b>Report date on the issuance page</b><br>No date shown</p></section></div>
-<p class="evidence">The <a href="https://carbonmeld.com/docs/wind-grouped-project-by-hero-future-energies-private-limited-b8f20b/4a04b68e4a1b369e.pdf">project’s monitoring report</a> cites ACM0002 version 17.0. It reports 271,146 tCO₂e from 1 April 2021 to 30 June 2022, including 106,967 for January to June 2022. The sampled serial range covers only that last part. We still need the verifier’s report to confirm the verification period, ID and audited volume.</p>
+<p class="evidence" id="monitoring">The <a href="https://carbonmeld.com/docs/wind-grouped-project-by-hero-future-energies-private-limited-b8f20b/4a04b68e4a1b369e.pdf">project’s monitoring report</a> cites ACM0002 version 17.0. It reports 271,146 tCO₂e from 1 April 2021 to 30 June 2022, including 106,967 for January to June 2022. The sampled serial range covers only that last part. The <a href="v2.html#demo-verra-1582">v2 demo</a> links the batch to the longer verification period. We still need the verifier’s report for the audited volume.</p>
 <section id="serials">
   <h2>Who were the credits retired for?</h2>
   <div class="evidence stats"><span><b>CO2 Advisor</b>60,000 credits in 5 entries</span><span><b>Sunshine Coast Airport</b>1,629 credits in 1 entry</span></div>
   <p>Five entries name CO2 Advisor and give two order references. Verra names no further client. The other entry names Sunshine Coast Airport. Verra gives the reason as “Environmental Benefit” and mentions the “ACI Carbon Accreditation Scheme” in the details.</p>
   <p>Verra issued 106,967 credits on 5 Jul 2023 for January to June 2022. Verra calls each credit a Verified Carbon Unit (VCU).</p><p><b>Original serial range</b><br><code>15411-691620083-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0</code></p>
-  <p>We matched the six retirements by quantity. Each amount appears only once in this batch. CAD Trust shows a dash for each note and no shared retirement ID, so we used Verra for the dates, names, reasons and serial numbers.</p>
+  <p>We matched the six retirements by quantity. Each amount appears only once in this batch. The dashboard shows a dash for each note and no shared retirement ID, so we used Verra for the dates, names, reasons and serial numbers.</p>
   <table class="serials" aria-label="Retirements in CAD Trust order">
   <thead><tr><th scope="col">Credits and date</th><th scope="col">Who the retirement was for</th><th scope="col">Retirement reason, details and serial range</th></tr></thead>
   <tbody><tr>
@@ -494,8 +494,8 @@ footer {
     </tr></tbody></table>
   <p>For CO2 Advisor, Verra repeats the order reference in both the owner and reason details fields. We show it once per row. The <a href="verra-1582.json" download>JSON download</a> includes both fields in full.</p>
   <p>Every serial number in this batch appears exactly once, either in the six retirements or in the four groups of credits still active.</p>
-  <div class="evidence"><b>Does the CAD Trust API name Sunshine Coast Airport?</b>
-  <p>We need the API record for the 1,629 credits to check whether it names the airport, the scheme and the reason “Environmental Benefit”. Which ID links these credits to the batch Verra issued?</p>
+  <div class="evidence"><b>Does the v2 demo name Sunshine Coast Airport?</b>
+  <p>Yes. The <a href="v2.html#demo-verra-1582">21 December demo</a> links the 1,629 credits to VCS1582-15411. It names Sunshine Coast Airport, mentions the ACI Carbon Accreditation Scheme and gives “Environmental Benefit” as the reason. All six retirement entries match Verra by serial, quantity, date, beneficiary, reason and detail.</p>
   <p>The <a href="https://climateactiondata.org/wp-content/uploads/2025/10/CAD-Trust-Version-2.0-Technical-Report.pdf#page=38">CAD Trust v2 specification</a> calls those fields Unit Retirement Beneficiary, Unit Retirement Detail and Unit Status Reason.</p></div>
   <details><summary>Serial numbers for the 45,338 active credits</summary><table class="serials" aria-label="Active holdings">
   <thead><tr><th scope="col">Credits</th><th scope="col">Status</th><th scope="col">Verra serial range</th></tr></thead>
@@ -573,7 +573,7 @@ footer {
 <td><span class="tag ">Possible match</span><small>Left out</small></td>
 <td><b>Methodology</b><br>ACM0002</td>
 <td><b>Methodology</b><br>CDM - ACM0002<small>Passes this field’s check</small></td>
-<td>The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. Only the monitoring report supplies the version.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="included">
+<td>The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. The dashboard omits the version. The monitoring report and v2 demo give version 17.0.<details><summary>Field names</summary>CAD Trust<br><code>methodology</code><br>CDOP<br><code>methodology.details.methodology_name</code></details></td></tr><tr class="included">
 <td><span class="tag yes">Copied</span><small>Used in our example</small></td>
 <td><b>Validation organisation</b><br>Carbon Check (Pty) Ltd</td>
 <td><b>Validation or verification body (VVB) name</b><br>Carbon Check (Pty) Ltd<small>Passes this field’s check</small></td>
@@ -949,4 +949,4 @@ footer {
     &quot;message&quot;: &quot;must have required property &#39;crediting_program&#39;&quot;
   }
 ]</pre></details>
-<footer>This mapping uses the saved CAD Trust dashboard. <a href="v2.html#matches">See the separate CAD Trust v2 review</a>. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>
+<footer>This mapping uses the saved CAD Trust dashboard. <a href="v2.html#demo-verra-1582">See the separate v2 demo mapping</a>. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>

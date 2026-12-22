@@ -11,3 +11,5 @@ apps/api/public/explorer/vendor/
 supabase/.temp/
 supabase/.branches/
 *.tsbuildinfo
+
+examples/cad-trust/0.7.0/private/

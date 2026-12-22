@@ -149,3 +149,105 @@ describe("CDOP v3 public comparisons", () => {
     }
   });
 });
+
+describe("CAD Trust v2 demo export", () => {
+  const { demo, results } = report<{
+    results: { id: string; records?: unknown }[];
+    demo: {
+      exportedOn: string;
+      results: {
+        id: string;
+        slug: string;
+        counts: Record<string, number>;
+        records: { issuance: unknown[]; verification: unknown[] };
+        cdop: { fragment: Fragment; valid: boolean };
+        sample?: {
+          units: { fragment: { unit: { retirement?: unknown[]; status?: unknown[] } } }[];
+        };
+      }[];
+    };
+  }>("v2");
+  const projects = Object.fromEntries(demo.results.map((r) => [r.id, r]));
+
+  it("keeps the public search and the four demo records separate", () => {
+    expect(results.filter((r) => r.records)).toHaveLength(2);
+    expect(demo.exportedOn).toBe("2026-12-21");
+    expect(Object.keys(projects)).toEqual(["ACI-00001", "VCS1582", "CDC-67", "P160339"]);
+    const page = readFileSync(
+      new URL("../public/atlas/cad-trust/v2.html", import.meta.url),
+      "utf8",
+    );
+    for (const { id, slug, cdop } of demo.results) {
+      expect(page).toContain('id="demo-' + slug + '"');
+      expect(cdop.valid).toBe(false);
+      expect(cdop.fragment.project).not.toHaveProperty("project_id");
+      expect(cdop.fragment.project_registry_history.registrations[0]).toMatchObject({
+        registry_project_id: id,
+      });
+    }
+    expect(JSON.stringify(demo)).not.toMatch(
+      /testnet|orgUid|cadTrust\w+Id|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-/i,
+    );
+  });
+
+  it("keeps ACI listed without inventing an issuance or validation", () => {
+    const aci = projects["ACI-00001"];
+    expect(aci?.records.issuance).toEqual([]);
+    expect(aci?.cdop.fragment).toMatchObject({
+      project: {
+        status: [{ project_status: "Listed", is_current: true }],
+        location: [{ country_code: "IND" }],
+        mitigation: ["Energy distribution", "Solar", "Wind"].map((project_type) => ({
+          project_type,
+        })),
+      },
+      methodology_version: { details: { version_label: "1.1" } },
+    });
+    expect(aci?.cdop.fragment.project.validation).toBeUndefined();
+    expect(aci?.cdop.fragment.project.verification).toBeUndefined();
+    expect(aci?.cdop.fragment).not.toHaveProperty("unit");
+  });
+
+  it("links ten separate Verra blocks to one issuance within the longer verification", () => {
+    const v = projects.VCS1582;
+    expect(v?.counts).toMatchObject({ rows: 166, total: 1394168 });
+    expect(v?.records.issuance).toHaveLength(22);
+    expect(v?.cdop.fragment.project.verification).toHaveLength(6);
+    expect(v?.cdop.fragment.project.verification).toContainEqual({
+      verification_reporting_period_start: "2021-04-01",
+      verification_reporting_period_end: "2022-06-30",
+    });
+    expect(v?.sample).toMatchObject({
+      issuanceId: "VCS1582-15411",
+      linkedIssuances: ["VCS1582-15410", "VCS1582-15411"],
+      linkedQuantity: 271146,
+    });
+    const units = v?.sample?.units.map((u) => u.fragment.unit) ?? [];
+    expect(units).toHaveLength(10);
+    expect(units.filter((u) => u.retirement)).toHaveLength(6);
+    expect(units.filter((u) => !u.status && !u.retirement)).toHaveLength(4);
+    expect(units).toContainEqual(
+      expect.objectContaining({
+        credit_block: [expect.objectContaining({ quantity: 1629 })],
+        retirement: [expect.objectContaining({ retirement_beneficiary: "Sunshine Coast Airport" })],
+      }),
+    );
+  });
+
+  it("retains the new Colombian periods and excludes Ghana’s placeholder serials", () => {
+    const co = projects["CDC-67"];
+    expect(co?.counts).toMatchObject({ rows: 249, total: 1563342 });
+    expect(co?.records.issuance).toHaveLength(7);
+    expect(co?.cdop.fragment.project.verification).toHaveLength(3);
+    expect(co?.cdop.fragment.vvb).toBeUndefined();
+    const gh = projects.P160339;
+    expect(gh?.counts).toEqual({
+      rows: 28,
+      total: 5702785,
+      Held: 4326735,
+      Retired: 24882,
+      Buffer: 1351168,
+    });
+    expect(JSON.stringify(gh)).not.toMatch(/unitSerialId|serial_number|P160339-20/);
+  });
+});

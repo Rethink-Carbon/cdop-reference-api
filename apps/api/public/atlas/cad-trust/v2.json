@@ -3450,5 +3450,4165 @@
         ]
       }
     }
-  ]
+  ],
+  "demo": {
+    "exportedOn": "2026-12-21",
+    "source": "CAD Trust v2 demo from public registry sources",
+    "results": [
+      {
+        "id": "ACI-00001",
+        "slug": "aci",
+        "dashboardRegistryId": "1",
+        "dashboardStatus": "Registered",
+        "records": {
+          "project": [
+            {
+              "projectId": "ACI-00001",
+              "projectName": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+              "projectRegistryName": "Asia Carbon Institute",
+              "projectLink": "https://registry.asiacarboninstitute.org/projects/1",
+              "projectStatus": "Listed",
+              "projectStatusDate": "2024-08-29",
+              "projectType": [
+                "Energy distribution",
+                "Solar",
+                "Wind"
+              ],
+              "projectSector": [
+                "Energy demand"
+              ],
+              "projectCreditingProgram": "ACI"
+            }
+          ],
+          "location": [
+            {
+              "locationCountry": "India",
+              "locationRegion": null
+            }
+          ],
+          "methodology": [
+            {
+              "methodologyCode": "ACI-aCC-PROTOCOL",
+              "methodologyName": "αCC Protocol V.1.1",
+              "methodologyVersion": "1.1"
+            }
+          ],
+          "validation": [],
+          "verification": [],
+          "issuance": []
+        },
+        "counts": {
+          "rows": 0,
+          "Held": 0,
+          "Retired": 0,
+          "Buffer": 0,
+          "total": 0
+        },
+        "cdop": {
+          "fragment": {
+            "project": {
+              "project_name": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+              "current_registry_project_link": "https://registry.asiacarboninstitute.org/projects/1",
+              "status": [
+                {
+                  "project_status": "Listed",
+                  "is_current": true
+                }
+              ],
+              "mitigation": [
+                {
+                  "project_type": "Energy distribution"
+                },
+                {
+                  "project_type": "Solar"
+                },
+                {
+                  "project_type": "Wind"
+                }
+              ],
+              "location": [
+                {
+                  "country_name": "India",
+                  "country_code": "IND",
+                  "geographical_region_name": "Southern Asia",
+                  "geographical_region_code": "034"
+                }
+              ]
+            },
+            "project_registry_history": {
+              "registrations": [
+                {
+                  "registry_project_id": "ACI-00001",
+                  "registry_project_link": "https://registry.asiacarboninstitute.org/projects/1"
+                }
+              ]
+            },
+            "methodology": {
+              "details": {
+                "methodology_code": "ACI-aCC-PROTOCOL"
+              }
+            },
+            "methodology_version": {
+              "details": {
+                "version_label": "1.1"
+              }
+            }
+          },
+          "checks": [
+            {
+              "source": "projectName",
+              "target": "project.project_name",
+              "value": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectId",
+              "target": "project_registry_history.registrations.0.registry_project_id",
+              "value": "ACI-00001",
+              "result": "Included",
+              "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+            },
+            {
+              "source": "Registry name",
+              "target": "project_registry_history.registrations.0.registry_name",
+              "value": "Asia Carbon Institute",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "Registry link",
+              "target": "project_registry_history.registrations.0.registry_project_link",
+              "value": "https://registry.asiacarboninstitute.org/projects/1",
+              "result": "Included",
+              "note": "Project-specific registry link."
+            },
+            {
+              "source": "Current project link",
+              "target": "project.current_registry_project_link",
+              "value": "https://registry.asiacarboninstitute.org/projects/1",
+              "result": "Included",
+              "note": "Current registry page at capture."
+            },
+            {
+              "source": "Status",
+              "target": "project.status.0.project_status",
+              "value": "Listed",
+              "result": "Included",
+              "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
+            },
+            {
+              "source": "Status at capture",
+              "target": "project.status.0.is_current",
+              "value": true,
+              "result": "Included",
+              "note": "Current when the source was captured."
+            },
+            {
+              "source": "Methodology code",
+              "target": "methodology.details.methodology_code",
+              "value": "ACI-aCC-PROTOCOL",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Methodology name",
+              "target": "methodology.details.methodology_name",
+              "value": "αCC Protocol V.1.1",
+              "result": "Rejected",
+              "note": "The methodology list checks the name independently of registry spelling and version."
+            },
+            {
+              "source": "Version of ACI-aCC-PROTOCOL",
+              "target": "methodology_version.details.version_label",
+              "value": "1.1",
+              "result": "Included",
+              "note": "Published label only. The source supplies no confirmed CDOP version ID."
+            },
+            {
+              "source": "projectSector[0]",
+              "target": "project.mitigation.0.project_sector",
+              "value": "Energy demand",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "projectType[0]",
+              "target": "project.mitigation.0.project_type",
+              "value": "Energy distribution",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectType[1]",
+              "target": "project.mitigation.1.project_type",
+              "value": "Solar",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectType[2]",
+              "target": "project.mitigation.2.project_type",
+              "value": "Wind",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectCreditingProgram",
+              "target": "crediting_program.crediting_program.0.crediting_program_name",
+              "value": "ACI",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "locationCountry",
+              "target": "project.location.0.country_name",
+              "value": "India",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.country_code",
+              "value": "IND",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_name",
+              "value": "Southern Asia",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_code",
+              "value": "034",
+              "result": "Included",
+              "note": ""
+            }
+          ],
+          "valid": false,
+          "errors": [
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'additionality'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'agreement'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'cobenefits'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'estimations'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'geolocation_file'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_methodology_history'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_stakeholder'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'registry'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'unit'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'vintage'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'vvb'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'declaring_entity_name'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_description'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_governance_structure'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_code'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_name'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'is_current'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registration_date'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_name'"
+            },
+            {
+              "path": "/methodology/details",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program'"
+            },
+            {
+              "path": "/methodology_version",
+              "rule": "required",
+              "detail": "must have required property 'methodology_id'"
+            },
+            {
+              "path": "/methodology_version",
+              "rule": "required",
+              "detail": "must have required property 'methodology_version_id'"
+            }
+          ]
+        }
+      },
+      {
+        "id": "VCS1582",
+        "slug": "verra-1582",
+        "dashboardRegistryId": "1582",
+        "dashboardStatus": "Registered",
+        "records": {
+          "project": [
+            {
+              "projectId": "VCS1582",
+              "projectName": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+              "projectRegistryName": "Verra",
+              "projectLink": "https://registry.verra.org/app/projectDetail/VCS/1582",
+              "projectStatus": "Registered",
+              "projectStatusDate": "2017-06-08",
+              "projectType": [
+                "Wind"
+              ],
+              "projectSector": [
+                "Energy industries (renewable-/ non renewable sources)"
+              ],
+              "projectCreditingProgram": "Verified Carbon Standard"
+            }
+          ],
+          "location": [
+            {
+              "locationCountry": "India",
+              "locationRegion": "Madhya Pradesh"
+            }
+          ],
+          "methodology": [
+            {
+              "methodologyCode": "ACM0002",
+              "methodologyName": "Grid-connected electricity generation from renewable sources",
+              "methodologyVersion": "17.0"
+            }
+          ],
+          "validation": [],
+          "verification": [
+            {
+              "verificationId": "VCS1582-V-20190101-20200731",
+              "verificationStartDate": "2019-01-01",
+              "verificationEndDate": "2020-07-31",
+              "verificationBody": "Carbon Check (India) Private Limited"
+            },
+            {
+              "verificationId": "VCS1582-V-20220701-20230930",
+              "verificationStartDate": "2022-07-01",
+              "verificationEndDate": "2023-09-30",
+              "verificationBody": "Carbon Check (India) Private Limited"
+            },
+            {
+              "verificationId": "VCS1582-V-20210401-20220630",
+              "verificationStartDate": "2021-04-01",
+              "verificationEndDate": "2022-06-30",
+              "verificationBody": "Carbon Check (India) Private Limited"
+            },
+            {
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "verificationStartDate": "2016-03-29",
+              "verificationEndDate": "2017-04-01",
+              "verificationBody": "Carbon Check (India) Private Limited"
+            },
+            {
+              "verificationId": "VCS1582-V-20200801-20210331",
+              "verificationStartDate": "2020-08-01",
+              "verificationEndDate": "2021-03-31",
+              "verificationBody": "Carbon Check (India) Private Limited"
+            },
+            {
+              "verificationId": "VCS1582-V-20170402-20181231",
+              "verificationStartDate": "2017-04-02",
+              "verificationEndDate": "2018-12-31",
+              "verificationBody": "Carbon Check (India) Private Limited"
+            }
+          ],
+          "issuance": [
+            {
+              "issuanceId": "VCS1582-11109",
+              "issuanceDate": "2021-08-25",
+              "verificationId": "VCS1582-V-20200801-20210331",
+              "rows": 5,
+              "quantities": {
+                "Held": 263,
+                "Retired": 68688,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-11110",
+              "issuanceDate": "2021-08-25",
+              "verificationId": "VCS1582-V-20200801-20210331",
+              "rows": 16,
+              "quantities": {
+                "Held": 0,
+                "Retired": 39732,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-15410",
+              "issuanceDate": "2023-07-05",
+              "verificationId": "VCS1582-V-20210401-20220630",
+              "rows": 15,
+              "quantities": {
+                "Held": 32061,
+                "Retired": 132118,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-15411",
+              "issuanceDate": "2023-07-05",
+              "verificationId": "VCS1582-V-20210401-20220630",
+              "rows": 10,
+              "quantities": {
+                "Held": 45338,
+                "Retired": 61629,
+                "Buffer": 0
+              },
+              "blocks": [
+                {
+                  "unitSerialId": "15411-691620083-691621711-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 1629,
+                  "unitStatus": "Retired",
+                  "unitStatusDate": "2024-02-27"
+                },
+                {
+                  "unitSerialId": "15411-691621712-691646049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 24338,
+                  "unitStatus": "Retired",
+                  "unitStatusDate": "2025-08-07"
+                },
+                {
+                  "unitSerialId": "15411-691646050-691671049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 25000,
+                  "unitStatus": "Held",
+                  "unitStatusDate": "2023-07-05"
+                },
+                {
+                  "unitSerialId": "15411-691671050-691682431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 11382,
+                  "unitStatus": "Retired",
+                  "unitStatusDate": "2025-08-07"
+                },
+                {
+                  "unitSerialId": "15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 10000,
+                  "unitStatus": "Retired",
+                  "unitStatusDate": "2025-08-05"
+                },
+                {
+                  "unitSerialId": "15411-691692432-691694571-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 2140,
+                  "unitStatus": "Retired",
+                  "unitStatusDate": "2025-08-07"
+                },
+                {
+                  "unitSerialId": "15411-691694572-691694744-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 173,
+                  "unitStatus": "Held",
+                  "unitStatusDate": "2023-07-05"
+                },
+                {
+                  "unitSerialId": "15411-691694745-691701082-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 6338,
+                  "unitStatus": "Held",
+                  "unitStatusDate": "2023-07-05"
+                },
+                {
+                  "unitSerialId": "15411-691701083-691713222-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 12140,
+                  "unitStatus": "Retired",
+                  "unitStatusDate": "2025-08-07"
+                },
+                {
+                  "unitSerialId": "15411-691713223-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "unitCount": 13827,
+                  "unitStatus": "Held",
+                  "unitStatusDate": "2023-07-05"
+                }
+              ]
+            },
+            {
+              "issuanceId": "VCS1582-19561",
+              "issuanceDate": "2026-05-14",
+              "verificationId": "VCS1582-V-20220701-20230930",
+              "rows": 1,
+              "quantities": {
+                "Held": 97144,
+                "Retired": 0,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-19562",
+              "issuanceDate": "2026-05-14",
+              "verificationId": "VCS1582-V-20220701-20230930",
+              "rows": 1,
+              "quantities": {
+                "Held": 72856,
+                "Retired": 0,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-5664",
+              "issuanceDate": "2018-03-02",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 1,
+              "quantities": {
+                "Held": 0,
+                "Retired": 8064,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-5682",
+              "issuanceDate": "2018-03-19",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 3,
+              "quantities": {
+                "Held": 0,
+                "Retired": 12000,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-5831",
+              "issuanceDate": "2018-05-24",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 2,
+              "quantities": {
+                "Held": 0,
+                "Retired": 7000,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-5900",
+              "issuanceDate": "2018-06-22",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 2,
+              "quantities": {
+                "Held": 0,
+                "Retired": 20000,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-5991",
+              "issuanceDate": "2018-07-31",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 7,
+              "quantities": {
+                "Held": 0,
+                "Retired": 20000,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-6008",
+              "issuanceDate": "2018-08-10",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 8,
+              "quantities": {
+                "Held": 0,
+                "Retired": 5000,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-6042",
+              "issuanceDate": "2018-08-30",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 4,
+              "quantities": {
+                "Held": 0,
+                "Retired": 6000,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-6440",
+              "issuanceDate": "2019-02-20",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 1,
+              "quantities": {
+                "Held": 0,
+                "Retired": 20900,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-6747",
+              "issuanceDate": "2019-05-31",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 1,
+              "quantities": {
+                "Held": 0,
+                "Retired": 15000,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-8073",
+              "issuanceDate": "2020-03-25",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 4,
+              "quantities": {
+                "Held": 19398,
+                "Retired": 4382,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-8074",
+              "issuanceDate": "2020-03-25",
+              "verificationId": "VCS1582-V-20160329-20170401",
+              "rows": 3,
+              "quantities": {
+                "Held": 20,
+                "Retired": 22297,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-9041",
+              "issuanceDate": "2020-11-23",
+              "verificationId": "VCS1582-V-20170402-20181231",
+              "rows": 46,
+              "quantities": {
+                "Held": 47803,
+                "Retired": 109484,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-9042",
+              "issuanceDate": "2020-11-23",
+              "verificationId": "VCS1582-V-20170402-20181231",
+              "rows": 10,
+              "quantities": {
+                "Held": 84178,
+                "Retired": 115622,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-9158",
+              "issuanceDate": "2020-12-04",
+              "verificationId": "VCS1582-V-20190101-20200731",
+              "rows": 1,
+              "quantities": {
+                "Held": 50000,
+                "Retired": 0,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-9208",
+              "issuanceDate": "2020-12-10",
+              "verificationId": "VCS1582-V-20190101-20200731",
+              "rows": 4,
+              "quantities": {
+                "Held": 150000,
+                "Retired": 5968,
+                "Buffer": 0
+              }
+            },
+            {
+              "issuanceId": "VCS1582-9209",
+              "issuanceDate": "2020-12-10",
+              "verificationId": "VCS1582-V-20190101-20200731",
+              "rows": 21,
+              "quantities": {
+                "Held": 16909,
+                "Retired": 104314,
+                "Buffer": 0
+              }
+            }
+          ]
+        },
+        "counts": {
+          "rows": 166,
+          "Held": 615970,
+          "Retired": 778198,
+          "Buffer": 0,
+          "total": 1394168
+        },
+        "cdop": {
+          "fragment": {
+            "project": {
+              "project_name": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+              "current_registry_project_link": "https://registry.verra.org/app/projectDetail/VCS/1582",
+              "status": [
+                {
+                  "project_status": "Registered",
+                  "is_current": true
+                }
+              ],
+              "verification": [
+                {
+                  "verification_reporting_period_start": "2019-01-01",
+                  "verification_reporting_period_end": "2020-07-31"
+                },
+                {
+                  "verification_reporting_period_start": "2022-07-01",
+                  "verification_reporting_period_end": "2023-09-30"
+                },
+                {
+                  "verification_reporting_period_start": "2021-04-01",
+                  "verification_reporting_period_end": "2022-06-30"
+                },
+                {
+                  "verification_reporting_period_start": "2016-03-29",
+                  "verification_reporting_period_end": "2017-04-01"
+                },
+                {
+                  "verification_reporting_period_start": "2020-08-01",
+                  "verification_reporting_period_end": "2021-03-31"
+                },
+                {
+                  "verification_reporting_period_start": "2017-04-02",
+                  "verification_reporting_period_end": "2018-12-31"
+                }
+              ],
+              "mitigation": [
+                {
+                  "project_type": "Wind"
+                }
+              ],
+              "location": [
+                {
+                  "country_name": "India",
+                  "country_code": "IND",
+                  "geographical_region_name": "Southern Asia",
+                  "geographical_region_code": "034"
+                }
+              ]
+            },
+            "project_registry_history": {
+              "registrations": [
+                {
+                  "registry_project_id": "VCS1582",
+                  "registry_name": "Verra",
+                  "registry_project_link": "https://registry.verra.org/app/projectDetail/VCS/1582"
+                }
+              ]
+            },
+            "vvb": {
+              "name": "Carbon Check (India) Private Limited",
+              "vvb_type": [
+                "Verification body"
+              ]
+            },
+            "issuance": {
+              "issuance": [
+                {
+                  "date_of_issuance": "2021-08-25"
+                },
+                {
+                  "date_of_issuance": "2021-08-25"
+                },
+                {
+                  "date_of_issuance": "2023-07-05"
+                },
+                {
+                  "date_of_issuance": "2023-07-05"
+                },
+                {
+                  "date_of_issuance": "2026-05-14"
+                },
+                {
+                  "date_of_issuance": "2026-05-14"
+                },
+                {
+                  "date_of_issuance": "2018-03-02"
+                },
+                {
+                  "date_of_issuance": "2018-03-19"
+                },
+                {
+                  "date_of_issuance": "2018-05-24"
+                },
+                {
+                  "date_of_issuance": "2018-06-22"
+                },
+                {
+                  "date_of_issuance": "2018-07-31"
+                },
+                {
+                  "date_of_issuance": "2018-08-10"
+                },
+                {
+                  "date_of_issuance": "2018-08-30"
+                },
+                {
+                  "date_of_issuance": "2019-02-20"
+                },
+                {
+                  "date_of_issuance": "2019-05-31"
+                },
+                {
+                  "date_of_issuance": "2020-03-25"
+                },
+                {
+                  "date_of_issuance": "2020-03-25"
+                },
+                {
+                  "date_of_issuance": "2020-11-23"
+                },
+                {
+                  "date_of_issuance": "2020-11-23"
+                },
+                {
+                  "date_of_issuance": "2020-12-04"
+                },
+                {
+                  "date_of_issuance": "2020-12-10"
+                },
+                {
+                  "date_of_issuance": "2020-12-10"
+                }
+              ]
+            },
+            "methodology": {
+              "details": {
+                "methodology_code": "ACM0002"
+              }
+            },
+            "methodology_version": {
+              "details": {
+                "version_label": "17.0"
+              }
+            }
+          },
+          "checks": [
+            {
+              "source": "projectName",
+              "target": "project.project_name",
+              "value": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectId",
+              "target": "project_registry_history.registrations.0.registry_project_id",
+              "value": "VCS1582",
+              "result": "Included",
+              "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+            },
+            {
+              "source": "Registry name",
+              "target": "project_registry_history.registrations.0.registry_name",
+              "value": "Verra",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Registry link",
+              "target": "project_registry_history.registrations.0.registry_project_link",
+              "value": "https://registry.verra.org/app/projectDetail/VCS/1582",
+              "result": "Included",
+              "note": "Project-specific registry link."
+            },
+            {
+              "source": "Current project link",
+              "target": "project.current_registry_project_link",
+              "value": "https://registry.verra.org/app/projectDetail/VCS/1582",
+              "result": "Included",
+              "note": "Current registry page at capture."
+            },
+            {
+              "source": "Status",
+              "target": "project.status.0.project_status",
+              "value": "Registered",
+              "result": "Included",
+              "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
+            },
+            {
+              "source": "Status at capture",
+              "target": "project.status.0.is_current",
+              "value": true,
+              "result": "Included",
+              "note": "Current when the source was captured."
+            },
+            {
+              "source": "Verification body",
+              "target": "vvb.name",
+              "value": "Carbon Check (India) Private Limited",
+              "result": "Included",
+              "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+            },
+            {
+              "source": "Role of Carbon Check (India) Private Limited",
+              "target": "vvb.vvb_type",
+              "value": [
+                "Verification body"
+              ],
+              "result": "Included",
+              "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.0.verification_id",
+              "value": "VCS1582-V-20190101-20200731",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.0.verification_reporting_period_start",
+              "value": "2019-01-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.0.verification_reporting_period_end",
+              "value": "2020-07-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.0.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.0.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.1.verification_id",
+              "value": "VCS1582-V-20220701-20230930",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.1.verification_reporting_period_start",
+              "value": "2022-07-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.1.verification_reporting_period_end",
+              "value": "2023-09-30",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.1.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.1.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.2.verification_id",
+              "value": "VCS1582-V-20210401-20220630",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.2.verification_reporting_period_start",
+              "value": "2021-04-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.2.verification_reporting_period_end",
+              "value": "2022-06-30",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.2.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.2.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.3.verification_id",
+              "value": "VCS1582-V-20160329-20170401",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.3.verification_reporting_period_start",
+              "value": "2016-03-29",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.3.verification_reporting_period_end",
+              "value": "2017-04-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.3.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.3.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.4.verification_id",
+              "value": "VCS1582-V-20200801-20210331",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.4.verification_reporting_period_start",
+              "value": "2020-08-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.4.verification_reporting_period_end",
+              "value": "2021-03-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.4.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.4.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.5.verification_id",
+              "value": "VCS1582-V-20170402-20181231",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.5.verification_reporting_period_start",
+              "value": "2017-04-02",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.5.verification_reporting_period_end",
+              "value": "2018-12-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.5.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.5.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.0.date_of_issuance",
+              "value": "2021-08-25",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.1.date_of_issuance",
+              "value": "2021-08-25",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.2.date_of_issuance",
+              "value": "2023-07-05",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.3.date_of_issuance",
+              "value": "2023-07-05",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.4.date_of_issuance",
+              "value": "2026-05-14",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.5.date_of_issuance",
+              "value": "2026-05-14",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.6.date_of_issuance",
+              "value": "2018-03-02",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.7.date_of_issuance",
+              "value": "2018-03-19",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.8.date_of_issuance",
+              "value": "2018-05-24",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.9.date_of_issuance",
+              "value": "2018-06-22",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.10.date_of_issuance",
+              "value": "2018-07-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.11.date_of_issuance",
+              "value": "2018-08-10",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.12.date_of_issuance",
+              "value": "2018-08-30",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.13.date_of_issuance",
+              "value": "2019-02-20",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.14.date_of_issuance",
+              "value": "2019-05-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.15.date_of_issuance",
+              "value": "2020-03-25",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.16.date_of_issuance",
+              "value": "2020-03-25",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.17.date_of_issuance",
+              "value": "2020-11-23",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.18.date_of_issuance",
+              "value": "2020-11-23",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.19.date_of_issuance",
+              "value": "2020-12-04",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.20.date_of_issuance",
+              "value": "2020-12-10",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.21.date_of_issuance",
+              "value": "2020-12-10",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Methodology code",
+              "target": "methodology.details.methodology_code",
+              "value": "ACM0002",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Methodology name",
+              "target": "methodology.details.methodology_name",
+              "value": "Grid-connected electricity generation from renewable sources",
+              "result": "Rejected",
+              "note": "The methodology list checks the name independently of registry spelling and version."
+            },
+            {
+              "source": "Possible name for ACM0002",
+              "target": "methodology.details.methodology_name",
+              "value": "CDM - ACM0002",
+              "result": "Held back",
+              "note": "Candidate based on the code. Confirm the programme and method before substitution."
+            },
+            {
+              "source": "Version of ACM0002",
+              "target": "methodology_version.details.version_label",
+              "value": "17.0",
+              "result": "Included",
+              "note": "Published label only. The source supplies no confirmed CDOP version ID."
+            },
+            {
+              "source": "projectSector[0]",
+              "target": "project.mitigation.0.project_sector",
+              "value": "Energy industries (renewable-/ non renewable sources)",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "projectType[0]",
+              "target": "project.mitigation.0.project_type",
+              "value": "Wind",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectCreditingProgram",
+              "target": "crediting_program.crediting_program.0.crediting_program_name",
+              "value": "Verified Carbon Standard",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "locationCountry",
+              "target": "project.location.0.country_name",
+              "value": "India",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.country_code",
+              "value": "IND",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_name",
+              "value": "Southern Asia",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_code",
+              "value": "034",
+              "result": "Included",
+              "note": ""
+            }
+          ],
+          "valid": false,
+          "errors": [
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'additionality'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'agreement'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'cobenefits'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'estimations'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'geolocation_file'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_methodology_history'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_stakeholder'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'registry'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'unit'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'vintage'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'declaring_entity_name'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_description'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_governance_structure'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_code'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_name'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/3",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/4",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/5",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'is_current'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registration_date'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_id'"
+            },
+            {
+              "path": "/vvb",
+              "rule": "required",
+              "detail": "must have required property 'vvb_id'"
+            },
+            {
+              "path": "/methodology/details",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program'"
+            },
+            {
+              "path": "/methodology_version",
+              "rule": "required",
+              "detail": "must have required property 'methodology_id'"
+            },
+            {
+              "path": "/methodology_version",
+              "rule": "required",
+              "detail": "must have required property 'methodology_version_id'"
+            }
+          ]
+        },
+        "sample": {
+          "issuanceId": "VCS1582-15411",
+          "verificationId": "VCS1582-V-20210401-20220630",
+          "linkedIssuances": [
+            "VCS1582-15410",
+            "VCS1582-15411"
+          ],
+          "linkedQuantity": 271146,
+          "units": [
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691692432-691694571-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691692432,
+                      "block_end": 691694571,
+                      "quantity": 2140
+                    }
+                  ],
+                  "status": [
+                    {
+                      "status": "Retired",
+                      "status_reason": "Retirement for Person or Organization"
+                    }
+                  ],
+                  "retirement": [
+                    {
+                      "retirement_beneficiary": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                      "retirement_detail": "CO2 Advisor – Rif. CO_2023_701 ord 003"
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691692432-691694571-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691692432,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691694571,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 2140,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Retired",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra retirement reason",
+                  "target": "unit.status.0.status_reason",
+                  "value": "Retirement for Person or Organization",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra beneficiary",
+                  "target": "unit.retirement.0.retirement_beneficiary",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra detail",
+                  "target": "unit.retirement.0.retirement_detail",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691701083-691713222-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691701083,
+                      "block_end": 691713222,
+                      "quantity": 12140
+                    }
+                  ],
+                  "status": [
+                    {
+                      "status": "Retired",
+                      "status_reason": "Retirement for Person or Organization"
+                    }
+                  ],
+                  "retirement": [
+                    {
+                      "retirement_beneficiary": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                      "retirement_detail": "CO2 Advisor – Rif. CO_2023_701 ord 003"
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691701083-691713222-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691701083,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691713222,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 12140,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Retired",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra retirement reason",
+                  "target": "unit.status.0.status_reason",
+                  "value": "Retirement for Person or Organization",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra beneficiary",
+                  "target": "unit.retirement.0.retirement_beneficiary",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra detail",
+                  "target": "unit.retirement.0.retirement_detail",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691621712-691646049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691621712,
+                      "block_end": 691646049,
+                      "quantity": 24338
+                    }
+                  ],
+                  "status": [
+                    {
+                      "status": "Retired",
+                      "status_reason": "Retirement for Person or Organization"
+                    }
+                  ],
+                  "retirement": [
+                    {
+                      "retirement_beneficiary": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                      "retirement_detail": "CO2 Advisor – Rif. CO_2023_701 ord 003"
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691621712-691646049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691621712,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691646049,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 24338,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Retired",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra retirement reason",
+                  "target": "unit.status.0.status_reason",
+                  "value": "Retirement for Person or Organization",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra beneficiary",
+                  "target": "unit.retirement.0.retirement_beneficiary",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra detail",
+                  "target": "unit.retirement.0.retirement_detail",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691671050-691682431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691671050,
+                      "block_end": 691682431,
+                      "quantity": 11382
+                    }
+                  ],
+                  "status": [
+                    {
+                      "status": "Retired",
+                      "status_reason": "Retirement for Person or Organization"
+                    }
+                  ],
+                  "retirement": [
+                    {
+                      "retirement_beneficiary": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                      "retirement_detail": "CO2 Advisor – Rif. CO_2023_701 ord 003"
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691671050-691682431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691671050,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691682431,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 11382,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Retired",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra retirement reason",
+                  "target": "unit.status.0.status_reason",
+                  "value": "Retirement for Person or Organization",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra beneficiary",
+                  "target": "unit.retirement.0.retirement_beneficiary",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra detail",
+                  "target": "unit.retirement.0.retirement_detail",
+                  "value": "CO2 Advisor – Rif. CO_2023_701 ord 003",
+                  "result": "Included",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691620083-691621711-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691620083,
+                      "block_end": 691621711,
+                      "quantity": 1629
+                    }
+                  ],
+                  "status": [
+                    {
+                      "status": "Retired",
+                      "status_reason": "Environmental Benefit"
+                    }
+                  ],
+                  "retirement": [
+                    {
+                      "retirement_beneficiary": "Sunshine Coast Airport",
+                      "retirement_detail": "Retired on behalf of Sunshine Coast Airport for the ACI Carbon Accreditation Scheme"
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691620083-691621711-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691620083,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691621711,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 1629,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Retired",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra retirement reason",
+                  "target": "unit.status.0.status_reason",
+                  "value": "Environmental Benefit",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra beneficiary",
+                  "target": "unit.retirement.0.retirement_beneficiary",
+                  "value": "Sunshine Coast Airport",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra detail",
+                  "target": "unit.retirement.0.retirement_detail",
+                  "value": "Retired on behalf of Sunshine Coast Airport for the ACI Carbon Accreditation Scheme",
+                  "result": "Included",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691682432,
+                      "block_end": 691692431,
+                      "quantity": 10000
+                    }
+                  ],
+                  "status": [
+                    {
+                      "status": "Retired",
+                      "status_reason": "Retirement for Person or Organization"
+                    }
+                  ],
+                  "retirement": [
+                    {
+                      "retirement_beneficiary": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo",
+                      "retirement_detail": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo"
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691682432,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691692431,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 10000,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Retired",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra retirement reason",
+                  "target": "unit.status.0.status_reason",
+                  "value": "Retirement for Person or Organization",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra beneficiary",
+                  "target": "unit.retirement.0.retirement_beneficiary",
+                  "value": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Verra detail",
+                  "target": "unit.retirement.0.retirement_detail",
+                  "value": "CO2 Advisor - RIF. CO_2023_1001 ord 003 e relativo addendum successivo",
+                  "result": "Included",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691646050-691671049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691646050,
+                      "block_end": 691671049,
+                      "quantity": 25000
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691646050-691671049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691646050,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691671049,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 25000,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Held",
+                  "result": "Rejected",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691694572-691694744-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691694572,
+                      "block_end": 691694744,
+                      "quantity": 173
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691694572-691694744-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691694572,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691694744,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 173,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Held",
+                  "result": "Rejected",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691694745-691701082-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691694745,
+                      "block_end": 691701082,
+                      "quantity": 6338
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691694745-691701082-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691694745,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691701082,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 6338,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Held",
+                  "result": "Rejected",
+                  "note": ""
+                }
+              ]
+            },
+            {
+              "fragment": {
+                "unit": {
+                  "registry_project_id": "VCS1582",
+                  "reference": [
+                    {
+                      "serial_number": "15411-691713223-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0"
+                    }
+                  ],
+                  "credit_block": [
+                    {
+                      "block_start": 691713223,
+                      "block_end": 691727049,
+                      "quantity": 13827
+                    }
+                  ]
+                }
+              },
+              "checks": [
+                {
+                  "source": "projectId",
+                  "target": "unit.registry_project_id",
+                  "value": "VCS1582",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitSerialId",
+                  "target": "unit.reference.0.serial_number",
+                  "value": "15411-691713223-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial start",
+                  "target": "unit.credit_block.0.block_start",
+                  "value": 691713223,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "Serial end",
+                  "target": "unit.credit_block.0.block_end",
+                  "value": 691727049,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitCount",
+                  "target": "unit.credit_block.0.quantity",
+                  "value": 13827,
+                  "result": "Included",
+                  "note": ""
+                },
+                {
+                  "source": "unitStatus",
+                  "target": "unit.status.0.status",
+                  "value": "Held",
+                  "result": "Rejected",
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "CDC-67",
+        "slug": "cercarbono-67",
+        "dashboardRegistryId": "67",
+        "dashboardStatus": "Approved",
+        "records": {
+          "project": [
+            {
+              "projectId": "CDC-67",
+              "projectName": "Proyecto REDD+ Zona Isana y Surubi",
+              "projectRegistryName": "Cercarbono",
+              "projectLink": "https://www.ecoregistry.io/projects/67",
+              "projectStatus": "Certified",
+              "projectStatusDate": "2026-07-31",
+              "projectType": [
+                "Agriculture, forestry and other land use (AFOLU)"
+              ],
+              "projectSector": [
+                "Agriculture"
+              ],
+              "projectCreditingProgram": "Cercarbono"
+            }
+          ],
+          "location": [
+            {
+              "locationCountry": "Colombia",
+              "locationRegion": "Vaupés"
+            }
+          ],
+          "methodology": [
+            {
+              "methodologyCode": "M/UTREDD+",
+              "methodologyName": "For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+              "methodologyVersion": null
+            }
+          ],
+          "validation": [
+            {
+              "validationBody": "Colombian Institute for Technical Standards and Certification",
+              "validationDate": "2023-09-21"
+            }
+          ],
+          "verification": [
+            {
+              "verificationId": "CDC-67-VER-1",
+              "verificationStartDate": "2018-01-01",
+              "verificationEndDate": "2020-12-31",
+              "verificationBody": "Colombian Institute for Technical Standards and Certification"
+            },
+            {
+              "verificationId": "CDC-67-VER-3",
+              "verificationStartDate": "2023-01-01",
+              "verificationEndDate": "2024-12-31",
+              "verificationBody": "Versa Expertos en Certificación"
+            },
+            {
+              "verificationId": "CDC-67-VER-2",
+              "verificationStartDate": "2021-01-01",
+              "verificationEndDate": "2022-12-31",
+              "verificationBody": "Versa Expertos en Certificación"
+            }
+          ],
+          "issuance": [
+            {
+              "issuanceId": "CDC-67-ISS-1-2018",
+              "issuanceDate": "2023-11-01",
+              "verificationId": "CDC-67-VER-1",
+              "rows": 11,
+              "quantities": {
+                "Held": 36991,
+                "Retired": 148757,
+                "Buffer": 22255
+              }
+            },
+            {
+              "issuanceId": "CDC-67-ISS-1-2019",
+              "issuanceDate": "2023-11-01",
+              "verificationId": "CDC-67-VER-1",
+              "rows": 7,
+              "quantities": {
+                "Held": 39289,
+                "Retired": 147917,
+                "Buffer": 22432
+              }
+            },
+            {
+              "issuanceId": "CDC-67-ISS-1-2020",
+              "issuanceDate": "2023-11-01",
+              "verificationId": "CDC-67-VER-1",
+              "rows": 62,
+              "quantities": {
+                "Held": 0,
+                "Retired": 179373,
+                "Buffer": 21493
+              }
+            },
+            {
+              "issuanceId": "CDC-67-ISS-2-2021",
+              "issuanceDate": "2025-02-18",
+              "verificationId": "CDC-67-VER-2",
+              "rows": 103,
+              "quantities": {
+                "Held": 0,
+                "Retired": 208155,
+                "Buffer": 26253
+              }
+            },
+            {
+              "issuanceId": "CDC-67-ISS-2-2022",
+              "issuanceDate": "2025-02-18",
+              "verificationId": "CDC-67-VER-2",
+              "rows": 28,
+              "quantities": {
+                "Held": 136266,
+                "Retired": 93955,
+                "Buffer": 29038
+              }
+            },
+            {
+              "issuanceId": "CDC-67-ISS-3-2023",
+              "issuanceDate": "2026-07-31",
+              "verificationId": "CDC-67-VER-3",
+              "rows": 20,
+              "quantities": {
+                "Held": 189985,
+                "Retired": 12000,
+                "Buffer": 24203
+              }
+            },
+            {
+              "issuanceId": "CDC-67-ISS-3-2024",
+              "issuanceDate": "2026-07-31",
+              "verificationId": "CDC-67-VER-3",
+              "rows": 18,
+              "quantities": {
+                "Held": 200908,
+                "Retired": 0,
+                "Buffer": 24072
+              }
+            }
+          ]
+        },
+        "counts": {
+          "rows": 249,
+          "Held": 603439,
+          "Retired": 790157,
+          "Buffer": 169746,
+          "total": 1563342
+        },
+        "cdop": {
+          "fragment": {
+            "project": {
+              "project_name": "Proyecto REDD+ Zona Isana y Surubi",
+              "current_registry_project_link": "https://www.ecoregistry.io/projects/67",
+              "validation": [
+                {
+                  "validation_date": "2023-09-21"
+                }
+              ],
+              "verification": [
+                {
+                  "verification_reporting_period_start": "2018-01-01",
+                  "verification_reporting_period_end": "2020-12-31"
+                },
+                {
+                  "verification_reporting_period_start": "2023-01-01",
+                  "verification_reporting_period_end": "2024-12-31"
+                },
+                {
+                  "verification_reporting_period_start": "2021-01-01",
+                  "verification_reporting_period_end": "2022-12-31"
+                }
+              ],
+              "location": [
+                {
+                  "country_name": "Colombia",
+                  "country_code": "COL",
+                  "geographical_region_name": "South America",
+                  "geographical_region_code": "005"
+                }
+              ]
+            },
+            "project_registry_history": {
+              "registrations": [
+                {
+                  "registry_project_id": "CDC-67",
+                  "registry_project_link": "https://www.ecoregistry.io/projects/67"
+                }
+              ]
+            },
+            "issuance": {
+              "issuance": [
+                {
+                  "date_of_issuance": "2023-11-01"
+                },
+                {
+                  "date_of_issuance": "2023-11-01"
+                },
+                {
+                  "date_of_issuance": "2023-11-01"
+                },
+                {
+                  "date_of_issuance": "2025-02-18"
+                },
+                {
+                  "date_of_issuance": "2025-02-18"
+                },
+                {
+                  "date_of_issuance": "2026-07-31"
+                },
+                {
+                  "date_of_issuance": "2026-07-31"
+                }
+              ]
+            },
+            "methodology": {
+              "details": {
+                "methodology_code": "M/UTREDD+"
+              }
+            },
+            "crediting_program": {
+              "crediting_program": [
+                {
+                  "crediting_program_name": "Cercarbono"
+                }
+              ]
+            }
+          },
+          "checks": [
+            {
+              "source": "projectName",
+              "target": "project.project_name",
+              "value": "Proyecto REDD+ Zona Isana y Surubi",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectId",
+              "target": "project_registry_history.registrations.0.registry_project_id",
+              "value": "CDC-67",
+              "result": "Included",
+              "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+            },
+            {
+              "source": "Registry name",
+              "target": "project_registry_history.registrations.0.registry_name",
+              "value": "Cercarbono",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "Registry link",
+              "target": "project_registry_history.registrations.0.registry_project_link",
+              "value": "https://www.ecoregistry.io/projects/67",
+              "result": "Included",
+              "note": "Project-specific registry link."
+            },
+            {
+              "source": "Current project link",
+              "target": "project.current_registry_project_link",
+              "value": "https://www.ecoregistry.io/projects/67",
+              "result": "Included",
+              "note": "Current registry page at capture."
+            },
+            {
+              "source": "Status",
+              "target": "project.status.0.project_status",
+              "value": "Certified",
+              "result": "Rejected",
+              "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
+            },
+            {
+              "source": "Validation body and Verification body",
+              "target": "vvb.name",
+              "value": "Colombian Institute for Technical Standards and Certification",
+              "result": "Held back",
+              "note": "The source names different organisations. Each needs a separate VVB record and ID."
+            },
+            {
+              "source": "Role of Colombian Institute for Technical Standards and Certification",
+              "target": "vvb.vvb_type",
+              "value": [
+                "Validation body",
+                "Verification body"
+              ],
+              "result": "Held back",
+              "note": "The source names different organisations. Each needs a separate VVB record and ID."
+            },
+            {
+              "source": "Verification body",
+              "target": "vvb.name",
+              "value": "Versa Expertos en Certificación",
+              "result": "Held back",
+              "note": "The source names different organisations. Each needs a separate VVB record and ID."
+            },
+            {
+              "source": "Role of Versa Expertos en Certificación",
+              "target": "vvb.vvb_type",
+              "value": [
+                "Verification body"
+              ],
+              "result": "Held back",
+              "note": "The source names different organisations. Each needs a separate VVB record and ID."
+            },
+            {
+              "source": "Validation date",
+              "target": "project.validation.0.validation_date",
+              "value": "2023-09-21",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.0.verification_id",
+              "value": "CDC-67-VER-1",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.0.verification_reporting_period_start",
+              "value": "2018-01-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.0.verification_reporting_period_end",
+              "value": "2020-12-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.0.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.0.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.1.verification_id",
+              "value": "CDC-67-VER-3",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.1.verification_reporting_period_start",
+              "value": "2023-01-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.1.verification_reporting_period_end",
+              "value": "2024-12-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.1.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.1.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.2.verification_id",
+              "value": "CDC-67-VER-2",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.2.verification_reporting_period_start",
+              "value": "2021-01-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.2.verification_reporting_period_end",
+              "value": "2022-12-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.2.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.2.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.0.date_of_issuance",
+              "value": "2023-11-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.1.date_of_issuance",
+              "value": "2023-11-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.2.date_of_issuance",
+              "value": "2023-11-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.3.date_of_issuance",
+              "value": "2025-02-18",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.4.date_of_issuance",
+              "value": "2025-02-18",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.5.date_of_issuance",
+              "value": "2026-07-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.6.date_of_issuance",
+              "value": "2026-07-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Methodology code",
+              "target": "methodology.details.methodology_code",
+              "value": "M/UTREDD+",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Methodology name",
+              "target": "methodology.details.methodology_name",
+              "value": "For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+              "result": "Rejected",
+              "note": "The methodology list checks the name independently of registry spelling and version."
+            },
+            {
+              "source": "Version of M/UTREDD+",
+              "target": "methodology_version.details.version_label",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The observer supplies no version for this method."
+            },
+            {
+              "source": "projectSector[0]",
+              "target": "project.mitigation.0.project_sector",
+              "value": "Agriculture",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "projectType[0]",
+              "target": "project.mitigation.0.project_type",
+              "value": "Agriculture, forestry and other land use (AFOLU)",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "projectCreditingProgram",
+              "target": "crediting_program.crediting_program.0.crediting_program_name",
+              "value": "Cercarbono",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "locationCountry",
+              "target": "project.location.0.country_name",
+              "value": "Colombia",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.country_code",
+              "value": "COL",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_name",
+              "value": "South America",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_code",
+              "value": "005",
+              "result": "Included",
+              "note": ""
+            }
+          ],
+          "valid": false,
+          "errors": [
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'additionality'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'agreement'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'cobenefits'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'estimations'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'geolocation_file'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'methodology_version'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_methodology_history'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_stakeholder'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'registry'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'unit'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'vintage'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'vvb'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'declaring_entity_name'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_description'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_governance_structure'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_code'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_name'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'current_crediting_period_end_date'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'current_crediting_period_number'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'current_crediting_period_start_date'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'date_validation_expiration'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'date_validation_planned'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'date_validation_requested'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'validation_id'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'validation_is_planned'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'validation_period_end_date'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'validation_period_start_date'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'validation_stages'"
+            },
+            {
+              "path": "/project/validation/0",
+              "rule": "required",
+              "detail": "must have required property 'validation_type'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/2",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/crediting_program/crediting_program/0",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'is_current'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registration_date'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_name'"
+            },
+            {
+              "path": "/methodology/details",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program'"
+            }
+          ]
+        }
+      },
+      {
+        "id": "P160339",
+        "slug": "cats-p160339",
+        "dashboardRegistryId": "P160339",
+        "dashboardStatus": "Registered",
+        "records": {
+          "project": [
+            {
+              "projectId": "P160339",
+              "projectName": "Ghana Cocoa Forest REDD+ Program",
+              "projectRegistryName": "Carbon Assets Tracking System (CATS)",
+              "projectLink": "https://catsweb.worldbank.org/",
+              "projectStatus": "Registered",
+              "projectStatusDate": "2019-06-11",
+              "projectType": [
+                "Agriculture, forestry and other land use (AFOLU)"
+              ],
+              "projectSector": [
+                "Agriculture"
+              ],
+              "projectCreditingProgram": null
+            }
+          ],
+          "location": [
+            {
+              "locationCountry": "Ghana",
+              "locationRegion": null
+            }
+          ],
+          "methodology": [
+            {
+              "methodologyCode": "01-FCPF",
+              "methodologyName": "FCPF Carbon Fund Methodological Framework",
+              "methodologyVersion": null
+            }
+          ],
+          "validation": [],
+          "verification": [
+            {
+              "verificationId": "VER00003",
+              "verificationStartDate": "2019-06-11",
+              "verificationEndDate": "2019-12-31",
+              "verificationBody": "SCS Global Services"
+            },
+            {
+              "verificationId": "VER00010",
+              "verificationStartDate": "2020-01-01",
+              "verificationEndDate": "2021-12-31",
+              "verificationBody": "SCS Global Services"
+            }
+          ],
+          "issuance": [
+            {
+              "issuanceId": "ISS00003",
+              "issuanceDate": "2022-10-17",
+              "verificationId": "VER00003",
+              "rows": 14,
+              "quantities": {
+                "Held": 966896,
+                "Retired": 5560,
+                "Buffer": 316588
+              }
+            },
+            {
+              "issuanceId": "ISS00011",
+              "issuanceDate": "2024-04-23",
+              "verificationId": "VER00010",
+              "rows": 14,
+              "quantities": {
+                "Held": 3359839,
+                "Retired": 19322,
+                "Buffer": 1034580
+              }
+            }
+          ]
+        },
+        "counts": {
+          "rows": 28,
+          "Held": 4326735,
+          "Retired": 24882,
+          "Buffer": 1351168,
+          "total": 5702785
+        },
+        "cdop": {
+          "fragment": {
+            "project": {
+              "project_name": "Ghana Cocoa Forest REDD+ Program",
+              "status": [
+                {
+                  "project_status": "Registered",
+                  "is_current": true
+                }
+              ],
+              "verification": [
+                {
+                  "verification_reporting_period_start": "2019-06-11",
+                  "verification_reporting_period_end": "2019-12-31"
+                },
+                {
+                  "verification_reporting_period_start": "2020-01-01",
+                  "verification_reporting_period_end": "2021-12-31"
+                }
+              ],
+              "location": [
+                {
+                  "country_name": "Ghana",
+                  "country_code": "GHA",
+                  "geographical_region_name": "Western Africa",
+                  "geographical_region_code": "011"
+                }
+              ]
+            },
+            "project_registry_history": {
+              "registrations": [
+                {
+                  "registry_project_id": "P160339"
+                }
+              ]
+            },
+            "registry": {
+              "registry_website": "https://catsweb.worldbank.org/"
+            },
+            "vvb": {
+              "name": "SCS Global Services",
+              "vvb_type": [
+                "Verification body"
+              ]
+            },
+            "issuance": {
+              "issuance": [
+                {
+                  "date_of_issuance": "2022-10-17"
+                },
+                {
+                  "date_of_issuance": "2024-04-23"
+                }
+              ]
+            },
+            "methodology": {
+              "details": {
+                "methodology_code": "01-FCPF"
+              }
+            }
+          },
+          "checks": [
+            {
+              "source": "projectName",
+              "target": "project.project_name",
+              "value": "Ghana Cocoa Forest REDD+ Program",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "projectId",
+              "target": "project_registry_history.registrations.0.registry_project_id",
+              "value": "P160339",
+              "result": "Included",
+              "note": "The ID stays with its registry. We have no confirmed global CDOP ID."
+            },
+            {
+              "source": "Registry name",
+              "target": "project_registry_history.registrations.0.registry_name",
+              "value": "Carbon Assets Tracking System (CATS)",
+              "result": "Rejected",
+              "note": "“Tracking” is correct. CDOP v3.0.0 lists “Trading” in error. We kept the source spelling and left the name out pending correction."
+            },
+            {
+              "source": "Registry link",
+              "target": "registry.registry_website",
+              "value": "https://catsweb.worldbank.org/",
+              "result": "Included",
+              "note": "This is the registry homepage. The registry_project_link field needs a page for this specific project."
+            },
+            {
+              "source": "Status",
+              "target": "project.status.0.project_status",
+              "value": "Registered",
+              "result": "Included",
+              "note": "We preserve matching labels as proposals. The meaning of each lifecycle stage still needs confirmation."
+            },
+            {
+              "source": "Status at capture",
+              "target": "project.status.0.is_current",
+              "value": true,
+              "result": "Included",
+              "note": "Current when the source was captured."
+            },
+            {
+              "source": "Verification body",
+              "target": "vvb.name",
+              "value": "SCS Global Services",
+              "result": "Included",
+              "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+            },
+            {
+              "source": "Role of SCS Global Services",
+              "target": "vvb.vvb_type",
+              "value": [
+                "Verification body"
+              ],
+              "result": "Included",
+              "note": "The name and role fit. Linking the body to an event still needs its vvb_id."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.0.verification_id",
+              "value": "VER00003",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.0.verification_reporting_period_start",
+              "value": "2019-06-11",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.0.verification_reporting_period_end",
+              "value": "2019-12-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.0.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.0.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "Verification reference",
+              "target": "project.verification.1.verification_id",
+              "value": "VER00010",
+              "result": "Held back",
+              "note": "Registry reference. Global uniqueness is unconfirmed."
+            },
+            {
+              "source": "Verification start",
+              "target": "project.verification.1.verification_reporting_period_start",
+              "value": "2020-01-01",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification end",
+              "target": "project.verification.1.verification_reporting_period_end",
+              "value": "2021-12-31",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Verification report",
+              "target": "project.verification.1.verification_report_url",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification has no report URL."
+            },
+            {
+              "source": "Verified quantity",
+              "target": "project.verification.1.verified_quantity",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The captured verification gives no audited volume. Issuances and unit balances cannot supply it."
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.0.date_of_issuance",
+              "value": "2022-10-17",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "issuanceDate",
+              "target": "issuance.issuance.1.date_of_issuance",
+              "value": "2024-04-23",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Methodology code",
+              "target": "methodology.details.methodology_code",
+              "value": "01-FCPF",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "Methodology name",
+              "target": "methodology.details.methodology_name",
+              "value": "FCPF Carbon Fund Methodological Framework",
+              "result": "Rejected",
+              "note": "The methodology list checks the name independently of registry spelling and version."
+            },
+            {
+              "source": "Version of 01-FCPF",
+              "target": "methodology_version.details.version_label",
+              "value": null,
+              "result": "Not supplied",
+              "note": "The observer supplies no version for this method."
+            },
+            {
+              "source": "projectSector[0]",
+              "target": "project.mitigation.0.project_sector",
+              "value": "Agriculture",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "projectType[0]",
+              "target": "project.mitigation.0.project_type",
+              "value": "Agriculture, forestry and other land use (AFOLU)",
+              "result": "Rejected",
+              "note": ""
+            },
+            {
+              "source": "locationCountry",
+              "target": "project.location.0.country_name",
+              "value": "Ghana",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.country_code",
+              "value": "GHA",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_name",
+              "value": "Western Africa",
+              "result": "Included",
+              "note": ""
+            },
+            {
+              "source": "ISO or UN M49 lookup",
+              "target": "project.location.0.geographical_region_code",
+              "value": "011",
+              "result": "Included",
+              "note": ""
+            }
+          ],
+          "valid": false,
+          "errors": [
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'additionality'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'agreement'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'cobenefits'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'estimations'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'geolocation_file'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'methodology_version'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_methodology_history'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'project_stakeholder'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'unit'"
+            },
+            {
+              "path": "",
+              "rule": "required",
+              "detail": "must have required property 'vintage'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'carbon_credit_ownership_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'declaring_entity_name'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_attestation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'legal_compliance_documentation'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_description'"
+            },
+            {
+              "path": "/project",
+              "rule": "required",
+              "detail": "must have required property 'project_governance_structure'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_code'"
+            },
+            {
+              "path": "/project/location/0",
+              "rule": "required",
+              "detail": "must have required property 'country_subdivision_name'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/0",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_applied_standard'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_claim_type'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_credential_issuer_id'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_date'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_description'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_id'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_quantity_uom'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verification_report_url'"
+            },
+            {
+              "path": "/project/verification/1",
+              "rule": "required",
+              "detail": "must have required property 'verified_quantity'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'is_current'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registration_date'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_id'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_name'"
+            },
+            {
+              "path": "/project_registry_history/registrations/0",
+              "rule": "required",
+              "detail": "must have required property 'registry_project_link'"
+            },
+            {
+              "path": "/registry",
+              "rule": "required",
+              "detail": "must have required property 'registry_id'"
+            },
+            {
+              "path": "/registry",
+              "rule": "required",
+              "detail": "must have required property 'registry_name'"
+            },
+            {
+              "path": "/vvb",
+              "rule": "required",
+              "detail": "must have required property 'vvb_id'"
+            },
+            {
+              "path": "/methodology/details",
+              "rule": "required",
+              "detail": "must have required property 'crediting_program'"
+            }
+          ]
+        }
+      }
+    ]
+  }
 }

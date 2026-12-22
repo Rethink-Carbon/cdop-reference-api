@@ -24,3 +24,5 @@ apps/docs/pages/guides/
 
 apps/api/public/atlas/feedback.html
 apps/api/public/atlas/feedback.json
+
+examples/cad-trust/0.7.0/private/

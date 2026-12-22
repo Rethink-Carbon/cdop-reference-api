@@ -610,7 +610,7 @@
       "decision": "Proposed equivalence",
       "emitted": false,
       "fieldValid": true,
-      "note": "The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. Only the monitoring report supplies the version."
+      "note": "The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. The dashboard omits the version. The monitoring report and v2 demo give version 17.0."
     },
     {
       "sourceField": "validationBody",

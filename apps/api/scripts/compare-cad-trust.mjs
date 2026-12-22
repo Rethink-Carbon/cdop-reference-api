@@ -628,7 +628,7 @@ const html = (
 <style>${stylesheet}</style>
 <header><nav aria-label="Comparison"><a href="${reviewPath}#mapping">← V3 walkthrough</a><a href="#projects">Projects</a><a href="#baseline">Asia Carbon Institute</a><a href="#map">Diagram</a><a href="#field-details">Project details</a><a href="#gaps">What’s missing</a><a href="#json">Data files</a><a href="https://cdop.rethinkcarbon.co.uk/">CDOP home</a></nav></header>
 <main><div class="eyebrow">Rethink Carbon · CAD Trust comparison</div>
-<h1>How do CAD Trust projects fit CDOP v3?</h1>${reviewPath === "../review.html" ? '<div class="notice"><a href="projects.html">Compare 12 public projects with CDOP v3 →</a><br><a href="v2.html">Check the original projects against v2 and explore both UK codes →</a><br>The original dashboard comparison follows below.</div>' : ""}
+<h1>How do CAD Trust projects fit CDOP v3?</h1>${reviewPath === "../review.html" ? '<div class="notice"><a href="projects.html">Compare 12 public projects with CDOP v3 →</a><br><a href="v2.html#demo">See all four v2 demo mappings →</a><br><a href="v2.html#uk">Explore both UK codes →</a><br>The original dashboard comparison follows below.</div>' : ""}
 ${extra.summary(reviewPath === "../review.html" ? "" : "../../../apps/api/public/atlas/cad-trust/")}
 <h2 id="baseline">Asia Carbon Institute project 1 in India</h2>
 <p><strong>${esc(source.name)}</strong><br>${esc(source.developer)}, ${esc(source.location.region)}, ${esc(source.location.country)}</p>

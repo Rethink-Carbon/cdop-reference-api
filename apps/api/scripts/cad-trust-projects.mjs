@@ -12,7 +12,7 @@ const review = {
     registryNote:
       "The registry name matches the CDOP list. Its registry ID still needs confirmation.",
     methodNote:
-      "The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. Only the monitoring report supplies the version.",
+      "The code suggests “CDM - ACM0002”. We kept the possible name separate from the dashboard code. The dashboard omits the version. The monitoring report and v2 demo give version 17.0.",
   },
   "cercarbono-67": {
     registry: "Cercarbono",
@@ -215,7 +215,7 @@ function mapProject(p, createMapping, validate, evidence) {
         ? "The FCPF report confirms this reporting period. CDOP also has verification_id, verification_report_url and verified_quantity. The dashboard sample lacks those values."
         : evidence.monitoring
           ? "These are the serial range dates. The monitoring report covers a longer period. We withheld the dates until a verification report confirms the event."
-          : "The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity.",
+          : "The dashboard gives this period. The public observer verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity.",
       s["period" + key],
       !evidence.monitoring,
     );
@@ -327,7 +327,7 @@ function otherEvidence(p, observer, monitoring) {
 function renderOtherEvidence(evidence, esc) {
   const m = evidence.monitoring;
   if (m)
-    return `<p class="evidence">The <a href="${esc(m.url)}">project’s monitoring report</a> cites ${esc(m.methodologyCode)} version ${esc(m.methodologyVersion)}. It reports ${number(m.reportedReductionsTCO2e)} tCO₂e from ${readableDate(m.periodStart)} to ${readableDate(m.periodEnd)}, including ${number(m.breakdown[1].quantity)} for January to June 2022. The sampled serial range covers only that last part. We still need the verifier’s report to confirm the verification period, ID and audited volume.</p>`;
+    return `<p class="evidence" id="monitoring">The <a href="${esc(m.url)}">project’s monitoring report</a> cites ${esc(m.methodologyCode)} version ${esc(m.methodologyVersion)}. It reports ${number(m.reportedReductionsTCO2e)} tCO₂e from ${readableDate(m.periodStart)} to ${readableDate(m.periodEnd)}, including ${number(m.breakdown[1].quantity)} for January to June 2022. The sampled serial range covers only that last part. The <a href="v2.html#demo-verra-1582">v2 demo</a> links the batch to the longer verification period. We still need the verifier’s report for the audited volume.</p>`;
   const v = evidence.observer;
   return `<p class="evidence">${esc(review["cercarbono-67"].question)} The <a href="v2.html#cercarbono-67">v2 record</a> names ${esc(v.verifier)} for ${readableDate(v.start)} to ${readableDate(v.end)}. We kept that event separate from the dashboard’s 2020 sample.</p>`;
 }
@@ -412,7 +412,7 @@ export function buildProjectComparisons({
 <p>Retired credits have been taken out of circulation and cannot be used again.</p>
 <a href="${esc(s.issuanceUrl)}">View this batch on CAD Trust ↗</a></section>
 <section class="card"><h3>What period does the dashboard show?</h3>
-<p>${readableDate(s.periodStart)} to ${readableDate(s.periodEnd)}<br>${esc(s.verifier ?? "CAD Trust does not name the verifier")}</p>
+<p>${readableDate(s.periodStart)} to ${readableDate(s.periodEnd)}<br>${esc(s.verifier ?? "The dashboard does not name the verifier")}</p>
 <p><b>Report date on the project page</b><br>${readableDate(s.tableReportDate)}<br><b>Report date on the issuance page</b><br>${readableDate(s.detailReportDate)}</p></section></div>
 ${evidence.reports ? renderGhanaEvidence(evidence, esc) : renderOtherEvidence(evidence, esc)}
 ${registryTrace ? renderSerials(registryTrace, publicReports, esc, number) : ""}
@@ -422,7 +422,7 @@ ${renderFields(result.rows)}
 <h2 id="json">What the CDOP example contains</h2><a href="${reportFile}" download>Download the dashboard data, our comparison and the checks (JSON)</a>
 <pre>${esc(JSON.stringify(result.fragment, null, 2))}</pre>
 <details><summary>What’s missing from the full CDOP record? (${result.errors.length} errors)</summary><pre>${esc(JSON.stringify(result.errors, null, 2))}</pre></details>
-<footer>This mapping uses the saved CAD Trust dashboard. <a href="v2.html#${observer.projects[p.slug].records ? p.slug : "matches"}">See the separate CAD Trust v2 review</a>. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>`;
+<footer>This mapping uses the saved CAD Trust dashboard. <a href="v2.html#demo-${p.slug}">See the separate v2 demo mapping</a>. The projects in Atlas use separate, synthetic data. <a href="comparison.html#projects">Compare another project →</a></footer></main></html>`;
   }
   return { summary, files };
 }
