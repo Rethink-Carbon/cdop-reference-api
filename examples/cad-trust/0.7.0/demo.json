@@ -1,0 +1,609 @@
+{
+  "exportedOn": "2026-12-21",
+  "records": {
+    "ACI-00001": {
+      "project": [
+        {
+          "projectId": "ACI-00001",
+          "projectName": "Methodology for Early Phaseout of CFPP with Just Transition by Replacing with Clean Energy Sources",
+          "projectRegistryName": "Asia Carbon Institute",
+          "projectLink": "https://registry.asiacarboninstitute.org/projects/1",
+          "projectStatus": "Listed",
+          "projectStatusDate": "2024-08-29",
+          "projectType": ["Energy distribution", "Solar", "Wind"],
+          "projectSector": ["Energy demand"],
+          "projectCreditingProgram": "ACI"
+        }
+      ],
+      "location": [
+        {
+          "locationCountry": "India",
+          "locationRegion": null
+        }
+      ],
+      "methodology": [
+        {
+          "methodologyCode": "ACI-aCC-PROTOCOL",
+          "methodologyName": "αCC Protocol V.1.1",
+          "methodologyVersion": "1.1"
+        }
+      ],
+      "validation": [],
+      "verification": [],
+      "issuance": []
+    },
+    "VCS1582": {
+      "project": [
+        {
+          "projectId": "VCS1582",
+          "projectName": "Wind Grouped project by Hero Future Energies Private Limited (EKIESL-VCS-Aug-16-03)",
+          "projectRegistryName": "Verra",
+          "projectLink": "https://registry.verra.org/app/projectDetail/VCS/1582",
+          "projectStatus": "Registered",
+          "projectStatusDate": "2017-06-08",
+          "projectType": ["Wind"],
+          "projectSector": ["Energy industries (renewable-/ non renewable sources)"],
+          "projectCreditingProgram": "Verified Carbon Standard"
+        }
+      ],
+      "location": [
+        {
+          "locationCountry": "India",
+          "locationRegion": "Madhya Pradesh"
+        }
+      ],
+      "methodology": [
+        {
+          "methodologyCode": "ACM0002",
+          "methodologyName": "Grid-connected electricity generation from renewable sources",
+          "methodologyVersion": "17.0"
+        }
+      ],
+      "validation": [],
+      "verification": [
+        {
+          "verificationId": "VCS1582-V-20190101-20200731",
+          "verificationStartDate": "2019-01-01",
+          "verificationEndDate": "2020-07-31",
+          "verificationBody": "Carbon Check (India) Private Limited"
+        },
+        {
+          "verificationId": "VCS1582-V-20220701-20230930",
+          "verificationStartDate": "2022-07-01",
+          "verificationEndDate": "2023-09-30",
+          "verificationBody": "Carbon Check (India) Private Limited"
+        },
+        {
+          "verificationId": "VCS1582-V-20210401-20220630",
+          "verificationStartDate": "2021-04-01",
+          "verificationEndDate": "2022-06-30",
+          "verificationBody": "Carbon Check (India) Private Limited"
+        },
+        {
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "verificationStartDate": "2016-03-29",
+          "verificationEndDate": "2017-04-01",
+          "verificationBody": "Carbon Check (India) Private Limited"
+        },
+        {
+          "verificationId": "VCS1582-V-20200801-20210331",
+          "verificationStartDate": "2020-08-01",
+          "verificationEndDate": "2021-03-31",
+          "verificationBody": "Carbon Check (India) Private Limited"
+        },
+        {
+          "verificationId": "VCS1582-V-20170402-20181231",
+          "verificationStartDate": "2017-04-02",
+          "verificationEndDate": "2018-12-31",
+          "verificationBody": "Carbon Check (India) Private Limited"
+        }
+      ],
+      "issuance": [
+        {
+          "issuanceId": "VCS1582-11109",
+          "issuanceDate": "2021-08-25",
+          "verificationId": "VCS1582-V-20200801-20210331",
+          "rows": 5,
+          "quantities": {
+            "Held": 263,
+            "Retired": 68688,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-11110",
+          "issuanceDate": "2021-08-25",
+          "verificationId": "VCS1582-V-20200801-20210331",
+          "rows": 16,
+          "quantities": {
+            "Held": 0,
+            "Retired": 39732,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-15410",
+          "issuanceDate": "2023-07-05",
+          "verificationId": "VCS1582-V-20210401-20220630",
+          "rows": 15,
+          "quantities": {
+            "Held": 32061,
+            "Retired": 132118,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-15411",
+          "issuanceDate": "2023-07-05",
+          "verificationId": "VCS1582-V-20210401-20220630",
+          "rows": 10,
+          "quantities": {
+            "Held": 45338,
+            "Retired": 61629,
+            "Buffer": 0
+          },
+          "blocks": [
+            {
+              "unitSerialId": "15411-691620083-691621711-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 1629,
+              "unitStatus": "Retired",
+              "unitStatusDate": "2024-02-27"
+            },
+            {
+              "unitSerialId": "15411-691621712-691646049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 24338,
+              "unitStatus": "Retired",
+              "unitStatusDate": "2025-08-07"
+            },
+            {
+              "unitSerialId": "15411-691646050-691671049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 25000,
+              "unitStatus": "Held",
+              "unitStatusDate": "2023-07-05"
+            },
+            {
+              "unitSerialId": "15411-691671050-691682431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 11382,
+              "unitStatus": "Retired",
+              "unitStatusDate": "2025-08-07"
+            },
+            {
+              "unitSerialId": "15411-691682432-691692431-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 10000,
+              "unitStatus": "Retired",
+              "unitStatusDate": "2025-08-05"
+            },
+            {
+              "unitSerialId": "15411-691692432-691694571-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 2140,
+              "unitStatus": "Retired",
+              "unitStatusDate": "2025-08-07"
+            },
+            {
+              "unitSerialId": "15411-691694572-691694744-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 173,
+              "unitStatus": "Held",
+              "unitStatusDate": "2023-07-05"
+            },
+            {
+              "unitSerialId": "15411-691694745-691701082-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 6338,
+              "unitStatus": "Held",
+              "unitStatusDate": "2023-07-05"
+            },
+            {
+              "unitSerialId": "15411-691701083-691713222-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 12140,
+              "unitStatus": "Retired",
+              "unitStatusDate": "2025-08-07"
+            },
+            {
+              "unitSerialId": "15411-691713223-691727049-VCS-VCU-814-VER-IN-1-1582-01012022-30062022-0",
+              "unitCount": 13827,
+              "unitStatus": "Held",
+              "unitStatusDate": "2023-07-05"
+            }
+          ]
+        },
+        {
+          "issuanceId": "VCS1582-19561",
+          "issuanceDate": "2026-05-14",
+          "verificationId": "VCS1582-V-20220701-20230930",
+          "rows": 1,
+          "quantities": {
+            "Held": 97144,
+            "Retired": 0,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-19562",
+          "issuanceDate": "2026-05-14",
+          "verificationId": "VCS1582-V-20220701-20230930",
+          "rows": 1,
+          "quantities": {
+            "Held": 72856,
+            "Retired": 0,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-5664",
+          "issuanceDate": "2018-03-02",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 1,
+          "quantities": {
+            "Held": 0,
+            "Retired": 8064,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-5682",
+          "issuanceDate": "2018-03-19",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 3,
+          "quantities": {
+            "Held": 0,
+            "Retired": 12000,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-5831",
+          "issuanceDate": "2018-05-24",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 2,
+          "quantities": {
+            "Held": 0,
+            "Retired": 7000,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-5900",
+          "issuanceDate": "2018-06-22",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 2,
+          "quantities": {
+            "Held": 0,
+            "Retired": 20000,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-5991",
+          "issuanceDate": "2018-07-31",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 7,
+          "quantities": {
+            "Held": 0,
+            "Retired": 20000,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-6008",
+          "issuanceDate": "2018-08-10",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 8,
+          "quantities": {
+            "Held": 0,
+            "Retired": 5000,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-6042",
+          "issuanceDate": "2018-08-30",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 4,
+          "quantities": {
+            "Held": 0,
+            "Retired": 6000,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-6440",
+          "issuanceDate": "2019-02-20",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 1,
+          "quantities": {
+            "Held": 0,
+            "Retired": 20900,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-6747",
+          "issuanceDate": "2019-05-31",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 1,
+          "quantities": {
+            "Held": 0,
+            "Retired": 15000,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-8073",
+          "issuanceDate": "2020-03-25",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 4,
+          "quantities": {
+            "Held": 19398,
+            "Retired": 4382,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-8074",
+          "issuanceDate": "2020-03-25",
+          "verificationId": "VCS1582-V-20160329-20170401",
+          "rows": 3,
+          "quantities": {
+            "Held": 20,
+            "Retired": 22297,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-9041",
+          "issuanceDate": "2020-11-23",
+          "verificationId": "VCS1582-V-20170402-20181231",
+          "rows": 46,
+          "quantities": {
+            "Held": 47803,
+            "Retired": 109484,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-9042",
+          "issuanceDate": "2020-11-23",
+          "verificationId": "VCS1582-V-20170402-20181231",
+          "rows": 10,
+          "quantities": {
+            "Held": 84178,
+            "Retired": 115622,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-9158",
+          "issuanceDate": "2020-12-04",
+          "verificationId": "VCS1582-V-20190101-20200731",
+          "rows": 1,
+          "quantities": {
+            "Held": 50000,
+            "Retired": 0,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-9208",
+          "issuanceDate": "2020-12-10",
+          "verificationId": "VCS1582-V-20190101-20200731",
+          "rows": 4,
+          "quantities": {
+            "Held": 150000,
+            "Retired": 5968,
+            "Buffer": 0
+          }
+        },
+        {
+          "issuanceId": "VCS1582-9209",
+          "issuanceDate": "2020-12-10",
+          "verificationId": "VCS1582-V-20190101-20200731",
+          "rows": 21,
+          "quantities": {
+            "Held": 16909,
+            "Retired": 104314,
+            "Buffer": 0
+          }
+        }
+      ]
+    },
+    "CDC-67": {
+      "project": [
+        {
+          "projectId": "CDC-67",
+          "projectName": "Proyecto REDD+ Zona Isana y Surubi",
+          "projectRegistryName": "Cercarbono",
+          "projectLink": "https://www.ecoregistry.io/projects/67",
+          "projectStatus": "Certified",
+          "projectStatusDate": "2026-07-31",
+          "projectType": ["Agriculture, forestry and other land use (AFOLU)"],
+          "projectSector": ["Agriculture"],
+          "projectCreditingProgram": "Cercarbono"
+        }
+      ],
+      "location": [
+        {
+          "locationCountry": "Colombia",
+          "locationRegion": "Vaupés"
+        }
+      ],
+      "methodology": [
+        {
+          "methodologyCode": "M/UTREDD+",
+          "methodologyName": "For the Implementation of REDD+ Projects Consistent with National Reference Levels",
+          "methodologyVersion": null
+        }
+      ],
+      "validation": [
+        {
+          "validationBody": "Colombian Institute for Technical Standards and Certification",
+          "validationDate": "2023-09-21"
+        }
+      ],
+      "verification": [
+        {
+          "verificationId": "CDC-67-VER-1",
+          "verificationStartDate": "2018-01-01",
+          "verificationEndDate": "2020-12-31",
+          "verificationBody": "Colombian Institute for Technical Standards and Certification"
+        },
+        {
+          "verificationId": "CDC-67-VER-3",
+          "verificationStartDate": "2023-01-01",
+          "verificationEndDate": "2024-12-31",
+          "verificationBody": "Versa Expertos en Certificación"
+        },
+        {
+          "verificationId": "CDC-67-VER-2",
+          "verificationStartDate": "2021-01-01",
+          "verificationEndDate": "2022-12-31",
+          "verificationBody": "Versa Expertos en Certificación"
+        }
+      ],
+      "issuance": [
+        {
+          "issuanceId": "CDC-67-ISS-1-2018",
+          "issuanceDate": "2023-11-01",
+          "verificationId": "CDC-67-VER-1",
+          "rows": 11,
+          "quantities": {
+            "Held": 36991,
+            "Retired": 148757,
+            "Buffer": 22255
+          }
+        },
+        {
+          "issuanceId": "CDC-67-ISS-1-2019",
+          "issuanceDate": "2023-11-01",
+          "verificationId": "CDC-67-VER-1",
+          "rows": 7,
+          "quantities": {
+            "Held": 39289,
+            "Retired": 147917,
+            "Buffer": 22432
+          }
+        },
+        {
+          "issuanceId": "CDC-67-ISS-1-2020",
+          "issuanceDate": "2023-11-01",
+          "verificationId": "CDC-67-VER-1",
+          "rows": 62,
+          "quantities": {
+            "Held": 0,
+            "Retired": 179373,
+            "Buffer": 21493
+          }
+        },
+        {
+          "issuanceId": "CDC-67-ISS-2-2021",
+          "issuanceDate": "2025-02-18",
+          "verificationId": "CDC-67-VER-2",
+          "rows": 103,
+          "quantities": {
+            "Held": 0,
+            "Retired": 208155,
+            "Buffer": 26253
+          }
+        },
+        {
+          "issuanceId": "CDC-67-ISS-2-2022",
+          "issuanceDate": "2025-02-18",
+          "verificationId": "CDC-67-VER-2",
+          "rows": 28,
+          "quantities": {
+            "Held": 136266,
+            "Retired": 93955,
+            "Buffer": 29038
+          }
+        },
+        {
+          "issuanceId": "CDC-67-ISS-3-2023",
+          "issuanceDate": "2026-07-31",
+          "verificationId": "CDC-67-VER-3",
+          "rows": 20,
+          "quantities": {
+            "Held": 189985,
+            "Retired": 12000,
+            "Buffer": 24203
+          }
+        },
+        {
+          "issuanceId": "CDC-67-ISS-3-2024",
+          "issuanceDate": "2026-07-31",
+          "verificationId": "CDC-67-VER-3",
+          "rows": 18,
+          "quantities": {
+            "Held": 200908,
+            "Retired": 0,
+            "Buffer": 24072
+          }
+        }
+      ]
+    },
+    "P160339": {
+      "project": [
+        {
+          "projectId": "P160339",
+          "projectName": "Ghana Cocoa Forest REDD+ Program",
+          "projectRegistryName": "Carbon Assets Tracking System (CATS)",
+          "projectLink": "https://catsweb.worldbank.org/",
+          "projectStatus": "Registered",
+          "projectStatusDate": "2019-06-11",
+          "projectType": ["Agriculture, forestry and other land use (AFOLU)"],
+          "projectSector": ["Agriculture"],
+          "projectCreditingProgram": null
+        }
+      ],
+      "location": [
+        {
+          "locationCountry": "Ghana",
+          "locationRegion": null
+        }
+      ],
+      "methodology": [
+        {
+          "methodologyCode": "01-FCPF",
+          "methodologyName": "FCPF Carbon Fund Methodological Framework",
+          "methodologyVersion": null
+        }
+      ],
+      "validation": [],
+      "verification": [
+        {
+          "verificationId": "VER00003",
+          "verificationStartDate": "2019-06-11",
+          "verificationEndDate": "2019-12-31",
+          "verificationBody": "SCS Global Services"
+        },
+        {
+          "verificationId": "VER00010",
+          "verificationStartDate": "2020-01-01",
+          "verificationEndDate": "2021-12-31",
+          "verificationBody": "SCS Global Services"
+        }
+      ],
+      "issuance": [
+        {
+          "issuanceId": "ISS00003",
+          "issuanceDate": "2022-10-17",
+          "verificationId": "VER00003",
+          "rows": 14,
+          "quantities": {
+            "Held": 966896,
+            "Retired": 5560,
+            "Buffer": 316588
+          }
+        },
+        {
+          "issuanceId": "ISS00011",
+          "issuanceDate": "2024-04-23",
+          "verificationId": "VER00010",
+          "rows": 14,
+          "quantities": {
+            "Held": 3359839,
+            "Retired": 19322,
+            "Buffer": 1034580
+          }
+        }
+      ]
+    }
+  }
+}

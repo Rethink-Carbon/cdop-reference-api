@@ -585,7 +585,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity."
+      "note": "The dashboard gives this period. The public observer verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity."
     },
     {
       "sourceField": "sample.periodEnd",
@@ -595,7 +595,7 @@
       "decision": "Proposed equivalence",
       "emitted": true,
       "fieldValid": true,
-      "note": "The dashboard gives this period. The v2 verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity."
+      "note": "The dashboard gives this period. The public observer verification covers 2018, so its ID and verifier cannot establish the 2020 event. The dashboard lacks a report URL and verified quantity."
     }
   ],
   "fragment": {

@@ -141,14 +141,14 @@ export function renderSerials(trace, reports, esc, number) {
   <div class="evidence stats">${trace.ownerTotals.map((owner) => `<span><b>${esc(owner.name)}</b>${number(owner.credits)} credits in ${owner.entries} ${owner.entries === 1 ? "entry" : "entries"}</span>`).join("")}</div>
   <p>Five entries name CO2 Advisor and give two order references. Verra names no further client. The other entry names Sunshine Coast Airport. Verra gives the reason as “Environmental Benefit” and mentions the “ACI Carbon Accreditation Scheme” in the details.</p>
   <p>Verra issued ${number(issue.quantity)} credits on ${date(issue.date)} for January to June 2022. Verra calls each credit a Verified Carbon Unit (VCU).</p><p><b>Original serial range</b><br><code>${esc(issue.serial)}</code></p>
-  <p>We matched the six retirements by quantity. Each amount appears only once in this batch. CAD Trust shows a dash for each note and no shared retirement ID, so we used Verra for the dates, names, reasons and serial numbers.</p>
+  <p>We matched the six retirements by quantity. Each amount appears only once in this batch. The dashboard shows a dash for each note and no shared retirement ID, so we used Verra for the dates, names, reasons and serial numbers.</p>
   <table class="serials" aria-label="Retirements in CAD Trust order">
   <thead><tr><th scope="col">Credits and date</th><th scope="col">Who the retirement was for</th><th scope="col">Retirement reason, details and serial range</th></tr></thead>
   <tbody>${retirements}</tbody></table>
   <p>For CO2 Advisor, Verra repeats the order reference in both the owner and reason details fields. We show it once per row. The <a href="verra-1582.json" download>JSON download</a> includes both fields in full.</p>
   <p>Every serial number in this batch appears exactly once, either in the six retirements or in the four groups of credits still active.</p>
-  <div class="evidence"><b>Does the CAD Trust API name Sunshine Coast Airport?</b>
-  <p>We need the API record for the 1,629 credits to check whether it names the airport, the scheme and the reason “Environmental Benefit”. Which ID links these credits to the batch Verra issued?</p>
+  <div class="evidence"><b>Does the v2 demo name Sunshine Coast Airport?</b>
+  <p>Yes. The <a href="v2.html#demo-verra-1582">21 December demo</a> links the 1,629 credits to VCS1582-15411. It names Sunshine Coast Airport, mentions the ACI Carbon Accreditation Scheme and gives “Environmental Benefit” as the reason. All six retirement entries match Verra by serial, quantity, date, beneficiary, reason and detail.</p>
   <p>The <a href="https://climateactiondata.org/wp-content/uploads/2025/10/CAD-Trust-Version-2.0-Technical-Report.pdf#page=38">CAD Trust v2 specification</a> calls those fields Unit Retirement Beneficiary, Unit Retirement Detail and Unit Status Reason.</p></div>
   <details><summary>Serial numbers for the ${number(trace.checks.activeCredits)} active credits</summary>${holdings}</details>
   <p>To check the figures, open the <a href="${esc(trace.url)}">Verra Registry ↗</a>. In Issuances, Retirements or Holdings, filter by project ID 1582 and vintage 2022. Look for serials starting with <b>${issue.prefix}-</b>. The separate ${number(other.quantity)} credits for July to December start with <b>${other.prefix}-</b> and are excluded here.</p>
